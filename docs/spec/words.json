@@ -1,0 +1,149 @@
+{
+  "accept": {
+    "verb": {
+      "third": "accepts",
+      "past": "accepted",
+      "past_participle": "accepted",
+      "gerund": "accepting"
+    }
+  },
+  "belong": {
+    "verb": {
+      "third": "belongs",
+      "past": "belonged",
+      "past_participle": "belonged",
+      "gerund": "belonging"
+    }
+  },
+  "block": {
+    "noun": {
+      "plural": "blocks"
+    }
+  },
+  "compile": {
+    "verb": {
+      "third": "compiles",
+      "past": "compiled",
+      "past_participle": "compiled",
+      "gerund": "compiling"
+    }
+  },
+  "compiler": {
+    "noun": {
+      "plural": "compilers"
+    }
+  },
+  "crate": {
+    "noun": {
+      "plural": "crates"
+    }
+  },
+  "diagram": {
+    "noun": {
+      "plural": "diagrams"
+    }
+  },
+  "documentation": {
+    "noun": {}
+  },
+  "generate": {
+    "verb": {
+      "third": "generates",
+      "past": "generated",
+      "past_participle": "generated",
+      "gerund": "generating"
+    }
+  },
+  "generic": "adjective",
+  "handle": {
+    "verb": {
+      "third": "handles",
+      "past": "handled",
+      "past_participle": "handled",
+      "gerund": "handling"
+    }
+  },
+  "heap": {
+    "noun": {
+      "plural": "heaps"
+    }
+  },
+  "implement": {
+    "verb": {
+      "third": "implements",
+      "past": "implemented",
+      "past_participle": "implemented",
+      "gerund": "implementing"
+    }
+  },
+  "independent": "adjective",
+  "input": {
+    "noun": {
+      "plural": "inputs"
+    }
+  },
+  "macro": {
+    "noun": {
+      "plural": "macros"
+    }
+  },
+  "operating": "adjective",
+  "optional": "adjective",
+  "react": {
+    "verb": {
+      "third": "reacts",
+      "past": "reacted",
+      "past_participle": "reacted",
+      "gerund": "reacting"
+    }
+  },
+  "rely": {
+    "verb": {
+      "third": "relies",
+      "past": "relied",
+      "past_participle": "relied",
+      "gerund": "relying"
+    }
+  },
+  "report": {
+    "verb": {
+      "third": "reports",
+      "past": "reported",
+      "past_participle": "reported",
+      "gerund": "reporting"
+    }
+  },
+  "safety": {
+    "noun": {}
+  },
+  "storage": {
+    "noun": {}
+  },
+  "store": {
+    "verb": {
+      "third": "stores",
+      "past": "stored",
+      "past_participle": "stored",
+      "gerund": "storing"
+    }
+  },
+  "symmetry": {
+    "noun": {}
+  },
+  "theirs": "pronoun",
+  "unsafe": "adjective",
+  "view": {
+    "noun": {
+      "plural": "views"
+    }
+  },
+  "well": "adverb",
+  "write": {
+    "verb": {
+      "third": "writes",
+      "past": "wrote",
+      "past_participle": "written",
+      "gerund": "writing"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "title": "Several independent states",
+  "status": {
+    "proposed": {
+      "since": "2026-11-23",
+      "next": "2026-12-21"
+    }
+  },
+  "horizon": "now",
+  "statement": "The morphstate SHALL let an author give a typestate type several independent states at once.",
+  "evidence": {
+    "old-morphstate-overview.md": "af948d972970",
+    "session-1-needs.md": "e6ab8bec6dd9"
+  }
+}

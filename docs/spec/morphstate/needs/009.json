@@ -1,0 +1,14 @@
+{
+  "title": "Wrong code does not compile",
+  "status": {
+    "proposed": {
+      "since": "2026-11-23",
+      "next": "2026-12-21"
+    }
+  },
+  "horizon": "now",
+  "statement": "The morphstate SHALL let an author rely on each call in a wrong state failing to compile.",
+  "evidence": {
+    "session-1-needs.md": "e6ab8bec6dd9"
+  }
+}

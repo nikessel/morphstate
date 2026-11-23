@@ -1,0 +1,10 @@
+{
+  "title": "Input the macros are given",
+  "status": "active",
+  "kind": "fault",
+  "meaning": "The code an author gives to a macro is code it accepts, or code it does not accept.",
+  "degrees": [
+    "accepted input",
+    "rejected input"
+  ]
+}

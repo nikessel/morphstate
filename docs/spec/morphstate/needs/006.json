@@ -1,0 +1,14 @@
+{
+  "title": "No cost at run time",
+  "status": {
+    "proposed": {
+      "since": "2026-11-23",
+      "next": "2026-12-21"
+    }
+  },
+  "horizon": "now",
+  "statement": "The morphstate SHALL let an author use it in a crate without the standard library, at no cost at run time.",
+  "evidence": {
+    "session-1-needs.md": "e6ab8bec6dd9"
+  }
+}

@@ -1,1 +1,167 @@
-{}
+{
+  "Rust": {
+    "kind": "proper_noun",
+    "definition": "The language that morphstate is written in and that its macros generate.",
+    "status": "approved"
+  },
+  "accepted input": {
+    "kind": {
+      "noun": {}
+    },
+    "definition": "Code given to a macro that the macro accepts and generates code from.",
+    "status": "approved"
+  },
+  "bon": {
+    "kind": "proper_noun",
+    "definition": "A Rust crate that another spec item names, to say what it covers.",
+    "status": "approved"
+  },
+  "compile error": {
+    "kind": {
+      "noun": {
+        "plural": "compile errors"
+      }
+    },
+    "definition": "An error the Rust compiler reports at build time, which stops the build.",
+    "status": "approved"
+  },
+  "core": {
+    "kind": "identifier",
+    "definition": "The part of the standard library that needs no operating system and no heap.",
+    "status": "approved"
+  },
+  "enum": {
+    "kind": {
+      "noun": {
+        "plural": "enums"
+      }
+    },
+    "definition": "A Rust type whose value is one of several variants.",
+    "status": "approved"
+  },
+  "event": {
+    "kind": {
+      "noun": {
+        "plural": "events"
+      }
+    },
+    "definition": "An input at run time that a state machine reacts to.",
+    "status": "approved"
+  },
+  "graph": {
+    "kind": {
+      "noun": {
+        "plural": "graphs"
+      }
+    },
+    "definition": "The states of a type with the moves between them, seen as points and lines.",
+    "status": "approved"
+  },
+  "morphstate": {
+    "kind": {
+      "system": {
+        "plural": "morphstates"
+      }
+    },
+    "definition": "The library this spec is about: the macros it exports and the code they generate in the crate of an author.",
+    "status": "approved"
+  },
+  "rejected input": {
+    "kind": {
+      "noun": {}
+    },
+    "definition": "Code given to a macro that the macro does not accept, which ends in a compile error.",
+    "status": "approved"
+  },
+  "rust-fsm": {
+    "kind": "proper_noun",
+    "definition": "A Rust crate that another spec item names, to say what it covers.",
+    "status": "approved"
+  },
+  "sm": {
+    "kind": "proper_noun",
+    "definition": "A Rust crate that another spec item names, to say what it covers.",
+    "status": "approved"
+  },
+  "standard library": {
+    "kind": {
+      "noun": {
+        "plural": "standard libraries"
+      }
+    },
+    "definition": "The Rust std crate; a crate without it uses only core.",
+    "status": "approved"
+  },
+  "state": {
+    "kind": {
+      "noun": {
+        "plural": "states"
+      }
+    },
+    "definition": "One of the types a value of a typestate type can be in, which decides the methods the value has; a state can hold data.",
+    "status": "approved"
+  },
+  "state machine": {
+    "kind": {
+      "noun": {
+        "plural": "state machines"
+      }
+    },
+    "definition": "The states of a type and the moves between them, as one whole.",
+    "status": "approved"
+  },
+  "statum": {
+    "kind": "proper_noun",
+    "definition": "A Rust crate that another spec item names, to say what it covers.",
+    "status": "approved"
+  },
+  "std": {
+    "kind": "identifier",
+    "definition": "The standard library of Rust.",
+    "status": "approved"
+  },
+  "struct": {
+    "kind": {
+      "noun": {
+        "plural": "structs"
+      }
+    },
+    "definition": "A Rust type with named fields.",
+    "status": "approved"
+  },
+  "trait": {
+    "kind": {
+      "noun": {
+        "plural": "traits"
+      }
+    },
+    "definition": "A Rust set of methods that types implement.",
+    "status": "approved"
+  },
+  "tuple struct": {
+    "kind": {
+      "noun": {
+        "plural": "tuple structs"
+      }
+    },
+    "definition": "A Rust struct whose fields are known by their position, not by name.",
+    "status": "approved"
+  },
+  "typed-builder": {
+    "kind": "proper_noun",
+    "definition": "A Rust crate that another spec item names, to say what it covers.",
+    "status": "approved"
+  },
+  "typestate": {
+    "kind": "adjective",
+    "definition": "Said of a type whose state is a generic type, so the compiler knows the state of each value and allows only the methods of that state.",
+    "status": "approved"
+  },
+  "unsafe code": {
+    "kind": {
+      "noun": {}
+    },
+    "definition": "Rust code inside an unsafe block or item, which the compiler does not check for memory safety.",
+    "status": "approved"
+  }
+}

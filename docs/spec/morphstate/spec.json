@@ -4,5 +4,31 @@
   "wait": "4w",
   "profiles": [
     "rust"
-  ]
+  ],
+  "dimensions": {
+    "clock-jump": {
+      "excluded": "It cannot happen: the macros read no clock."
+    },
+    "contention": {
+      "excluded": "It cannot happen: each macro call shares no state with another, so calls at the same time cannot meet."
+    },
+    "cpu-load": {
+      "excluded": "It can happen, and handling it is not worth its cost: a slow build is what is lost when a type has many states."
+    },
+    "disk-full": {
+      "excluded": "It cannot happen: the macros read and write no files."
+    },
+    "malformed-input": {
+      "included": "DIM-001"
+    },
+    "memory-pressure": {
+      "excluded": "It can happen, and handling it is not worth its cost: a build that fails for lack of memory is what is lost."
+    },
+    "power-loss": {
+      "excluded": "It cannot happen to the morphstate: the macros keep no state, and the build starts again."
+    },
+    "process-crash": {
+      "excluded": "It can happen, and handling it is not worth its cost: a panic in a macro stops the build, and what is lost is a clear error message."
+    }
+  }
 }

@@ -1,0 +1,13 @@
+{
+  "title": "No values from stored rows",
+  "status": "active",
+  "statement": "The morphstate does not rebuild a typed value from stored data and checks no stored data.",
+  "inference": "A builder who stores values in any state adds a way to load them and check that the stored state is valid.",
+  "because": "Storage belongs to the crate of the author, and statum covers it for those who need it.",
+  "recheck": {
+    "every": {
+      "every": "12mo",
+      "next": "2027-11-23"
+    }
+  }
+}

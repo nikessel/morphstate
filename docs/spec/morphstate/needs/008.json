@@ -1,0 +1,14 @@
+{
+  "title": "Errors that say what is wrong",
+  "status": {
+    "proposed": {
+      "since": "2026-11-23",
+      "next": "2026-12-21"
+    }
+  },
+  "horizon": "now",
+  "statement": "The morphstate SHALL let an author see, in each compile error from the macros, what is wrong in the code at the place it is.",
+  "evidence": {
+    "session-1-needs.md": "e6ab8bec6dd9"
+  }
+}
