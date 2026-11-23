@@ -7,7 +7,7 @@
 - [NEED-003](needs.md#need-003) No code to move fields
 - [NEED-004](needs.md#need-004) Several independent states
 - [NEED-005](needs.md#need-005) State diagram in the documentation
-- [NEED-006](needs.md#need-006) No cost at run time
+- [NEED-006](needs.md#need-006) No standard library needed
 - [NEED-007](needs.md#need-007) No unsafe code added
 - [NEED-008](needs.md#need-008) Errors that say what is wrong
 - [NEED-009](needs.md#need-009) Wrong code does not compile

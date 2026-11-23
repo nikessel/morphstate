@@ -6,7 +6,7 @@
 
 **The library SHALL let an author write a typestate type whose methods exist only in the states where calling them is valid.**
 
-- standing: pending
+- standing: live
 - horizon: now
 - grounds: evidence: [session-1-needs.md](../evidence/session-1-needs.md)
 
@@ -14,7 +14,7 @@
 
 **The library SHALL let an author keep the data of one state inside that state.**
 
-- standing: pending
+- standing: live
 - horizon: now
 - grounds: evidence: [session-1-needs.md](../evidence/session-1-needs.md)
 
@@ -22,7 +22,7 @@
 
 **The library SHALL let an author change the state of a value without writing the code that moves its other fields to the new value.**
 
-- standing: pending
+- standing: live
 - horizon: now
 - grounds: evidence: [session-1-needs.md](../evidence/session-1-needs.md)
 
@@ -30,7 +30,7 @@
 
 **The library SHALL let an author give a typestate type several independent states at once.**
 
-- standing: pending
+- standing: live
 - horizon: now
 - grounds: evidence: [old-morphstate-overview.md](../evidence/old-morphstate-overview.md), [session-1-needs.md](../evidence/session-1-needs.md)
 
@@ -38,15 +38,15 @@
 
 **The library SHALL let a reader of the documentation see the state machine of a typestate type as a diagram.**
 
-- standing: pending
+- standing: live
 - horizon: now
 - grounds: evidence: [session-1-needs.md](../evidence/session-1-needs.md)
 
-## <a id="need-006"></a> NEED-006: No cost at run time
+## <a id="need-006"></a> NEED-006: No standard library needed
 
-**The library SHALL let an author use it in a crate without the standard library, at no cost at run time.**
+**The library SHALL let an author use it in a crate without the standard library.**
 
-- standing: pending
+- standing: live
 - horizon: now
 - grounds: evidence: [session-1-needs.md](../evidence/session-1-needs.md)
 
@@ -62,7 +62,7 @@
 
 **The library SHALL let an author read, in each compile error from the macros, what is wrong at the place it is wrong.**
 
-- standing: pending
+- standing: live
 - horizon: now
 - grounds: evidence: [session-1-needs.md](../evidence/session-1-needs.md)
 
@@ -70,7 +70,7 @@
 
 **The library SHALL let an author rely on each call in a wrong state failing to compile.**
 
-- standing: pending
+- standing: live
 - horizon: now
 - grounds: evidence: [session-1-needs.md](../evidence/session-1-needs.md)
 

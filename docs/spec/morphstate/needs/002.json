@@ -1,14 +1,9 @@
 {
   "title": "Data held by its state",
-  "status": {
-    "proposed": {
-      "since": "2026-11-23",
-      "next": "2026-12-21"
-    }
-  },
+  "status": "active",
   "horizon": "now",
   "statement": "The library SHALL let an author keep the data of one state inside that state.",
   "evidence": {
-    "session-1-needs.md": "9674a9b3cfde"
+    "session-1-needs.md": "87dde6ff8842"
   }
 }

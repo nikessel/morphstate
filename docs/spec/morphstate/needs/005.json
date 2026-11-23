@@ -1,14 +1,9 @@
 {
   "title": "State diagram in the documentation",
-  "status": {
-    "proposed": {
-      "since": "2026-11-23",
-      "next": "2026-12-21"
-    }
-  },
+  "status": "active",
   "horizon": "now",
   "statement": "The library SHALL let a reader of the documentation see the state machine of a typestate type as a diagram.",
   "evidence": {
-    "session-1-needs.md": "9674a9b3cfde"
+    "session-1-needs.md": "87dde6ff8842"
   }
 }

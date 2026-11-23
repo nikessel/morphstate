@@ -62,3 +62,11 @@ the first pilot of a rewrite with toulmin.
   Changing state moves the other fields into the new value; nothing is copied or cloned.
 - A transition moves the value by default. An author who needs to keep the old value clones or
   copies it before the call, which is one line, so the library gives no help for it.
+- No cost at run time is not a need of the library: what the generated code costs at run time
+  is the work of the Rust compiler. The need is only that a crate without the standard library
+  can use it.
+- The library accepts all code an author gives it, unsafe code included. The need for no unsafe
+  code is about the library itself, not a limit on the crates of its users.
+- The rule that the macros read only the code they are given is enforced by stock Clippy if
+  Clippy can (its `disallowed_methods` lint, set up in `clippy.toml`), and by a dylint lint
+  only if it can not.
