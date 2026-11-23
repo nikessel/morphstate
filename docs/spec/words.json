@@ -15,6 +15,11 @@
       "gerund": "belonging"
     }
   },
+  "bit": {
+    "noun": {
+      "plural": "bits"
+    }
+  },
   "block": {
     "noun": {
       "plural": "blocks"
@@ -88,7 +93,16 @@
     }
   },
   "operating": "adjective",
-  "optional": "adjective",
+  "owner": {
+    "noun": {
+      "plural": "owners"
+    }
+  },
+  "ownership": {
+    "noun": {
+      "plural": "ownerships"
+    }
+  },
   "react": {
     "verb": {
       "third": "reacts",

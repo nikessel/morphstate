@@ -9,6 +9,6 @@
   "horizon": "now",
   "statement": "The library SHALL let an author write a typestate type whose methods exist only in the states where calling them is valid.",
   "evidence": {
-    "session-1-needs.md": "e6ab8bec6dd9"
+    "session-1-needs.md": "9674a9b3cfde"
   }
 }

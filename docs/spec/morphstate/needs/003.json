@@ -1,5 +1,5 @@
 {
-  "title": "No code to copy fields",
+  "title": "No code to move fields",
   "status": {
     "proposed": {
       "since": "2026-11-23",
@@ -7,8 +7,8 @@
     }
   },
   "horizon": "now",
-  "statement": "The library SHALL let an author move a value to another state without writing code that copies its other fields.",
+  "statement": "The library SHALL let an author change the state of a value without writing the code that moves its other fields to the new value.",
   "evidence": {
-    "session-1-needs.md": "e6ab8bec6dd9"
+    "session-1-needs.md": "9674a9b3cfde"
   }
 }

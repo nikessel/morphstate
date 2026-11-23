@@ -12,15 +12,15 @@
 
 ## <a id="need-002"></a> NEED-002: Data held by its state
 
-**The library SHALL let an author keep the data of one state inside that state, with no optional field for it.**
+**The library SHALL let an author keep the data of one state inside that state.**
 
 - standing: pending
 - horizon: now
 - grounds: evidence: [session-1-needs.md](../evidence/session-1-needs.md)
 
-## <a id="need-003"></a> NEED-003: No code to copy fields
+## <a id="need-003"></a> NEED-003: No code to move fields
 
-**The library SHALL let an author move a value to another state without writing code that copies its other fields.**
+**The library SHALL let an author change the state of a value without writing the code that moves its other fields to the new value.**
 
 - standing: pending
 - horizon: now

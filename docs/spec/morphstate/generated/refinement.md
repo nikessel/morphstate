@@ -4,7 +4,7 @@
 
 - [NEED-001](needs.md#need-001) Methods only in valid states
 - [NEED-002](needs.md#need-002) Data held by its state
-- [NEED-003](needs.md#need-003) No code to copy fields
+- [NEED-003](needs.md#need-003) No code to move fields
 - [NEED-004](needs.md#need-004) Several independent states
 - [NEED-005](needs.md#need-005) State diagram in the documentation
 - [NEED-006](needs.md#need-006) No cost at run time

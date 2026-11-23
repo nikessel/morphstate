@@ -53,3 +53,12 @@ contention are excluded since the macros read no clock and no files and keep no 
 
 morphstate is expected to see little use; it is published in case someone needs it, and it is
 the first pilot of a rewrite with toulmin.
+
+## Review of the needs
+
+- Optional fields are not banned: a state may hold an `Option`. A need says what the library
+  does, not what it avoids.
+- "Move" has its Rust meaning in this spec: ownership passes and the old binding can not be used.
+  Changing state moves the other fields into the new value; nothing is copied or cloned.
+- A transition moves the value by default. An author who needs to keep the old value clones or
+  copies it before the call, which is one line, so the library gives no help for it.
