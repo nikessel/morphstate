@@ -1,7 +1,7 @@
 {
   "Rust": {
     "kind": "proper_noun",
-    "definition": "The language that morphstate is written in and that its macros generate.",
+    "definition": "The language that the library is written in and that its macros generate.",
     "status": "approved"
   },
   "accepted input": {
@@ -57,10 +57,10 @@
     "definition": "The states of a type with the moves between them, seen as points and lines.",
     "status": "approved"
   },
-  "morphstate": {
+  "library": {
     "kind": {
       "system": {
-        "plural": "morphstates"
+        "plural": "libraries"
       }
     },
     "definition": "The library this spec is about: the macros it exports and the code they generate in the crate of an author.",

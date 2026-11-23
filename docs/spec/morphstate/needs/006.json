@@ -7,7 +7,7 @@
     }
   },
   "horizon": "now",
-  "statement": "The morphstate SHALL let an author use it in a crate without the standard library, at no cost at run time.",
+  "statement": "The library SHALL let an author use it in a crate without the standard library, at no cost at run time.",
   "evidence": {
     "session-1-needs.md": "e6ab8bec6dd9"
   }

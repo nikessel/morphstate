@@ -1,8 +1,8 @@
 {
   "title": "No state machine at run time",
   "status": "active",
-  "statement": "The morphstate keeps no state of a value as data at run time and handles no events.",
-  "inference": "A builder who reads state machine adds a value that holds the current state and a function that moves it on each event.",
+  "statement": "The library keeps no state of a value as data at run time and handles no events.",
+  "inference": "A builder who reads the words state machine adds a value that holds the current state and a function that moves it on each event.",
   "because": "Crates such as rust-fsm and sm do that, and a typestate type is for a state the compiler knows.",
   "recheck": {
     "every": {

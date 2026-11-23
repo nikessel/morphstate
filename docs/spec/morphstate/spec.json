@@ -1,5 +1,5 @@
 {
-  "title": "morphstate",
+  "title": "library",
   "max_words": 25,
   "wait": "4w",
   "profiles": [
@@ -29,6 +29,12 @@
     },
     "process-crash": {
       "excluded": "It can happen, and handling it is not worth its cost: a panic in a macro stops the build, and what is lost is a clear error message."
+    }
+  },
+  "renamed_words": {
+    "spec": {
+      "morphstate": "library",
+      "morphstates": "libraries"
     }
   }
 }

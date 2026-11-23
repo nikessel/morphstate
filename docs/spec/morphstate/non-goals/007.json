@@ -1,9 +1,9 @@
 {
   "title": "No check of the whole graph",
   "status": "active",
-  "statement": "The morphstate does not check that the start leads to each state, or that each state leads to an end.",
+  "statement": "The library does not check that the start leads to each state, or that each state leads to an end.",
   "inference": "A builder who sees the states and their moves adds a check of the whole state machine at compile time.",
-  "because": "The morphstate checks each move on its own, and a check of the whole graph costs more than any need asks for.",
+  "because": "The library checks each move on its own, and a check of the whole graph costs more than any need asks for.",
   "recheck": {
     "every": {
       "every": "12mo",

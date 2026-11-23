@@ -7,7 +7,7 @@
     }
   },
   "horizon": "now",
-  "statement": "The morphstate SHALL let an author keep the data of one state inside that state, with no optional field for it.",
+  "statement": "The library SHALL let an author keep the data of one state inside that state, with no optional field for it.",
   "evidence": {
     "session-1-needs.md": "e6ab8bec6dd9"
   }

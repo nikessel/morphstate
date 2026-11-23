@@ -1,7 +1,7 @@
 {
   "title": "No enum as a typestate type",
   "status": "active",
-  "statement": "The morphstate does not accept an enum as a typestate type, while a state can still be an enum.",
+  "statement": "The library does not accept an enum as a typestate type, while a state can still be an enum.",
   "inference": "A builder who supports structs and tuple structs adds enums as typestate types for symmetry.",
   "because": "The variants of an enum are already a state at run time, and no need asks for both kinds of state on one type.",
   "recheck": {

@@ -7,7 +7,7 @@
     }
   },
   "horizon": "now",
-  "statement": "The morphstate SHALL let a reader of the documentation see the state machine of a typestate type as a diagram.",
+  "statement": "The library SHALL let a reader of the documentation see the state machine of a typestate type as a diagram.",
   "evidence": {
     "session-1-needs.md": "e6ab8bec6dd9"
   }

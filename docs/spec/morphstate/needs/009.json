@@ -7,7 +7,7 @@
     }
   },
   "horizon": "now",
-  "statement": "The morphstate SHALL let an author rely on each call in a wrong state failing to compile.",
+  "statement": "The library SHALL let an author rely on each call in a wrong state failing to compile.",
   "evidence": {
     "session-1-needs.md": "e6ab8bec6dd9"
   }

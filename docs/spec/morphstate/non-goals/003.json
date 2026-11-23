@@ -1,7 +1,7 @@
 {
   "title": "No graph at run time",
   "status": "active",
-  "statement": "The morphstate gives no view of the states and their moves at run time.",
+  "statement": "The library gives no view of the states and their moves at run time.",
   "inference": "A builder who generates a diagram adds the same graph as data a program can read at run time.",
   "because": "The diagram serves a reader of the documentation, and no need asks a program to read the graph.",
   "recheck": {

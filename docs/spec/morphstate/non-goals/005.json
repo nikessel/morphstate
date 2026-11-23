@@ -1,7 +1,7 @@
 {
   "title": "No traits generic over moves",
   "status": "active",
-  "statement": "The morphstate generates no trait for code that is generic over the moves of a type.",
+  "statement": "The library generates no trait for code that is generic over the moves of a type.",
   "inference": "A builder adds a trait for each move, so that code can be written over any type with that move.",
   "because": "No need asks for code generic over moves, and an author can write such a trait by hand.",
   "recheck": {

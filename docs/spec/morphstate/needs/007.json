@@ -7,7 +7,7 @@
     }
   },
   "horizon": "now",
-  "statement": "The morphstate SHALL let an author depend on it without adding unsafe code to their crate.",
+  "statement": "The library SHALL let an author depend on it without adding unsafe code to their crate.",
   "evidence": {
     "session-1-needs.md": "e6ab8bec6dd9"
   }

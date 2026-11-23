@@ -7,7 +7,7 @@
     }
   },
   "horizon": "now",
-  "statement": "The morphstate SHALL let an author move a value to another state without writing code that copies its other fields.",
+  "statement": "The library SHALL let an author move a value to another state without writing code that copies its other fields.",
   "evidence": {
     "session-1-needs.md": "e6ab8bec6dd9"
   }

@@ -7,7 +7,7 @@
     }
   },
   "horizon": "now",
-  "statement": "The morphstate SHALL let an author see, in each compile error from the macros, what is wrong in the code at the place it is.",
+  "statement": "The library SHALL let an author read, in each compile error from the macros, what is wrong at the place it is wrong.",
   "evidence": {
     "session-1-needs.md": "e6ab8bec6dd9"
   }

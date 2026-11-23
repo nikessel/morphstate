@@ -7,7 +7,7 @@
     }
   },
   "horizon": "now",
-  "statement": "The morphstate SHALL let an author give a typestate type several independent states at once.",
+  "statement": "The library SHALL let an author give a typestate type several independent states at once.",
   "evidence": {
     "old-morphstate-overview.md": "af948d972970",
     "session-1-needs.md": "e6ab8bec6dd9"
