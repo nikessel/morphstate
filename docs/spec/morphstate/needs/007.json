@@ -1,11 +1,6 @@
 {
   "title": "No unsafe code in the library",
-  "status": {
-    "proposed": {
-      "since": "2026-11-23",
-      "next": "2026-12-21"
-    }
-  },
+  "status": "active",
   "horizon": "now",
   "statement": "The library SHALL let an author depend on it with no unsafe code in the library.",
   "evidence": {

@@ -54,7 +54,7 @@
 
 **The library SHALL let an author depend on it with no unsafe code in the library.**
 
-- standing: pending
+- standing: live
 - horizon: now
 - grounds: evidence: [session-1-needs.md](../evidence/session-1-needs.md)
 
@@ -78,7 +78,7 @@
 
 **The library SHALL let an author use its macros with unsafe code in the generated code only where the author wrote unsafe code.**
 
-- standing: pending
+- standing: live
 - horizon: now
 - grounds: evidence: [session-1-needs.md](../evidence/session-1-needs.md)
 
