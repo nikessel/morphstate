@@ -66,7 +66,10 @@ the first pilot of a rewrite with toulmin.
   is the work of the Rust compiler. The need is only that a crate without the standard library
   can use it.
 - The library accepts all code an author gives it, unsafe code included. The need for no unsafe
-  code is about the library itself, not a limit on the crates of its users.
+  code is not a limit on the crates of its users. It has two parts:
+  - the library itself holds no unsafe code;
+  - the macros add no unsafe code of their own. Their output holds unsafe code only where the
+    author wrote unsafe code in their input, so input with none gives output with none.
 - The rule that the macros read only the code they are given is enforced by stock Clippy if
   Clippy can (its `disallowed_methods` lint, set up in `clippy.toml`), and by a dylint lint
   only if it can not.

@@ -50,9 +50,9 @@
 - horizon: now
 - grounds: evidence: [session-1-needs.md](../evidence/session-1-needs.md)
 
-## <a id="need-007"></a> NEED-007: No unsafe code added
+## <a id="need-007"></a> NEED-007: No unsafe code in the library
 
-**The library SHALL let an author depend on it without adding unsafe code to their crate.**
+**The library SHALL let an author depend on it with no unsafe code in the library.**
 
 - standing: pending
 - horizon: now
@@ -71,6 +71,14 @@
 **The library SHALL let an author rely on each call in a wrong state failing to compile.**
 
 - standing: live
+- horizon: now
+- grounds: evidence: [session-1-needs.md](../evidence/session-1-needs.md)
+
+## <a id="need-010"></a> NEED-010: No unsafe code generated
+
+**The library SHALL let an author use its macros with unsafe code in the generated code only where the author wrote unsafe code.**
+
+- standing: pending
 - horizon: now
 - grounds: evidence: [session-1-needs.md](../evidence/session-1-needs.md)
 

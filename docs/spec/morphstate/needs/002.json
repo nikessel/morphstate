@@ -4,6 +4,6 @@
   "horizon": "now",
   "statement": "The library SHALL let an author keep the data of one state inside that state.",
   "evidence": {
-    "session-1-needs.md": "87dde6ff8842"
+    "session-1-needs.md": "0f906e2b4b5d"
   }
 }

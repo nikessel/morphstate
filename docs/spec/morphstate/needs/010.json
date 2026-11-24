@@ -1,0 +1,14 @@
+{
+  "title": "No unsafe code generated",
+  "status": {
+    "proposed": {
+      "since": "2026-11-24",
+      "next": "2026-12-22"
+    }
+  },
+  "horizon": "now",
+  "statement": "The library SHALL let an author use its macros with unsafe code in the generated code only where the author wrote unsafe code.",
+  "evidence": {
+    "session-1-needs.md": "0f906e2b4b5d"
+  }
+}

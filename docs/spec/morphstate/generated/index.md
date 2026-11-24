@@ -4,7 +4,7 @@
 
 | kind | pending | live | retired |
 |---|---|---|---|
-| need | 1 | 8 | 0 |
+| need | 2 | 8 | 0 |
 | non-goal | 0 | 7 | 0 |
 | dimension | 0 | 1 | 0 |
 

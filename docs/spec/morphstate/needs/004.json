@@ -5,6 +5,6 @@
   "statement": "The library SHALL let an author give a typestate type several independent states at once.",
   "evidence": {
     "old-morphstate-overview.md": "af948d972970",
-    "session-1-needs.md": "87dde6ff8842"
+    "session-1-needs.md": "0f906e2b4b5d"
   }
 }

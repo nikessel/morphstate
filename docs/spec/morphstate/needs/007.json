@@ -1,5 +1,5 @@
 {
-  "title": "No unsafe code added",
+  "title": "No unsafe code in the library",
   "status": {
     "proposed": {
       "since": "2026-11-23",
@@ -7,8 +7,8 @@
     }
   },
   "horizon": "now",
-  "statement": "The library SHALL let an author depend on it without adding unsafe code to their crate.",
+  "statement": "The library SHALL let an author depend on it with no unsafe code in the library.",
   "evidence": {
-    "session-1-needs.md": "87dde6ff8842"
+    "session-1-needs.md": "0f906e2b4b5d"
   }
 }
