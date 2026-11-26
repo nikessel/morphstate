@@ -1,13 +1,42 @@
 {
   "title": "No graph at run time",
-  "status": "active",
-  "statement": "The library gives no view of the states and their moves at run time.",
-  "inference": "A builder who generates a diagram adds the same graph as data a program can read at run time.",
-  "because": "The diagram serves a reader of the documentation, and no need asks a program to read the graph.",
-  "recheck": {
-    "every": {
-      "every": "12mo",
-      "next": "2027-11-23"
+  "status": {
+    "active": {
+      "since": "2026-11-23"
     }
+  },
+  "rationale": [
+    "The diagram serves a reader of the documentation, and no need asks a program to read the graph."
+  ],
+  "deferrals": [
+    {
+      "act": "review",
+      "until": {
+        "date": "2027-11-23"
+      },
+      "reason": "The non-goal is checked again every twelve months, as toulmin 0.6.0 recorded."
+    }
+  ],
+  "writes": [
+    {
+      "date": "2026-11-23",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "morphstate gives no view of the states and their moves at run time.",
+  "guards": [
+    "A builder who generates a diagram adds the same graph as data a program can read at run time."
+  ],
+  "terms": {
+    "move": "673af543ba51",
+    "state": "745cefe3c433"
   }
 }

@@ -1,6 +1,24 @@
 {
   "title": "Input the macros are given",
-  "status": "active",
+  "status": {
+    "active": {
+      "since": "2026-11-23"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-23",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
   "kind": "fault",
   "meaning": "The code an author gives to a macro is code it accepts, or code it does not accept.",
   "degrees": [

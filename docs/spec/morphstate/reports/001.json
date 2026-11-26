@@ -1,0 +1,30 @@
+{
+  "title": "The previous morphstate, as read from its code",
+  "status": {
+    "active": {
+      "since": "2026-11-23"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-23",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
+  "file": "old-morphstate-overview.md",
+  "grade": {
+    "confidence": "high",
+    "review": {
+      "date": "2027-01-26"
+    }
+  },
+  "content": "9e0c037d6d94"
+}

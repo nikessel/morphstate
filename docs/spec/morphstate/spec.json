@@ -1,10 +1,15 @@
 {
+  "format": {
+    "version": "1.0"
+  },
   "title": "library",
-  "max_words": 25,
-  "wait": "4w",
-  "profiles": [
-    "rust"
-  ],
+  "settings": {
+    "word_limit": 25,
+    "wait": "4w"
+  },
+  "subjects": {
+    "product": "morphstate"
+  },
   "dimensions": {
     "clock-jump": {
       "excluded": "It cannot happen: the macros read no clock."
@@ -31,10 +36,41 @@
       "excluded": "It can happen, and handling it is not worth its cost: a panic in a macro stops the build, and what is lost is a clear error message."
     }
   },
-  "renamed_words": {
-    "spec": {
-      "morphstate": "library",
-      "morphstates": "libraries"
+  "autonomy": {
+    "default": {
+      "options": "human_first"
+    },
+    "ceiling": "options"
+  },
+  "criticality": {
+    "level": "low",
+    "cost": "A bug costs its author rework: nobody else uses morphstate yet. Once published, a bug that lets wrong code compile costs its users more."
+  },
+  "writes": [
+    {
+      "date": "2026-11-23",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "setup",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
-  }
+  ]
 }

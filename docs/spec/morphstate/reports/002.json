@@ -1,0 +1,30 @@
+{
+  "title": "Session 1: needs and non-goals, as nikessel put them (2026-11-23)",
+  "status": {
+    "active": {
+      "since": "2026-11-23"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-23",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
+  "file": "session-1-needs.md",
+  "grade": {
+    "confidence": "high",
+    "review": {
+      "date": "2027-01-26"
+    }
+  },
+  "content": "493356882cc3"
+}

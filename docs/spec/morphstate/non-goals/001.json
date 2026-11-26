@@ -1,13 +1,41 @@
 {
   "title": "No builders that check fields",
-  "status": "active",
-  "statement": "The library generates no builder that checks at compile time that each field is set once.",
-  "inference": "A builder who sees a typestate builder adds a generated builder for the fields of the struct.",
-  "because": "Crates such as bon and typed-builder do that well, and a builder of theirs can be the data inside a state.",
-  "recheck": {
-    "every": {
-      "every": "12mo",
-      "next": "2027-11-23"
+  "status": {
+    "active": {
+      "since": "2026-11-23"
     }
+  },
+  "rationale": [
+    "Crates such as bon and typed-builder do that well, and a builder of theirs can be the data inside a state."
+  ],
+  "deferrals": [
+    {
+      "act": "review",
+      "until": {
+        "date": "2027-11-23"
+      },
+      "reason": "The non-goal is checked again every twelve months, as toulmin 0.6.0 recorded."
+    }
+  ],
+  "writes": [
+    {
+      "date": "2026-11-23",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "morphstate generates no builder that checks at compile time that each field is set once.",
+  "guards": [
+    "A builder who sees a typestate builder adds a generated builder for the fields of the struct."
+  ],
+  "terms": {
+    "builder": "81c034050caa"
   }
 }

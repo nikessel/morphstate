@@ -1,9 +1,31 @@
 {
   "title": "No unsafe code in the library",
-  "status": "active",
-  "horizon": "now",
-  "statement": "The library SHALL let an author depend on it with no unsafe code in the library.",
-  "evidence": {
-    "session-1-needs.md": "0f906e2b4b5d"
+  "status": {
+    "active": {
+      "since": "2026-11-24"
+    }
+  },
+  "rationale": [
+    "It rests on the report EV-002 (session-1-needs.md)."
+  ],
+  "writes": [
+    {
+      "date": "2026-11-23",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "morphstate SHALL let an author depend on it with no unsafe code in morphstate.",
+  "serves": {},
+  "terms": {
+    "author": "638580d240b5",
+    "unsafe code": "e6c0f3637b9c"
   }
 }

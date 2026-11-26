@@ -1,163 +1,156 @@
 {
-  "accept": {
-    "verb": {
-      "third": "accepts",
-      "past": "accepted",
-      "past_participle": "accepted",
-      "gerund": "accepting"
-    }
-  },
-  "belong": {
-    "verb": {
-      "third": "belongs",
-      "past": "belonged",
-      "past_participle": "belonged",
-      "gerund": "belonging"
-    }
-  },
-  "bit": {
-    "noun": {
-      "plural": "bits"
-    }
-  },
-  "block": {
-    "noun": {
-      "plural": "blocks"
-    }
-  },
-  "compile": {
-    "verb": {
-      "third": "compiles",
-      "past": "compiled",
-      "past_participle": "compiled",
-      "gerund": "compiling"
-    }
-  },
-  "compiler": {
-    "noun": {
-      "plural": "compilers"
-    }
-  },
-  "crate": {
-    "noun": {
-      "plural": "crates"
-    }
-  },
-  "diagram": {
-    "noun": {
-      "plural": "diagrams"
-    }
-  },
-  "documentation": {
-    "noun": {}
-  },
-  "generate": {
-    "verb": {
-      "third": "generates",
-      "past": "generated",
-      "past_participle": "generated",
-      "gerund": "generating"
-    }
-  },
-  "generic": "adjective",
-  "handle": {
-    "verb": {
-      "third": "handles",
-      "past": "handled",
-      "past_participle": "handled",
-      "gerund": "handling"
-    }
-  },
-  "heap": {
-    "noun": {
-      "plural": "heaps"
-    }
-  },
-  "implement": {
-    "verb": {
-      "third": "implements",
-      "past": "implemented",
-      "past_participle": "implemented",
-      "gerund": "implementing"
-    }
-  },
-  "independent": "adjective",
-  "input": {
-    "noun": {
-      "plural": "inputs"
-    }
-  },
-  "macro": {
-    "noun": {
-      "plural": "macros"
-    }
-  },
-  "operating": "adjective",
-  "owner": {
-    "noun": {
-      "plural": "owners"
-    }
-  },
-  "ownership": {
-    "noun": {
-      "plural": "ownerships"
-    }
-  },
-  "react": {
-    "verb": {
-      "third": "reacts",
-      "past": "reacted",
-      "past_participle": "reacted",
-      "gerund": "reacting"
-    }
-  },
-  "rely": {
-    "verb": {
-      "third": "relies",
-      "past": "relied",
-      "past_participle": "relied",
-      "gerund": "relying"
-    }
-  },
-  "report": {
-    "verb": {
-      "third": "reports",
-      "past": "reported",
-      "past_participle": "reported",
-      "gerund": "reporting"
-    }
-  },
-  "safety": {
-    "noun": {}
-  },
-  "storage": {
-    "noun": {}
-  },
-  "store": {
-    "verb": {
-      "third": "stores",
-      "past": "stored",
-      "past_participle": "stored",
-      "gerund": "storing"
-    }
-  },
-  "symmetry": {
-    "noun": {}
-  },
-  "theirs": "pronoun",
-  "unsafe": "adjective",
-  "view": {
-    "noun": {
-      "plural": "views"
-    }
-  },
-  "well": "adverb",
-  "write": {
-    "verb": {
-      "third": "writes",
-      "past": "wrote",
-      "past_participle": "written",
-      "gerund": "writing"
-    }
-  }
+  "words": [
+    "Said",
+    "accept",
+    "accepted",
+    "accepting",
+    "accepts",
+    "allows",
+    "belong",
+    "belonged",
+    "belonging",
+    "belongs",
+    "bit",
+    "bits",
+    "block",
+    "blocks",
+    "build",
+    "call",
+    "calling",
+    "change",
+    "changes",
+    "check",
+    "checks",
+    "compile",
+    "compiled",
+    "compiler",
+    "compilers",
+    "compiles",
+    "compiling",
+    "covers",
+    "crate",
+    "crates",
+    "data",
+    "decides",
+    "depend",
+    "diagram",
+    "diagrams",
+    "documentation",
+    "end",
+    "ends",
+    "error",
+    "exist",
+    "exports",
+    "failing",
+    "field",
+    "fields",
+    "generate",
+    "generated",
+    "generates",
+    "generating",
+    "generic",
+    "give",
+    "given",
+    "gives",
+    "handle",
+    "handled",
+    "handles",
+    "handling",
+    "heap",
+    "heaps",
+    "hold",
+    "implement",
+    "implemented",
+    "implementing",
+    "implements",
+    "independent",
+    "input",
+    "inputs",
+    "item",
+    "keep",
+    "keeps",
+    "known",
+    "knows",
+    "language",
+    "leads",
+    "let",
+    "lines",
+    "macro",
+    "macros",
+    "made",
+    "make",
+    "memory",
+    "method",
+    "methods",
+    "name",
+    "named",
+    "names",
+    "new",
+    "old",
+    "operating",
+    "owner",
+    "owners",
+    "ownership",
+    "ownerships",
+    "part",
+    "pass",
+    "person",
+    "place",
+    "points",
+    "position",
+    "react",
+    "reacted",
+    "reacting",
+    "reacts",
+    "read",
+    "reader",
+    "rebuild",
+    "relied",
+    "relies",
+    "rely",
+    "relying",
+    "report",
+    "reported",
+    "reporting",
+    "reports",
+    "run",
+    "safety",
+    "say",
+    "see",
+    "seen",
+    "set",
+    "source",
+    "spec",
+    "start",
+    "stops",
+    "storage",
+    "store",
+    "stored",
+    "stores",
+    "storing",
+    "symmetry",
+    "system",
+    "text",
+    "theirs",
+    "time",
+    "type",
+    "typed",
+    "types",
+    "unsafe",
+    "use",
+    "used",
+    "uses",
+    "valid",
+    "value",
+    "variants",
+    "view",
+    "views",
+    "well",
+    "write",
+    "writes",
+    "writing",
+    "written",
+    "wrong",
+    "wrote"
+  ]
 }

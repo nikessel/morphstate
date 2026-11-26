@@ -1,8 +1,0 @@
-requires = "0.6.0"
-root = "docs/spec"
-
-[vocabulary]
-file = "docs/spec/words.json"
-
-[profiles.rust]
-manifest = "Cargo.toml"

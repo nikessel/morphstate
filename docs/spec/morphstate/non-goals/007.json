@@ -1,13 +1,41 @@
 {
   "title": "No check of the whole graph",
-  "status": "active",
-  "statement": "The library does not check that the start leads to each state, or that each state leads to an end.",
-  "inference": "A builder who sees the states and their moves adds a check of the whole state machine at compile time.",
-  "because": "The library checks each move on its own, and a check of the whole graph costs more than any need asks for.",
-  "recheck": {
-    "every": {
-      "every": "12mo",
-      "next": "2027-11-23"
+  "status": {
+    "active": {
+      "since": "2026-11-23"
     }
+  },
+  "rationale": [
+    "The library checks each move on its own, and a check of the whole graph costs more than any need asks for."
+  ],
+  "deferrals": [
+    {
+      "act": "review",
+      "until": {
+        "date": "2027-11-23"
+      },
+      "reason": "The non-goal is checked again every twelve months, as toulmin 0.6.0 recorded."
+    }
+  ],
+  "writes": [
+    {
+      "date": "2026-11-23",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "morphstate does not check that the start leads to each state, or that each state leads to an end.",
+  "guards": [
+    "A builder who sees the states and their moves adds a check of the whole state machine at compile time."
+  ],
+  "terms": {
+    "state": "745cefe3c433"
   }
 }

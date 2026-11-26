@@ -11,9 +11,27 @@
     "definition": "Code given to a macro that the macro accepts and generates code from.",
     "status": "approved"
   },
+  "author": {
+    "kind": {
+      "noun": {
+        "plural": "authors"
+      }
+    },
+    "definition": "A person who writes Rust code that uses the macros of morphstate.",
+    "status": "approved"
+  },
   "bon": {
     "kind": "proper_noun",
     "definition": "A Rust crate that another spec item names, to say what it covers.",
+    "status": "approved"
+  },
+  "builder": {
+    "kind": {
+      "noun": {
+        "plural": "builders"
+      }
+    },
+    "definition": "A type whose methods set the fields of a value one by one before the value is made.",
     "status": "approved"
   },
   "clone": {
@@ -26,6 +44,13 @@
       }
     },
     "definition": "To make a second value from a value by a call to its clone method, so both can be used.",
+    "status": "approved"
+  },
+  "code": {
+    "kind": {
+      "noun": {}
+    },
+    "definition": "Rust source text: what an author writes, and what the macros generate from it.",
     "status": "approved"
   },
   "compile error": {
@@ -50,7 +75,7 @@
     "status": "approved"
   },
   "core": {
-    "kind": "identifier",
+    "kind": "proper_noun",
     "definition": "The part of the standard library that needs no operating system and no heap.",
     "status": "approved"
   },
@@ -83,7 +108,7 @@
   },
   "library": {
     "kind": {
-      "system": {
+      "noun": {
         "plural": "libraries"
       }
     },
@@ -152,7 +177,7 @@
     "status": "approved"
   },
   "std": {
-    "kind": "identifier",
+    "kind": "proper_noun",
     "definition": "The standard library of Rust.",
     "status": "approved"
   },
@@ -189,7 +214,9 @@
     "status": "approved"
   },
   "typestate": {
-    "kind": "adjective",
+    "kind": {
+      "adjective": {}
+    },
     "definition": "Said of a type whose state is a generic type, so the compiler knows the state of each value and allows only the methods of that state.",
     "status": "approved"
   },
