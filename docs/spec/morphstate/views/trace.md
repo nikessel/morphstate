@@ -1,4 +1,4 @@
-# library: trace table
+# morphstate: trace table
 
 <!-- Rendered by `spottor render` from the spec. Do not edit; run `spottor render` instead. -->
 

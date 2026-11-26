@@ -1,4 +1,4 @@
-# library: index
+# morphstate: index
 
 <!-- Rendered by `spottor render` from the spec. Do not edit; run `spottor render` instead. -->
 
@@ -24,6 +24,26 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | 2027-11-23 | review deferred: The non-goal is checked again every twelve months, as toulmin 0.6.0 recorded. | [WONT-006](needs.md#wont-006) No enum as a typestate type |
 | 2027-11-23 | review deferred: The non-goal is checked again every twelve months, as toulmin 0.6.0 recorded. | [WONT-007](needs.md#wont-007) No check of the whole graph |
 | 2027-11-23 | review deferred: The non-goal is checked again every twelve months, as toulmin 0.6.0 recorded. | [WONT-008](needs.md#wont-008) No state machine at run time |
+| when event `first-release` fires | link to [GROUP-001](needs.md#group-001) The author (nikessel) comes back | [NEED-001](needs.md#need-001) Methods only in valid states |
+| when event `first-release` fires | link to [GROUP-002](needs.md#group-002) Rust developers who want a typestate API comes back | [NEED-001](needs.md#need-001) Methods only in valid states |
+| when event `first-release` fires | link to [GROUP-001](needs.md#group-001) The author (nikessel) comes back | [NEED-002](needs.md#need-002) Data held by its state |
+| when event `first-release` fires | link to [GROUP-002](needs.md#group-002) Rust developers who want a typestate API comes back | [NEED-002](needs.md#need-002) Data held by its state |
+| when event `first-release` fires | link to [GROUP-001](needs.md#group-001) The author (nikessel) comes back | [NEED-003](needs.md#need-003) No code to move fields |
+| when event `first-release` fires | link to [GROUP-002](needs.md#group-002) Rust developers who want a typestate API comes back | [NEED-003](needs.md#need-003) No code to move fields |
+| when event `first-release` fires | link to [GROUP-001](needs.md#group-001) The author (nikessel) comes back | [NEED-004](needs.md#need-004) Several independent states |
+| when event `first-release` fires | link to [GROUP-002](needs.md#group-002) Rust developers who want a typestate API comes back | [NEED-004](needs.md#need-004) Several independent states |
+| when event `first-release` fires | link to [GROUP-001](needs.md#group-001) The author (nikessel) comes back | [NEED-005](needs.md#need-005) State diagram in the documentation |
+| when event `first-release` fires | link to [GROUP-002](needs.md#group-002) Rust developers who want a typestate API comes back | [NEED-005](needs.md#need-005) State diagram in the documentation |
+| when event `first-release` fires | link to [GROUP-001](needs.md#group-001) The author (nikessel) comes back | [NEED-006](needs.md#need-006) No standard library needed |
+| when event `first-release` fires | link to [GROUP-002](needs.md#group-002) Rust developers who want a typestate API comes back | [NEED-006](needs.md#need-006) No standard library needed |
+| when event `first-release` fires | link to [GROUP-001](needs.md#group-001) The author (nikessel) comes back | [NEED-007](needs.md#need-007) No unsafe code in the library |
+| when event `first-release` fires | link to [GROUP-002](needs.md#group-002) Rust developers who want a typestate API comes back | [NEED-007](needs.md#need-007) No unsafe code in the library |
+| when event `first-release` fires | link to [GROUP-001](needs.md#group-001) The author (nikessel) comes back | [NEED-008](needs.md#need-008) Errors that say what is wrong |
+| when event `first-release` fires | link to [GROUP-002](needs.md#group-002) Rust developers who want a typestate API comes back | [NEED-008](needs.md#need-008) Errors that say what is wrong |
+| when event `first-release` fires | link to [GROUP-001](needs.md#group-001) The author (nikessel) comes back | [NEED-009](needs.md#need-009) Wrong code does not compile |
+| when event `first-release` fires | link to [GROUP-002](needs.md#group-002) Rust developers who want a typestate API comes back | [NEED-009](needs.md#need-009) Wrong code does not compile |
+| when event `first-release` fires | link to [GROUP-001](needs.md#group-001) The author (nikessel) comes back | [NEED-010](needs.md#need-010) No unsafe code generated |
+| when event `first-release` fires | link to [GROUP-002](needs.md#group-002) Rust developers who want a typestate API comes back | [NEED-010](needs.md#need-010) No unsafe code generated |
 
 ### Open questions
 
@@ -35,7 +55,7 @@ None.
 |---|---|---|---|---|---|
 | need | 0 | 10 | 0 | 0 | 10 |
 | non-goal | 0 | 7 | 0 | 0 | 7 |
-| group | 0 | 0 | 0 | 0 | 0 |
+| group | 2 | 0 | 0 | 0 | 2 |
 | dimension | 0 | 1 | 0 | 0 | 1 |
 | report | 0 | 3 | 0 | 0 | 3 |
 | requirement | 0 | 0 | 0 | 0 | 0 |

@@ -1,10 +1,24 @@
-# library: needs, groups, non-goals and dimensions
+# morphstate: needs, groups, non-goals and dimensions
 
 <!-- Rendered by `spottor render` from the spec. Do not edit; run `spottor render` instead. -->
 
 ## User groups
 
-None.
+### <a id="group-001"></a>GROUP-001 The author (nikessel)
+
+> The author of morphstate, who writes Rust crates of their own with typestate APIs in them; they know Rust generics, traits and the typestate pattern.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Needs:** [NEED-001](needs.md#need-001) Methods only in valid states; [NEED-002](needs.md#need-002) Data held by its state; [NEED-003](needs.md#need-003) No code to move fields; [NEED-004](needs.md#need-004) Several independent states; [NEED-005](needs.md#need-005) State diagram in the documentation; [NEED-006](needs.md#need-006) No standard library needed; [NEED-007](needs.md#need-007) No unsafe code in the library; [NEED-008](needs.md#need-008) Errors that say what is wrong; [NEED-009](needs.md#need-009) Wrong code does not compile; [NEED-010](needs.md#need-010) No unsafe code generated
+
+### <a id="group-002"></a>GROUP-002 Rust developers who want a typestate API
+
+> Rust developers who write a typestate API in a library or an application, and know traits and generics but may not know how macros work.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Needs:** [NEED-001](needs.md#need-001) Methods only in valid states; [NEED-002](needs.md#need-002) Data held by its state; [NEED-003](needs.md#need-003) No code to move fields; [NEED-004](needs.md#need-004) Several independent states; [NEED-005](needs.md#need-005) State diagram in the documentation; [NEED-006](needs.md#need-006) No standard library needed; [NEED-007](needs.md#need-007) No unsafe code in the library; [NEED-008](needs.md#need-008) Errors that say what is wrong; [NEED-009](needs.md#need-009) Wrong code does not compile; [NEED-010](needs.md#need-010) No unsafe code generated
 
 ## Needs
 
@@ -13,7 +27,9 @@ None.
 > morphstate SHALL let an author write a typestate type whose methods exist only in the states where calling them is valid.
 
 - **Status:** active since 2026-11-23
-- **Last write:** 2026-11-23 created at options:human_first by nikessel
+- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Serves:** [GROUP-001](needs.md#group-001) The author (nikessel) (high/very_likely, review when event `first-release` fires)
+- **Serves:** [GROUP-002](needs.md#group-002) Rust developers who want a typestate API (low, review when event `first-release` fires)
 
 It rests on the report EV-002 (session-1-needs.md).
 
@@ -23,7 +39,9 @@ It rests on the report EV-002 (session-1-needs.md).
 > morphstate SHALL let an author keep the data of one state inside that state.
 
 - **Status:** active since 2026-11-23
-- **Last write:** 2026-11-23 created at options:human_first by nikessel
+- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Serves:** [GROUP-001](needs.md#group-001) The author (nikessel) (high/very_likely, review when event `first-release` fires)
+- **Serves:** [GROUP-002](needs.md#group-002) Rust developers who want a typestate API (low, review when event `first-release` fires)
 
 It rests on the report EV-002 (session-1-needs.md).
 
@@ -33,7 +51,9 @@ It rests on the report EV-002 (session-1-needs.md).
 > morphstate SHALL let an author change the state of a value without writing the code that moves its other fields to the new value.
 
 - **Status:** active since 2026-11-23
-- **Last write:** 2026-11-23 created at options:human_first by nikessel
+- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Serves:** [GROUP-001](needs.md#group-001) The author (nikessel) (high/very_likely, review when event `first-release` fires)
+- **Serves:** [GROUP-002](needs.md#group-002) Rust developers who want a typestate API (low, review when event `first-release` fires)
 
 It rests on the report EV-002 (session-1-needs.md).
 
@@ -43,7 +63,9 @@ It rests on the report EV-002 (session-1-needs.md).
 > morphstate SHALL let an author give a typestate type several independent states at once.
 
 - **Status:** active since 2026-11-23
-- **Last write:** 2026-11-23 created at options:human_first by nikessel
+- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Serves:** [GROUP-001](needs.md#group-001) The author (nikessel) (high/very_likely, review when event `first-release` fires)
+- **Serves:** [GROUP-002](needs.md#group-002) Rust developers who want a typestate API (low, review when event `first-release` fires)
 
 It rests on the report EV-001 (old-morphstate-overview.md).
 
@@ -55,7 +77,9 @@ It rests on the report EV-002 (session-1-needs.md).
 > morphstate SHALL let a reader of the documentation see the state machine of a typestate type as a diagram.
 
 - **Status:** active since 2026-11-23
-- **Last write:** 2026-11-23 created at options:human_first by nikessel
+- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Serves:** [GROUP-001](needs.md#group-001) The author (nikessel) (high/very_likely, review when event `first-release` fires)
+- **Serves:** [GROUP-002](needs.md#group-002) Rust developers who want a typestate API (low, review when event `first-release` fires)
 
 It rests on the report EV-002 (session-1-needs.md).
 
@@ -65,7 +89,9 @@ It rests on the report EV-002 (session-1-needs.md).
 > morphstate SHALL let an author use it in a crate without the standard library.
 
 - **Status:** active since 2026-11-23
-- **Last write:** 2026-11-23 created at options:human_first by nikessel
+- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Serves:** [GROUP-001](needs.md#group-001) The author (nikessel) (high/very_likely, review when event `first-release` fires)
+- **Serves:** [GROUP-002](needs.md#group-002) Rust developers who want a typestate API (low, review when event `first-release` fires)
 
 It rests on the report EV-002 (session-1-needs.md).
 
@@ -75,7 +101,9 @@ It rests on the report EV-002 (session-1-needs.md).
 > morphstate SHALL let an author depend on it with no unsafe code in morphstate.
 
 - **Status:** active since 2026-11-24
-- **Last write:** 2026-11-23 created at options:human_first by nikessel
+- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Serves:** [GROUP-001](needs.md#group-001) The author (nikessel) (high/very_likely, review when event `first-release` fires)
+- **Serves:** [GROUP-002](needs.md#group-002) Rust developers who want a typestate API (low, review when event `first-release` fires)
 
 It rests on the report EV-002 (session-1-needs.md).
 
@@ -85,7 +113,9 @@ It rests on the report EV-002 (session-1-needs.md).
 > morphstate SHALL let an author read, in each compile error from the macros, what is wrong at the place it is wrong.
 
 - **Status:** active since 2026-11-23
-- **Last write:** 2026-11-23 created at options:human_first by nikessel
+- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Serves:** [GROUP-001](needs.md#group-001) The author (nikessel) (high/very_likely, review when event `first-release` fires)
+- **Serves:** [GROUP-002](needs.md#group-002) Rust developers who want a typestate API (low, review when event `first-release` fires)
 
 It rests on the report EV-002 (session-1-needs.md).
 
@@ -95,7 +125,9 @@ It rests on the report EV-002 (session-1-needs.md).
 > morphstate SHALL let an author rely on each call in a wrong state failing to compile.
 
 - **Status:** active since 2026-11-23
-- **Last write:** 2026-11-23 created at options:human_first by nikessel
+- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Serves:** [GROUP-001](needs.md#group-001) The author (nikessel) (high/very_likely, review when event `first-release` fires)
+- **Serves:** [GROUP-002](needs.md#group-002) Rust developers who want a typestate API (low, review when event `first-release` fires)
 
 It rests on the report EV-002 (session-1-needs.md).
 
@@ -105,7 +137,9 @@ It rests on the report EV-002 (session-1-needs.md).
 > morphstate SHALL let an author use its macros with unsafe code in the generated code only where the author wrote unsafe code.
 
 - **Status:** active since 2026-11-24
-- **Last write:** 2026-11-24 created at options:human_first by nikessel
+- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Serves:** [GROUP-001](needs.md#group-001) The author (nikessel) (high/very_likely, review when event `first-release` fires)
+- **Serves:** [GROUP-002](needs.md#group-002) Rust developers who want a typestate API (low, review when event `first-release` fires)
 
 It rests on the report EV-002 (session-1-needs.md).
 
