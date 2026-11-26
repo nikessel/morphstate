@@ -7,6 +7,7 @@ What the typestate attribute accepts on a struct and generates for it: state par
 - **Risk:** medium
 - **May depend on:** [CRATE](../areas/CRATE.md) The crate, [MACRO](../areas/MACRO.md) How the macros read code and meet
 - **Autonomy:** default autonomous, ceiling autonomous
+- **Deferred:** build until when event `code-pr` fires: The code comes in its own pull request on top of this spec, so that the spec is reviewed first.
 
 ## Requirements
 
@@ -14,8 +15,8 @@ What the typestate attribute accepts on a struct and generates for it: state par
 
 > morphstate SHALL treat each type parameter that the typestate attribute names as a state parameter of the struct.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** high; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-001](../needs.md#need-001) Methods only in valid states
@@ -30,8 +31,8 @@ What the typestate attribute accepts on a struct and generates for it: state par
 
 > morphstate SHALL pass each generic parameter of a typestate type that is not a state parameter through unchanged.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** medium; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-001](../needs.md#need-001) Methods only in valid states
@@ -45,8 +46,8 @@ What the typestate attribute accepts on a struct and generates for it: state par
 
 > morphstate SHALL treat a field whose type is a state parameter as the data field of that state parameter.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** high; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-002](../needs.md#need-002) Data held by its state
@@ -60,8 +61,8 @@ What the typestate attribute accepts on a struct and generates for it: state par
 
 > IF two fields of a typestate type have the same state parameter as their type, THEN morphstate SHALL reject the struct.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-002](../needs.md#need-002) Data held by its state
@@ -76,8 +77,8 @@ What the typestate attribute accepts on a struct and generates for it: state par
 
 > IF the type of a field names a state parameter and is neither that state parameter nor a PhantomData, THEN morphstate SHALL reject the field.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** medium; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-003](../needs.md#need-003) No code to move fields
@@ -92,8 +93,8 @@ What the typestate attribute accepts on a struct and generates for it: state par
 
 > WHERE a state parameter has a state list, morphstate SHALL generate a trait that each listed state implements.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** medium; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-001](../needs.md#need-001) Methods only in valid states
@@ -107,8 +108,8 @@ What the typestate attribute accepts on a struct and generates for it: state par
 
 > WHERE a state parameter has a state list, morphstate SHALL keep other crates from implementing the trait of the list.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** high; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-009](../needs.md#need-009) Wrong code does not compile
@@ -122,8 +123,8 @@ What the typestate attribute accepts on a struct and generates for it: state par
 
 > WHERE a state parameter has a state list, morphstate SHALL bound the state parameter in the struct by the trait of the list.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** medium; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-009](../needs.md#need-009) Wrong code does not compile
@@ -137,8 +138,8 @@ What the typestate attribute accepts on a struct and generates for it: state par
 
 > morphstate SHALL give the trait of a state list the visibility of its typestate type.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-001](../needs.md#need-001) Methods only in valid states
@@ -152,8 +153,8 @@ What the typestate attribute accepts on a struct and generates for it: state par
 
 > morphstate SHALL accept a tuple struct as a typestate type.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-001](../needs.md#need-001) Methods only in valid states
@@ -167,8 +168,8 @@ What the typestate attribute accepts on a struct and generates for it: state par
 
 > IF the typestate attribute is on an item other than a struct with fields, THEN morphstate SHALL reject the item.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [WONT-006](../needs.md#wont-006) No enum as a typestate type
@@ -183,8 +184,8 @@ What the typestate attribute accepts on a struct and generates for it: state par
 
 > morphstate SHALL accept any type as a state.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** medium; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-002](../needs.md#need-002) Data held by its state
@@ -202,8 +203,8 @@ A state may be a unit struct, a struct with data, a tuple struct, an enum, a gen
 
 > IF the typestate attribute names something other than a type parameter of the struct, THEN morphstate SHALL reject the name.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong
@@ -217,8 +218,8 @@ A state may be a unit struct, a struct with data, a tuple struct, an enum, a gen
 
 > morphstate SHALL accept several typestate types in one module.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-001](../needs.md#need-001) Methods only in valid states
@@ -234,8 +235,8 @@ A state may be a unit struct, a struct with data, a tuple struct, an enum, a gen
 
 > The typestate attribute names the state parameters, as in `typestate(S, P)`, and every other generic parameter passes through unchanged.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `named-in-attribute`: The attribute lists the state parameters by name. Because: It is what the old crate did, it reads at the top of the struct, and the other generic parameters stay plain Rust.
 - **Rejected:** `every-type-parameter`: Every type parameter of the struct is a state parameter. Because: The struct could then have no type parameter of its own, such as the type of an id.
 - **Rejected:** `one-parameter`: One state parameter only, as `statum` has. Because: NEED-004 asks for several independent states at once.
@@ -252,8 +253,8 @@ Session-2 question 1. The old crate wrote `#[typestate(S, P)] struct Order<'a, T
 
 > The data of a state lives in the one field whose type is exactly its state parameter, and code reads it through that field.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `exact-field`: The field whose whole type is the state parameter holds the data, as `stage: S`, read as `order.stage.address`. Because: The author names the field and its visibility, nothing is generated in the struct, and it is what the old crate did.
 - **Rejected:** `accessors`: Accessor methods generated for the data of each state. Because: They add names to the API for what a field already gives.
 - **Rejected:** `field-attribute`: An attribute that marks the data field. Because: The type already says which field it is, so the mark adds nothing.
@@ -270,8 +271,8 @@ Session-2 question 2. Shape: `#[typestate(S)] pub struct Order<S> { pub id: u64,
 
 > Each field is a data field, a marker field or a plain field, and any other field that names a state parameter is rejected.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `three-roles`: A data field gets the new data, a marker field is made anew, a plain field is moved unchanged, and anything else is an error. Because: Only these three have a meaning when a state changes, so any other field would need a rule the author cannot see.
 - **Rejected:** `accept-wrapped`: Accept a field such as `Option<S>` or `Vec<S>` and rebuild it. Because: A change of state cannot make an `Option` of the old state into one of the new state.
 - **Rejected:** `default-unknown`: Rebuild any other field with `Default`. Because: It would drop data with nothing in the code to show it.
@@ -287,8 +288,8 @@ Session-2 question 3. Roles: (1) data field, whose whole type is a state paramet
 
 > A state list generates a sealed trait that each listed state implements, and the macro adds the bound of that trait to the state parameter.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `seal-and-bound`: `S: Stage in [A, B]` generates the trait `Stage`, sealed against other crates, and bounds `S` by it. Because: It keeps the old syntax, and the list then does what it says with no bound to forget.
 - **Rejected:** `author-bound`: Leave the bound to the author, as the old crate did. Because: A list without the bound restricts nothing, and nothing warns the author.
 - **Rejected:** `crate-sealing`: Claim sealing inside the crate as well. Because: Stable Rust cannot hide an item from the child modules of a crate, so the claim would be false.
@@ -305,8 +306,8 @@ Session-2 question 4. Shape: `#[typestate(S: Stage in [Cart, Placed, Shipped])]`
 
 > morphstate generates no constructor and has no start state, so the author builds the first value and controls who may build it.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `author-builds`: The first value is a struct literal or a constructor that the author writes. Because: Field visibility already says who may build a value in a state, and it is what the old crate did.
 - **Rejected:** `builder`: A builder for the first value, as `statum` has. Because: WONT-001 rules out builders that check fields.
 - **Rejected:** `generated-new`: A constructor generated from the defaults of the state parameters. Because: It needs data for each start state, which a default does not give.
@@ -323,8 +324,8 @@ Session-2 question 5. Point 7 of what went wrong (EV-003): anyone who can see th
 
 > A state may be any type the author writes, and morphstate generates no state types.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `any-type`: Unit structs, structs, tuple structs, enums, generic types and types with lifetimes may all be states. Because: States that hold data are what nikessel found missing elsewhere, and the author knows the types best.
 - **Rejected:** `generated-markers`: Unit marker types generated from a list of names, as `state-shift` does. Because: Markers hold no data, which is the gap that morphstate exists to fill.
 - **Lock-in:** costly
@@ -339,8 +340,8 @@ Session-2 question 6. WONT-006 already allows an enum as a state. A generic stat
 
 > The typestate attribute accepts structs with named fields and tuple structs, and it rejects other items.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `named-and-tuple`: Both struct shapes with fields, and the data field of a tuple struct is found by its type. Because: Session 1 ruled that tuple structs are supported and that an enum is not a typestate type.
 - **Rejected:** `named-only`: Only structs with named fields, as the old crate had. Because: It goes against the ruling of session 1 on tuple structs.
 - **Rejected:** `unit`: Unit structs as well. Because: A unit struct has no field to hold a state, so its states could hold no data.
@@ -356,8 +357,8 @@ Session-2 question 7. Shape: `#[typestate(S)] struct Order<S>(u64, S);` with `se
 
 > The first release of morphstate generates no enum that holds a value in any of its states.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `none-yet`: No erased enum until a need asks for it. Because: No need asks for it, and a value whose state is data at run time is close to what WONT-008 rules out.
 - **Rejected:** `erased-enum`: An enum with one variant for each combination of listed states, as the old crate generated. Because: It is a large feature with no need behind it, and it can come later without a break.
 - **Lock-in:** cheap
@@ -372,8 +373,8 @@ The old crate (EV-001) could generate an 'erased' enum over every combination of
 
 > The first release of morphstate generates no methods that dispatch on the combination of states.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `plain-impls`: Plain impls with the same method name on each concrete state give the same calls. Because: No need asks for it, and plain Rust already gives a method of the same name in each state.
 - **Rejected:** `per-combination`: The old `state_trait`, `state_case` and `uses` attributes, which give one trait method a body for each combination of states. Because: It is a large feature with no need behind it.
 - **Lock-in:** cheap

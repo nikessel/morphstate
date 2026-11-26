@@ -47,6 +47,12 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | 2027-11-23 | review deferred: The non-goal is checked again every twelve months, as toulmin 0.6.0 recorded. | [WONT-005](needs.md#wont-005) No traits generic over moves |
 | 2027-11-23 | review deferred: The non-goal is checked again every twelve months, as toulmin 0.6.0 recorded. | [WONT-007](needs.md#wont-007) No check of the whole graph |
 | 2027-11-23 | review deferred: The non-goal is checked again every twelve months, as toulmin 0.6.0 recorded. | [WONT-008](needs.md#wont-008) No state machine at run time |
+| when event `code-pr` fires | build deferred: The code comes in its own pull request on top of this spec, so that the spec is reviewed first. | area [CRATE](areas/CRATE.md) The crate |
+| when event `code-pr` fires | build deferred: The code comes in its own pull request on top of this spec, so that the spec is reviewed first. | area [DIAG](areas/DIAG.md) Compile errors |
+| when event `code-pr` fires | build deferred: The code comes in its own pull request on top of this spec, so that the spec is reviewed first. | area [DOC](areas/DOC.md) Documentation output |
+| when event `code-pr` fires | build deferred: The code comes in its own pull request on top of this spec, so that the spec is reviewed first. | area [MACRO](areas/MACRO.md) How the macros read code and meet |
+| when event `code-pr` fires | build deferred: The code comes in its own pull request on top of this spec, so that the spec is reviewed first. | area [TRANS](areas/TRANS.md) Transitions |
+| when event `code-pr` fires | build deferred: The code comes in its own pull request on top of this spec, so that the spec is reviewed first. | area [TYPE](areas/TYPE.md) The typestate type |
 | when event `first-release` fires | grade comes back | [DOC-A001](areas/DOC.md#doc-a001) docs.rs runs the diagram script, and Mermaid draws there |
 | when event `first-release` fires | grade comes back | [EV-004](needs.md#ev-004) Facts checked on 2026-11-26: syn 3, docs.rs scripts, Rust features |
 | when event `first-release` fires | grade comes back | [EV-005](needs.md#ev-005) Spike: closures, async bodies and unsafe code through a real proc macro |
@@ -106,13 +112,13 @@ None.
 |---|---|---|---|---|---|
 | need | 0 | 10 | 0 | 0 | 10 |
 | non-goal | 0 | 7 | 0 | 0 | 7 |
-| group | 2 | 0 | 0 | 0 | 2 |
+| group | 0 | 2 | 0 | 0 | 2 |
 | dimension | 0 | 1 | 0 | 0 | 1 |
-| report | 4 | 3 | 0 | 0 | 7 |
-| requirement | 68 | 0 | 0 | 0 | 68 |
-| decision | 24 | 0 | 0 | 0 | 24 |
+| report | 0 | 7 | 0 | 0 | 7 |
+| requirement | 0 | 68 | 0 | 0 | 68 |
+| decision | 0 | 24 | 0 | 0 | 24 |
 | question | 0 | 0 | 0 | 0 | 0 |
-| assumption | 1 | 0 | 0 | 0 | 1 |
+| assumption | 0 | 1 | 0 | 0 | 1 |
 | spike | 0 | 0 | 0 | 2 | 2 |
 | term | | | | | 74 |
 

@@ -7,6 +7,7 @@ The methods that change the state of a value: how an author declares them, what 
 - **Risk:** high
 - **May depend on:** [CRATE](../areas/CRATE.md) The crate, [MACRO](../areas/MACRO.md) How the macros read code and meet, [TYPE](../areas/TYPE.md) The typestate type
 - **Autonomy:** default autonomous, ceiling autonomous
+- **Deferred:** build until when event `code-pr` fires: The code comes in its own pull request on top of this spec, so that the spec is reviewed first.
 
 ## Requirements
 
@@ -14,8 +15,8 @@ The methods that change the state of a value: how an author declares them, what 
 
 > WHEN an author marks a method with the transition attribute, morphstate SHALL generate a method that returns the value in the new state.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** high; **lock-in:** costly
 - **Enforced by:** test (only running the generated code shows what a transition returns)
 - **Refines:** [NEED-001](../needs.md#need-001) Methods only in valid states
@@ -29,8 +30,8 @@ The methods that change the state of a value: how an author declares them, what 
 
 > WHEN a transition changes a state parameter, morphstate SHALL move each field that names no state parameter into the new value unchanged.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** high; **lock-in:** costly
 - **Enforced by:** test (only running the generated code shows what a transition returns)
 - **Refines:** [NEED-003](../needs.md#need-003) No code to move fields
@@ -44,8 +45,8 @@ The methods that change the state of a value: how an author declares them, what 
 
 > WHEN a transition changes a state parameter, morphstate SHALL put the data that the body returns into the data field of that state parameter.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** high; **lock-in:** costly
 - **Enforced by:** test (only running the generated code shows what a transition returns)
 - **Refines:** [NEED-002](../needs.md#need-002) Data held by its state
@@ -59,8 +60,8 @@ The methods that change the state of a value: how an author declares them, what 
 
 > WHEN a transition changes a state parameter, morphstate SHALL make each marker field that names it anew.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-003](../needs.md#need-003) No code to move fields
@@ -74,8 +75,8 @@ The methods that change the state of a value: how an author declares them, what 
 
 > morphstate SHALL keep the state of each state parameter that a transition does not change.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** high; **lock-in:** costly
 - **Enforced by:** test (only running the generated code shows what a transition returns)
 - **Refines:** [NEED-004](../needs.md#need-004) Several independent states
@@ -89,8 +90,8 @@ The methods that change the state of a value: how an author declares them, what 
 
 > morphstate SHALL run the body of a transition as a closure.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** high; **lock-in:** costly
 - **Enforced by:** test (only running the generated code shows what a transition returns)
 - **Refines:** [NEED-003](../needs.md#need-003) No code to move fields
@@ -107,8 +108,8 @@ The methods that change the state of a value: how an author declares them, what 
 
 > morphstate SHALL give the closure of a transition body the return type of the transition with the new data in place of its first placeholder.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** high; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-003](../needs.md#need-003) No code to move fields
@@ -122,8 +123,8 @@ The methods that change the state of a value: how an author declares them, what 
 
 > WHERE a transition returns `Self` with its error, morphstate SHALL give the closure of its body the error alone as its error type.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** medium; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-003](../needs.md#need-003) No code to move fields
@@ -137,8 +138,8 @@ The methods that change the state of a value: how an author declares them, what 
 
 > WHERE a transition has an error state, morphstate SHALL give the closure of its body the data of the error state as its error type.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** medium; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-003](../needs.md#need-003) No code to move fields
@@ -152,8 +153,8 @@ The methods that change the state of a value: how an author declares them, what 
 
 > WHERE a transition is async, morphstate SHALL run its body as an async closure.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** medium; **lock-in:** costly
 - **Enforced by:** test (only running the generated code shows what a transition returns)
 - **Refines:** [NEED-001](../needs.md#need-001) Methods only in valid states
@@ -167,8 +168,8 @@ The methods that change the state of a value: how an author declares them, what 
 
 > morphstate SHALL let the body of a transition move the data of the old state into the new data.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** high; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-002](../needs.md#need-002) Data held by its state
@@ -182,8 +183,8 @@ The methods that change the state of a value: how an author declares them, what 
 
 > WHERE a transition returns Result with neither `Self` in its error nor an error state, WHEN it fails, morphstate SHALL return the error alone.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** medium; **lock-in:** costly
 - **Enforced by:** test (only running the generated code shows what a transition returns)
 - **Refines:** [NEED-001](../needs.md#need-001) Methods only in valid states
@@ -197,8 +198,8 @@ The methods that change the state of a value: how an author declares them, what 
 
 > WHEN a transition that returns Self with its error fails, morphstate SHALL return the old value unchanged with the error.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** medium; **lock-in:** costly
 - **Enforced by:** test (only running the generated code shows what a transition returns)
 - **Refines:** [NEED-003](../needs.md#need-003) No code to move fields
@@ -212,8 +213,8 @@ The methods that change the state of a value: how an author declares them, what 
 
 > WHEN a transition with an error state fails, morphstate SHALL return the value in the error state with the error as its data.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** medium; **lock-in:** costly
 - **Enforced by:** test (only running the generated code shows what a transition returns)
 - **Refines:** [NEED-003](../needs.md#need-003) No code to move fields
@@ -227,8 +228,8 @@ The methods that change the state of a value: how an author declares them, what 
 
 > WHEN a transition that returns Option fails, morphstate SHALL return None alone.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** test (only running the generated code shows what a transition returns)
 - **Refines:** [NEED-001](../needs.md#need-001) Methods only in valid states
@@ -242,8 +243,8 @@ The methods that change the state of a value: how an author declares them, what 
 
 > morphstate SHALL accept async methods as transitions.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** medium; **lock-in:** costly
 - **Enforced by:** test (only running the generated code shows what a transition returns)
 - **Refines:** [NEED-001](../needs.md#need-001) Methods only in valid states
@@ -257,8 +258,8 @@ The methods that change the state of a value: how an author declares them, what 
 
 > WHEN a transition names a change of several state parameters, morphstate SHALL take the new data of each from one tuple that the body returns.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** medium; **lock-in:** costly
 - **Enforced by:** test (only running the generated code shows what a transition returns)
 - **Refines:** [NEED-004](../needs.md#need-004) Several independent states
@@ -272,8 +273,8 @@ The methods that change the state of a value: how an author declares them, what 
 
 > IF a transition takes its value other than by self, THEN morphstate SHALL reject the method.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong
@@ -287,8 +288,8 @@ The methods that change the state of a value: how an author declares them, what 
 
 > WHERE an impl leaves a state parameter to its default, morphstate SHALL accept a transition from that default state.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** medium; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-004](../needs.md#need-004) Several independent states
@@ -302,8 +303,8 @@ The methods that change the state of a value: how an author declares them, what 
 
 > WHERE the old state of a transition is a type parameter of its impl, morphstate SHALL accept the transition from each state.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** medium; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-001](../needs.md#need-001) Methods only in valid states
@@ -317,8 +318,8 @@ The methods that change the state of a value: how an author declares them, what 
 
 > morphstate SHALL mark each transition that returns the new value alone as must_use.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (only the generated code shows the attribute)
 - **Refines:** [NEED-001](../needs.md#need-001) Methods only in valid states
@@ -332,8 +333,8 @@ The methods that change the state of a value: how an author declares them, what 
 
 > IF a transition attribute is on a method outside an impl with the transitions attribute, THEN morphstate SHALL reject the method.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong
@@ -347,8 +348,8 @@ The methods that change the state of a value: how an author declares them, what 
 
 > morphstate SHALL leave each method of an impl with the transitions attribute that has no transition attribute unchanged.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** test (only running the generated code shows what a transition returns)
 - **Refines:** [NEED-001](../needs.md#need-001) Methods only in valid states
@@ -362,8 +363,8 @@ The methods that change the state of a value: how an author declares them, what 
 
 > IF the type of an impl has no argument that matches the old state of a transition, THEN morphstate SHALL reject the transition.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** medium; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong
@@ -377,8 +378,8 @@ The methods that change the state of a value: how an author declares them, what 
 
 > WHERE a transition names its state parameter, morphstate SHALL change that state parameter.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** medium; **lock-in:** costly
 - **Enforced by:** test (only running the generated code shows what a transition returns)
 - **Refines:** [NEED-004](../needs.md#need-004) Several independent states
@@ -392,8 +393,8 @@ The methods that change the state of a value: how an author declares them, what 
 
 > WHERE a transition names no state parameter, IF its old state matches several arguments of its impl type, THEN morphstate SHALL reject the transition.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** medium; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong
@@ -408,8 +409,8 @@ The methods that change the state of a value: how an author declares them, what 
 
 > IF a transition has a return type that its transition attribute does not allow, THEN morphstate SHALL reject the return type.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** medium; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong
@@ -423,8 +424,8 @@ The methods that change the state of a value: how an author declares them, what 
 
 > IF a transition names a state parameter whose argument is not its old state, THEN morphstate SHALL reject the transition.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong
@@ -438,8 +439,8 @@ The methods that change the state of a value: how an author declares them, what 
 
 > IF a transition changes one state parameter twice, THEN morphstate SHALL reject the transition.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong
@@ -453,8 +454,8 @@ The methods that change the state of a value: how an author declares them, what 
 
 > IF the transitions attribute is on a trait impl, THEN morphstate SHALL reject the impl.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong
@@ -468,8 +469,8 @@ The methods that change the state of a value: how an author declares them, what 
 
 > WHERE generated code spells out a default of a state parameter, morphstate SHALL make the build fail unless the spelling names that default.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** high; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-009](../needs.md#need-009) Wrong code does not compile
@@ -485,8 +486,8 @@ The methods that change the state of a value: how an author declares them, what 
 
 > An impl takes the transitions attribute, and each transition takes `transition(A => B)`, which may also name its state parameter.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `method-attribute`: `transitions` on the impl and `transition(A => B)` on each method, also as `A => B, X => Y`, `A => B else F` and `P: A => B`. Because: It is the old syntax, it reads beside the method, and the state parameter is named only where two state parameters share the old state.
 - **Rejected:** `module-attribute`: One attribute on a module that holds the whole machine. Because: MACRO-D001 already rejects one module for the machine.
 - **Rejected:** `parameter-always`: Name the state parameter in each transition, as in `transition(S: A => B)`. Because: The old state tells which state parameter changes in almost every case, so the name would add only length.
@@ -502,8 +503,8 @@ Shape: `#[transitions] impl<P> Order<Placed, P> { #[transition(Placed => Shipped
 
 > The return type of a transition names the new value with the placeholder, and morphstate writes out the full type.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `placeholder`: The author writes `-> _`, `-> Result<_, E>` or `-> Option<_>`, and the generated method has the full type. Because: The full type repeats what the transition attribute says, and the docs still show the full type.
 - **Rejected:** `full-type`: The author writes the full return type, as in `-> Order<Shipped, P>`. Because: It repeats the transition attribute, and the macro would have to check that the two agree.
 - **Lock-in:** costly
@@ -518,8 +519,8 @@ The old crate used `_` the same way (EV-001). Substitution: the impl's self type
 
 > The body of a transition always runs in a closure with its return type written out, an async closure for an async method.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `closure`: The body returns the data of the new state, as `Ok(Shipped { .. })`, and `return` and `?` act as in a function of that type. Because: `return` and `?` then mean the same in every kind, and the body may still move the old data.
 - **Rejected:** `inline-block`: Always a block inline in the generated method. Because: `return` and `?` would leave the method with the type of the data.
 - **Rejected:** `old-mix`: A block inline for the infallible kind and a closure that wraps in `Ok` for the others, as the old crate did. Because: `return` means one thing in one kind and another in the next.
@@ -536,8 +537,8 @@ Shape of the generated code for `#[transition(Placed => Shipped)] fn try_ship(se
 
 > A transition returns the new value, or `Result` or `Option` of it, in the five kinds of the old crate, each also async.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `old-kinds`: Five kinds by return type, each also async, with a tuple of data for several state parameters at once. Because: They are the kinds of the old crate, and each answers a different question of what happens to the old value on failure.
 - **Rejected:** `any-container`: Any return type with a `map` method over the new data. Because: The macro cannot know what a `map` of an unknown type does with the old value.
 - **Rejected:** `result-self`: `Result<_, Self>` as a kind that hands back the old value with no error. Because: `Option` and the kind with `Self` and an error cover it.
@@ -553,8 +554,8 @@ Kinds, by the declared return type: (1) `-> _`: the body returns the new data. (
 
 > A transition takes `self` or `mut self`, and any other receiver is rejected.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `by-value`: Only `self` and `mut self`. Because: A transition changes the type of the value, which needs the value itself.
 - **Rejected:** `boxed`: `self: Box<Self>` and other smart receivers. Because: The box would have to be rebuilt for the new type, and no need asks for it.
 - **Rejected:** `mut-ref`: `&mut self`. Because: A borrow cannot change the type of the value it borrows.
@@ -570,8 +571,8 @@ Moving the value is the meaning of a transition in session 1 (EV-002, Review of 
 
 > morphstate finds the state parameter that a transition changes by matching its old state against the arguments of the type of the impl.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `spelling-with-defaults`: Match the old state token by token against each argument of the type of the impl, with the defaults of the struct filled in. Because: The macro now sees the struct, so an impl that leaves a state to its default works, and a wrong match fails to compile.
 - **Rejected:** `parameter-always`: Name the state parameter in each transition. Because: TRANS-D001 lets the author name it where the old state does not tell, which is rare.
 - **Rejected:** `trait-matching`: Find the state parameter through traits at compile time. Because: It needs a trait for each state, which an open state parameter does not have.
@@ -589,8 +590,8 @@ With `#[typestate(S, P = Unpaid)] struct Order<S, P = Unpaid>`, `#[transitions] 
 
 [body-closure-spike.md](../../areas/TRANS/reports/body-closure-spike.md)
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Grade:** high/very_likely, review when event `first-release` fires
 - **Content reviewed at:** `dd525a8200cf`
 

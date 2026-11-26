@@ -8,16 +8,16 @@
 
 > The author of morphstate, who writes Rust crates of their own with typestate APIs in them; they know Rust generics, traits and the typestate pattern.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Needs:** [NEED-001](needs.md#need-001) Methods only in valid states; [NEED-002](needs.md#need-002) Data held by its state; [NEED-003](needs.md#need-003) No code to move fields; [NEED-004](needs.md#need-004) Several independent states; [NEED-005](needs.md#need-005) State diagram in the documentation; [NEED-006](needs.md#need-006) No standard library needed; [NEED-007](needs.md#need-007) No unsafe code in the library; [NEED-008](needs.md#need-008) Errors that say what is wrong; [NEED-009](needs.md#need-009) Wrong code does not compile; [NEED-010](needs.md#need-010) No unsafe code generated
 
 ### <a id="group-002"></a>GROUP-002 Rust developers who want a typestate API
 
 > Rust developers who write a typestate API in a library or an application, and know traits and generics but may not know how macros work.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Needs:** [NEED-001](needs.md#need-001) Methods only in valid states; [NEED-002](needs.md#need-002) Data held by its state; [NEED-003](needs.md#need-003) No code to move fields; [NEED-004](needs.md#need-004) Several independent states; [NEED-005](needs.md#need-005) State diagram in the documentation; [NEED-006](needs.md#need-006) No standard library needed; [NEED-007](needs.md#need-007) No unsafe code in the library; [NEED-008](needs.md#need-008) Errors that say what is wrong; [NEED-009](needs.md#need-009) Wrong code does not compile; [NEED-010](needs.md#need-010) No unsafe code generated
 
 ## Needs
@@ -277,8 +277,8 @@ Crates such as rust-fsm and sm do that, and a typestate type is for a state the 
 
 [facts-2026-11-26.md](../reports/facts-2026-11-26.md)
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Grade:** high/likely, review when event `first-release` fires
 - **Content reviewed at:** `230f26665a4f`
 
@@ -286,7 +286,7 @@ Crates such as rust-fsm and sm do that, and a typestate type is for a state the 
 
 [macro-spans-spike.md](../reports/macro-spans-spike.md)
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Grade:** high/very_likely, review when event `first-release` fires
 - **Content reviewed at:** `2e6d82578e76`

@@ -7,6 +7,7 @@ Which mistakes are reported, by the macros or by the Rust compiler, where each r
 - **Risk:** medium
 - **May depend on:** [CRATE](../areas/CRATE.md) The crate, [MACRO](../areas/MACRO.md) How the macros read code and meet, [TRANS](../areas/TRANS.md) Transitions, [TYPE](../areas/TYPE.md) The typestate type
 - **Autonomy:** default autonomous, ceiling autonomous
+- **Deferred:** build until when event `code-pr` fires: The code comes in its own pull request on top of this spec, so that the spec is reviewed first.
 
 ## Requirements
 
@@ -14,8 +15,8 @@ Which mistakes are reported, by the macros or by the Rust compiler, where each r
 
 > morphstate SHALL report each mistake it finds in its input as a compile error at the tokens that are wrong.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** high; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong
@@ -29,8 +30,8 @@ Which mistakes are reported, by the macros or by the Rust compiler, where each r
 
 > morphstate SHALL report every mistake it finds in one macro input in the same build.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** medium; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong
@@ -43,8 +44,8 @@ Which mistakes are reported, by the macros or by the Rust compiler, where each r
 
 > morphstate SHALL end each run of its macros without a panic.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** high; **lock-in:** costly
 - **Enforced by:** test (no analysis proves that a macro never panics, so a corpus of broken input checks it)
 - **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong
@@ -58,8 +59,8 @@ Which mistakes are reported, by the macros or by the Rust compiler, where each r
 
 > morphstate SHALL generate each transition only in the impl that holds it.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** critical; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-009](../needs.md#need-009) Wrong code does not compile
@@ -73,8 +74,8 @@ Which mistakes are reported, by the macros or by the Rust compiler, where each r
 
 > WHERE a state parameter has a state list, morphstate SHALL make the compile error for an unlisted state name the listed states.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong
@@ -89,8 +90,8 @@ Which mistakes are reported, by the macros or by the Rust compiler, where each r
 
 > WHERE a state parameter has a state list, morphstate SHALL make the compile error for an unlisted state name the trait of the list.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong
@@ -106,8 +107,8 @@ Which mistakes are reported, by the macros or by the Rust compiler, where each r
 
 > Each mistake the macros can see is a compile error at the wrong tokens that says what to write, and the macros never panic.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `contract`: Errors at the wrong tokens that say what to write, all at once, never a panic, and the compiler where it does well. Because: Session 1 put malformed input in scope, and an author fixes mistakes faster when the build lists them all at the right place.
 - **Rejected:** `duplicate-rustc`: Check in the macro what the compiler already reports, such as an unused parameter. Because: The author would see the same mistake twice, worded in two ways.
 - **Rejected:** `first-only`: Stop at the first mistake. Because: The author then fixes one mistake per build.

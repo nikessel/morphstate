@@ -7,6 +7,7 @@ What the macros add to the documentation of an author's crate: the state diagram
 - **Risk:** low
 - **May depend on:** [CRATE](../areas/CRATE.md) The crate, [MACRO](../areas/MACRO.md) How the macros read code and meet, [TRANS](../areas/TRANS.md) Transitions, [TYPE](../areas/TYPE.md) The typestate type
 - **Autonomy:** default autonomous, ceiling autonomous
+- **Deferred:** build until when event `code-pr` fires: The code comes in its own pull request on top of this spec, so that the spec is reviewed first.
 
 ## Requirements
 
@@ -14,8 +15,8 @@ What the macros add to the documentation of an author's crate: the state diagram
 
 > morphstate SHALL add to the documentation of each transitions impl a Mermaid state diagram of its transitions.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** high; **lock-in:** costly
 - **Enforced by:** test (only the generated documentation shows the diagram)
 - **Refines:** [NEED-005](../needs.md#need-005) State diagram in the documentation
@@ -29,8 +30,8 @@ What the macros add to the documentation of an author's crate: the state diagram
 
 > morphstate SHALL give the documentation of each typestate type a script that joins its diagrams into one diagram for each state parameter.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** high; **lock-in:** costly
 - **Enforced by:** inspection (only a browser runs the script, and the tests run none)
 - **Refines:** [NEED-005](../needs.md#need-005) State diagram in the documentation
@@ -44,8 +45,8 @@ What the macros add to the documentation of an author's crate: the state diagram
 
 > morphstate SHALL label each edge of a diagram with the name of its transition.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (only the generated documentation shows the diagram)
 - **Refines:** [NEED-005](../needs.md#need-005) State diagram in the documentation
@@ -59,8 +60,8 @@ What the macros add to the documentation of an author's crate: the state diagram
 
 > WHERE the typestate attribute sets `diagram = false`, morphstate SHALL add no diagram for that typestate type.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** test (only the generated documentation shows the diagram)
 - **Refines:** [NEED-005](../needs.md#need-005) State diagram in the documentation
@@ -74,8 +75,8 @@ What the macros add to the documentation of an author's crate: the state diagram
 
 > morphstate SHALL give each state of a diagram a node id that no other state of that diagram shares.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** medium; **lock-in:** costly
 - **Enforced by:** test (only the generated documentation shows the diagram)
 - **Refines:** [NEED-005](../needs.md#need-005) State diagram in the documentation
@@ -89,8 +90,8 @@ What the macros add to the documentation of an author's crate: the state diagram
 
 > morphstate SHALL mark each edge to an error state as a failure.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (only the generated documentation shows the diagram)
 - **Refines:** [NEED-005](../needs.md#need-005) State diagram in the documentation
@@ -104,8 +105,8 @@ What the macros add to the documentation of an author's crate: the state diagram
 
 > WHERE the old state of a transition is a type parameter with a state list, morphstate SHALL draw its edge from each listed state.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (only the generated documentation shows the diagram)
 - **Refines:** [NEED-005](../needs.md#need-005) State diagram in the documentation
@@ -119,8 +120,8 @@ What the macros add to the documentation of an author's crate: the state diagram
 
 > WHERE the old state of a transition is a type parameter with no list, morphstate SHALL draw its edge from one node for any state.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (only the generated documentation shows the diagram)
 - **Refines:** [NEED-005](../needs.md#need-005) State diagram in the documentation
@@ -136,8 +137,8 @@ What the macros add to the documentation of an author's crate: the state diagram
 
 > Each impl adds a Mermaid diagram of its transitions to its docs, and a script on the struct joins them for each state parameter.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `blocks-and-join`: A marked Mermaid block for each impl, a script on the struct that joins and draws them, and text where the script does not run. Because: Each impl knows only its own transitions, so the whole machine can only be drawn on the page of the struct, where all impls meet.
 - **Rejected:** `edges-on-struct`: The author lists the transitions on the struct as well. Because: It repeats each transition and can disagree with the methods.
 - **Rejected:** `header-script`: The old script in the header of the page, which read the page of `rustdoc` and which the author had to wire into `Cargo.toml`. Because: It broke when `rustdoc` changed its pages, and each author had to set it up.
@@ -158,8 +159,8 @@ Shape: each `#[transitions]` impl gets a doc block ```` ```mermaid ```` with `st
 
 > On `docs.rs`, the script that morphstate puts in the docs of a typestate type runs, and Mermaid draws its diagrams.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Grade:** medium, review when event `first-release` fires
 - **Signpost:** The diagrams of the first release show as text on `docs.rs`.
 - **Verdict:** open

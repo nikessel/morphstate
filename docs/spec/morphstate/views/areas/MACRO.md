@@ -7,6 +7,7 @@ How the macros read the code they are given, and how the macro on an impl learns
 - **Risk:** medium
 - **May depend on:** [CRATE](../areas/CRATE.md) The crate
 - **Autonomy:** default autonomous, ceiling autonomous
+- **Deferred:** build until when event `code-pr` fires: The code comes in its own pull request on top of this spec, so that the spec is reviewed first.
 
 ## Requirements
 
@@ -14,8 +15,8 @@ How the macros read the code they are given, and how the macro on an impl learns
 
 > morphstate SHALL accept an impl with the transitions attribute in any module of the crate of its typestate type.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** high; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-001](../needs.md#need-001) Methods only in valid states
@@ -29,8 +30,8 @@ How the macros read the code they are given, and how the macro on an impl learns
 
 > morphstate SHALL give generated code an absolute path for each item that the input does not name.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** medium; **lock-in:** costly
 - **Enforced by:** test (a lint cannot tell an absolute path from a relative one in generated tokens, so snapshots of the expansion show it)
 - **Refines:** [NEED-009](../needs.md#need-009) Wrong code does not compile
@@ -44,8 +45,8 @@ How the macros read the code they are given, and how the macro on an impl learns
 
 > morphstate SHALL read nothing but the tokens that each macro is given.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** high; **lock-in:** cheap
 - **Enforced by:** analysis (Rust cannot forbid a call at the type level, so Clippy refuses the calls that read files and the environment)
 - **Refines:** [NEED-009](../needs.md#need-009) Wrong code does not compile
@@ -59,8 +60,8 @@ How the macros read the code they are given, and how the macro on an impl learns
 
 > morphstate SHALL keep no state from one macro call to the next.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** analysis (Rust cannot forbid a static at the type level, so Clippy refuses the types and macros that keep state)
 - **Refines:** [NEED-009](../needs.md#need-009) Wrong code does not compile
@@ -74,8 +75,8 @@ How the macros read the code they are given, and how the macro on an impl learns
 
 > morphstate SHALL state in its documentation that its macros work only where a crate depends on it by the name morphstate.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** inspection (only a reader can tell what the documentation says)
 - **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong
@@ -91,8 +92,8 @@ How the macros read the code they are given, and how the macro on an impl learns
 
 > The typestate attribute binds a hidden macro under the name of the struct, and the transitions attribute calls it to read the struct.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `namespace`: A hidden macro, bound under the name of the struct in the macro namespace, gives the tokens of the struct to each impl. Because: Each impl then sees the field names, the defaults and the state lists, in any module, with no public macro and no file read.
 - **Rejected:** `build-script`: A build script that reads the source of the crate. Because: It reads files, which nikessel ruled out in session 1.
 - **Rejected:** `macro-export`: A public macro, exported at the root of the crate, for each struct. Because: It is public, and it fills the root of the crate with a name for each struct.
@@ -111,8 +112,8 @@ An attribute macro sees only the item it is on, so `#[transitions]` cannot see t
 
 > The macros recognise `PhantomData`, `Result`, `Option` and states by their tokens, and the generated code names each by an absolute path.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `absolute-paths`: Recognise by the last segment of the path, then name the real item of core by an absolute path. Because: A wrong guess then fails to compile and never compiles to other behaviour, and aliases such as `io::Result` still work.
 - **Rejected:** `last-segment`: Trust the last segment of the path, as the old crate did. Because: A type of the same name from another crate compiles to code that means something else.
 - **Rejected:** `refuse-aliases`: Accept only the exact paths of core. Because: Common aliases such as `io::Result` would be refused for no gain.
@@ -128,8 +129,8 @@ A macro sees tokens, not types. The old crate recognised `PhantomData` and `Resu
 
 > The macros read nothing but their input, which Clippy holds through its `disallowed_methods` lint, with a `dylint` lint only where Clippy cannot.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at facts_only by claude (claude-opus-5-5) for nikessel
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `clippy`: Clippy alone, with `disallowed_methods` and `disallowed_types` set up in `clippy.toml`. Because: nikessel ruled it so in session 1.
 - **Rejected:** `dylint`: A `dylint` lint of its own as the first means. Because: nikessel ruled that `dylint` is used only where Clippy cannot hold the rule.
 - **Lock-in:** cheap
@@ -145,8 +146,8 @@ Transcribed from nikessel's own ruling in session 1 (EV-002, Review of the needs
 
 [namespace-link-spike.md](../../areas/MACRO/reports/namespace-link-spike.md)
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Grade:** high/very_likely, review when event `first-release` fires
 - **Content reviewed at:** `6d05f47a38a8`
 

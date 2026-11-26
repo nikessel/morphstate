@@ -6,6 +6,7 @@ How morphstate is built and shipped: its crates, its dependencies, the Rust vers
 
 - **Risk:** low
 - **Autonomy:** default autonomous, ceiling autonomous
+- **Deferred:** build until when event `code-pr` fires: The code comes in its own pull request on top of this spec, so that the spec is reviewed first.
 
 ## Requirements
 
@@ -13,8 +14,8 @@ How morphstate is built and shipped: its crates, its dependencies, the Rust vers
 
 > morphstate SHALL generate code that needs only core.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** high; **lock-in:** costly
 - **Enforced by:** test (only a build of a crate without the standard library shows what the generated code needs)
 - **Refines:** [NEED-006](../needs.md#need-006) No standard library needed
@@ -28,8 +29,8 @@ How morphstate is built and shipped: its crates, its dependencies, the Rust vers
 
 > morphstate SHALL hold no unsafe code.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** high; **lock-in:** cheap
 - **Enforced by:** construction
 - **Refines:** [NEED-007](../needs.md#need-007) No unsafe code in the library
@@ -43,8 +44,8 @@ How morphstate is built and shipped: its crates, its dependencies, the Rust vers
 
 > morphstate SHALL generate unsafe code only where its input holds unsafe code.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** high; **lock-in:** costly
 - **Enforced by:** test (rustc does not lint unsafe code from the macro of another crate, so a test compares the unsafe tokens of each expansion with its input)
 - **Refines:** [NEED-010](../needs.md#need-010) No unsafe code generated
@@ -58,8 +59,8 @@ How morphstate is built and shipped: its crates, its dependencies, the Rust vers
 
 > morphstate SHALL accept code of each edition from 2021 to 2024.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** medium; **lock-in:** costly
 - **Enforced by:** test (only a build of sample crates on each edition shows it)
 - **Refines:** [NEED-002](../needs.md#need-002) Data held by its state
@@ -75,8 +76,8 @@ How morphstate is built and shipped: its crates, its dependencies, the Rust vers
 
 > morphstate is one `proc-macro` crate with no crate for run time, and its logic works on `proc_macro2` tokens so that tests can call it.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `one-crate`: One `proc-macro` crate named morphstate, whose macros only convert tokens and call functions on `proc_macro2`. Because: The generated code needs nothing at run time, so a second crate would only add a name to keep in step.
 - **Rejected:** `core-lib`: A third crate that holds the logic, shared by the macros and by tests. Because: Tests can call functions on `proc_macro2` inside the one crate, so a third crate gains nothing.
 - **Rejected:** `facade`: A small library crate that exports the macros of a second, `proc-macro` crate. Because: It is the usual shape when a macro needs items at run time, and morphstate needs none.
@@ -92,8 +93,8 @@ A proc-macro crate can export only macros, so a crate that also needs traits or 
 
 > morphstate parses its input with `syn` 3.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `syn3`: `syn` 3, the current major release. Because: The crates that most builds already hold use `syn` 3, so a build compiles `syn` once.
 - **Rejected:** `syn2`: `syn` 2, which the old crate and the spike used. Because: A build that holds `serde_derive`, `thiserror` or `tokio` would compile `syn` twice.
 - **Lock-in:** cheap
@@ -107,8 +108,8 @@ Facts in EV-004 (facts checked on 2026-11-26): syn 3.0.10 is the latest release 
 
 > morphstate builds with Rust 1.85 and later, is written in edition 2024, and supports user crates of the 2021 and 2024 editions.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `msrv-185`: Rust 1.85 as the oldest release, edition 2024 for the crate, and editions 2021 and 2024 for user crates. Because: Edition 2024 needs Rust 1.85, and an async body may move the old data only from edition 2021.
 - **Rejected:** `edition-2018`: Support user crates of edition 2018 as well. Because: An async body on edition 2018 cannot move the old data, and each edition costs a test crate.
 - **Rejected:** `msrv-178`: Rust 1.78, the oldest release with the `on_unimplemented` attribute, with the crate on edition 2021. Because: It gains users of older compilers, and a new crate has none.
@@ -124,8 +125,8 @@ MSRV is the oldest stable Rust that builds the crate. Edition 2024 is stable fro
 
 > morphstate is verified in layers: compile-fail tests, run-time tests, snapshots, a `no_std` crate, a check for unsafe code, a mutation corpus, Clippy and Rust 1.85.
 
-- **Status:** proposed since 2026-11-26
-- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Status:** active since 2026-11-26
+- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Chosen:** `layered`: Compile-fail tests with `trybuild`, tests at run time, `insta` snapshots, a `no_std` test crate, a mutation corpus, Clippy, and a build with Rust 1.85. Because: The risk nikessel named is code that compiles when it should not, which only compile-fail tests show; each other layer covers what that one cannot.
 - **Rejected:** `fuzzing`: A fuzzer on random tokens in place of the mutation corpus. Because: Random tokens are almost never close to valid input, so they reach few paths of the parser.
 - **Rejected:** `snapshots-only`: Snapshots of the expansion as the main test. Because: A snapshot shows what the code is, not that wrong code fails to compile.
