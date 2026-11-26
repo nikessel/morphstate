@@ -5,6 +5,9 @@
       "since": "2026-11-26"
     }
   },
+  "rationale": [
+    "Built differently from the context above, which says node ids are numbered where two would clash: each id is `s_` followed by the spelling of the state, with every character other than an ASCII letter or digit written as an escape of its code point. Two different spellings then never share an id, in any order of the edges, so no numbering is needed and an id does not depend on which other states the diagram holds."
+  ],
   "writes": [
     {
       "date": "2026-11-26",
@@ -22,6 +25,19 @@
     {
       "date": "2026-11-26",
       "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
       "mode": "autonomous",
       "author": {
         "agent": {

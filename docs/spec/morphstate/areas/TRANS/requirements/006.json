@@ -47,6 +47,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "morphstate SHALL run the body of a transition as a closure.",
@@ -65,6 +78,21 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/transition.rs::build",
+        "hash": "3cbf61a76d86d8552e3711eb66166f89160b8067"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/shared/checks.rs::return_and_question_mark_act_on_the_body",
+        "hash": "c5790774bcad2c997b389f56b6881eccb1aac9c3"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "TRANS-D003": {
@@ -86,7 +114,5 @@
       "transition": "9f77f8a5f7f6"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

@@ -15,60 +15,60 @@ How morphstate is built and shipped: its crates, its dependencies, the Rust vers
 > morphstate SHALL generate code that needs only core.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** high; **lock-in:** costly
 - **Enforced by:** test (only a build of a crate without the standard library shows what the generated code needs)
 - **Refines:** [NEED-006](../needs.md#need-006) No standard library needed
 - **Cites:** [CRATE-D001](../areas/CRATE.md#crate-d001) One proc-macro crate, with its logic on proc_macro2; [CRATE-D004](../areas/CRATE.md#crate-d004) How the crate is verified
 - **Terms:** `code`, `core`
-- **Implemented in:** none
-- **Enforced in:** none
-- **Code mode:** unknown:not built yet
+- **Implemented in:** `src/transition.rs::build`, `src/transition.rs::literal`, `src/typestate.rs::hidden_macro`
+- **Enforced in:** test: `tests/crates/user2021/src/lib.rs`, test: `tests/crates/user2024/src/lib.rs`
+- **Code mode:** autonomous
 
 ### <a id="crate-r002"></a>CRATE-R002 No unsafe code in the crate
 
 > morphstate SHALL hold no unsafe code.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** high; **lock-in:** cheap
 - **Enforced by:** construction
 - **Refines:** [NEED-007](../needs.md#need-007) No unsafe code in the library
 - **Cites:** [CRATE-D004](../areas/CRATE.md#crate-d004) How the crate is verified
 - **Terms:** `unsafe code`
-- **Implemented in:** none
-- **Enforced in:** none
-- **Code mode:** unknown:not built yet
+- **Implemented in:** `src/lib.rs:224`
+- **Enforced in:** construction: `Cargo.toml::lints::rust::unsafe_code`
+- **Code mode:** autonomous
 
 ### <a id="crate-r003"></a>CRATE-R003 No unsafe code generated
 
 > morphstate SHALL generate unsafe code only where its input holds unsafe code.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** high; **lock-in:** costly
 - **Enforced by:** test (rustc does not lint unsafe code from the macro of another crate, so a test compares the unsafe tokens of each expansion with its input)
 - **Refines:** [NEED-010](../needs.md#need-010) No unsafe code generated
 - **Cites:** [CRATE-D004](../areas/CRATE.md#crate-d004) How the crate is verified; [EV-005](../needs.md#ev-005) Spike: closures, async bodies and unsafe code through a real proc macro
 - **Terms:** `unsafe code`
-- **Implemented in:** none
-- **Enforced in:** none
-- **Code mode:** unknown:not built yet
+- **Implemented in:** `src/transition.rs::build`, `src/typestate.rs::generate`
+- **Enforced in:** test: `src/tests/no_unsafe.rs::the_expansion_adds_no_unsafe`
+- **Code mode:** autonomous
 
 ### <a id="crate-r004"></a>CRATE-R004 Editions 2021 and 2024
 
 > morphstate SHALL accept code of each edition from 2021 to 2024.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** medium; **lock-in:** costly
 - **Enforced by:** test (only a build of sample crates on each edition shows it)
 - **Refines:** [NEED-002](../needs.md#need-002) Data held by its state
 - **Cites:** [CRATE-D003](../areas/CRATE.md#crate-d003) Oldest Rust release 1.85, edition 2024; user crates on editions 2021 and 2024; [EV-005](../needs.md#ev-005) Spike: closures, async bodies and unsafe code through a real proc macro
 - **Terms:** `code`, `edition`
-- **Implemented in:** none
-- **Enforced in:** none
-- **Code mode:** unknown:not built yet
+- **Implemented in:** `src/transition.rs::build`
+- **Enforced in:** test: `tests/crates/user2021/src/lib.rs`, test: `tests/crates/user2024/src/lib.rs`
+- **Code mode:** autonomous
 
 ## Decisions
 

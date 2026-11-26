@@ -31,6 +31,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "morphstate SHALL end each run of its macros without a panic.",
@@ -44,11 +57,56 @@
   "lock_in": "costly",
   "enforcers": [
     {
+      "analysis": {
+        "why_not_stronger": "Clippy denies the calls in this crate that can panic, but not a panic inside syn or quote; a test feeds broken inputs and checks that no run panics."
+      }
+    },
+    {
       "test": {
         "why_not_stronger": "no analysis proves that a macro never panics, so a corpus of broken input checks it"
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/lib.rs:238-293",
+        "hash": "e864770b8a4e7efb9caa213391d5e50cc653cd7c"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "analysis",
+        "selector": "Cargo.toml::lints::clippy::unwrap_used",
+        "hash": "595a2abde3e99747c6109f5ba57f5becde9fe5f8"
+      },
+      {
+        "class": "analysis",
+        "selector": "Cargo.toml::lints::clippy::expect_used",
+        "hash": "9baa38dbcc1414ece1f80dd36dc59b5ae85a7046"
+      },
+      {
+        "class": "analysis",
+        "selector": "Cargo.toml::lints::clippy::panic",
+        "hash": "c51540ed0a03a4c9782a0eff7ebb71658a4b0e04"
+      },
+      {
+        "class": "analysis",
+        "selector": "Cargo.toml::lints::clippy::indexing_slicing",
+        "hash": "5fc9a94d9b4893f7b8a3d04d1e1832dcfa1fffa3"
+      },
+      {
+        "class": "analysis",
+        "selector": "Cargo.toml::lints::clippy::unreachable",
+        "hash": "ae0bf9441b6a7bb4d9ffc442be6ba83579da7a84"
+      },
+      {
+        "class": "test",
+        "selector": "src/tests/mutations.rs::no_deletion_panics",
+        "hash": "af3ae7dcb8ef1f7ef0edd1794b2a44583ab78ef2"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "CRATE-D004": {
@@ -62,7 +120,5 @@
       "panic": "5e1526ec305f"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

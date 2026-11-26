@@ -16,75 +16,75 @@ How the macros read the code they are given, and how the macro on an impl learns
 > morphstate SHALL accept an impl with the transitions attribute in any module of the crate of its typestate type.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** high; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-001](../needs.md#need-001) Methods only in valid states
 - **Cites:** [MACRO-D001](../areas/MACRO.md#macro-d001) Link an impl to its struct through the macro namespace; [MACRO-E001](../areas/MACRO.md#macro-e001) Spike: linking an impl to its struct through the macro namespace
 - **Terms:** `impl`, `module`, `transitions attribute`, `typestate type`
-- **Implemented in:** none
-- **Enforced in:** none
-- **Code mode:** unknown:not built yet
+- **Implemented in:** `src/typestate.rs::hidden_macro`, `src/transitions.rs::expand`
+- **Enforced in:** test: `tests/shared/checks.rs::a_state_parameter_not_named_keeps_its_state`
+- **Code mode:** autonomous
 
 ### <a id="macro-r002"></a>MACRO-R002 Generated code names items by absolute path
 
 > morphstate SHALL give generated code an absolute path for each item that the input does not name.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** medium; **lock-in:** costly
 - **Enforced by:** test (a lint cannot tell an absolute path from a relative one in generated tokens, so snapshots of the expansion show it)
 - **Refines:** [NEED-009](../needs.md#need-009) Wrong code does not compile
 - **Cites:** [MACRO-D002](../areas/MACRO.md#macro-d002) Guesses from tokens are confirmed by the compiler
 - **Terms:** `absolute path`, `code`
-- **Implemented in:** none
-- **Enforced in:** none
-- **Code mode:** unknown:not built yet
+- **Implemented in:** `src/transition.rs::build`, `src/transition.rs::literal`, `src/typestate.rs::hidden_macro`
+- **Enforced in:** test: `tests/ui/pass/names_of_the_user.rs`
+- **Code mode:** autonomous
 
 ### <a id="macro-r003"></a>MACRO-R003 Macros read only their input
 
 > morphstate SHALL read nothing but the tokens that each macro is given.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** high; **lock-in:** cheap
 - **Enforced by:** analysis (Rust cannot forbid a call at the type level, so Clippy refuses the calls that read files and the environment)
 - **Refines:** [NEED-009](../needs.md#need-009) Wrong code does not compile
 - **Cites:** [MACRO-D003](../areas/MACRO.md#macro-d003) Macros read only their input, held by Clippy; [EV-002](../needs.md#ev-002) Session 1: needs and non-goals, as nikessel put them (2026-11-23)
 - **Terms:** `token`
-- **Implemented in:** none
-- **Enforced in:** none
-- **Code mode:** unknown:not built yet
+- **Implemented in:** `src/lib.rs:238-293`
+- **Enforced in:** analysis: `Cargo.toml::lints::clippy::disallowed_methods`, analysis: `Cargo.toml::lints::clippy::disallowed_macros`
+- **Code mode:** autonomous
 
 ### <a id="macro-r004"></a>MACRO-R004 Macros keep no state
 
 > morphstate SHALL keep no state from one macro call to the next.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** analysis (Rust cannot forbid a static at the type level, so Clippy refuses the types and macros that keep state)
 - **Refines:** [NEED-009](../needs.md#need-009) Wrong code does not compile
 - **Cites:** [MACRO-D003](../areas/MACRO.md#macro-d003) Macros read only their input, held by Clippy; [EV-002](../needs.md#ev-002) Session 1: needs and non-goals, as nikessel put them (2026-11-23)
 - **Terms:** `state`
-- **Implemented in:** none
-- **Enforced in:** none
-- **Code mode:** unknown:not built yet
+- **Implemented in:** `src/lib.rs:238-293`
+- **Enforced in:** analysis: `Cargo.toml::lints::clippy::disallowed_types`, analysis: `Cargo.toml::lints::clippy::disallowed_macros`
+- **Code mode:** autonomous
 
 ### <a id="macro-r005"></a>MACRO-R005 The documentation names the dependency
 
 > morphstate SHALL state in its documentation that its macros work only where a crate depends on it by the name morphstate.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** inspection (only a reader can tell what the documentation says)
 - **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong
 - **Cites:** [MACRO-D001](../areas/MACRO.md#macro-d001) Link an impl to its struct through the macro namespace
 - **Terms:** `state`
-- **Implemented in:** none
-- **Enforced in:** none
-- **Code mode:** unknown:not built yet
+- **Implemented in:** `src/lib.rs:74-82`, `README.md:61-62`
+- **Enforced in:** inspection: `src/lib.rs:74-82`
+- **Code mode:** autonomous
 
 ## Decisions
 

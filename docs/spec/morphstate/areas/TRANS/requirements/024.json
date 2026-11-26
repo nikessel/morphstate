@@ -31,6 +31,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "IF the type of an impl has no argument that matches the old state of a transition, THEN morphstate SHALL reject the transition.",
@@ -49,6 +75,25 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/transition.rs::resolve",
+        "hash": "e349afb0e026b99cd63cbef786270cdbeb5005f0"
+      },
+      {
+        "selector": "src/tokens.rs::spell",
+        "hash": "8d613c2b9e2ac068618dcb2644f98bf72a01f83c"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/ui/fail/unknown_old_state.rs",
+        "hash": "b6329821b22247cec9c112d9fc4ec383b2c91de5"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "TRANS-D006": {
@@ -62,7 +107,5 @@
       "transition": "9f77f8a5f7f6"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

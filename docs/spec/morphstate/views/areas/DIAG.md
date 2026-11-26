@@ -16,90 +16,90 @@ Which mistakes are reported, by the macros or by the Rust compiler, where each r
 > morphstate SHALL report each mistake it finds in its input as a compile error at the tokens that are wrong.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** high; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong
 - **Cites:** [DIAG-D001](../areas/DIAG.md#diag-d001) The error contract
 - **Terms:** `compile error`, `token`
-- **Implemented in:** none
-- **Enforced in:** none
-- **Code mode:** unknown:not built yet
+- **Implemented in:** `src/errors.rs`
+- **Enforced in:** test: `tests/ui.rs::ui`
+- **Code mode:** autonomous
 
 ### <a id="diag-r002"></a>DIAG-R002 Every mistake in one build
 
 > morphstate SHALL report every mistake it finds in one macro input in the same build.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** medium; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong
 - **Cites:** [DIAG-D001](../areas/DIAG.md#diag-d001) The error contract
-- **Implemented in:** none
-- **Enforced in:** none
-- **Code mode:** unknown:not built yet
+- **Implemented in:** `src/errors.rs`, `src/machine.rs::<Machine>::read`, `src/transition.rs::expand`
+- **Enforced in:** test: `tests/ui/fail/many_mistakes.rs`
+- **Code mode:** autonomous
 
 ### <a id="diag-r003"></a>DIAG-R003 No panic
 
 > morphstate SHALL end each run of its macros without a panic.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** high; **lock-in:** costly
-- **Enforced by:** test (no analysis proves that a macro never panics, so a corpus of broken input checks it)
+- **Enforced by:** analysis (Clippy denies the calls in this crate that can panic, but not a panic inside syn or quote; a test feeds broken inputs and checks that no run panics.); test (no analysis proves that a macro never panics, so a corpus of broken input checks it)
 - **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong
 - **Cites:** [CRATE-D004](../areas/CRATE.md#crate-d004) How the crate is verified; [DIAG-D001](../areas/DIAG.md#diag-d001) The error contract
 - **Terms:** `panic`
-- **Implemented in:** none
-- **Enforced in:** none
-- **Code mode:** unknown:not built yet
+- **Implemented in:** `src/lib.rs:238-293`
+- **Enforced in:** analysis: `Cargo.toml::lints::clippy::unwrap_used`, analysis: `Cargo.toml::lints::clippy::expect_used`, analysis: `Cargo.toml::lints::clippy::panic`, analysis: `Cargo.toml::lints::clippy::indexing_slicing`, analysis: `Cargo.toml::lints::clippy::unreachable`, test: `src/tests/mutations.rs::no_deletion_panics`
+- **Code mode:** autonomous
 
 ### <a id="diag-r004"></a>DIAG-R004 Calls in a wrong state do not compile
 
 > morphstate SHALL generate each transition only in the impl that holds it.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** critical; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-009](../needs.md#need-009) Wrong code does not compile
 - **Cites:** [DIAG-D001](../areas/DIAG.md#diag-d001) The error contract; [TRANS-D006](../areas/TRANS.md#trans-d006) The old state is found by its spelling, through defaults
 - **Terms:** `impl`, `transition`
-- **Implemented in:** none
-- **Enforced in:** none
-- **Code mode:** unknown:not built yet
+- **Implemented in:** `src/transitions.rs::expand_impl`
+- **Enforced in:** test: `tests/ui/fail/wrong_state_call.rs`
+- **Code mode:** autonomous
 
 ### <a id="diag-r005"></a>DIAG-R005 The error for an unlisted state names the list
 
 > WHERE a state parameter has a state list, morphstate SHALL make the compile error for an unlisted state name the listed states.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong
 - **Also refines:** [NEED-009](../needs.md#need-009) Wrong code does not compile, because the unlisted state does not compile
 - **Cites:** [DIAG-D001](../areas/DIAG.md#diag-d001) The error contract; [TYPE-D004](../areas/TYPE.md#type-d004) Sealed state lists, with the bound added by the macro
 - **Terms:** `compile error`, `state`, `state list`, `state parameter`
-- **Implemented in:** none
-- **Enforced in:** none
-- **Code mode:** unknown:not built yet
+- **Implemented in:** `src/typestate.rs::state_lists`
+- **Enforced in:** test: `tests/ui/fail/unlisted_state.rs`
+- **Code mode:** autonomous
 
 ### <a id="diag-r006"></a>DIAG-R006 The error for an unlisted state names the trait
 
 > WHERE a state parameter has a state list, morphstate SHALL make the compile error for an unlisted state name the trait of the list.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong
 - **Cites:** [DIAG-D001](../areas/DIAG.md#diag-d001) The error contract; [TYPE-D004](../areas/TYPE.md#type-d004) Sealed state lists, with the bound added by the macro
 - **Terms:** `compile error`, `state`, `state list`, `state parameter`, `trait`
-- **Implemented in:** none
-- **Enforced in:** none
-- **Code mode:** unknown:not built yet
+- **Implemented in:** `src/typestate.rs::state_lists`
+- **Enforced in:** test: `tests/ui/fail/unlisted_state.rs`
+- **Code mode:** autonomous
 
 ## Decisions
 

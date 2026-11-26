@@ -31,6 +31,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "WHERE the typestate attribute sets `diagram = false`, morphstate SHALL add no diagram for that typestate type.",
@@ -49,6 +62,25 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/typestate.rs::generate",
+        "hash": "62c89398ae92483bd725272c0a3b8abbbe5988cf"
+      },
+      {
+        "selector": "src/transitions.rs::expand_impl",
+        "hash": "2c86191fd4bd9bca17ba8507a9eacec71c4af794"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "src/tests/diagrams.rs::diagram_false_turns_off_the_diagrams_and_the_script",
+        "hash": "7e72fdd93d7bbadae486d586bbd83b68ae51476f"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "DOC-D001": {
@@ -60,7 +92,5 @@
       "typestate type": "1bc064d68935"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

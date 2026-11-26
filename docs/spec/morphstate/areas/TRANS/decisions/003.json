@@ -5,6 +5,9 @@
       "since": "2026-11-26"
     }
   },
+  "rationale": [
+    "Found while building: a state parameter may have no data field, only `PhantomData` markers. Its body still returns a value of the new state, as `-> _ { Open }`, so that the closure has the same type in every case; the generated code drops that value and makes each marker anew. The context above says the closure returns the data of the new state, which holds for a state parameter with a data field."
+  ],
   "writes": [
     {
       "date": "2026-11-26",
@@ -22,6 +25,19 @@
     {
       "date": "2026-11-26",
       "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
       "mode": "autonomous",
       "author": {
         "agent": {

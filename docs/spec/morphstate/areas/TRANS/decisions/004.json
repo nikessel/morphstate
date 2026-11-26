@@ -5,6 +5,9 @@
       "since": "2026-11-26"
     }
   },
+  "rationale": [
+    "Found while building: the context above does not say what `else F` means when a transition changes several state parameters, as in `#[transition(Cart => Placed, Unpaid => Paid else Lost)]`. The error is the data of one error state, so it could stand in for only one of the state parameters, and the others would need a state of their own on failure that nothing names. Such a transition is rejected, at `else`, with the advice to split it or leave out `else`. A later version can give it a meaning without breaking code that compiles now."
+  ],
   "writes": [
     {
       "date": "2026-11-26",
@@ -22,6 +25,19 @@
     {
       "date": "2026-11-26",
       "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
       "mode": "autonomous",
       "author": {
         "agent": {

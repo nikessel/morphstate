@@ -5,6 +5,9 @@
       "since": "2026-11-26"
     }
   },
+  "rationale": [
+    "The context above writes the default in the attribute, as `#[typestate(S, P = Unpaid)]`; that is a slip. The attribute takes no defaults: a default is written on the struct, as `#[typestate(S, P)] struct Order<S, P = Unpaid>`, and the macro reads it from there."
+  ],
   "writes": [
     {
       "date": "2026-11-26",
@@ -22,6 +25,19 @@
     {
       "date": "2026-11-26",
       "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
       "mode": "autonomous",
       "author": {
         "agent": {
