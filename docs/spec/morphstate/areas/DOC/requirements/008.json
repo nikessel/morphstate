@@ -44,6 +44,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "WHERE the old state of a transition is a type parameter with no list, morphstate SHALL draw its edge from one node for any state.",
@@ -70,7 +83,7 @@
       },
       {
         "selector": "src/diagram.rs::impl_block",
-        "hash": "51d641fe7f1986892ca6d8182556ea743dfcb721"
+        "hash": "fddb5726bab42c50aded66eb68cbaa7244c859ab"
       }
     ],
     "enforcer": [

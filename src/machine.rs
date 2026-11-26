@@ -6,7 +6,7 @@
 
 use crate::errors::Errors;
 use crate::tokens::{as_ident, bare, last_segment, mentions, spell};
-use proc_macro2::{Ident, Span, TokenStream};
+use proc_macro2::{Ident, Span, TokenStream, TokenTree};
 use syn::parse::{Parse, ParseStream};
 use syn::punctuated::Punctuated;
 use syn::{
@@ -158,6 +158,37 @@ impl Parse for Args {
     }
 }
 
+impl Args {
+    /// The arguments of an attribute that does not parse, as far as they can be read: the
+    /// first name of each comma-separated part that is not an option, with no state list.
+    fn names_only(attr: TokenStream) -> Args {
+        let mut entries = Vec::new();
+        let mut at_start = true;
+        let mut tokens = attr.into_iter().peekable();
+        while let Some(token) = tokens.next() {
+            match token {
+                TokenTree::Punct(punct) if punct.as_char() == ',' => at_start = true,
+                TokenTree::Ident(ident) if at_start => {
+                    at_start = false;
+                    let option = matches!(
+                        tokens.peek(),
+                        Some(TokenTree::Punct(p)) if p.as_char() == '='
+                    );
+                    let known = ident == "diagram" || entries.iter().any(|e: &Entry| e.ident == ident);
+                    if !option && !known {
+                        entries.push(Entry { ident, list: None });
+                    }
+                }
+                _ => at_start = false,
+            }
+        }
+        Args {
+            entries,
+            diagram: None,
+        }
+    }
+}
+
 impl Machine {
     /// Read a typestate type from the typestate attribute's arguments and the item under it.
     ///
@@ -168,7 +199,23 @@ impl Machine {
         item: TokenStream,
     ) -> (Option<ItemStruct>, syn::Result<Machine>) {
         let mut errors = Errors::default();
-        let args = errors.take(syn::parse2::<Args>(attr));
+        let args = match syn::parse2::<Args>(attr.clone()) {
+            Ok(args) => {
+                if args.entries.is_empty() {
+                    errors.push(syn::Error::new(
+                        Span::call_site(),
+                        "`#[typestate]` names the struct's state parameters, as in \
+                         `#[typestate(S)]` for `struct Order<S>`",
+                    ));
+                }
+                args
+            }
+            Err(error) => {
+                // The names it starts with still let the struct be checked.
+                errors.push(error);
+                Args::names_only(attr)
+            }
+        };
         let item = match syn::parse2::<Item>(item) {
             Ok(item) => item,
             Err(error) => {
@@ -210,9 +257,6 @@ impl Machine {
                  state; add a field, as in `struct Order<S> { stage: S }`",
             );
         }
-        let Some(args) = args else {
-            return (Some(item), Err(errors_or(errors)));
-        };
         let machine = Self::read_struct(&item, args, &mut errors);
         match errors.finish() {
             Ok(()) => (Some(item), Ok(machine)),

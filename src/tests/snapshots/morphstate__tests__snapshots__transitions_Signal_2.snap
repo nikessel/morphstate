@@ -1,0 +1,25 @@
+---
+source: src/tests/snapshots.rs
+expression: "prettyplease::unparse(&file)"
+---
+/**
+
+```mermaid
+stateDiagram-v2
+    %% morphstate Signal S
+    state "Green" as s_Green
+    state "Red" as s_Red
+    s_Green --> s_Red: stop
+```
+*/
+impl Signal<Green> {
+    /// The receiver written with its type.
+    #[allow(clippy::needless_arbitrary_self_type)]
+    #[must_use]
+    #[transition(__morphstate_spent)]
+    pub fn stop(self: Self) -> Signal<Red> {
+        let __morphstate_result = (|| -> Red { Red })();
+        let __morphstate_data0 = __morphstate_result;
+        Signal { at: __morphstate_data0 }
+    }
+}

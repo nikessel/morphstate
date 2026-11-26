@@ -219,7 +219,43 @@ fn states_of_any_type() {
 }
 
 #[test]
+fn an_impl_may_elide_its_lifetimes() {
+    let label = "y";
+    let holder = Holder {
+        label,
+        value: (),
+        stage: Empty,
+        raw: [0; 3],
+    };
+    let holder: Holder<'_, (), Tagged<u8>, 3> = holder.tag(4);
+    assert_eq!((holder.label, holder.stage), ("y", Tagged(4)));
+}
+
+#[test]
+fn a_state_may_bind_lifetimes_of_its_own() {
+    fn is_kind<K: Kind>() {}
+    is_kind::<for<'x> fn(&'x u8)>();
+}
+
+#[test]
+fn a_default_names_the_impls_arguments() {
+    let echo: Echo<u8> = Echo {
+        first: 5,
+        second: 6,
+        stage: Off,
+    };
+    let echo: Echo<u8, u8, On> = echo.switch();
+    assert_eq!((echo.second, echo.stage), (6, On(5)));
+}
+
+#[test]
 fn several_typestate_types_in_one_module() {
     let signal: Signal<Green> = Signal { at: Red }.go();
     assert_eq!(signal.at, Green);
+}
+
+#[test]
+fn a_receiver_may_be_written_with_its_type() {
+    let signal: Signal<Red> = Signal { at: Green }.stop();
+    assert_eq!(signal.at, Red);
 }

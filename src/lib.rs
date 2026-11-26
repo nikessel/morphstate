@@ -79,7 +79,9 @@
 //!
 //! Import `transition` along with the other macros, as above, or write
 //! `#[morphstate::transition(..)]`: each generated method keeps the attribute, under the path
-//! it was written with.
+//! it was written with. `#[transitions]` finds the attribute by these two names, written on the
+//! method itself; it does not see one written through `cfg_attr`, or imported under another
+//! name, as `use morphstate::transition as tr`.
 //!
 //! # The typestate type
 //!
@@ -129,9 +131,13 @@
 //!
 //! [`#[transitions]`](macro@transitions) goes on an inherent impl of a typestate type, in any
 //! module of the crate, and [`#[transition(Old => New)]`](macro@transition) on each method that
-//! changes the state. A transition takes `self` or `mut self`, and its body returns the data of
-//! the new state; morphstate builds the new value from it, moving every other field from `self`.
-//! Methods without `#[transition]` stay as written.
+//! changes the state. A transition takes `self`, `mut self` or `self: Self`, and its body returns
+//! the data of the new state; morphstate builds the new value from it, moving every other field
+//! from `self`. Methods without `#[transition]` stay as written.
+//!
+//! The new value is built with a struct expression, so the fields must be visible where the impl
+//! is. Private fields are visible in the struct's module and the modules inside it; an impl
+//! anywhere else needs fields visible there, as `pub(crate)` fields are.
 //!
 //! The return type names the new value with `_`, and the generated method spells it out:
 //!

@@ -44,6 +44,16 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
     }
   ],
   "statement": "IF a transition attribute is on a method outside an impl with the transitions attribute, THEN morphstate SHALL reject the method.",
@@ -69,7 +79,7 @@
         "hash": "b5f68a1910675614b706e9dea049d10317dcd8ee"
       },
       {
-        "selector": "src/lib.rs:268-286",
+        "selector": "src/lib.rs:274-292",
         "hash": "c4db62f9a5070076e6666179084c568cb3420a12"
       }
     ],

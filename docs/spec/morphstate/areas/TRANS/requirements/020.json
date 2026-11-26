@@ -44,6 +44,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "WHERE the old state of a transition is a type parameter of its impl, morphstate SHALL accept the transition from each state.",
@@ -66,7 +79,7 @@
     "implementation": [
       {
         "selector": "src/transition.rs::resolve",
-        "hash": "e349afb0e026b99cd63cbef786270cdbeb5005f0"
+        "hash": "db01691ab1197bfe83a08f42db71bbd661a26273"
       }
     ],
     "enforcer": [

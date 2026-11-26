@@ -44,6 +44,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "IF a transition with an error state changes several state parameters, THEN morphstate SHALL reject the transition.",
@@ -66,7 +79,7 @@
     "implementation": [
       {
         "selector": "src/transition.rs::expand",
-        "hash": "fc44459aaa361d71b5aefe0e0a2f4555a8efeeb5"
+        "hash": "bb5cafa1e085d5ac84327c40f94eed56323a7e92"
       }
     ],
     "enforcer": [

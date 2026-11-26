@@ -64,7 +64,9 @@ pub(crate) fn impl_block(type_name: &str, param: &str, edges: &[Edge]) -> String
         out.push_str(&format!("    state \"any state\" as {ANY_ID}\n"));
     }
     for state in &states {
-        out.push_str(&format!("    state \"{state}\" as {}\n", node_id(state)));
+        // A quote would end the label; Mermaid reads `#quot;` as one.
+        let label = state.replace('"', "#quot;");
+        out.push_str(&format!("    state \"{label}\" as {}\n", node_id(state)));
     }
     let mut written: Vec<String> = Vec::new();
     for edge in edges {
@@ -216,6 +218,22 @@ mod tests {
             assert_eq!(ids.iter().filter(|other| *other == id).count(), 1, "{}", spellings[i]);
         }
         assert!(!ids.contains(&ANY_ID.to_owned()));
+    }
+
+    #[test]
+    fn a_quote_in_a_state_stays_inside_its_label() {
+        let edges = [Edge {
+            from: Start::State("Tagged<'\"'>".to_owned()),
+            to: "Done".to_owned(),
+            label: "finish".to_owned(),
+        }];
+        let block = impl_block("Holder", "S", &edges);
+        let line = block
+            .lines()
+            .find(|line| line.contains("Tagged"))
+            .unwrap_or_default();
+        assert_eq!(line, "    state \"Tagged<'#quot;'>\" as s_Tagged_3c__27__22__27__3e_");
+        assert_eq!(line.matches('"').count(), 2);
     }
 
     #[test]

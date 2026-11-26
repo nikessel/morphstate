@@ -44,6 +44,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "morphstate SHALL give each state of a diagram a node id that no other state of that diagram shares.",
@@ -79,6 +92,11 @@
         "class": "test",
         "selector": "src/tests/diagrams.rs::states_of_any_spelling_get_node_ids_of_their_own",
         "hash": "e7eba342f46a98359b6cceede23b9d8d7abfb979"
+      },
+      {
+        "class": "test",
+        "selector": "src/diagram.rs::tests::a_quote_in_a_state_stays_inside_its_label",
+        "hash": "5a79cbc034d2beb6fe42218f58f9266d74840588"
       }
     ]
   },

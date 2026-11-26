@@ -1,0 +1,29 @@
+---
+source: src/tests/snapshots.rs
+expression: "prettyplease::unparse(&file)"
+---
+/**
+
+```mermaid
+stateDiagram-v2
+    %% morphstate Holder S
+    state "Empty" as s_Empty
+    state "Tagged<u8>" as s_Tagged_3c_u8_3e_
+    s_Empty --> s_Tagged_3c_u8_3e_: tag
+```
+*/
+impl<'__morphstate_0, T> Holder<'__morphstate_0, T, Empty, 3> {
+    /// The impl's type elides its lifetime, which the new type keeps.
+    #[must_use]
+    #[transition(__morphstate_spent)]
+    pub fn tag(self, tag: u8) -> Holder<'__morphstate_0, T, Tagged<u8>, 3> {
+        let __morphstate_result = (|| -> Tagged<u8> { Tagged(tag) })();
+        let __morphstate_data0 = __morphstate_result;
+        Holder {
+            label: self.label,
+            value: self.value,
+            stage: __morphstate_data0,
+            raw: self.raw,
+        }
+    }
+}

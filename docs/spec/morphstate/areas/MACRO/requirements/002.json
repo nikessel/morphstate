@@ -44,6 +44,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "morphstate SHALL give generated code an absolute path for each item that the input does not name.",
@@ -81,7 +94,7 @@
       {
         "class": "test",
         "selector": "tests/ui/pass/names_of_the_user.rs",
-        "hash": "ec2f5585021aed0cae992ddf8c35268338297085"
+        "hash": "f4ac8fbb91b6684bb1600c7b41213ab174af4c4a"
       }
     ]
   },

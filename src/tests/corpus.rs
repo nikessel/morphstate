@@ -166,6 +166,6 @@ fn the_corpus_holds_every_struct_and_impl() {
         .iter()
         .filter(|c| matches!(c, Case::Typestate { .. }))
         .count();
-    assert_eq!(typestates, 8);
-    assert_eq!(cases.len() - typestates, 15);
+    assert_eq!(typestates, 9);
+    assert_eq!(cases.len() - typestates, 18);
 }

@@ -44,6 +44,16 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
     }
   ],
   "statement": "morphstate SHALL hold no unsafe code.",
@@ -61,7 +71,7 @@
   "anchors": {
     "implementation": [
       {
-        "selector": "src/lib.rs:224",
+        "selector": "src/lib.rs:230",
         "hash": "45278f2248109693b052967212ceee7a005c7de7"
       }
     ],

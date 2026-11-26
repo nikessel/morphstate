@@ -274,14 +274,14 @@ The methods that change the state of a value: how an author declares them, what 
 > IF a transition takes its value other than by self, THEN morphstate SHALL reject the method.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong
 - **Cites:** [TRANS-D005](../areas/TRANS.md#trans-d005) A transition takes self by value
 - **Terms:** `self`, `transition`
 - **Implemented in:** `src/transition.rs::expand`
-- **Enforced in:** test: `tests/ui/fail/receiver.rs`
+- **Enforced in:** test: `tests/ui/fail/receiver.rs`, test: `tests/shared/checks.rs::a_receiver_may_be_written_with_its_type`
 - **Code mode:** autonomous
 
 ### <a id="trans-r019"></a>TRANS-R019 Transitions from a default state
@@ -289,14 +289,14 @@ The methods that change the state of a value: how an author declares them, what 
 > WHERE an impl leaves a state parameter to its default, morphstate SHALL accept a transition from that default state.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** medium; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-004](../needs.md#need-004) Several independent states
 - **Cites:** [TRANS-D006](../areas/TRANS.md#trans-d006) The old state is found by its spelling, through defaults
 - **Terms:** `default`, `impl`, `state`, `state parameter`, `transition`
-- **Implemented in:** `src/transition.rs::<Impl<'a>>::argument`, `src/transition.rs::resolve`
-- **Enforced in:** test: `tests/shared/checks.rs::a_transition_from_a_default_state`
+- **Implemented in:** `src/transition.rs::<Impl<'a>>::argument`, `src/transition.rs::resolve`, `src/tokens.rs::substitute`
+- **Enforced in:** test: `tests/shared/checks.rs::a_transition_from_a_default_state`, test: `tests/shared/checks.rs::a_default_names_the_impls_arguments`
 - **Code mode:** autonomous
 
 ### <a id="trans-r020"></a>TRANS-R020 Transitions from any state
@@ -304,7 +304,7 @@ The methods that change the state of a value: how an author declares them, what 
 > WHERE the old state of a transition is a type parameter of its impl, morphstate SHALL accept the transition from each state.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** medium; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-001](../needs.md#need-001) Methods only in valid states
@@ -334,13 +334,13 @@ The methods that change the state of a value: how an author declares them, what 
 > IF a transition attribute is on a method outside an impl with the transitions attribute, THEN morphstate SHALL reject the method.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 linked at autonomous by nikessel
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong
 - **Cites:** [TRANS-D001](../areas/TRANS.md#trans-d001) Syntax of transitions
 - **Terms:** `impl`, `transition attribute`, `transitions attribute`
-- **Implemented in:** `src/transitions.rs::expand_outside`, `src/lib.rs:268-286`
+- **Implemented in:** `src/transitions.rs::expand_outside`, `src/lib.rs:274-292`
 - **Enforced in:** test: `tests/ui/fail/transition_outside.rs`
 - **Code mode:** autonomous
 
@@ -349,7 +349,7 @@ The methods that change the state of a value: how an author declares them, what 
 > morphstate SHALL leave each method of an impl with the transitions attribute that has no transition attribute unchanged.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** test (only running the generated code shows what a transition returns)
 - **Refines:** [NEED-001](../needs.md#need-001) Methods only in valid states
@@ -364,7 +364,7 @@ The methods that change the state of a value: how an author declares them, what 
 > IF the type of an impl has no argument that matches the old state of a transition, THEN morphstate SHALL reject the transition.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** medium; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong
@@ -379,7 +379,7 @@ The methods that change the state of a value: how an author declares them, what 
 > WHERE a transition names its state parameter, morphstate SHALL change that state parameter.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** medium; **lock-in:** costly
 - **Enforced by:** test (only running the generated code shows what a transition returns)
 - **Refines:** [NEED-004](../needs.md#need-004) Several independent states
@@ -394,7 +394,7 @@ The methods that change the state of a value: how an author declares them, what 
 > WHERE a transition names no state parameter, IF its old state matches several arguments of its impl type, THEN morphstate SHALL reject the transition.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** medium; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong
@@ -425,7 +425,7 @@ The methods that change the state of a value: how an author declares them, what 
 > IF a transition names a state parameter whose argument is not its old state, THEN morphstate SHALL reject the transition.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong
@@ -440,7 +440,7 @@ The methods that change the state of a value: how an author declares them, what 
 > IF a transition changes one state parameter twice, THEN morphstate SHALL reject the transition.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong
@@ -485,7 +485,7 @@ The methods that change the state of a value: how an author declares them, what 
 > IF a transition with an error state changes several state parameters, THEN morphstate SHALL reject the transition.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong

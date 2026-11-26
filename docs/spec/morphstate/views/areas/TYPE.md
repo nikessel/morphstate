@@ -23,8 +23,8 @@ What the typestate attribute accepts on a struct and generates for it: state par
 - **Also refines:** [NEED-004](../needs.md#need-004) Several independent states, because the attribute can name several state parameters
 - **Cites:** [TYPE-D001](../areas/TYPE.md#type-d001) State parameters are named in the attribute
 - **Terms:** `state parameter`, `struct`, `type parameter`, `typestate attribute`
-- **Implemented in:** `src/machine.rs::<Machine>::read_struct`
-- **Enforced in:** test: `tests/shared/checks.rs::several_state_parameters_change_from_one_tuple`
+- **Implemented in:** `src/machine.rs::<Machine>::read_struct`, `src/machine.rs::<Machine>::read`
+- **Enforced in:** test: `tests/shared/checks.rs::several_state_parameters_change_from_one_tuple`, test: `tests/ui/fail/no_state_parameter.rs`
 - **Code mode:** autonomous
 
 ### <a id="type-r002"></a>TYPE-R002 Other generic parameters pass through
@@ -32,14 +32,14 @@ What the typestate attribute accepts on a struct and generates for it: state par
 > morphstate SHALL pass each generic parameter of a typestate type that is not a state parameter through unchanged.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** medium; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-001](../needs.md#need-001) Methods only in valid states
 - **Cites:** [TYPE-D001](../areas/TYPE.md#type-d001) State parameters are named in the attribute
 - **Terms:** `generic parameter`, `state parameter`, `typestate type`
-- **Implemented in:** `src/typestate.rs::generate`, `src/transition.rs::<Impl<'a>>::new`
-- **Enforced in:** test: `tests/shared/checks.rs::states_of_any_type`
+- **Implemented in:** `src/typestate.rs::generate`, `src/transition.rs::<Impl<'a>>::new`, `src/tokens.rs::name_elided_lifetimes`
+- **Enforced in:** test: `tests/shared/checks.rs::states_of_any_type`, test: `tests/shared/checks.rs::an_impl_may_elide_its_lifetimes`
 - **Code mode:** autonomous
 
 ### <a id="type-r003"></a>TYPE-R003 The data field of a state parameter
@@ -169,7 +169,7 @@ What the typestate attribute accepts on a struct and generates for it: state par
 > IF the typestate attribute is on an item other than a struct with fields, THEN morphstate SHALL reject the item.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [WONT-006](../needs.md#wont-006) No enum as a typestate type
@@ -192,8 +192,8 @@ What the typestate attribute accepts on a struct and generates for it: state par
 - **Also refines:** [WONT-006](../needs.md#wont-006) No enum as a typestate type, because it accepts an enum as a state
 - **Cites:** [TYPE-D006](../areas/TYPE.md#type-d006) A state may be any type
 - **Terms:** `state`
-- **Implemented in:** `src/typestate.rs::impl_generics`
-- **Enforced in:** test: `tests/shared/checks.rs::states_of_any_type`
+- **Implemented in:** `src/typestate.rs::impl_generics`, `src/tokens.rs::lifetimes`
+- **Enforced in:** test: `tests/shared/checks.rs::states_of_any_type`, test: `tests/shared/checks.rs::a_state_may_bind_lifetimes_of_its_own`
 - **Code mode:** autonomous
 
 A state may be a unit struct, a struct with data, a tuple struct, an enum, a generic type or a type with lifetimes. WONT-006 rules out only an enum as the typestate type itself.

@@ -10,8 +10,8 @@ use crate::diagram::{Edge, Start};
 use crate::errors::Errors;
 use crate::machine::{Machine, Role};
 use crate::tokens::{
-    as_ident, bare, fill_placeholders, is_placeholder, last_segment, spell, type_arguments,
-    without_last_arguments,
+    arguments, as_ident, bare, fill_placeholders, is_placeholder, last_segment,
+    name_elided_lifetimes, names_ident, spell, substitute, type_arguments, without_last_arguments,
 };
 use crate::transitions::{is_transition, spent};
 use proc_macro2::{Ident, Span, TokenStream};
@@ -19,8 +19,8 @@ use quote::{ToTokens, quote, quote_spanned};
 use syn::spanned::Spanned;
 use syn::parse::{Parse, ParseStream};
 use syn::{
-    Attribute, GenericArgument, GenericParam, ImplItemFn, ItemImpl, Meta, Path, PathArguments,
-    ReceiverKind, ReturnType, Token, Type, parse_quote,
+    Attribute, GenericArgument, GenericParam, ImplItemFn, ItemImpl, LifetimeParam, Meta, Path,
+    PathArguments, ReceiverKind, ReturnType, Token, Type, parse_quote,
 };
 
 /// What the impl around the transitions gives: its type's arguments and its parameters.
@@ -30,36 +30,46 @@ pub(crate) struct Impl<'a> {
     struct_path: Path,
     /// The lifetime arguments of the impl's type.
     lifetimes: Vec<GenericArgument>,
-    /// The type and const arguments of the impl's type, in order.
+    /// The type and const arguments of the impl's type, in order, with each elided lifetime
+    /// named.
     given: Vec<GenericArgument>,
+    /// The spelling of each of `given` as the impl writes it, which an old state matches.
+    written: Vec<String>,
     /// The type parameters of the impl.
     type_params: Vec<Ident>,
 }
 
 impl<'a> Impl<'a> {
-    pub(crate) fn new(machine: &'a Machine, item: &ItemImpl) -> Self {
+    /// Read the impl, and name each lifetime that its type elides, as a parameter of the impl,
+    /// so that the types the transitions return can name them too.
+    pub(crate) fn new(machine: &'a Machine, item: &mut ItemImpl) -> Self {
+        let written: Vec<String> = arguments(&item.self_ty)
+            .into_iter()
+            .filter(|arg| !matches!(arg, GenericArgument::Lifetime(_)))
+            .map(spell)
+            .collect();
+        let named = name_elided_lifetimes(&mut item.self_ty);
+        for lifetime in named.into_iter().rev() {
+            item.generics
+                .params
+                .insert(0, GenericParam::Lifetime(LifetimeParam::new(lifetime)));
+        }
         let mut lifetimes = Vec::new();
         let mut given = Vec::new();
-        let mut struct_path: Path = {
-            let name = &machine.ident;
-            parse_quote!(#name)
-        };
-        if let Type::Path(path) = bare(&item.self_ty) {
-            struct_path = without_last_arguments(&path.path);
-            if let Some(last) = path.path.segments.last() {
-                if let PathArguments::AngleBracketed(args) = &last.arguments {
-                    for arg in &args.args {
-                        match arg {
-                            GenericArgument::Lifetime(_) => lifetimes.push(arg.clone()),
-                            GenericArgument::Type(_) | GenericArgument::Const(_) => {
-                                given.push(arg.clone());
-                            }
-                            _ => {}
-                        }
-                    }
-                }
+        for arg in arguments(&item.self_ty) {
+            match arg {
+                GenericArgument::Lifetime(_) => lifetimes.push(arg.clone()),
+                GenericArgument::Type(_) | GenericArgument::Const(_) => given.push(arg.clone()),
+                _ => {}
             }
         }
+        let struct_path = match bare(&item.self_ty) {
+            Type::Path(path) => without_last_arguments(&path.path),
+            _ => {
+                let name = &machine.ident;
+                parse_quote!(#name)
+            }
+        };
         let type_params = item
             .generics
             .params
@@ -74,18 +84,39 @@ impl<'a> Impl<'a> {
             struct_path,
             lifetimes,
             given,
+            written,
             type_params,
         }
     }
 
     /// The argument in a slot: the one the impl's type gives, else the struct's default, which
-    /// is marked as spelled out by the macro.
+    /// is marked as spelled out by the macro. A default that names an earlier parameter of the
+    /// struct, as `P = T` does, names the impl's argument for it instead.
     fn argument(&self, slot: usize) -> Option<(TokenStream, bool)> {
         if let Some(arg) = self.given.get(slot) {
             return Some((arg.to_token_stream(), false));
         }
-        let default = self.machine.slots.get(slot)?.default.clone()?;
-        Some((default, true))
+        let default = self.machine.slots.get(slot)?.default.as_ref()?;
+        // A default names only the parameters before its own.
+        let with: Vec<(Ident, TokenStream)> = self
+            .machine
+            .slots
+            .iter()
+            .take(slot)
+            .enumerate()
+            .filter(|(_, s)| names_ident(default, &s.ident))
+            .filter_map(|(i, s)| Some((s.ident.clone(), self.argument(i)?.0)))
+            .collect();
+        Some((substitute(default, &with), true))
+    }
+
+    /// The spelling of the argument in a slot that an old state is matched against: as the
+    /// impl writes it, or the default as [`Impl::argument`] gives it.
+    fn written(&self, slot: usize) -> Option<String> {
+        match self.written.get(slot) {
+            Some(spelling) => Some(spelling.clone()),
+            None => self.argument(slot).map(|(tokens, _)| spell(&tokens)),
+        }
     }
 
     /// The impl's type, with each changed slot given its new state. Slots past the impl's own
@@ -134,9 +165,7 @@ impl<'a> Impl<'a> {
     fn spelled(&self) -> String {
         let args: Vec<String> = (0..self.machine.slots.len())
             .map(|slot| {
-                self.argument(slot)
-                    .map(|(tokens, _)| spell(&tokens))
-                    .unwrap_or_else(|| "_".to_owned())
+                self.written(slot).unwrap_or_else(|| "_".to_owned())
             })
             .collect();
         let lifetimes: Vec<String> = self.lifetimes.iter().map(spell).collect();
@@ -266,6 +295,9 @@ pub(crate) fn expand(cx: &Impl<'_>, mut method: ImplItemFn) -> syn::Result<Gener
     let receiver = method.sig.receiver().map(|r| (r.self_token, r.kind.clone()));
     let self_token = match &receiver {
         Some((token, ReceiverKind::Value)) => Some(*token),
+        Some((token, ReceiverKind::Typed(_, ty))) if as_ident(ty).is_some_and(|i| i == "Self") => {
+            Some(*token)
+        }
         Some((token, _)) => {
             errors.at(
                 method.sig.inputs.first(),
@@ -292,6 +324,14 @@ pub(crate) fn expand(cx: &Impl<'_>, mut method: ImplItemFn) -> syn::Result<Gener
     }
 
     let Some(spec) = spec else {
+        // The return type is still checked, as the change would have it if it had parsed.
+        let has_else = attrs.first().is_some_and(|attr| match &attr.meta {
+            Meta::List(list) => list.tokens.clone().into_iter().any(|t| {
+                matches!(t, proc_macro2::TokenTree::Ident(ident) if ident == "else")
+            }),
+            _ => false,
+        });
+        errors.take(kind_of(&method, has_else));
         return Err(finish(errors));
     };
     let has_else = spec.else_state.is_some();
@@ -449,14 +489,13 @@ fn resolve(cx: &Impl<'_>, spec: &Spec, errors: &mut Errors) -> Vec<Resolved> {
                     continue;
                 };
                 let slot = machine.params.get(param).map(|p| p.slot).unwrap_or(0);
-                match cx.argument(slot) {
-                    Some((arg, _)) if spell(&arg) == from => {}
-                    Some((arg, _)) => {
+                match cx.written(slot) {
+                    Some(arg) if arg == from => {}
+                    Some(arg) => {
                         errors.at(
                             &change.from,
                             format!(
-                                "`{name}` is `{}` in this impl's type `{}`, not `{from}`",
-                                spell(&arg),
+                                "`{name}` is `{arg}` in this impl's type `{}`, not `{from}`",
                                 cx.spelled()
                             ),
                         );
@@ -478,8 +517,7 @@ fn resolve(cx: &Impl<'_>, spec: &Spec, errors: &mut Errors) -> Vec<Resolved> {
                     .iter()
                     .enumerate()
                     .filter(|(_, p)| {
-                        cx.argument(p.slot)
-                            .is_some_and(|(arg, _)| spell(&arg) == from)
+                        cx.written(p.slot).is_some_and(|arg| arg == from)
                     })
                     .map(|(i, _)| i)
                     .collect();

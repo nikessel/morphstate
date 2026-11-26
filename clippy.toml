@@ -25,6 +25,8 @@ disallowed-methods = [
     { path = "std::net::UdpSocket::bind", reason = "a macro reads only its input" },
     { path = "std::time::SystemTime::now", reason = "a macro reads no clock" },
     { path = "std::time::Instant::now", reason = "a macro reads no clock" },
+    { path = "proc_macro::Span::file", reason = "a macro reads only its input" },
+    { path = "proc_macro::Span::local_file", reason = "a macro reads only its input" },
 ]
 disallowed-types = [
     { path = "std::cell::Cell", reason = "a macro keeps no state" },
@@ -38,6 +40,16 @@ disallowed-types = [
     { path = "std::sync::atomic::AtomicUsize", reason = "a macro keeps no state" },
     { path = "std::sync::atomic::AtomicU32", reason = "a macro keeps no state" },
     { path = "std::sync::atomic::AtomicU64", reason = "a macro keeps no state" },
+    { path = "std::sync::atomic::AtomicI8", reason = "a macro keeps no state" },
+    { path = "std::sync::atomic::AtomicI16", reason = "a macro keeps no state" },
+    { path = "std::sync::atomic::AtomicI32", reason = "a macro keeps no state" },
+    { path = "std::sync::atomic::AtomicI64", reason = "a macro keeps no state" },
+    { path = "std::sync::atomic::AtomicIsize", reason = "a macro keeps no state" },
+    { path = "std::sync::atomic::AtomicU8", reason = "a macro keeps no state" },
+    { path = "std::sync::atomic::AtomicU16", reason = "a macro keeps no state" },
+    { path = "std::sync::atomic::AtomicPtr", reason = "a macro keeps no state" },
+    { path = "std::sync::Once", reason = "a macro keeps no state" },
+    { path = "std::cell::LazyCell", reason = "a macro keeps no state" },
     { path = "std::fs::File", reason = "a macro reads only its input" },
 ]
 disallowed-macros = [

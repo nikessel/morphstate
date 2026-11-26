@@ -44,6 +44,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "IF the typestate attribute is on an item other than a struct with fields, THEN morphstate SHALL reject the item.",
@@ -71,7 +84,7 @@
     "implementation": [
       {
         "selector": "src/machine.rs::<Machine>::read",
-        "hash": "9fc8a98dedf387cb9ff023468510610a840b0de0"
+        "hash": "599cfba91bbd5a0a0dc55220eb5633e22f1532b0"
       }
     ],
     "enforcer": [

@@ -269,6 +269,16 @@ pub mod delivery {
             Green
         }
     }
+
+    #[transitions]
+    impl Signal<Green> {
+        /// The receiver written with its type.
+        #[transition(Green => Red)]
+        #[allow(clippy::needless_arbitrary_self_type)]
+        pub fn stop(self: Self) -> _ {
+            Red
+        }
+    }
 }
 
 /// A tuple struct, a state parameter held only by a marker field, and no diagram.
@@ -351,8 +361,9 @@ pub mod kinds {
         Slow,
     }
 
-    /// A struct with a lifetime, a type and a const parameter besides its state.
-    #[typestate(S: Kind in [Empty, Tagged<u8>, Borrowed<'a>, Mode])]
+    /// A struct with a lifetime, a type and a const parameter besides its state, and a state
+    /// with a lifetime of its own.
+    #[typestate(S: Kind in [Empty, Tagged<u8>, Borrowed<'a>, Mode, for<'x> fn(&'x u8)])]
     pub struct Holder<'a, T, S, const N: usize> {
         pub label: &'a str,
         pub value: T,
@@ -385,6 +396,15 @@ pub mod kinds {
             } else {
                 Mode::Fast
             }
+        }
+    }
+
+    #[transitions]
+    impl<T> Holder<'_, T, Empty, 3> {
+        /// The impl's type elides its lifetime, which the new type keeps.
+        #[transition(Empty => Tagged<u8>)]
+        pub fn tag(self, tag: u8) -> _ {
+            Tagged(tag)
         }
     }
 
@@ -423,6 +443,24 @@ pub mod kinds {
         #[transition(B: Off => On)]
         pub fn open_b(self) -> _ {
             On(2)
+        }
+    }
+
+    /// Defaults that name an earlier parameter of the struct.
+    #[typestate(S)]
+    #[derive(Debug)]
+    pub struct Echo<T, U = T, S = Off> {
+        pub first: T,
+        pub second: U,
+        pub stage: S,
+    }
+
+    #[transitions]
+    impl Echo<u8> {
+        /// `U` is spelled out as the impl's `T`, which is `u8`.
+        #[transition(Off => On)]
+        pub fn switch(self) -> _ {
+            On(self.first)
         }
     }
 }

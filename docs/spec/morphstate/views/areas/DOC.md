@@ -16,7 +16,7 @@ What the macros add to the documentation of an author's crate: the state diagram
 > morphstate SHALL add to the documentation of each transitions impl a Mermaid state diagram of its transitions.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** high; **lock-in:** costly
 - **Enforced by:** test (only the generated documentation shows the diagram)
 - **Refines:** [NEED-005](../needs.md#need-005) State diagram in the documentation
@@ -46,7 +46,7 @@ What the macros add to the documentation of an author's crate: the state diagram
 > morphstate SHALL label each edge of a diagram with the name of its transition.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (only the generated documentation shows the diagram)
 - **Refines:** [NEED-005](../needs.md#need-005) State diagram in the documentation
@@ -61,7 +61,7 @@ What the macros add to the documentation of an author's crate: the state diagram
 > WHERE the typestate attribute sets `diagram = false`, morphstate SHALL add no diagram for that typestate type.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** test (only the generated documentation shows the diagram)
 - **Refines:** [NEED-005](../needs.md#need-005) State diagram in the documentation
@@ -83,7 +83,7 @@ What the macros add to the documentation of an author's crate: the state diagram
 - **Cites:** [DOC-D001](../areas/DOC.md#doc-d001) Diagrams: a Mermaid block per impl, joined by a script on the struct
 - **Terms:** `state`
 - **Implemented in:** `src/diagram.rs::node_id`
-- **Enforced in:** test: `src/diagram.rs::tests::different_spellings_never_share_a_node_id`, test: `src/tests/diagrams.rs::states_of_any_spelling_get_node_ids_of_their_own`
+- **Enforced in:** test: `src/diagram.rs::tests::different_spellings_never_share_a_node_id`, test: `src/tests/diagrams.rs::states_of_any_spelling_get_node_ids_of_their_own`, test: `src/diagram.rs::tests::a_quote_in_a_state_stays_inside_its_label`
 - **Code mode:** autonomous
 
 ### <a id="doc-r006"></a>DOC-R006 Edges to an error state are marked
@@ -91,7 +91,7 @@ What the macros add to the documentation of an author's crate: the state diagram
 > morphstate SHALL mark each edge to an error state as a failure.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (only the generated documentation shows the diagram)
 - **Refines:** [NEED-005](../needs.md#need-005) State diagram in the documentation
@@ -121,7 +121,7 @@ What the macros add to the documentation of an author's crate: the state diagram
 > WHERE the old state of a transition is a type parameter with no list, morphstate SHALL draw its edge from one node for any state.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (only the generated documentation shows the diagram)
 - **Refines:** [NEED-005](../needs.md#need-005) State diagram in the documentation

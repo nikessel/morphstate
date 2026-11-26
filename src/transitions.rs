@@ -128,7 +128,7 @@ pub(crate) fn expand_with(input: TokenStream) -> TokenStream {
 /// The impl with each transition generated, and its diagram in its documentation.
 fn expand_impl(machine: &Machine, mut item: ItemImpl) -> TokenStream {
     let mut errors = Errors::default();
-    let context = Impl::new(machine, &item);
+    let context = Impl::new(machine, &mut item);
     let mut edges: Vec<Vec<Edge>> = machine.params.iter().map(|_| Vec::new()).collect();
     let mut items = Vec::new();
     let mut failed = Vec::new();

@@ -44,6 +44,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "morphstate SHALL report every mistake it finds in one macro input in the same build.",
@@ -70,11 +96,11 @@
       },
       {
         "selector": "src/machine.rs::<Machine>::read",
-        "hash": "9fc8a98dedf387cb9ff023468510610a840b0de0"
+        "hash": "599cfba91bbd5a0a0dc55220eb5633e22f1532b0"
       },
       {
         "selector": "src/transition.rs::expand",
-        "hash": "fc44459aaa361d71b5aefe0e0a2f4555a8efeeb5"
+        "hash": "bb5cafa1e085d5ac84327c40f94eed56323a7e92"
       }
     ],
     "enforcer": [
@@ -82,6 +108,11 @@
         "class": "test",
         "selector": "tests/ui/fail/many_mistakes.rs",
         "hash": "3027a82051e452c4f8e174571e35e62a53a1bea7"
+      },
+      {
+        "class": "test",
+        "selector": "tests/ui/fail/parse_error_and_more.rs",
+        "hash": "c5b234496359190d5163a847609cbe107658fb71"
       }
     ]
   },

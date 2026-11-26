@@ -31,7 +31,7 @@ How the macros read the code they are given, and how the macro on an impl learns
 > morphstate SHALL give generated code an absolute path for each item that the input does not name.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** medium; **lock-in:** costly
 - **Enforced by:** test (a lint cannot tell an absolute path from a relative one in generated tokens, so snapshots of the expansion show it)
 - **Refines:** [NEED-009](../needs.md#need-009) Wrong code does not compile
@@ -46,13 +46,13 @@ How the macros read the code they are given, and how the macro on an impl learns
 > morphstate SHALL read nothing but the tokens that each macro is given.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 linked at autonomous by nikessel
 - **Risk:** high; **lock-in:** cheap
 - **Enforced by:** analysis (Rust cannot forbid a call at the type level, so Clippy refuses the calls that read files and the environment)
 - **Refines:** [NEED-009](../needs.md#need-009) Wrong code does not compile
 - **Cites:** [MACRO-D003](../areas/MACRO.md#macro-d003) Macros read only their input, held by Clippy; [EV-002](../needs.md#ev-002) Session 1: needs and non-goals, as nikessel put them (2026-11-23)
 - **Terms:** `token`
-- **Implemented in:** `src/lib.rs:238-293`
+- **Implemented in:** `src/lib.rs:244-299`
 - **Enforced in:** analysis: `Cargo.toml::lints::clippy::disallowed_methods`, analysis: `Cargo.toml::lints::clippy::disallowed_macros`
 - **Code mode:** autonomous
 
@@ -61,13 +61,13 @@ How the macros read the code they are given, and how the macro on an impl learns
 > morphstate SHALL keep no state from one macro call to the next.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 linked at autonomous by nikessel
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** analysis (Rust cannot forbid a static at the type level, so Clippy refuses the types and macros that keep state)
 - **Refines:** [NEED-009](../needs.md#need-009) Wrong code does not compile
 - **Cites:** [MACRO-D003](../areas/MACRO.md#macro-d003) Macros read only their input, held by Clippy; [EV-002](../needs.md#ev-002) Session 1: needs and non-goals, as nikessel put them (2026-11-23)
 - **Terms:** `state`
-- **Implemented in:** `src/lib.rs:238-293`
+- **Implemented in:** `src/lib.rs:244-299`
 - **Enforced in:** analysis: `Cargo.toml::lints::clippy::disallowed_types`, analysis: `Cargo.toml::lints::clippy::disallowed_macros`
 - **Code mode:** autonomous
 
@@ -76,14 +76,14 @@ How the macros read the code they are given, and how the macro on an impl learns
 > morphstate SHALL state in its documentation that its macros work only where a crate depends on it by the name morphstate.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 unlinked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** inspection (only a reader can tell what the documentation says)
 - **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong
 - **Cites:** [MACRO-D001](../areas/MACRO.md#macro-d001) Link an impl to its struct through the macro namespace
 - **Terms:** `state`
-- **Implemented in:** `src/lib.rs:74-82`, `README.md:61-62`
-- **Enforced in:** inspection: `src/lib.rs:74-82`
+- **Implemented in:** `README.md:61-62`, `src/lib.rs:74-84`
+- **Enforced in:** inspection: `src/lib.rs:74-84`
 - **Code mode:** autonomous
 
 ## Decisions

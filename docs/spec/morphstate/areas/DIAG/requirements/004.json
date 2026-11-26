@@ -44,6 +44,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "morphstate SHALL generate each transition only in the impl that holds it.",
@@ -66,7 +79,7 @@
     "implementation": [
       {
         "selector": "src/transitions.rs::expand_impl",
-        "hash": "2c86191fd4bd9bca17ba8507a9eacec71c4af794"
+        "hash": "ffe3021ccc5dd5997255c785188f2d40cf370e09"
       }
     ],
     "enforcer": [

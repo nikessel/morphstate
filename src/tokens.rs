@@ -4,7 +4,7 @@ use proc_macro2::{Delimiter, Ident, Spacing, TokenStream, TokenTree};
 use quote::ToTokens;
 use syn::visit::Visit;
 use syn::visit_mut::VisitMut;
-use syn::{GenericArgument, Path, PathArguments, PathSegment, Type};
+use syn::{GenericArgument, GenericParam, Path, PathArguments, PathSegment, Type};
 
 /// The spelling of tokens: one string per spelling, with spaces only where they read well.
 ///
@@ -21,24 +21,29 @@ fn spell_into(stream: TokenStream, out: &mut String) {
     // a punctuation that wants a space after it.
     let mut last_word = false;
     let mut space_next = false;
+    // Whether the last token pushed was a `>` that closes generics, as in `for<'x> fn`, after
+    // which a word wants a space.
+    let mut after_angle = false;
     let mut tokens = stream.into_iter().peekable();
     while let Some(token) = tokens.next() {
         match token {
             TokenTree::Ident(ident) => {
-                if last_word || space_next {
+                if last_word || space_next || after_angle {
                     out.push(' ');
                 }
                 out.push_str(&ident.to_string());
                 last_word = true;
                 space_next = false;
+                after_angle = false;
             }
             TokenTree::Literal(literal) => {
-                if last_word || space_next {
+                if last_word || space_next || after_angle {
                     out.push(' ');
                 }
                 out.push_str(&literal.to_string());
                 last_word = true;
                 space_next = false;
+                after_angle = false;
             }
             TokenTree::Punct(punct) => {
                 let c = punct.as_char();
@@ -48,7 +53,7 @@ fn spell_into(stream: TokenStream, out: &mut String) {
                 let next_is_gt = joint
                     && matches!(tokens.peek(), Some(TokenTree::Punct(p)) if p.as_char() == '>');
                 let spaced = matches!(c, '=' | '+') || (c == '-' && next_is_gt);
-                if spaced && !out.is_empty() && !out.ends_with(' ') {
+                if (spaced || space_next) && !out.is_empty() && !out.ends_with(' ') {
                     out.push(' ');
                 }
                 out.push(c);
@@ -58,6 +63,7 @@ fn spell_into(stream: TokenStream, out: &mut String) {
                     }
                 }
                 space_next = spaced || matches!(c, ',' | ';');
+                after_angle = c == '>' && !spaced;
                 // A lifetime's tick joins the name after it.
                 last_word = false;
                 if c == '\'' {
@@ -79,6 +85,7 @@ fn spell_into(stream: TokenStream, out: &mut String) {
                 out.push_str(close);
                 last_word = group.delimiter() == Delimiter::None;
                 space_next = false;
+                after_angle = false;
             }
         }
     }
@@ -112,6 +119,24 @@ pub(crate) fn last_segment(ty: &Type) -> Option<&PathSegment> {
         Type::Path(path) if path.qself.is_none() => path.path.segments.last(),
         _ => None,
     }
+}
+
+/// The generic arguments of the last segment of a type's path, as in the `'a, T, 2` of
+/// `Holder<'a, T, 2>`.
+pub(crate) fn arguments(ty: &Type) -> Vec<&GenericArgument> {
+    match last_segment(ty).map(|s| &s.arguments) {
+        Some(PathArguments::AngleBracketed(args)) => args.args.iter().collect(),
+        _ => Vec::new(),
+    }
+}
+
+/// Whether tokens hold an identifier anywhere, inside groups too.
+pub(crate) fn names_ident(tokens: &TokenStream, ident: &Ident) -> bool {
+    tokens.clone().into_iter().any(|token| match token {
+        TokenTree::Ident(found) => found == *ident,
+        TokenTree::Group(group) => names_ident(&group.stream(), ident),
+        _ => false,
+    })
 }
 
 /// The type arguments of a path segment, as in the `A, B` of `Result<A, B>`; `None` when the
@@ -180,20 +205,147 @@ pub(crate) fn mentions(ty: &Type, names: &[Ident]) -> Vec<Ident> {
     finder.found
 }
 
-/// The lifetimes a type names, such as the `'a` of `Borrowed<'a>`, without `'static` and `'_`.
+/// The lifetimes a type names, such as the `'a` of `Borrowed<'a>`, without `'static`, `'_` and
+/// the lifetimes that a `for<..>` inside the type binds.
 pub(crate) fn lifetimes(ty: &Type) -> Vec<syn::Lifetime> {
-    struct Finder(Vec<syn::Lifetime>);
+    struct Finder {
+        found: Vec<syn::Lifetime>,
+        bound: Vec<syn::Lifetime>,
+    }
+    impl Finder {
+        fn binding(&mut self, lifetimes: Option<&syn::BoundLifetimes>, visit: impl FnOnce(&mut Self)) {
+            let before = self.bound.len();
+            if let Some(lifetimes) = lifetimes {
+                for param in &lifetimes.lifetimes {
+                    if let GenericParam::Lifetime(param) = param {
+                        self.bound.push(param.lifetime.clone());
+                    }
+                }
+            }
+            visit(self);
+            self.bound.truncate(before);
+        }
+    }
     impl<'ast> Visit<'ast> for Finder {
         fn visit_lifetime(&mut self, node: &'ast syn::Lifetime) {
             let name = node.ident.to_string();
-            if name != "static" && name != "_" && !self.0.contains(node) {
-                self.0.push(node.clone());
+            if name != "static"
+                && name != "_"
+                && !self.bound.contains(node)
+                && !self.found.contains(node)
+            {
+                self.found.push(node.clone());
             }
         }
+        // The `for<'x>` itself names no lifetime of the struct; what it binds is skipped where
+        // it is in scope.
+        fn visit_bound_lifetimes(&mut self, _: &'ast syn::BoundLifetimes) {}
+        fn visit_type_fn_ptr(&mut self, node: &'ast syn::TypeFnPtr) {
+            self.binding(node.lifetimes.as_ref(), |finder| {
+                syn::visit::visit_type_fn_ptr(finder, node);
+            });
+        }
+        fn visit_trait_bound(&mut self, node: &'ast syn::TraitBound) {
+            self.binding(node.lifetimes.as_ref(), |finder| {
+                syn::visit::visit_trait_bound(finder, node);
+            });
+        }
     }
-    let mut finder = Finder(Vec::new());
+    let mut finder = Finder {
+        found: Vec::new(),
+        bound: Vec::new(),
+    };
     finder.visit_type(ty);
-    finder.0
+    finder.found
+}
+
+/// Name each lifetime that a type elides, each `'_` and each reference with no lifetime, and
+/// give the new names in order. Function pointers and `Fn` arguments elide by their own rules,
+/// so what is inside them stays.
+///
+/// An impl's type may elide its lifetimes, as in `impl Holder<'_, T>`, but a method's return
+/// type with no reference among its inputs may not, so the type a transition returns needs
+/// them named.
+pub(crate) fn name_elided_lifetimes(ty: &mut Type) -> Vec<syn::Lifetime> {
+    struct Namer(Vec<syn::Lifetime>);
+    impl Namer {
+        fn fresh(&mut self) -> syn::Lifetime {
+            let lifetime = syn::Lifetime::new(
+                &format!("'__morphstate_{}", self.0.len()),
+                proc_macro2::Span::call_site(),
+            );
+            self.0.push(lifetime.clone());
+            lifetime
+        }
+    }
+    impl VisitMut for Namer {
+        fn visit_lifetime_mut(&mut self, node: &mut syn::Lifetime) {
+            if node.ident == "_" {
+                *node = self.fresh();
+            }
+        }
+        fn visit_type_reference_mut(&mut self, node: &mut syn::TypeReference) {
+            if node.lifetime.is_none() {
+                node.lifetime = Some(self.fresh());
+            }
+            syn::visit_mut::visit_type_reference_mut(self, node);
+        }
+        fn visit_type_fn_ptr_mut(&mut self, _: &mut syn::TypeFnPtr) {}
+        fn visit_parenthesized_generic_arguments_mut(
+            &mut self,
+            _: &mut syn::ParenthesizedGenericArguments,
+        ) {
+        }
+    }
+    let mut namer = Namer(Vec::new());
+    namer.visit_type_mut(ty);
+    namer.0
+}
+
+/// A generic argument with each generic parameter of `with` that it names, as a type or as a
+/// value, replaced by the argument given for it: `Vec<u8>` from `Vec<T>` with `T` as `u8`.
+pub(crate) fn substitute(arg: &TokenStream, with: &[(Ident, TokenStream)]) -> TokenStream {
+    struct Substitute<'a>(&'a [(Ident, TokenStream)]);
+    impl Substitute<'_> {
+        fn replacement(&self, path: &Path) -> Option<TokenStream> {
+            let ident = path.get_ident()?;
+            self.0
+                .iter()
+                .find(|(name, _)| name == ident)
+                .map(|(_, tokens)| tokens.clone())
+        }
+    }
+    impl VisitMut for Substitute<'_> {
+        fn visit_type_mut(&mut self, node: &mut Type) {
+            if let Type::Path(path) = node {
+                if path.qself.is_none() {
+                    if let Some(tokens) = self.replacement(&path.path) {
+                        *node = Type::Verbatim(tokens);
+                        return;
+                    }
+                }
+            }
+            syn::visit_mut::visit_type_mut(self, node);
+        }
+        fn visit_expr_mut(&mut self, node: &mut syn::Expr) {
+            if let syn::Expr::Path(path) = node {
+                if path.qself.is_none() {
+                    if let Some(tokens) = self.replacement(&path.path) {
+                        *node = syn::Expr::Verbatim(tokens);
+                        return;
+                    }
+                }
+            }
+            syn::visit_mut::visit_expr_mut(self, node);
+        }
+    }
+    match syn::parse2::<GenericArgument>(arg.clone()) {
+        Ok(mut parsed) => {
+            Substitute(with).visit_generic_argument_mut(&mut parsed);
+            parsed.to_token_stream()
+        }
+        Err(_) => arg.clone(),
+    }
 }
 
 /// The type with each placeholder `_` replaced in turn by the next of `with`, outermost and
@@ -244,6 +396,10 @@ mod tests {
             (parse_quote!([u8; 4]), "[u8; 4]"),
             (parse_quote!(Iter<Item = S>), "Iter<Item = S>"),
             (parse_quote!(Big<{ N + 1 }>), "Big<{ N + 1 }>"),
+            (parse_quote!(X<'a, A, &B, ::C>), "X<'a, A, &B, ::C>"),
+            (parse_quote!(for<'x> fn(&'x u8)), "for<'x> fn(&'x u8)"),
+            (parse_quote!(Vec<Vec<u8>>), "Vec<Vec<u8>>"),
+            (parse_quote!(<T as Tr>::X), "<T as Tr>::X"),
         ];
         for (ty, spelled) in cases {
             assert_eq!(spell(&ty), spelled);
@@ -264,6 +420,41 @@ mod tests {
         assert!(found(parse_quote!(::S)).is_empty());
         assert!(found(parse_quote!(&'S u8)).is_empty());
         assert_eq!(found(parse_quote!(ty!(S))), ["S"]);
+    }
+
+    #[test]
+    fn lifetimes_bound_inside_the_type_are_not_the_structs() {
+        let found = |ty: Type| -> Vec<String> { lifetimes(&ty).iter().map(spell).collect() };
+        assert_eq!(found(parse_quote!(Borrowed<'a>)), ["'a"]);
+        assert!(found(parse_quote!(for<'x> fn(&'x u8))).is_empty());
+        assert_eq!(found(parse_quote!(for<'x> fn(&'x u8, &'a u8))), ["'a"]);
+        assert!(found(parse_quote!(Box<dyn for<'x> Fn(&'x u8)>)).is_empty());
+        assert_eq!(found(parse_quote!((for<'x> fn(&'x u8), &'x u8))), ["'x"]);
+    }
+
+    #[test]
+    fn elided_lifetimes_get_names() {
+        let mut ty: Type = parse_quote!(Holder<'_, &u8, &'a str, fn(&u8), Borrowed<'_>>);
+        let named = name_elided_lifetimes(&mut ty);
+        assert_eq!(named.len(), 3);
+        assert_eq!(
+            spell(&ty),
+            "Holder<'__morphstate_0, &'__morphstate_1 u8, &'a str, fn(&u8), \
+             Borrowed<'__morphstate_2>>"
+        );
+    }
+
+    #[test]
+    fn defaults_name_the_given_arguments() {
+        let with: Vec<(Ident, TokenStream)> =
+            vec![(parse_quote!(T), quote::quote!(u8)), (parse_quote!(N), quote::quote!(2))];
+        let substituted = |arg: TokenStream| spell(&substitute(&arg, &with));
+        assert_eq!(substituted(quote::quote!(T)), "u8");
+        assert_eq!(substituted(quote::quote!(Vec<T>)), "Vec<u8>");
+        assert_eq!(substituted(quote::quote!([T; N])), "[u8; 2]");
+        assert_eq!(substituted(quote::quote!(N)), "2");
+        assert_eq!(substituted(quote::quote!({ N + 1 })), "{ 2 + 1 }");
+        assert_eq!(substituted(quote::quote!(m::T)), "m::T");
     }
 
     #[test]
