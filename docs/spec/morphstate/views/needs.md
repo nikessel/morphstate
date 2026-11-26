@@ -270,3 +270,12 @@ Crates such as rust-fsm and sm do that, and a typestate type is for a state the 
 - **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Grade:** high/likely, review when event `first-release` fires
 - **Content reviewed at:** `230f26665a4f`
+
+### <a id="ev-005"></a>EV-005 Spike: closures, async bodies and unsafe code through a real proc macro
+
+[macro-spans-spike.md](../reports/macro-spans-spike.md)
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Grade:** high/very_likely, review when event `first-release` fires
+- **Content reviewed at:** `2e6d82578e76`

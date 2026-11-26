@@ -1,0 +1,79 @@
+{
+  "title": "The kinds of transition",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "ruling": "A transition returns the new value, or `Result` or `Option` of it, in the five kinds of the old crate, each also async.",
+  "chosen": {
+    "key": "old-kinds",
+    "summary": "Five kinds by return type, each also async, with a tuple of data for several state parameters at once.",
+    "because": "They are the kinds of the old crate, and each answers a different question of what happens to the old value on failure."
+  },
+  "rejected": {
+    "any-container": {
+      "summary": "Any return type with a `map` method over the new data.",
+      "because": "The macro cannot know what a `map` of an unknown type does with the old value."
+    },
+    "result-self": {
+      "summary": "`Result<_, Self>` as a kind that hands back the old value with no error.",
+      "because": "`Option` and the kind with `Self` and an error cover it."
+    }
+  },
+  "lock_in": "costly",
+  "grounds": {
+    "reports": {
+      "EV-001": {
+        "revision": "e1a420fcc1ee",
+        "grade": {
+          "confidence": "high"
+        }
+      },
+      "TRANS-E001": {
+        "revision": "f96724b6d282",
+        "grade": {
+          "confidence": "high",
+          "likelihood": "very_likely"
+        }
+      }
+    },
+    "terms": {
+      "async": "074e994e25a0",
+      "transition": "9f77f8a5f7f6"
+    }
+  },
+  "context": [
+    "Kinds, by the declared return type: (1) `-> _`: the body returns the new data. (2) `-> Result<_, E>`: on `Err(e)` the old value is dropped and `Err(e)` returned. (3) `-> Result<_, (Self, E)>`, recognised by the token `Self` (MACRO-D002): on `Err(e)` the old value comes back unchanged as `Err((self, e))`; the body may only borrow `self` (TRANS-E001). (4) `#[transition(A => B else F)] -> Result<_, _>`: on `Err(e)` the value moves to state `F` with `e` as F's data, so the return type is `Result<Order<B>, Order<F>>`, and the second `_` stands for that value. (5) `-> Option<_>`: on `None` the old value is dropped. Each may be `async fn`; the body then runs in an async closure (TRANS-D003). With several state parameters (`A => B, X => Y`) the body returns `(B_data, Y_data)` in place of the data. Generated methods of kind (1) get `#[must_use]`; `Result` and `Option` are must_use already. Any other return type, a type alias of one of these included, is rejected, as is `else F` with a kind other than `Result<_, _>`. These are the old crate's kinds (EV-001)."
+  ],
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "high",
+      "likelihood": "likely",
+      "review": {
+        "event": {
+          "named": {
+            "name": "nikessel-review"
+          }
+        }
+      }
+    },
+    "why": "They are nikessel's own kinds from the old crate."
+  }
+}

@@ -8,6 +8,60 @@ How the macros read the code they are given, and how the macro on an impl learns
 - **May depend on:** [CRATE](../areas/CRATE.md) The crate
 - **Autonomy:** default autonomous, ceiling autonomous
 
+## Decisions
+
+### <a id="macro-d001"></a>MACRO-D001 Link an impl to its struct through the macro namespace
+
+> The typestate attribute binds a hidden macro under the name of the struct, and the transitions attribute calls it to read the struct.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Chosen:** `namespace`: A hidden macro, bound under the name of the struct in the macro namespace, gives the tokens of the struct to each impl. Because: Each impl then sees the field names, the defaults and the state lists, in any module, with no public macro and no file read.
+- **Rejected:** `build-script`: A build script that reads the source of the crate. Because: It reads files, which nikessel ruled out in session 1.
+- **Rejected:** `macro-export`: A public macro, exported at the root of the crate, for each struct. Because: It is public, and it fills the root of the crate with a name for each struct.
+- **Rejected:** `module`: One attribute on an inline module that holds the struct and its impls. Because: It forces one module on the author, and each change expands the whole module again.
+- **Rejected:** `positional`: Hidden helpers named by the position of each state parameter, as the old crate had. Because: The errors name the helpers, and with no field names a body cannot move the old data.
+- **Rejected:** `trait-helpers`: Helpers as traits with an `on_unimplemented` attribute on each. Because: The errors are better, but the impl still cannot see the field names or the defaults.
+- **Lock-in:** costly
+- **Grounds:** [EV-003](../needs.md#ev-003) Session 2 briefing: modelling states; [MACRO-E001](../areas/MACRO.md#macro-e001) Spike: linking an impl to its struct through the macro namespace
+- **Terms:** `struct`, `transitions attribute`, `typestate attribute`
+- **Taken on behalf of:** nikessel (medium, review when event `nikessel-review` fires): The mechanism is new to nikessel, it takes a name in the macro namespace, and it needs the dependency to keep its name.
+
+An attribute macro sees only the item it is on, so `#[transitions]` cannot see the struct's fields, defaults or lists. The old crate generated helpers per state parameter, chosen by position (EV-003, the session-2 briefing, point 8 of what went wrong); they made a const parameter before a state parameter shift positions, gave errors that name generated items, and gave no field names, so a body could not move the old state's data (needed by TRANS-D003). Chosen shape, proven by the spike (MACRO-E001): `#[typestate] pub struct Order<S> {..}` also emits `#[doc(hidden)] macro_rules! __morphstate_Order { ($($t:tt)*) => { ::morphstate::__transitions_with! { { <struct tokens> } $($t)* } } }` and `#[doc(hidden)] pub(crate) use __morphstate_Order as Order;`. Then `#[transitions] impl Order<Cart> {..}` emits `Order! { impl Order<Cart> {..} }`, resolved by the same path the impl used for the struct. It works through `use`, full paths, globs, `super::`, a `pub use` re-export, a struct in a function body, and from Rust 1.85. Costs: (1) the dependency must be named `morphstate`, since the macro_rules calls `::morphstate::__transitions_with!`; (2) an impl on a struct without `#[typestate]`, or through a type alias, gets rustc's "cannot find macro `Order` in this scope ... it is a struct, not a macro", which points at the right tokens but does not name morphstate; (3) the name is taken in the struct's module in the macro namespace, and the documentation must say that the dependency keeps its name. `#[transitions]` on a trait impl is rejected, since a trait impl cannot hold a method that its trait does not declare. Option code shapes: the module option is `#[morphstate::machine] mod order { struct Order<S>..; impl Order<Cart>.. }`; the build script parses `src/**/*.rs` with syn. Lock-in costly: the user-facing syntax does not depend on it, but the generated items and the callback's input format do.
+
+
+### <a id="macro-d002"></a>MACRO-D002 Guesses from tokens are confirmed by the compiler
+
+> The macros recognise `PhantomData`, `Result`, `Option` and states by their tokens, and the generated code names each by an absolute path.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Chosen:** `absolute-paths`: Recognise by the last segment of the path, then name the real item of core by an absolute path. Because: A wrong guess then fails to compile and never compiles to other behaviour, and aliases such as `io::Result` still work.
+- **Rejected:** `last-segment`: Trust the last segment of the path, as the old crate did. Because: A type of the same name from another crate compiles to code that means something else.
+- **Rejected:** `refuse-aliases`: Accept only the exact paths of core. Because: Common aliases such as `io::Result` would be refused for no gain.
+- **Lock-in:** cheap
+- **Grounds:** [EV-003](../needs.md#ev-003) Session 2 briefing: modelling states
+- **Terms:** `absolute path`, `code`, `state`, `token`
+- **Taken on behalf of:** nikessel (high/likely, review when event `nikessel-review` fires): It keeps the convenience nikessel had and closes the gap the session-2 briefing listed.
+
+A macro sees tokens, not types. The old crate recognised `PhantomData` and `Result` by the last path segment (EV-003, point 2 of what went wrong), so another type named `PhantomData` would be treated as a marker field. The rule here keeps the recognition by tokens but makes every generated use name the real item: a marker field is rebuilt as `::core::marker::PhantomData`, and a fallible body is matched with `::core::result::Result::Ok(..)` / `Err(..)` and `::core::option::Option::Some(..)` / `None`. If the guess was wrong (a user type named `Result`), the match does not type-check and the build fails at that tokens' span. Aliases that are `core::result::Result` underneath (`io::Result<_>`, `anyhow::Result<_>`) type-check and work. A type alias of `PhantomData` is not recognised; its field then names a state parameter in a way TYPE-D003 rejects, with a message that says to write `PhantomData` itself. States are compared by their spelling (TRANS-D006). The default of a state parameter travels through the hidden macro of MACRO-D001 and resolves in the module of the impl, which may name a different type. So a default that a transition leaves unchanged is left out of the generated type, for the compiler to fill in, and where the generated code must spell a default out, it adds `let _: ::core::marker::PhantomData<Self> = ::core::marker::PhantomData::<Order<Cart, Unpaid>>;`, which fails to compile if the spelling names another type.
+
+
+### <a id="macro-d003"></a>MACRO-D003 Macros read only their input, held by Clippy
+
+> The macros read nothing but their input, which Clippy holds through its `disallowed_methods` lint, with a `dylint` lint only where Clippy cannot.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at facts_only by claude (claude-opus-5-5) for nikessel
+- **Chosen:** `clippy`: Clippy alone, with `disallowed_methods` and `disallowed_types` set up in `clippy.toml`. Because: nikessel ruled it so in session 1.
+- **Rejected:** `dylint`: A `dylint` lint of its own as the first means. Because: nikessel ruled that `dylint` is used only where Clippy cannot hold the rule.
+- **Lock-in:** cheap
+- **Grounds:** [EV-002](../needs.md#ev-002) Session 1: needs and non-goals, as nikessel put them (2026-11-23)
+- **Terms:** `Clippy`
+
+Transcribed from nikessel's own ruling in session 1 (EV-002, Review of the needs, last point): the rule that the macros read only the code they are given is enforced by stock Clippy if Clippy can (its `disallowed_methods` lint, set up in `clippy.toml`), and by a dylint lint only if it can not. Written at facts_only, with no on_behalf, because the choice is nikessel's and not the agent's. The plan for the lists: `disallowed_methods` and `disallowed_types` cover `std::fs`, `std::env`, `std::process`, `std::net` and `std::time::SystemTime::now`; `include_str!` and `include_bytes!` are not used in the crate (a proc macro cannot use them on user files anyway). Session 1 (EV-002, Core dimensions) also gives that the macros read no clock and keep no state; the same lists hold it, with `disallowed_types` for `std::sync` and `std::cell` and `disallowed_macros` for `thread_local`. Clippy sees morphstate's own code only; its dependencies `proc-macro2`, `quote` and `syn` read nothing during expansion.
+
+
 ## Reports
 
 ### <a id="macro-e001"></a>MACRO-E001 Spike: linking an impl to its struct through the macro namespace

@@ -1,0 +1,71 @@
+{
+  "title": "A transition takes self by value",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "ruling": "A transition takes `self` or `mut self`, and any other receiver is rejected.",
+  "chosen": {
+    "key": "by-value",
+    "summary": "Only `self` and `mut self`.",
+    "because": "A transition changes the type of the value, which needs the value itself."
+  },
+  "rejected": {
+    "boxed": {
+      "summary": "`self: Box<Self>` and other smart receivers.",
+      "because": "The box would have to be rebuilt for the new type, and no need asks for it."
+    },
+    "mut-ref": {
+      "summary": "`&mut self`.",
+      "because": "A borrow cannot change the type of the value it borrows."
+    }
+  },
+  "lock_in": "cheap",
+  "grounds": {
+    "reports": {
+      "EV-001": {
+        "revision": "e1a420fcc1ee",
+        "grade": {
+          "confidence": "high"
+        }
+      }
+    },
+    "terms": {
+      "transition": "9f77f8a5f7f6"
+    }
+  },
+  "context": [
+    "Moving the value is the meaning of a transition in session 1 (EV-002, Review of the needs: a transition moves the value by default; an author who needs the old value clones it first). `self: Box<Self>` could be added later. A method in a `#[transitions]` impl without `#[transition]` keeps any receiver."
+  ],
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "high",
+      "likelihood": "very_likely",
+      "review": {
+        "event": {
+          "named": {
+            "name": "nikessel-review"
+          }
+        }
+      }
+    },
+    "why": "Session 1 ruled that a transition moves the value."
+  }
+}

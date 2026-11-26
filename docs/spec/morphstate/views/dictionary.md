@@ -6,6 +6,7 @@
 
 | term | kind | definition | status |
 |---|---|---|---|
+| <a id="term-Clippy"></a>`Clippy` | proper noun | The tool of Rust that checks code for common mistakes and warns of them. | approved |
 | <a id="term-Mermaid"></a>`Mermaid` | proper noun | A library of the web that draws diagrams on a page of documentation from text. | approved |
 | <a id="term-None"></a>`None` | proper noun | The value of Option that holds no value. | approved |
 | <a id="term-Option"></a>`Option` | proper noun | The enum of core whose value is either Some with a value or None. | approved |
@@ -47,6 +48,7 @@
 | <a id="term-module"></a>`module` | noun (plural modules) | A named part of a Rust crate that holds items. | approved |
 | <a id="term-move"></a>`move` | verb (moves, moved, moved, moving) | To pass the ownership of a value to a new owner, after which the old name of the value can not be used. | approved |
 | <a id="term-must_use"></a>`must_use` | proper noun | The Rust attribute that tells the compiler to warn where code drops the value that a call returns. | approved |
+| <a id="term-nikessel"></a>`nikessel` | proper noun | The person who wrote the first morphstate and for whom this spec is written. | approved |
 | <a id="term-panic"></a>`panic` | noun (plural panics) | A stop of running Rust code; in a macro, it stops the build with a message that points at no code of the author. | approved |
 | <a id="term-path"></a>`path` | noun (plural paths) | A Rust name of an item, with the names of the modules that lead to it. | approved |
 | <a id="term-placeholder"></a>`placeholder` | noun (plural placeholders) | The underscore in the return type of a transition, which stands for the value in the new state. | approved |

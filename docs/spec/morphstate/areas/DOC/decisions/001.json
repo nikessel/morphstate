@@ -1,0 +1,102 @@
+{
+  "title": "Diagrams: a Mermaid block per impl, joined by a script on the struct",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "ruling": "Each impl adds a Mermaid diagram of its transitions to its docs, and a script on the struct joins them for each state parameter.",
+  "chosen": {
+    "key": "blocks-and-join",
+    "summary": "A marked Mermaid block for each impl, a script on the struct that joins and draws them, and text where the script does not run.",
+    "because": "Each impl knows only its own transitions, so the whole machine can only be drawn on the page of the struct, where all impls meet."
+  },
+  "rejected": {
+    "edges-on-struct": {
+      "summary": "The author lists the transitions on the struct as well.",
+      "because": "It repeats each transition and can disagree with the methods."
+    },
+    "header-script": {
+      "summary": "The old script in the header of the page, which read the page of `rustdoc` and which the author had to wire into `Cargo.toml`.",
+      "because": "It broke when `rustdoc` changed its pages, and each author had to set it up."
+    },
+    "module-attribute": {
+      "summary": "One attribute on a module that sees the whole machine.",
+      "because": "MACRO-D001 already rejects one module for the machine."
+    },
+    "per-impl-only": {
+      "summary": "Only the diagram of each impl.",
+      "because": "The reader would not see the whole machine, which NEED-005 asks for."
+    },
+    "svg": {
+      "summary": "An image drawn at compile time.",
+      "because": "No macro sees all impls at once, so it could only draw a part."
+    }
+  },
+  "lock_in": "cheap",
+  "grounds": {
+    "assumptions": {
+      "DOC-A001": {
+        "revision": "eb9c44bc469f",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "reports": {
+      "EV-001": {
+        "revision": "e1a420fcc1ee",
+        "grade": {
+          "confidence": "high"
+        }
+      },
+      "EV-004": {
+        "revision": "12afa9e8bf14",
+        "grade": {
+          "confidence": "high",
+          "likelihood": "likely"
+        }
+      }
+    },
+    "terms": {
+      "Mermaid": "f4ac7610750b",
+      "impl": "768833e0ad52",
+      "script": "a63d51d5ab23",
+      "state parameter": "4f18e2d400ce",
+      "struct": "6f3679c3792c",
+      "transition": "9f77f8a5f7f6"
+    }
+  },
+  "context": [
+    "Shape: each `#[transitions]` impl gets a doc block ```` ```mermaid ```` with `stateDiagram-v2` and one line per edge per state parameter, `Placed --> Shipped: ship`, an error-state edge labelled `ship fails`, a generic old state drawn from each listed state, or from one node for any state where the parameter has no list, each state with a node id of its own (a state such as `Tagged<u8>` is no valid id, so ids are made from the tokens and numbered where two would clash, with the state as written as the label), and a comment line `%% morphstate Order S` that marks it. The struct's docs get a small inline `<script>` that finds the marked blocks on the page, joins the blocks of each state parameter into one diagram, and loads Mermaid from a pinned jsdelivr URL with SRI. Without JS, or before the script runs, the blocks show as text, which still lists the edges. `#[typestate(S, diagram = false)]` turns it off. EV-004: docs.rs sends no CSP, so the inline script runs; whether Mermaid then renders there is DOC-A001 (an assumption). Old crate (EV-001): a header script the user wired into `[package.metadata.docs.rs]`, which read rustdoc's HTML structure. Lock-in cheap: docs are not API."
+  ],
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "medium",
+      "review": {
+        "event": {
+          "named": {
+            "name": "nikessel-review"
+          }
+        }
+      }
+    },
+    "why": "It replaces nikessel's own design for diagrams, and it rests on a script that docs.rs may change how it treats."
+  }
+}

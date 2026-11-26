@@ -1,0 +1,80 @@
+{
+  "title": "Oldest Rust release 1.85, edition 2024; user crates on editions 2021 and 2024",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "ruling": "morphstate builds with Rust 1.85 and later, is written in edition 2024, and supports user crates of the 2021 and 2024 editions.",
+  "chosen": {
+    "key": "msrv-185",
+    "summary": "Rust 1.85 as the oldest release, edition 2024 for the crate, and editions 2021 and 2024 for user crates.",
+    "because": "Edition 2024 needs Rust 1.85, and an async body may move the old data only from edition 2021."
+  },
+  "rejected": {
+    "edition-2018": {
+      "summary": "Support user crates of edition 2018 as well.",
+      "because": "An async body on edition 2018 cannot move the old data, and each edition costs a test crate."
+    },
+    "msrv-178": {
+      "summary": "Rust 1.78, the oldest release with the `on_unimplemented` attribute, with the crate on edition 2021.",
+      "because": "It gains users of older compilers, and a new crate has none."
+    }
+  },
+  "lock_in": "cheap",
+  "grounds": {
+    "reports": {
+      "EV-004": {
+        "revision": "12afa9e8bf14",
+        "grade": {
+          "confidence": "high",
+          "likelihood": "likely"
+        }
+      },
+      "EV-005": {
+        "revision": "a8214b76819b",
+        "grade": {
+          "confidence": "high",
+          "likelihood": "very_likely"
+        }
+      }
+    },
+    "terms": {
+      "Rust": "ae6aa4e55b49",
+      "edition": "466d66514b41"
+    }
+  },
+  "context": [
+    "MSRV is the oldest stable Rust that builds the crate. Edition 2024 is stable from 1.85 (EV-004). `#[diagnostic::on_unimplemented]`, used by the sealed state lists of TYPE-D004, is stable from 1.78. Async closures, used for async bodies by TRANS-D003, are stable from 1.85. What a closure captures follows the edition of its span (EV-005): the macro makes the closure tokens, so a sync body may move old data on any edition, but an async body keeps the user's edition and fails on 2018 with E0382. A 2018 user crate would still get every other feature; the requirements state only editions 2021 and 2024 as supported, so the test suite does not cover 2018. Raising the MSRV later is a minor-version change by common practice; lowering it is cheap too."
+  ],
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "high",
+      "likelihood": "likely",
+      "review": {
+        "event": {
+          "named": {
+            "name": "nikessel-review"
+          }
+        }
+      }
+    },
+    "why": "nikessel targets current Rust, and nothing in the needs asks for older compilers."
+  }
+}

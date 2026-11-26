@@ -1,0 +1,66 @@
+{
+  "title": "No methods per combination of states in the first release",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "ruling": "The first release of morphstate generates no methods that dispatch on the combination of states.",
+  "chosen": {
+    "key": "plain-impls",
+    "summary": "Plain impls with the same method name on each concrete state give the same calls.",
+    "because": "No need asks for it, and plain Rust already gives a method of the same name in each state."
+  },
+  "rejected": {
+    "per-combination": {
+      "summary": "The old `state_trait`, `state_case` and `uses` attributes, which give one trait method a body for each combination of states.",
+      "because": "It is a large feature with no need behind it."
+    }
+  },
+  "lock_in": "cheap",
+  "grounds": {
+    "reports": {
+      "EV-001": {
+        "revision": "e1a420fcc1ee",
+        "grade": {
+          "confidence": "high"
+        }
+      }
+    },
+    "terms": {
+      "state": "745cefe3c433"
+    }
+  },
+  "context": [
+    "The old crate (EV-001) had attributes to declare a trait method once and give a body per combination of states, so generic code over `S: Stage` could call it. Plain Rust covers the concrete case: `impl Order<Cart> { fn label(&self) -> &str {..} }` and `impl Order<Placed> { fn label(&self) -> &str {..} }`. The generic case (calling `label` on `Order<S>` for any listed `S`) needs a trait the author writes, which WONT-005 (no traits generic over moves) touches but does not forbid. Adding it later is additive."
+  ],
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "low",
+      "review": {
+        "event": {
+          "named": {
+            "name": "nikessel-review"
+          }
+        }
+      }
+    },
+    "why": "nikessel built this in the old crate, so leaving it out may not be what they want."
+  }
+}

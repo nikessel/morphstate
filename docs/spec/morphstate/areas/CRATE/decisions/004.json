@@ -1,0 +1,80 @@
+{
+  "title": "How the crate is verified",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "ruling": "morphstate is verified in layers: compile-fail tests, run-time tests, snapshots, a `no_std` crate, a check for unsafe code, a mutation corpus, Clippy and Rust 1.85.",
+  "chosen": {
+    "key": "layered",
+    "summary": "Compile-fail tests with `trybuild`, tests at run time, `insta` snapshots, a `no_std` test crate, a mutation corpus, Clippy, and a build with Rust 1.85.",
+    "because": "The risk nikessel named is code that compiles when it should not, which only compile-fail tests show; each other layer covers what that one cannot."
+  },
+  "rejected": {
+    "fuzzing": {
+      "summary": "A fuzzer on random tokens in place of the mutation corpus.",
+      "because": "Random tokens are almost never close to valid input, so they reach few paths of the parser."
+    },
+    "snapshots-only": {
+      "summary": "Snapshots of the expansion as the main test.",
+      "because": "A snapshot shows what the code is, not that wrong code fails to compile."
+    }
+  },
+  "lock_in": "cheap",
+  "grounds": {
+    "reports": {
+      "EV-002": {
+        "revision": "5869bbc580b4",
+        "grade": {
+          "confidence": "high"
+        }
+      },
+      "EV-005": {
+        "revision": "a8214b76819b",
+        "grade": {
+          "confidence": "high",
+          "likelihood": "very_likely"
+        }
+      }
+    },
+    "terms": {
+      "Clippy": "1c1e9762dc63",
+      "Rust": "ae6aa4e55b49",
+      "unsafe code": "e6c0f3637b9c"
+    }
+  },
+  "context": [
+    "Session 1 (EV-002, Risk): the danger of a proc macro is code that compiles when it should not, held by compile-fail tests. The layers: (1) trybuild ui tests, one per macro error the spec names, one per wrong-state call (NEED-009), and the sealing from another crate, using a helper crate in the workspace; the expected stderr is checked in. (2) run-time tests that call each transition kind and check the fields moved and the data placed. (3) insta snapshots of `expand_*` output for representative inputs, reviewed when they change. (4) a test crate with `#![no_std]` that uses every feature, which holds NEED-006. (4b) a test that expands each input of the tests and finds no `unsafe` token in the output that the input does not hold, which holds the generated-code half of NEED-010: rustc does not report `unsafe_code` for code from another crate's macro (EV-005), so `#![forbid(unsafe_code)]` in a test crate cannot. `#![forbid(unsafe_code)]` in morphstate itself holds NEED-007. (5) a mutation corpus: for each valid input in the tests, every input with one token tree deleted is expanded, and the result must be `Ok` or `Err`, never a panic (DIAG-D001). (6) Clippy with `disallowed_methods` and `disallowed_types` for `std::fs`, `std::env`, `std::process` and `std::net` in `clippy.toml`, with `disallowed_types` for `std::sync` and `std::cell` and `disallowed_macros` for `thread_local`, so the macros keep no state (MACRO-D003). Clippy sees morphstate's own code; `proc-macro2`, `quote` and `syn` read nothing during expansion. (7) `cargo remote +1.85.0 check` (CRATE-D003). The requirements name each of these as their enforcer."
+  ],
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "high",
+      "likelihood": "likely",
+      "review": {
+        "event": {
+          "named": {
+            "name": "nikessel-review"
+          }
+        }
+      }
+    },
+    "why": "It carries out what nikessel said about compile-fail tests in session 1, and adds layers they did not ask against."
+  }
+}

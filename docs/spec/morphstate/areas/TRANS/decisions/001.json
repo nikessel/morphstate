@@ -1,0 +1,79 @@
+{
+  "title": "Syntax of transitions",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "ruling": "An impl takes the transitions attribute, and each transition takes `transition(A => B)`, which may also name its state parameter.",
+  "chosen": {
+    "key": "method-attribute",
+    "summary": "`transitions` on the impl and `transition(A => B)` on each method, also as `A => B, X => Y`, `A => B else F` and `P: A => B`.",
+    "because": "It is the old syntax, it reads beside the method, and the state parameter is named only where two state parameters share the old state."
+  },
+  "rejected": {
+    "module-attribute": {
+      "summary": "One attribute on a module that holds the whole machine.",
+      "because": "MACRO-D001 already rejects one module for the machine."
+    },
+    "parameter-always": {
+      "summary": "Name the state parameter in each transition, as in `transition(S: A => B)`.",
+      "because": "The old state tells which state parameter changes in almost every case, so the name would add only length."
+    }
+  },
+  "lock_in": "costly",
+  "grounds": {
+    "decisions": {
+      "MACRO-D001": {
+        "revision": "1565d040fbb1"
+      }
+    },
+    "reports": {
+      "EV-001": {
+        "revision": "e1a420fcc1ee",
+        "grade": {
+          "confidence": "high"
+        }
+      }
+    },
+    "terms": {
+      "impl": "768833e0ad52",
+      "state parameter": "4f18e2d400ce",
+      "transition": "9f77f8a5f7f6",
+      "transitions attribute": "d550d0ebe9e4"
+    }
+  },
+  "context": [
+    "Shape: `#[transitions] impl<P> Order<Placed, P> { #[transition(Placed => Shipped)] pub fn ship(self, tracking: String) -> _ { Shipped { address: self.stage.address, tracking } } }`. Several state parameters at once: `#[transition(Placed => Shipped, Unpaid => Paid)]`, whose body returns a tuple (TRANS-D004). An error state: `#[transition(Placed => Shipped else Failed)] fn ship(self) -> Result<_, _>`, where failure puts the value in `Failed` with the error as its data. Naming the parameter: `impl Order<Cart, Cart>` with two state parameters in the same state needs `#[transition(P: Cart => Paid)]`; without the name, TRANS-D006 cannot tell which to change and rejects it. The old crate (EV-001) used the same attribute names; the session-2 briefing left this case to session 3. The `#[transitions]` attribute is what MACRO-D001 routes through the struct's hidden macro. Lock-in costly: the syntax is public."
+  ],
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "high",
+      "likelihood": "likely",
+      "review": {
+        "event": {
+          "named": {
+            "name": "nikessel-review"
+          }
+        }
+      }
+    },
+    "why": "It keeps nikessel's old syntax, and the optional name only adds a case the old crate could not express."
+  }
+}

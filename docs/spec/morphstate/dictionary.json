@@ -1,4 +1,9 @@
 {
+  "Clippy": {
+    "kind": "proper_noun",
+    "definition": "The tool of Rust that checks code for common mistakes and warns of them.",
+    "status": "approved"
+  },
   "Mermaid": {
     "kind": "proper_noun",
     "definition": "A library of the web that draws diagrams on a page of documentation from text.",
@@ -329,6 +334,11 @@
   "must_use": {
     "kind": "proper_noun",
     "definition": "The Rust attribute that tells the compiler to warn where code drops the value that a call returns.",
+    "status": "approved"
+  },
+  "nikessel": {
+    "kind": "proper_noun",
+    "definition": "The person who wrote the first morphstate and for whom this spec is written.",
     "status": "approved"
   },
   "panic": {

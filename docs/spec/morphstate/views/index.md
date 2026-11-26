@@ -6,7 +6,31 @@
 
 ### Decisions taken on behalf of a human, least sure first
 
-None.
+| decision | for | grade | why |
+|---|---|---|---|
+| [TYPE-D008](areas/TYPE.md#type-d008) No erased enum in the first release | nikessel | low, review when event `nikessel-review` fires | nikessel built the erased enum in the old crate, so leaving it out may not be what they want. |
+| [TYPE-D009](areas/TYPE.md#type-d009) No methods per combination of states in the first release | nikessel | low, review when event `nikessel-review` fires | nikessel built this in the old crate, so leaving it out may not be what they want. |
+| [DOC-D001](areas/DOC.md#doc-d001) Diagrams: a Mermaid block per impl, joined by a script on the struct | nikessel | medium, review when event `nikessel-review` fires | It replaces nikessel's own design for diagrams, and it rests on a script that docs.rs may change how it treats. |
+| [MACRO-D001](areas/MACRO.md#macro-d001) Link an impl to its struct through the macro namespace | nikessel | medium, review when event `nikessel-review` fires | The mechanism is new to nikessel, it takes a name in the macro namespace, and it needs the dependency to keep its name. |
+| [TRANS-D003](areas/TRANS.md#trans-d003) The body runs in a closure that returns the new data | nikessel | medium, review when event `nikessel-review` fires | It changes what a body means from the old crate, and nikessel may prefer bodies that return the whole value. |
+| [TRANS-D006](areas/TRANS.md#trans-d006) The old state is found by its spelling, through defaults | nikessel | medium, review when event `nikessel-review` fires | Reading defaults is new, and spelling as the rule may surprise an author who writes the same state two ways. |
+| [TYPE-D003](areas/TYPE.md#type-d003) Three roles of a field; any other use of a state parameter is rejected | nikessel | medium, review when event `nikessel-review` fires | It keeps the old rule, but point 1 of what went wrong may show that nikessel wanted wrapped fields. |
+| [TYPE-D004](areas/TYPE.md#type-d004) Sealed state lists, with the bound added by the macro | nikessel | medium, review when event `nikessel-review` fires | Adding the bound changes how a list behaves from the old crate, and nikessel may have left it out on purpose. |
+| [CRATE-D001](areas/CRATE.md#crate-d001) One proc-macro crate, with its logic on proc_macro2 | nikessel | high/likely, review when event `nikessel-review` fires | The old crate was one proc-macro crate too, and nothing in the needs asks for items at run time. |
+| [CRATE-D002](areas/CRATE.md#crate-d002) Parse with syn 3 | nikessel | high/likely, review when event `nikessel-review` fires | It follows the ecosystem, and syn is not visible to users. |
+| [CRATE-D003](areas/CRATE.md#crate-d003) Oldest Rust release 1.85, edition 2024; user crates on editions 2021 and 2024 | nikessel | high/likely, review when event `nikessel-review` fires | nikessel targets current Rust, and nothing in the needs asks for older compilers. |
+| [CRATE-D004](areas/CRATE.md#crate-d004) How the crate is verified | nikessel | high/likely, review when event `nikessel-review` fires | It carries out what nikessel said about compile-fail tests in session 1, and adds layers they did not ask against. |
+| [DIAG-D001](areas/DIAG.md#diag-d001) The error contract | nikessel | high/likely, review when event `nikessel-review` fires | It carries out NEED-008 in the way most Rust macros aim for. |
+| [MACRO-D002](areas/MACRO.md#macro-d002) Guesses from tokens are confirmed by the compiler | nikessel | high/likely, review when event `nikessel-review` fires | It keeps the convenience nikessel had and closes the gap the session-2 briefing listed. |
+| [TRANS-D001](areas/TRANS.md#trans-d001) Syntax of transitions | nikessel | high/likely, review when event `nikessel-review` fires | It keeps nikessel's old syntax, and the optional name only adds a case the old crate could not express. |
+| [TRANS-D002](areas/TRANS.md#trans-d002) The return type uses the placeholder | nikessel | high/likely, review when event `nikessel-review` fires | It keeps nikessel's old syntax. |
+| [TRANS-D004](areas/TRANS.md#trans-d004) The kinds of transition | nikessel | high/likely, review when event `nikessel-review` fires | They are nikessel's own kinds from the old crate. |
+| [TYPE-D001](areas/TYPE.md#type-d001) State parameters are named in the attribute | nikessel | high/likely, review when event `nikessel-review` fires | It keeps nikessel's own design from the old crate, which the session-2 briefing found no fault with. |
+| [TYPE-D002](areas/TYPE.md#type-d002) The data of a state lives in the field typed by its state parameter | nikessel | high/likely, review when event `nikessel-review` fires | It keeps nikessel's old design, and session 1 stressed that states hold their data. |
+| [TYPE-D005](areas/TYPE.md#type-d005) No start state and no generated constructor | nikessel | high/likely, review when event `nikessel-review` fires | It keeps nikessel's old design, and WONT-001 already says no builders. |
+| [TYPE-D006](areas/TYPE.md#type-d006) A state may be any type | nikessel | high/likely, review when event `nikessel-review` fires | Session 1 said states hold their data, and the old crate already took any type. |
+| [TRANS-D005](areas/TRANS.md#trans-d005) A transition takes self by value | nikessel | high/very_likely, review when event `nikessel-review` fires | Session 1 ruled that a transition moves the value. |
+| [TYPE-D007](areas/TYPE.md#type-d007) Structs with named fields and tuple structs | nikessel | high/very_likely, review when event `nikessel-review` fires | nikessel ruled it in session 1, and only the way to find the field is the agent's. |
 
 ### Coming back, earliest first
 
@@ -23,7 +47,9 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | 2027-11-23 | review deferred: The non-goal is checked again every twelve months, as toulmin 0.6.0 recorded. | [WONT-005](needs.md#wont-005) No traits generic over moves |
 | 2027-11-23 | review deferred: The non-goal is checked again every twelve months, as toulmin 0.6.0 recorded. | [WONT-007](needs.md#wont-007) No check of the whole graph |
 | 2027-11-23 | review deferred: The non-goal is checked again every twelve months, as toulmin 0.6.0 recorded. | [WONT-008](needs.md#wont-008) No state machine at run time |
+| when event `first-release` fires | grade comes back | [DOC-A001](areas/DOC.md#doc-a001) docs.rs runs the diagram script, and Mermaid draws there |
 | when event `first-release` fires | grade comes back | [EV-004](needs.md#ev-004) Facts checked on 2026-11-26: syn 3, docs.rs scripts, Rust features |
+| when event `first-release` fires | grade comes back | [EV-005](needs.md#ev-005) Spike: closures, async bodies and unsafe code through a real proc macro |
 | when event `first-release` fires | grade comes back | [MACRO-E001](areas/MACRO.md#macro-e001) Spike: linking an impl to its struct through the macro namespace |
 | when event `first-release` fires | link to [GROUP-001](needs.md#group-001) The author (nikessel) comes back | [NEED-001](needs.md#need-001) Methods only in valid states |
 | when event `first-release` fires | link to [GROUP-002](needs.md#group-002) Rust developers who want a typestate API comes back | [NEED-001](needs.md#need-001) Methods only in valid states |
@@ -46,6 +72,29 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | when event `first-release` fires | link to [GROUP-001](needs.md#group-001) The author (nikessel) comes back | [NEED-010](needs.md#need-010) No unsafe code generated |
 | when event `first-release` fires | link to [GROUP-002](needs.md#group-002) Rust developers who want a typestate API comes back | [NEED-010](needs.md#need-010) No unsafe code generated |
 | when event `first-release` fires | grade comes back | [TRANS-E001](areas/TRANS.md#trans-e001) Spike: running a transition body in a closure |
+| when event `nikessel-review` fires | taken on behalf of nikessel: comes back | [CRATE-D001](areas/CRATE.md#crate-d001) One proc-macro crate, with its logic on proc_macro2 |
+| when event `nikessel-review` fires | taken on behalf of nikessel: comes back | [CRATE-D002](areas/CRATE.md#crate-d002) Parse with syn 3 |
+| when event `nikessel-review` fires | taken on behalf of nikessel: comes back | [CRATE-D003](areas/CRATE.md#crate-d003) Oldest Rust release 1.85, edition 2024; user crates on editions 2021 and 2024 |
+| when event `nikessel-review` fires | taken on behalf of nikessel: comes back | [CRATE-D004](areas/CRATE.md#crate-d004) How the crate is verified |
+| when event `nikessel-review` fires | taken on behalf of nikessel: comes back | [DIAG-D001](areas/DIAG.md#diag-d001) The error contract |
+| when event `nikessel-review` fires | taken on behalf of nikessel: comes back | [DOC-D001](areas/DOC.md#doc-d001) Diagrams: a Mermaid block per impl, joined by a script on the struct |
+| when event `nikessel-review` fires | taken on behalf of nikessel: comes back | [MACRO-D001](areas/MACRO.md#macro-d001) Link an impl to its struct through the macro namespace |
+| when event `nikessel-review` fires | taken on behalf of nikessel: comes back | [MACRO-D002](areas/MACRO.md#macro-d002) Guesses from tokens are confirmed by the compiler |
+| when event `nikessel-review` fires | taken on behalf of nikessel: comes back | [TRANS-D001](areas/TRANS.md#trans-d001) Syntax of transitions |
+| when event `nikessel-review` fires | taken on behalf of nikessel: comes back | [TRANS-D002](areas/TRANS.md#trans-d002) The return type uses the placeholder |
+| when event `nikessel-review` fires | taken on behalf of nikessel: comes back | [TRANS-D003](areas/TRANS.md#trans-d003) The body runs in a closure that returns the new data |
+| when event `nikessel-review` fires | taken on behalf of nikessel: comes back | [TRANS-D004](areas/TRANS.md#trans-d004) The kinds of transition |
+| when event `nikessel-review` fires | taken on behalf of nikessel: comes back | [TRANS-D005](areas/TRANS.md#trans-d005) A transition takes self by value |
+| when event `nikessel-review` fires | taken on behalf of nikessel: comes back | [TRANS-D006](areas/TRANS.md#trans-d006) The old state is found by its spelling, through defaults |
+| when event `nikessel-review` fires | taken on behalf of nikessel: comes back | [TYPE-D001](areas/TYPE.md#type-d001) State parameters are named in the attribute |
+| when event `nikessel-review` fires | taken on behalf of nikessel: comes back | [TYPE-D002](areas/TYPE.md#type-d002) The data of a state lives in the field typed by its state parameter |
+| when event `nikessel-review` fires | taken on behalf of nikessel: comes back | [TYPE-D003](areas/TYPE.md#type-d003) Three roles of a field; any other use of a state parameter is rejected |
+| when event `nikessel-review` fires | taken on behalf of nikessel: comes back | [TYPE-D004](areas/TYPE.md#type-d004) Sealed state lists, with the bound added by the macro |
+| when event `nikessel-review` fires | taken on behalf of nikessel: comes back | [TYPE-D005](areas/TYPE.md#type-d005) No start state and no generated constructor |
+| when event `nikessel-review` fires | taken on behalf of nikessel: comes back | [TYPE-D006](areas/TYPE.md#type-d006) A state may be any type |
+| when event `nikessel-review` fires | taken on behalf of nikessel: comes back | [TYPE-D007](areas/TYPE.md#type-d007) Structs with named fields and tuple structs |
+| when event `nikessel-review` fires | taken on behalf of nikessel: comes back | [TYPE-D008](areas/TYPE.md#type-d008) No erased enum in the first release |
+| when event `nikessel-review` fires | taken on behalf of nikessel: comes back | [TYPE-D009](areas/TYPE.md#type-d009) No methods per combination of states in the first release |
 
 ### Open questions
 
@@ -59,22 +108,22 @@ None.
 | non-goal | 0 | 7 | 0 | 0 | 7 |
 | group | 2 | 0 | 0 | 0 | 2 |
 | dimension | 0 | 1 | 0 | 0 | 1 |
-| report | 3 | 3 | 0 | 0 | 6 |
+| report | 4 | 3 | 0 | 0 | 7 |
 | requirement | 0 | 0 | 0 | 0 | 0 |
-| decision | 0 | 0 | 0 | 0 | 0 |
+| decision | 24 | 0 | 0 | 0 | 24 |
 | question | 0 | 0 | 0 | 0 | 0 |
-| assumption | 0 | 0 | 0 | 0 | 0 |
+| assumption | 1 | 0 | 0 | 0 | 1 |
 | spike | 0 | 0 | 0 | 2 | 2 |
-| term | | | | | 72 |
+| term | | | | | 74 |
 
 ## Areas
 
-- [CRATE](areas/CRATE.md) The crate: How morphstate is built and shipped: its crates, its dependencies, the Rust versions and platforms it supports, and how its behaviour is checked. (requirements: 0, decisions: 0)
-- [DIAG](areas/DIAG.md) Compile errors: Which mistakes are reported, by the macros or by the Rust compiler, where each report points and what it says. (requirements: 0, decisions: 0)
-- [DOC](areas/DOC.md) Documentation output: What the macros add to the documentation of an author's crate: the state diagrams and the script that joins them. (requirements: 0, decisions: 0)
-- [MACRO](areas/MACRO.md) How the macros read code and meet: How the macros read the code they are given, and how the macro on an impl learns the struct it belongs to; not what the generated methods do. (requirements: 0, decisions: 0)
-- [TRANS](areas/TRANS.md) Transitions: The methods that change the state of a value: how an author declares them, what their bodies mean, and what each kind returns. (requirements: 0, decisions: 0)
-- [TYPE](areas/TYPE.md) The typestate type: What the typestate attribute accepts on a struct and generates for it: state parameters, fields, state lists and the shapes of the struct; not the transitions. (requirements: 0, decisions: 0)
+- [CRATE](areas/CRATE.md) The crate: How morphstate is built and shipped: its crates, its dependencies, the Rust versions and platforms it supports, and how its behaviour is checked. (requirements: 0, decisions: 4)
+- [DIAG](areas/DIAG.md) Compile errors: Which mistakes are reported, by the macros or by the Rust compiler, where each report points and what it says. (requirements: 0, decisions: 1)
+- [DOC](areas/DOC.md) Documentation output: What the macros add to the documentation of an author's crate: the state diagrams and the script that joins them. (requirements: 0, decisions: 1)
+- [MACRO](areas/MACRO.md) How the macros read code and meet: How the macros read the code they are given, and how the macro on an impl learns the struct it belongs to; not what the generated methods do. (requirements: 0, decisions: 3)
+- [TRANS](areas/TRANS.md) Transitions: The methods that change the state of a value: how an author declares them, what their bodies mean, and what each kind returns. (requirements: 0, decisions: 6)
+- [TYPE](areas/TYPE.md) The typestate type: What the typestate attribute accepts on a struct and generates for it: state parameters, fields, state lists and the shapes of the struct; not the transitions. (requirements: 0, decisions: 9)
 
 ## Views
 

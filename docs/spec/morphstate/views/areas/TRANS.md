@@ -8,6 +8,110 @@ The methods that change the state of a value: how an author declares them, what 
 - **May depend on:** [CRATE](../areas/CRATE.md) The crate, [MACRO](../areas/MACRO.md) How the macros read code and meet, [TYPE](../areas/TYPE.md) The typestate type
 - **Autonomy:** default autonomous, ceiling autonomous
 
+## Decisions
+
+### <a id="trans-d001"></a>TRANS-D001 Syntax of transitions
+
+> An impl takes the transitions attribute, and each transition takes `transition(A => B)`, which may also name its state parameter.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Chosen:** `method-attribute`: `transitions` on the impl and `transition(A => B)` on each method, also as `A => B, X => Y`, `A => B else F` and `P: A => B`. Because: It is the old syntax, it reads beside the method, and the state parameter is named only where two state parameters share the old state.
+- **Rejected:** `module-attribute`: One attribute on a module that holds the whole machine. Because: MACRO-D001 already rejects one module for the machine.
+- **Rejected:** `parameter-always`: Name the state parameter in each transition, as in `transition(S: A => B)`. Because: The old state tells which state parameter changes in almost every case, so the name would add only length.
+- **Lock-in:** costly
+- **Grounds:** [MACRO-D001](../areas/MACRO.md#macro-d001) Link an impl to its struct through the macro namespace; [EV-001](../needs.md#ev-001) The previous morphstate, as read from its code
+- **Terms:** `impl`, `state parameter`, `transition`, `transitions attribute`
+- **Taken on behalf of:** nikessel (high/likely, review when event `nikessel-review` fires): It keeps nikessel's old syntax, and the optional name only adds a case the old crate could not express.
+
+Shape: `#[transitions] impl<P> Order<Placed, P> { #[transition(Placed => Shipped)] pub fn ship(self, tracking: String) -> _ { Shipped { address: self.stage.address, tracking } } }`. Several state parameters at once: `#[transition(Placed => Shipped, Unpaid => Paid)]`, whose body returns a tuple (TRANS-D004). An error state: `#[transition(Placed => Shipped else Failed)] fn ship(self) -> Result<_, _>`, where failure puts the value in `Failed` with the error as its data. Naming the parameter: `impl Order<Cart, Cart>` with two state parameters in the same state needs `#[transition(P: Cart => Paid)]`; without the name, TRANS-D006 cannot tell which to change and rejects it. The old crate (EV-001) used the same attribute names; the session-2 briefing left this case to session 3. The `#[transitions]` attribute is what MACRO-D001 routes through the struct's hidden macro. Lock-in costly: the syntax is public.
+
+
+### <a id="trans-d002"></a>TRANS-D002 The return type uses the placeholder
+
+> The return type of a transition names the new value with the placeholder, and morphstate writes out the full type.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Chosen:** `placeholder`: The author writes `-> _`, `-> Result<_, E>` or `-> Option<_>`, and the generated method has the full type. Because: The full type repeats what the transition attribute says, and the docs still show the full type.
+- **Rejected:** `full-type`: The author writes the full return type, as in `-> Order<Shipped, P>`. Because: It repeats the transition attribute, and the macro would have to check that the two agree.
+- **Lock-in:** costly
+- **Grounds:** [EV-001](../needs.md#ev-001) The previous morphstate, as read from its code
+- **Terms:** `placeholder`, `return type`, `transition`
+- **Taken on behalf of:** nikessel (high/likely, review when event `nikessel-review` fires): It keeps nikessel's old syntax.
+
+The old crate used `_` the same way (EV-001). Substitution: the impl's self type `Order<Placed, P>` with `Placed` replaced by `Shipped` gives `Order<Shipped, P>`; the generated signature reads `-> Order<Shipped, P>`, `-> Result<Order<Shipped, P>, E>`, and so on, which rustdoc shows. `_` in return position is not valid Rust, so a method without `#[transition]` cannot use it by accident. Lock-in costly: the syntax is public.
+
+
+### <a id="trans-d003"></a>TRANS-D003 The body runs in a closure that returns the new data
+
+> The body of a transition always runs in a closure with its return type written out, an async closure for an async method.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Chosen:** `closure`: The body returns the data of the new state, as `Ok(Shipped { .. })`, and `return` and `?` act as in a function of that type. Because: `return` and `?` then mean the same in every kind, and the body may still move the old data.
+- **Rejected:** `inline-block`: Always a block inline in the generated method. Because: `return` and `?` would leave the method with the type of the data.
+- **Rejected:** `old-mix`: A block inline for the infallible kind and a closure that wraps in `Ok` for the others, as the old crate did. Because: `return` means one thing in one kind and another in the next.
+- **Rejected:** `wrap-tail`: A bare tail that the macro wraps in `Ok`. Because: The tail and `return` would then disagree on what the body returns.
+- **Lock-in:** costly
+- **Grounds:** [EV-001](../needs.md#ev-001) The previous morphstate, as read from its code; [EV-005](../needs.md#ev-005) Spike: closures, async bodies and unsafe code through a real proc macro; [TRANS-E001](../areas/TRANS.md#trans-e001) Spike: running a transition body in a closure
+- **Terms:** `async`, `body`, `closure`, `return type`, `transition`
+- **Taken on behalf of:** nikessel (medium, review when event `nikessel-review` fires): It changes what a body means from the old crate, and nikessel may prefer bodies that return the whole value.
+
+Shape of the generated code for `#[transition(Placed => Shipped)] fn try_ship(self, t: &str) -> Result<_, E> { if t.is_empty() { return Err(E); } Ok(Shipped { address: self.stage.address, tracking: t.into() }) }`: `match (\|\| -> ::core::result::Result<Shipped, E> { <body> })() { Ok(d) => Ok(Order { id: self.id, stage: d, payment: self.payment }), Err(e) => Err(e) }`. The declared return type of the closure, by kind (TRANS-D004), with D the new data (a tuple for several state parameters): (1) `-> _` gives D; (2) `Result<_, E>` gives `Result<D, E>`; (3) `Result<_, (Self, E)>` gives `Result<D, E>`, and the macro pairs the error with `self`; (4) `else F` with `Result<_, _>` gives `Result<D, F_data>`; (5) `Option<_>` gives `Option<D>`. An async method runs its body as `(async \|\| -> T { <body> })().await`; async closures are stable from Rust 1.85. The spikes (TRANS-E001, then EV-005 through a real macro) showed: `?` and `return` act on the closure; the recoverable kind (3) needs the body to borrow only, which rustc enforces; what a closure captures follows the edition of the closure's span. The macro makes the closure tokens at `Span::call_site()`, which carry morphstate's edition 2024, so a sync body may move `self.stage.address` and the other fields move after it, on any user edition. An async body keeps the user's edition inside the async closure and fails on 2018 with E0382, so CRATE-D003 supports editions 2021 and 2024. Costs: a closure cannot `yield` or `break` out of the method; `return` in a body returns the data, not the value, which differs from an ordinary method and must be documented. The old crate (EV-001) mixed inline and closure, so `return` in the infallible kind left the method while in the fallible kind it was wrapped. Lock-in costly: the meaning of a body is public.
+
+
+### <a id="trans-d004"></a>TRANS-D004 The kinds of transition
+
+> A transition returns the new value, or `Result` or `Option` of it, in the five kinds of the old crate, each also async.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Chosen:** `old-kinds`: Five kinds by return type, each also async, with a tuple of data for several state parameters at once. Because: They are the kinds of the old crate, and each answers a different question of what happens to the old value on failure.
+- **Rejected:** `any-container`: Any return type with a `map` method over the new data. Because: The macro cannot know what a `map` of an unknown type does with the old value.
+- **Rejected:** `result-self`: `Result<_, Self>` as a kind that hands back the old value with no error. Because: `Option` and the kind with `Self` and an error cover it.
+- **Lock-in:** costly
+- **Grounds:** [EV-001](../needs.md#ev-001) The previous morphstate, as read from its code; [TRANS-E001](../areas/TRANS.md#trans-e001) Spike: running a transition body in a closure
+- **Terms:** `async`, `transition`
+- **Taken on behalf of:** nikessel (high/likely, review when event `nikessel-review` fires): They are nikessel's own kinds from the old crate.
+
+Kinds, by the declared return type: (1) `-> _`: the body returns the new data. (2) `-> Result<_, E>`: on `Err(e)` the old value is dropped and `Err(e)` returned. (3) `-> Result<_, (Self, E)>`, recognised by the token `Self` (MACRO-D002): on `Err(e)` the old value comes back unchanged as `Err((self, e))`; the body may only borrow `self` (TRANS-E001). (4) `#[transition(A => B else F)] -> Result<_, _>`: on `Err(e)` the value moves to state `F` with `e` as F's data, so the return type is `Result<Order<B>, Order<F>>`, and the second `_` stands for that value. (5) `-> Option<_>`: on `None` the old value is dropped. Each may be `async fn`; the body then runs in an async closure (TRANS-D003). With several state parameters (`A => B, X => Y`) the body returns `(B_data, Y_data)` in place of the data. Generated methods of kind (1) get `#[must_use]`; `Result` and `Option` are must_use already. Any other return type, a type alias of one of these included, is rejected, as is `else F` with a kind other than `Result<_, _>`. These are the old crate's kinds (EV-001).
+
+
+### <a id="trans-d005"></a>TRANS-D005 A transition takes self by value
+
+> A transition takes `self` or `mut self`, and any other receiver is rejected.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Chosen:** `by-value`: Only `self` and `mut self`. Because: A transition changes the type of the value, which needs the value itself.
+- **Rejected:** `boxed`: `self: Box<Self>` and other smart receivers. Because: The box would have to be rebuilt for the new type, and no need asks for it.
+- **Rejected:** `mut-ref`: `&mut self`. Because: A borrow cannot change the type of the value it borrows.
+- **Lock-in:** cheap
+- **Grounds:** [EV-001](../needs.md#ev-001) The previous morphstate, as read from its code
+- **Terms:** `transition`
+- **Taken on behalf of:** nikessel (high/very_likely, review when event `nikessel-review` fires): Session 1 ruled that a transition moves the value.
+
+Moving the value is the meaning of a transition in session 1 (EV-002, Review of the needs: a transition moves the value by default; an author who needs the old value clones it first). `self: Box<Self>` could be added later. A method in a `#[transitions]` impl without `#[transition]` keeps any receiver.
+
+
+### <a id="trans-d006"></a>TRANS-D006 The old state is found by its spelling, through defaults
+
+> morphstate finds the state parameter that a transition changes by matching its old state against the arguments of the type of the impl.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Chosen:** `spelling-with-defaults`: Match the old state token by token against each argument of the type of the impl, with the defaults of the struct filled in. Because: The macro now sees the struct, so an impl that leaves a state to its default works, and a wrong match fails to compile.
+- **Rejected:** `parameter-always`: Name the state parameter in each transition. Because: TRANS-D001 lets the author name it where the old state does not tell, which is rare.
+- **Rejected:** `trait-matching`: Find the state parameter through traits at compile time. Because: It needs a trait for each state, which an open state parameter does not have.
+- **Lock-in:** costly
+- **Grounds:** [MACRO-D001](../areas/MACRO.md#macro-d001) Link an impl to its struct through the macro namespace; [MACRO-D002](../areas/MACRO.md#macro-d002) Guesses from tokens are confirmed by the compiler; [EV-003](../needs.md#ev-003) Session 2 briefing: modelling states
+- **Terms:** `argument`, `impl`, `state`, `state parameter`, `transition`
+- **Taken on behalf of:** nikessel (medium, review when event `nikessel-review` fires): Reading defaults is new, and spelling as the rule may surprise an author who writes the same state two ways.
+
+With `#[typestate(S, P = Unpaid)] struct Order<S, P = Unpaid>`, `#[transitions] impl Order<Cart>` is `Order<Cart, Unpaid>`; the old crate could not see the default and asked the author to write the state out (EV-003, point 6 of what went wrong). Through MACRO-D001 the struct's tokens are at hand, so the default fills the gap. The old state may be a type parameter of the impl: `impl<S: Stage> Order<S> { #[transition(S => Cancelled)] fn cancel(self) -> _ }` is a transition from every state. Spelling means tokens: `Cart` and `crate::Cart` do not match, which gives an error at the transition ("`crate::Cart` is not an argument of `Order<Cart>`"). Two arguments with the same spelling need the parameter name (TRANS-D001). The tokens of a default resolve in the module of the impl, not of the struct, so per MACRO-D002 each default the generated code spells out is checked against the impl's own type, and a wrong match fails to compile.
+
+
 ## Reports
 
 ### <a id="trans-e001"></a>TRANS-E001 Spike: running a transition body in a closure
