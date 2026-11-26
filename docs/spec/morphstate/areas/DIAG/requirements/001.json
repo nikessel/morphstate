@@ -1,0 +1,53 @@
+{
+  "title": "Errors point at the wrong tokens",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "statement": "morphstate SHALL report each mistake it finds in its input as a compile error at the tokens that are wrong.",
+  "parents": [
+    {
+      "parent": "NEED-008",
+      "revision": "d1bf27c5449e"
+    }
+  ],
+  "risk": "high",
+  "lock_in": "costly",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "only a build of sample input shows what the macros accept or reject"
+      }
+    }
+  ],
+  "cites": {
+    "decisions": {
+      "DIAG-D001": {
+        "revision": "0f6d5fc627ff"
+      }
+    },
+    "terms": {
+      "compile error": "b0fa63f48fd0",
+      "token": "9f361783021f"
+    }
+  },
+  "code_mode": {
+    "unknown": "not built yet"
+  }
+}

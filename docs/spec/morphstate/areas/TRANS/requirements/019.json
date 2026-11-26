@@ -1,0 +1,56 @@
+{
+  "title": "Transitions from a default state",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "statement": "WHERE an impl leaves a state parameter to its default, morphstate SHALL accept a transition from that default state.",
+  "parents": [
+    {
+      "parent": "NEED-004",
+      "revision": "ba11c997b371"
+    }
+  ],
+  "risk": "medium",
+  "lock_in": "costly",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "only a build of sample input shows what the macros accept or reject"
+      }
+    }
+  ],
+  "cites": {
+    "decisions": {
+      "TRANS-D006": {
+        "revision": "82433a9b0090"
+      }
+    },
+    "terms": {
+      "default": "8c3690864ee0",
+      "impl": "768833e0ad52",
+      "state": "745cefe3c433",
+      "state parameter": "4f18e2d400ce",
+      "transition": "9f77f8a5f7f6"
+    }
+  },
+  "code_mode": {
+    "unknown": "not built yet"
+  }
+}

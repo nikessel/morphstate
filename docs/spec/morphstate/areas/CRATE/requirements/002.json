@@ -1,0 +1,48 @@
+{
+  "title": "No unsafe code in the crate",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "statement": "morphstate SHALL hold no unsafe code.",
+  "parents": [
+    {
+      "parent": "NEED-007",
+      "revision": "08296286cad0"
+    }
+  ],
+  "risk": "high",
+  "lock_in": "cheap",
+  "enforcers": [
+    "construction"
+  ],
+  "cites": {
+    "decisions": {
+      "CRATE-D004": {
+        "revision": "33c725f9a0a9"
+      }
+    },
+    "terms": {
+      "unsafe code": "e6c0f3637b9c"
+    }
+  },
+  "code_mode": {
+    "unknown": "not built yet"
+  }
+}

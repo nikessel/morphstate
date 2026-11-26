@@ -1,0 +1,53 @@
+{
+  "title": "A transition takes self by value",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "statement": "IF a transition takes its value other than by self, THEN morphstate SHALL reject the method.",
+  "parents": [
+    {
+      "parent": "NEED-008",
+      "revision": "d1bf27c5449e"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "costly",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "only a build of sample input shows what the macros accept or reject"
+      }
+    }
+  ],
+  "cites": {
+    "decisions": {
+      "TRANS-D005": {
+        "revision": "4fc8bcbcca7b"
+      }
+    },
+    "terms": {
+      "self": "36a7a842f9f1",
+      "transition": "9f77f8a5f7f6"
+    }
+  },
+  "code_mode": {
+    "unknown": "not built yet"
+  }
+}

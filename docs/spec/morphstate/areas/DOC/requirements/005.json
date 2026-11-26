@@ -1,0 +1,52 @@
+{
+  "title": "Each state has its own node",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "statement": "morphstate SHALL give each state of a diagram a node id that no other state of that diagram shares.",
+  "parents": [
+    {
+      "parent": "NEED-005",
+      "revision": "6913c77e63dc"
+    }
+  ],
+  "risk": "medium",
+  "lock_in": "costly",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "only the generated documentation shows the diagram"
+      }
+    }
+  ],
+  "cites": {
+    "decisions": {
+      "DOC-D001": {
+        "revision": "53b6ba8e69ec"
+      }
+    },
+    "terms": {
+      "state": "745cefe3c433"
+    }
+  },
+  "code_mode": {
+    "unknown": "not built yet"
+  }
+}

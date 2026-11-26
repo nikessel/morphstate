@@ -1,0 +1,54 @@
+{
+  "title": "A name that is not a type parameter is rejected",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "statement": "IF the typestate attribute names something other than a type parameter of the struct, THEN morphstate SHALL reject the name.",
+  "parents": [
+    {
+      "parent": "NEED-008",
+      "revision": "d1bf27c5449e"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "costly",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "only a build of sample input shows what the macros accept or reject"
+      }
+    }
+  ],
+  "cites": {
+    "decisions": {
+      "TYPE-D001": {
+        "revision": "5fc4ba0f406d"
+      }
+    },
+    "terms": {
+      "struct": "6f3679c3792c",
+      "type parameter": "f213b962ee2e",
+      "typestate attribute": "04df99c9237b"
+    }
+  },
+  "code_mode": {
+    "unknown": "not built yet"
+  }
+}

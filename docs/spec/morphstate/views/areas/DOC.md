@@ -8,6 +8,128 @@ What the macros add to the documentation of an author's crate: the state diagram
 - **May depend on:** [CRATE](../areas/CRATE.md) The crate, [MACRO](../areas/MACRO.md) How the macros read code and meet, [TRANS](../areas/TRANS.md) Transitions, [TYPE](../areas/TYPE.md) The typestate type
 - **Autonomy:** default autonomous, ceiling autonomous
 
+## Requirements
+
+### <a id="doc-r001"></a>DOC-R001 A diagram for each transitions impl
+
+> morphstate SHALL add to the documentation of each transitions impl a Mermaid state diagram of its transitions.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** high; **lock-in:** costly
+- **Enforced by:** test (only the generated documentation shows the diagram)
+- **Refines:** [NEED-005](../needs.md#need-005) State diagram in the documentation
+- **Cites:** [DOC-D001](../areas/DOC.md#doc-d001) Diagrams: a Mermaid block per impl, joined by a script on the struct
+- **Terms:** `Mermaid`, `impl`, `state`, `transition`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="doc-r002"></a>DOC-R002 A script joins the diagrams
+
+> morphstate SHALL give the documentation of each typestate type a script that joins its diagrams into one diagram for each state parameter.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** high; **lock-in:** costly
+- **Enforced by:** inspection (only a browser runs the script, and the tests run none)
+- **Refines:** [NEED-005](../needs.md#need-005) State diagram in the documentation
+- **Cites:** [DOC-D001](../areas/DOC.md#doc-d001) Diagrams: a Mermaid block per impl, joined by a script on the struct; [DOC-A001](../areas/DOC.md#doc-a001) docs.rs runs the diagram script, and Mermaid draws there; [EV-004](../needs.md#ev-004) Facts checked on 2026-11-26: syn 3, docs.rs scripts, Rust features
+- **Terms:** `script`, `state parameter`, `typestate type`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="doc-r003"></a>DOC-R003 Edges carry the name of the transition
+
+> morphstate SHALL label each edge of a diagram with the name of its transition.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (only the generated documentation shows the diagram)
+- **Refines:** [NEED-005](../needs.md#need-005) State diagram in the documentation
+- **Cites:** [DOC-D001](../areas/DOC.md#doc-d001) Diagrams: a Mermaid block per impl, joined by a script on the struct
+- **Terms:** `transition`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="doc-r004"></a>DOC-R004 Diagrams can be turned off
+
+> WHERE the typestate attribute sets `diagram = false`, morphstate SHALL add no diagram for that typestate type.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** low; **lock-in:** costly
+- **Enforced by:** test (only the generated documentation shows the diagram)
+- **Refines:** [NEED-005](../needs.md#need-005) State diagram in the documentation
+- **Cites:** [DOC-D001](../areas/DOC.md#doc-d001) Diagrams: a Mermaid block per impl, joined by a script on the struct
+- **Terms:** `typestate attribute`, `typestate type`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="doc-r005"></a>DOC-R005 Each state has its own node
+
+> morphstate SHALL give each state of a diagram a node id that no other state of that diagram shares.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** medium; **lock-in:** costly
+- **Enforced by:** test (only the generated documentation shows the diagram)
+- **Refines:** [NEED-005](../needs.md#need-005) State diagram in the documentation
+- **Cites:** [DOC-D001](../areas/DOC.md#doc-d001) Diagrams: a Mermaid block per impl, joined by a script on the struct
+- **Terms:** `state`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="doc-r006"></a>DOC-R006 Edges to an error state are marked
+
+> morphstate SHALL mark each edge to an error state as a failure.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (only the generated documentation shows the diagram)
+- **Refines:** [NEED-005](../needs.md#need-005) State diagram in the documentation
+- **Cites:** [DOC-D001](../areas/DOC.md#doc-d001) Diagrams: a Mermaid block per impl, joined by a script on the struct
+- **Terms:** `error state`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="doc-r007"></a>DOC-R007 A transition from any listed state
+
+> WHERE the old state of a transition is a type parameter with a state list, morphstate SHALL draw its edge from each listed state.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (only the generated documentation shows the diagram)
+- **Refines:** [NEED-005](../needs.md#need-005) State diagram in the documentation
+- **Cites:** [DOC-D001](../areas/DOC.md#doc-d001) Diagrams: a Mermaid block per impl, joined by a script on the struct
+- **Terms:** `state`, `state list`, `transition`, `type parameter`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="doc-r008"></a>DOC-R008 A transition from any state
+
+> WHERE the old state of a transition is a type parameter with no list, morphstate SHALL draw its edge from one node for any state.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (only the generated documentation shows the diagram)
+- **Refines:** [NEED-005](../needs.md#need-005) State diagram in the documentation
+- **Cites:** [DOC-D001](../areas/DOC.md#doc-d001) Diagrams: a Mermaid block per impl, joined by a script on the struct
+- **Terms:** `state`, `transition`, `type parameter`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
 ## Decisions
 
 ### <a id="doc-d001"></a>DOC-D001 Diagrams: a Mermaid block per impl, joined by a script on the struct
@@ -41,4 +163,4 @@ Shape: each `#[transitions]` impl gets a doc block ```` ```mermaid ```` with `st
 - **Grade:** medium, review when event `first-release` fires
 - **Signpost:** The diagrams of the first release show as text on `docs.rs`.
 - **Verdict:** open
-- **Cited by:** [DOC-D001](../areas/DOC.md#doc-d001) Diagrams: a Mermaid block per impl, joined by a script on the struct
+- **Cited by:** [DOC-R002](../areas/DOC.md#doc-r002) A script joins the diagrams; [DOC-D001](../areas/DOC.md#doc-d001) Diagrams: a Mermaid block per impl, joined by a script on the struct

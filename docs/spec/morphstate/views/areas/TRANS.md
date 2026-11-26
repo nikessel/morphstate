@@ -8,6 +8,477 @@ The methods that change the state of a value: how an author declares them, what 
 - **May depend on:** [CRATE](../areas/CRATE.md) The crate, [MACRO](../areas/MACRO.md) How the macros read code and meet, [TYPE](../areas/TYPE.md) The typestate type
 - **Autonomy:** default autonomous, ceiling autonomous
 
+## Requirements
+
+### <a id="trans-r001"></a>TRANS-R001 A transition returns the value in the new state
+
+> WHEN an author marks a method with the transition attribute, morphstate SHALL generate a method that returns the value in the new state.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** high; **lock-in:** costly
+- **Enforced by:** test (only running the generated code shows what a transition returns)
+- **Refines:** [NEED-001](../needs.md#need-001) Methods only in valid states
+- **Cites:** [TRANS-D001](../areas/TRANS.md#trans-d001) Syntax of transitions; [TRANS-D002](../areas/TRANS.md#trans-d002) The return type uses the placeholder
+- **Terms:** `author`, `state`, `transition attribute`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="trans-r002"></a>TRANS-R002 Plain fields move unchanged
+
+> WHEN a transition changes a state parameter, morphstate SHALL move each field that names no state parameter into the new value unchanged.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** high; **lock-in:** costly
+- **Enforced by:** test (only running the generated code shows what a transition returns)
+- **Refines:** [NEED-003](../needs.md#need-003) No code to move fields
+- **Cites:** [TYPE-D003](../areas/TYPE.md#type-d003) Three roles of a field; any other use of a state parameter is rejected
+- **Terms:** `move`, `state parameter`, `transition`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="trans-r003"></a>TRANS-R003 The new data goes into the data field
+
+> WHEN a transition changes a state parameter, morphstate SHALL put the data that the body returns into the data field of that state parameter.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** high; **lock-in:** costly
+- **Enforced by:** test (only running the generated code shows what a transition returns)
+- **Refines:** [NEED-002](../needs.md#need-002) Data held by its state
+- **Cites:** [TRANS-D003](../areas/TRANS.md#trans-d003) The body runs in a closure that returns the new data; [TYPE-D002](../areas/TYPE.md#type-d002) The data of a state lives in the field typed by its state parameter
+- **Terms:** `body`, `data field`, `state parameter`, `transition`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="trans-r004"></a>TRANS-R004 Marker fields are made anew
+
+> WHEN a transition changes a state parameter, morphstate SHALL make each marker field that names it anew.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** low; **lock-in:** costly
+- **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
+- **Refines:** [NEED-003](../needs.md#need-003) No code to move fields
+- **Cites:** [TYPE-D003](../areas/TYPE.md#type-d003) Three roles of a field; any other use of a state parameter is rejected
+- **Terms:** `marker field`, `state parameter`, `transition`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="trans-r005"></a>TRANS-R005 Unnamed state parameters keep their state
+
+> morphstate SHALL keep the state of each state parameter that a transition does not change.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** high; **lock-in:** costly
+- **Enforced by:** test (only running the generated code shows what a transition returns)
+- **Refines:** [NEED-004](../needs.md#need-004) Several independent states
+- **Cites:** [TRANS-D001](../areas/TRANS.md#trans-d001) Syntax of transitions
+- **Terms:** `state`, `state parameter`, `transition`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="trans-r006"></a>TRANS-R006 The body runs as a closure
+
+> morphstate SHALL run the body of a transition as a closure.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** high; **lock-in:** costly
+- **Enforced by:** test (only running the generated code shows what a transition returns)
+- **Refines:** [NEED-003](../needs.md#need-003) No code to move fields
+- **Cites:** [TRANS-D003](../areas/TRANS.md#trans-d003) The body runs in a closure that returns the new data; [TRANS-E001](../areas/TRANS.md#trans-e001) Spike: running a transition body in a closure
+- **Terms:** `body`, `closure`, `transition`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+`return` and `?` in the body act on the closure, as in an ordinary function of the return type that TRANS-R007 gives it.
+
+
+### <a id="trans-r007"></a>TRANS-R007 The return type of the body closure
+
+> morphstate SHALL give the closure of a transition body the return type of the transition with the new data in place of its first placeholder.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** high; **lock-in:** costly
+- **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
+- **Refines:** [NEED-003](../needs.md#need-003) No code to move fields
+- **Cites:** [TRANS-D002](../areas/TRANS.md#trans-d002) The return type uses the placeholder; [TRANS-D003](../areas/TRANS.md#trans-d003) The body runs in a closure that returns the new data
+- **Terms:** `body`, `closure`, `placeholder`, `return type`, `transition`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="trans-r008"></a>TRANS-R008 The body of a recoverable transition returns the error alone
+
+> WHERE a transition returns `Self` with its error, morphstate SHALL give the closure of its body the error alone as its error type.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** medium; **lock-in:** costly
+- **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
+- **Refines:** [NEED-003](../needs.md#need-003) No code to move fields
+- **Cites:** [TRANS-D003](../areas/TRANS.md#trans-d003) The body runs in a closure that returns the new data; [TRANS-D004](../areas/TRANS.md#trans-d004) The kinds of transition
+- **Terms:** `body`, `closure`, `transition`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="trans-r009"></a>TRANS-R009 The body of a transition with an error state returns its data
+
+> WHERE a transition has an error state, morphstate SHALL give the closure of its body the data of the error state as its error type.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** medium; **lock-in:** costly
+- **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
+- **Refines:** [NEED-003](../needs.md#need-003) No code to move fields
+- **Cites:** [TRANS-D003](../areas/TRANS.md#trans-d003) The body runs in a closure that returns the new data; [TRANS-D004](../areas/TRANS.md#trans-d004) The kinds of transition
+- **Terms:** `body`, `closure`, `error state`, `transition`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="trans-r010"></a>TRANS-R010 An async body runs as an async closure
+
+> WHERE a transition is async, morphstate SHALL run its body as an async closure.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** medium; **lock-in:** costly
+- **Enforced by:** test (only running the generated code shows what a transition returns)
+- **Refines:** [NEED-001](../needs.md#need-001) Methods only in valid states
+- **Cites:** [TRANS-D003](../areas/TRANS.md#trans-d003) The body runs in a closure that returns the new data; [EV-005](../needs.md#ev-005) Spike: closures, async bodies and unsafe code through a real proc macro; [TRANS-E001](../areas/TRANS.md#trans-e001) Spike: running a transition body in a closure
+- **Terms:** `async`, `body`, `closure`, `transition`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="trans-r011"></a>TRANS-R011 The body may move the old data
+
+> morphstate SHALL let the body of a transition move the data of the old state into the new data.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** high; **lock-in:** costly
+- **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
+- **Refines:** [NEED-002](../needs.md#need-002) Data held by its state
+- **Cites:** [TRANS-D003](../areas/TRANS.md#trans-d003) The body runs in a closure that returns the new data; [TRANS-E001](../areas/TRANS.md#trans-e001) Spike: running a transition body in a closure
+- **Terms:** `body`, `move`, `state`, `transition`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="trans-r012"></a>TRANS-R012 A failed Result transition returns the error alone
+
+> WHERE a transition returns Result with neither `Self` in its error nor an error state, WHEN it fails, morphstate SHALL return the error alone.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** medium; **lock-in:** costly
+- **Enforced by:** test (only running the generated code shows what a transition returns)
+- **Refines:** [NEED-001](../needs.md#need-001) Methods only in valid states
+- **Cites:** [TRANS-D004](../areas/TRANS.md#trans-d004) The kinds of transition
+- **Terms:** `Result`, `error state`, `transition`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="trans-r013"></a>TRANS-R013 A failed transition can hand back the old value
+
+> WHEN a transition that returns Self with its error fails, morphstate SHALL return the old value unchanged with the error.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** medium; **lock-in:** costly
+- **Enforced by:** test (only running the generated code shows what a transition returns)
+- **Refines:** [NEED-003](../needs.md#need-003) No code to move fields
+- **Cites:** [TRANS-D004](../areas/TRANS.md#trans-d004) The kinds of transition; [TRANS-E001](../areas/TRANS.md#trans-e001) Spike: running a transition body in a closure
+- **Terms:** `Self`, `transition`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="trans-r014"></a>TRANS-R014 A failed transition can go to its error state
+
+> WHEN a transition with an error state fails, morphstate SHALL return the value in the error state with the error as its data.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** medium; **lock-in:** costly
+- **Enforced by:** test (only running the generated code shows what a transition returns)
+- **Refines:** [NEED-003](../needs.md#need-003) No code to move fields
+- **Cites:** [TRANS-D001](../areas/TRANS.md#trans-d001) Syntax of transitions; [TRANS-D004](../areas/TRANS.md#trans-d004) The kinds of transition
+- **Terms:** `error state`, `transition`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="trans-r015"></a>TRANS-R015 A failed Option transition returns None alone
+
+> WHEN a transition that returns Option fails, morphstate SHALL return None alone.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** low; **lock-in:** costly
+- **Enforced by:** test (only running the generated code shows what a transition returns)
+- **Refines:** [NEED-001](../needs.md#need-001) Methods only in valid states
+- **Cites:** [TRANS-D004](../areas/TRANS.md#trans-d004) The kinds of transition
+- **Terms:** `None`, `Option`, `transition`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="trans-r016"></a>TRANS-R016 Async transitions
+
+> morphstate SHALL accept async methods as transitions.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** medium; **lock-in:** costly
+- **Enforced by:** test (only running the generated code shows what a transition returns)
+- **Refines:** [NEED-001](../needs.md#need-001) Methods only in valid states
+- **Cites:** [TRANS-D003](../areas/TRANS.md#trans-d003) The body runs in a closure that returns the new data; [TRANS-D004](../areas/TRANS.md#trans-d004) The kinds of transition
+- **Terms:** `async`, `transition`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="trans-r017"></a>TRANS-R017 Several state parameters change from one tuple
+
+> WHEN a transition names a change of several state parameters, morphstate SHALL take the new data of each from one tuple that the body returns.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** medium; **lock-in:** costly
+- **Enforced by:** test (only running the generated code shows what a transition returns)
+- **Refines:** [NEED-004](../needs.md#need-004) Several independent states
+- **Cites:** [TRANS-D001](../areas/TRANS.md#trans-d001) Syntax of transitions; [TRANS-D004](../areas/TRANS.md#trans-d004) The kinds of transition
+- **Terms:** `body`, `state parameter`, `transition`, `tuple`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="trans-r018"></a>TRANS-R018 A transition takes self by value
+
+> IF a transition takes its value other than by self, THEN morphstate SHALL reject the method.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** low; **lock-in:** costly
+- **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
+- **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong
+- **Cites:** [TRANS-D005](../areas/TRANS.md#trans-d005) A transition takes self by value
+- **Terms:** `self`, `transition`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="trans-r019"></a>TRANS-R019 Transitions from a default state
+
+> WHERE an impl leaves a state parameter to its default, morphstate SHALL accept a transition from that default state.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** medium; **lock-in:** costly
+- **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
+- **Refines:** [NEED-004](../needs.md#need-004) Several independent states
+- **Cites:** [TRANS-D006](../areas/TRANS.md#trans-d006) The old state is found by its spelling, through defaults
+- **Terms:** `default`, `impl`, `state`, `state parameter`, `transition`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="trans-r020"></a>TRANS-R020 Transitions from any state
+
+> WHERE the old state of a transition is a type parameter of its impl, morphstate SHALL accept the transition from each state.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** medium; **lock-in:** costly
+- **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
+- **Refines:** [NEED-001](../needs.md#need-001) Methods only in valid states
+- **Cites:** [TRANS-D006](../areas/TRANS.md#trans-d006) The old state is found by its spelling, through defaults
+- **Terms:** `impl`, `state`, `transition`, `type parameter`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="trans-r021"></a>TRANS-R021 Transitions are must_use
+
+> morphstate SHALL mark each transition that returns the new value alone as must_use.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (only the generated code shows the attribute)
+- **Refines:** [NEED-001](../needs.md#need-001) Methods only in valid states
+- **Cites:** [TRANS-D004](../areas/TRANS.md#trans-d004) The kinds of transition
+- **Terms:** `must_use`, `transition`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="trans-r022"></a>TRANS-R022 A transition attribute outside a transitions impl is rejected
+
+> IF a transition attribute is on a method outside an impl with the transitions attribute, THEN morphstate SHALL reject the method.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** low; **lock-in:** costly
+- **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
+- **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong
+- **Cites:** [TRANS-D001](../areas/TRANS.md#trans-d001) Syntax of transitions
+- **Terms:** `impl`, `transition attribute`, `transitions attribute`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="trans-r023"></a>TRANS-R023 Other methods stay unchanged
+
+> morphstate SHALL leave each method of an impl with the transitions attribute that has no transition attribute unchanged.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** low; **lock-in:** costly
+- **Enforced by:** test (only running the generated code shows what a transition returns)
+- **Refines:** [NEED-001](../needs.md#need-001) Methods only in valid states
+- **Cites:** [TRANS-D001](../areas/TRANS.md#trans-d001) Syntax of transitions
+- **Terms:** `impl`, `transition attribute`, `transitions attribute`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="trans-r024"></a>TRANS-R024 An old state the impl does not have is rejected
+
+> IF the type of an impl has no argument that matches the old state of a transition, THEN morphstate SHALL reject the transition.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** medium; **lock-in:** costly
+- **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
+- **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong
+- **Cites:** [TRANS-D006](../areas/TRANS.md#trans-d006) The old state is found by its spelling, through defaults
+- **Terms:** `argument`, `impl`, `state`, `transition`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="trans-r025"></a>TRANS-R025 A transition may name its state parameter
+
+> WHERE a transition names its state parameter, morphstate SHALL change that state parameter.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** medium; **lock-in:** costly
+- **Enforced by:** test (only running the generated code shows what a transition returns)
+- **Refines:** [NEED-004](../needs.md#need-004) Several independent states
+- **Cites:** [TRANS-D001](../areas/TRANS.md#trans-d001) Syntax of transitions
+- **Terms:** `state parameter`, `transition`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="trans-r026"></a>TRANS-R026 An old state that matches several arguments is rejected
+
+> WHERE a transition names no state parameter, IF its old state matches several arguments of its impl type, THEN morphstate SHALL reject the transition.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** medium; **lock-in:** costly
+- **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
+- **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong
+- **Also refines:** [NEED-004](../needs.md#need-004) Several independent states, because the clash comes from several state parameters sharing a state
+- **Cites:** [TRANS-D001](../areas/TRANS.md#trans-d001) Syntax of transitions; [TRANS-D006](../areas/TRANS.md#trans-d006) The old state is found by its spelling, through defaults
+- **Terms:** `argument`, `impl`, `state`, `state parameter`, `transition`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="trans-r027"></a>TRANS-R027 A return type of no allowed form is rejected
+
+> IF a transition has a return type that its transition attribute does not allow, THEN morphstate SHALL reject the return type.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** medium; **lock-in:** costly
+- **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
+- **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong
+- **Cites:** [TRANS-D004](../areas/TRANS.md#trans-d004) The kinds of transition
+- **Terms:** `return type`, `transition`, `transition attribute`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="trans-r028"></a>TRANS-R028 A named state parameter must have the old state
+
+> IF a transition names a state parameter whose argument is not its old state, THEN morphstate SHALL reject the transition.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** low; **lock-in:** costly
+- **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
+- **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong
+- **Cites:** [TRANS-D001](../areas/TRANS.md#trans-d001) Syntax of transitions
+- **Terms:** `argument`, `state`, `state parameter`, `transition`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="trans-r029"></a>TRANS-R029 One change for each state parameter
+
+> IF a transition changes one state parameter twice, THEN morphstate SHALL reject the transition.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** low; **lock-in:** costly
+- **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
+- **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong
+- **Cites:** [TRANS-D001](../areas/TRANS.md#trans-d001) Syntax of transitions
+- **Terms:** `state parameter`, `transition`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="trans-r030"></a>TRANS-R030 A trait impl is rejected
+
+> IF the transitions attribute is on a trait impl, THEN morphstate SHALL reject the impl.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** low; **lock-in:** costly
+- **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
+- **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong
+- **Cites:** [MACRO-D001](../areas/MACRO.md#macro-d001) Link an impl to its struct through the macro namespace; [TRANS-D001](../areas/TRANS.md#trans-d001) Syntax of transitions
+- **Terms:** `impl`, `trait`, `transitions attribute`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="trans-r031"></a>TRANS-R031 A spelled default is checked
+
+> WHERE generated code spells out a default of a state parameter, morphstate SHALL make the build fail unless the spelling names that default.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** high; **lock-in:** costly
+- **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
+- **Refines:** [NEED-009](../needs.md#need-009) Wrong code does not compile
+- **Cites:** [MACRO-D002](../areas/MACRO.md#macro-d002) Guesses from tokens are confirmed by the compiler; [TRANS-D006](../areas/TRANS.md#trans-d006) The old state is found by its spelling, through defaults
+- **Terms:** `code`, `default`, `state parameter`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
 ## Decisions
 
 ### <a id="trans-d001"></a>TRANS-D001 Syntax of transitions

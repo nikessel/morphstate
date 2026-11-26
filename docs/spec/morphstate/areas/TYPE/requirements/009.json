@@ -1,0 +1,55 @@
+{
+  "title": "The trait of a state list has the visibility of the struct",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "statement": "morphstate SHALL give the trait of a state list the visibility of its typestate type.",
+  "parents": [
+    {
+      "parent": "NEED-001",
+      "revision": "50925df105b2"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "costly",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "only a build of sample input shows what the macros accept or reject"
+      }
+    }
+  ],
+  "cites": {
+    "decisions": {
+      "TYPE-D004": {
+        "revision": "8795790feb14"
+      }
+    },
+    "terms": {
+      "state list": "7ab6a8ed82d0",
+      "trait": "30c1bff53907",
+      "typestate type": "1bc064d68935",
+      "visibility": "de1a44173281"
+    }
+  },
+  "code_mode": {
+    "unknown": "not built yet"
+  }
+}

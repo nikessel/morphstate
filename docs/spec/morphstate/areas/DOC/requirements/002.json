@@ -1,0 +1,71 @@
+{
+  "title": "A script joins the diagrams",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "statement": "morphstate SHALL give the documentation of each typestate type a script that joins its diagrams into one diagram for each state parameter.",
+  "parents": [
+    {
+      "parent": "NEED-005",
+      "revision": "6913c77e63dc"
+    }
+  ],
+  "risk": "high",
+  "lock_in": "costly",
+  "enforcers": [
+    {
+      "inspection": {
+        "why_not_stronger": "only a browser runs the script, and the tests run none"
+      }
+    }
+  ],
+  "cites": {
+    "decisions": {
+      "DOC-D001": {
+        "revision": "53b6ba8e69ec"
+      }
+    },
+    "assumptions": {
+      "DOC-A001": {
+        "revision": "eb9c44bc469f",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "reports": {
+      "EV-004": {
+        "revision": "12afa9e8bf14",
+        "grade": {
+          "confidence": "high",
+          "likelihood": "likely"
+        }
+      }
+    },
+    "terms": {
+      "script": "a63d51d5ab23",
+      "state parameter": "4f18e2d400ce",
+      "typestate type": "1bc064d68935"
+    }
+  },
+  "code_mode": {
+    "unknown": "not built yet"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "title": "Generated code needs only core",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "statement": "morphstate SHALL generate code that needs only core.",
+  "parents": [
+    {
+      "parent": "NEED-006",
+      "revision": "11eaf66bc270"
+    }
+  ],
+  "risk": "high",
+  "lock_in": "costly",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "only a build of a crate without the standard library shows what the generated code needs"
+      }
+    }
+  ],
+  "cites": {
+    "decisions": {
+      "CRATE-D001": {
+        "revision": "1b7b87103c4e"
+      },
+      "CRATE-D004": {
+        "revision": "33c725f9a0a9"
+      }
+    },
+    "terms": {
+      "code": "6f99873cf04b",
+      "core": "161e196d6e64"
+    }
+  },
+  "code_mode": {
+    "unknown": "not built yet"
+  }
+}

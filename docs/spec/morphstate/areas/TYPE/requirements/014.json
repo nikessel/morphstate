@@ -1,0 +1,56 @@
+{
+  "title": "Several typestate types in one module",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "statement": "morphstate SHALL accept several typestate types in one module.",
+  "parents": [
+    {
+      "parent": "NEED-001",
+      "revision": "50925df105b2"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "costly",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "only a build of sample input shows what the macros accept or reject"
+      }
+    }
+  ],
+  "cites": {
+    "decisions": {
+      "MACRO-D001": {
+        "revision": "1565d040fbb1"
+      },
+      "TYPE-D004": {
+        "revision": "8795790feb14"
+      }
+    },
+    "terms": {
+      "module": "5b8ffd58877a",
+      "typestate type": "1bc064d68935"
+    }
+  },
+  "code_mode": {
+    "unknown": "not built yet"
+  }
+}

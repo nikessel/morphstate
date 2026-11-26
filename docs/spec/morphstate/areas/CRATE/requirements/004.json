@@ -1,0 +1,62 @@
+{
+  "title": "Editions 2021 and 2024",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "statement": "morphstate SHALL accept code of each edition from 2021 to 2024.",
+  "parents": [
+    {
+      "parent": "NEED-002",
+      "revision": "3302a82f63c2"
+    }
+  ],
+  "risk": "medium",
+  "lock_in": "costly",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "only a build of sample crates on each edition shows it"
+      }
+    }
+  ],
+  "cites": {
+    "decisions": {
+      "CRATE-D003": {
+        "revision": "7a4b539dd793"
+      }
+    },
+    "reports": {
+      "EV-005": {
+        "revision": "a8214b76819b",
+        "grade": {
+          "confidence": "high",
+          "likelihood": "very_likely"
+        }
+      }
+    },
+    "terms": {
+      "code": "6f99873cf04b",
+      "edition": "466d66514b41"
+    }
+  },
+  "code_mode": {
+    "unknown": "not built yet"
+  }
+}

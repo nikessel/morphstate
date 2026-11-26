@@ -109,7 +109,7 @@ None.
 | group | 2 | 0 | 0 | 0 | 2 |
 | dimension | 0 | 1 | 0 | 0 | 1 |
 | report | 4 | 3 | 0 | 0 | 7 |
-| requirement | 0 | 0 | 0 | 0 | 0 |
+| requirement | 68 | 0 | 0 | 0 | 68 |
 | decision | 24 | 0 | 0 | 0 | 24 |
 | question | 0 | 0 | 0 | 0 | 0 |
 | assumption | 1 | 0 | 0 | 0 | 1 |
@@ -118,12 +118,12 @@ None.
 
 ## Areas
 
-- [CRATE](areas/CRATE.md) The crate: How morphstate is built and shipped: its crates, its dependencies, the Rust versions and platforms it supports, and how its behaviour is checked. (requirements: 0, decisions: 4)
-- [DIAG](areas/DIAG.md) Compile errors: Which mistakes are reported, by the macros or by the Rust compiler, where each report points and what it says. (requirements: 0, decisions: 1)
-- [DOC](areas/DOC.md) Documentation output: What the macros add to the documentation of an author's crate: the state diagrams and the script that joins them. (requirements: 0, decisions: 1)
-- [MACRO](areas/MACRO.md) How the macros read code and meet: How the macros read the code they are given, and how the macro on an impl learns the struct it belongs to; not what the generated methods do. (requirements: 0, decisions: 3)
-- [TRANS](areas/TRANS.md) Transitions: The methods that change the state of a value: how an author declares them, what their bodies mean, and what each kind returns. (requirements: 0, decisions: 6)
-- [TYPE](areas/TYPE.md) The typestate type: What the typestate attribute accepts on a struct and generates for it: state parameters, fields, state lists and the shapes of the struct; not the transitions. (requirements: 0, decisions: 9)
+- [CRATE](areas/CRATE.md) The crate: How morphstate is built and shipped: its crates, its dependencies, the Rust versions and platforms it supports, and how its behaviour is checked. (requirements: 4, decisions: 4)
+- [DIAG](areas/DIAG.md) Compile errors: Which mistakes are reported, by the macros or by the Rust compiler, where each report points and what it says. (requirements: 6, decisions: 1)
+- [DOC](areas/DOC.md) Documentation output: What the macros add to the documentation of an author's crate: the state diagrams and the script that joins them. (requirements: 8, decisions: 1)
+- [MACRO](areas/MACRO.md) How the macros read code and meet: How the macros read the code they are given, and how the macro on an impl learns the struct it belongs to; not what the generated methods do. (requirements: 5, decisions: 3)
+- [TRANS](areas/TRANS.md) Transitions: The methods that change the state of a value: how an author declares them, what their bodies mean, and what each kind returns. (requirements: 31, decisions: 6)
+- [TYPE](areas/TYPE.md) The typestate type: What the typestate attribute accepts on a struct and generates for it: state parameters, fields, state lists and the shapes of the struct; not the transitions. (requirements: 14, decisions: 9)
 
 ## Views
 

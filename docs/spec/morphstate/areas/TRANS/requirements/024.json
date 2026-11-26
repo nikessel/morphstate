@@ -1,0 +1,55 @@
+{
+  "title": "An old state the impl does not have is rejected",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "statement": "IF the type of an impl has no argument that matches the old state of a transition, THEN morphstate SHALL reject the transition.",
+  "parents": [
+    {
+      "parent": "NEED-008",
+      "revision": "d1bf27c5449e"
+    }
+  ],
+  "risk": "medium",
+  "lock_in": "costly",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "only a build of sample input shows what the macros accept or reject"
+      }
+    }
+  ],
+  "cites": {
+    "decisions": {
+      "TRANS-D006": {
+        "revision": "82433a9b0090"
+      }
+    },
+    "terms": {
+      "argument": "d2bf442406c7",
+      "impl": "768833e0ad52",
+      "state": "745cefe3c433",
+      "transition": "9f77f8a5f7f6"
+    }
+  },
+  "code_mode": {
+    "unknown": "not built yet"
+  }
+}

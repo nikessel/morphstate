@@ -8,6 +8,98 @@ Which mistakes are reported, by the macros or by the Rust compiler, where each r
 - **May depend on:** [CRATE](../areas/CRATE.md) The crate, [MACRO](../areas/MACRO.md) How the macros read code and meet, [TRANS](../areas/TRANS.md) Transitions, [TYPE](../areas/TYPE.md) The typestate type
 - **Autonomy:** default autonomous, ceiling autonomous
 
+## Requirements
+
+### <a id="diag-r001"></a>DIAG-R001 Errors point at the wrong tokens
+
+> morphstate SHALL report each mistake it finds in its input as a compile error at the tokens that are wrong.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** high; **lock-in:** costly
+- **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
+- **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong
+- **Cites:** [DIAG-D001](../areas/DIAG.md#diag-d001) The error contract
+- **Terms:** `compile error`, `token`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="diag-r002"></a>DIAG-R002 Every mistake in one build
+
+> morphstate SHALL report every mistake it finds in one macro input in the same build.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** medium; **lock-in:** costly
+- **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
+- **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong
+- **Cites:** [DIAG-D001](../areas/DIAG.md#diag-d001) The error contract
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="diag-r003"></a>DIAG-R003 No panic
+
+> morphstate SHALL end each run of its macros without a panic.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** high; **lock-in:** costly
+- **Enforced by:** test (no analysis proves that a macro never panics, so a corpus of broken input checks it)
+- **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong
+- **Cites:** [CRATE-D004](../areas/CRATE.md#crate-d004) How the crate is verified; [DIAG-D001](../areas/DIAG.md#diag-d001) The error contract
+- **Terms:** `panic`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="diag-r004"></a>DIAG-R004 Calls in a wrong state do not compile
+
+> morphstate SHALL generate each transition only in the impl that holds it.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** critical; **lock-in:** costly
+- **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
+- **Refines:** [NEED-009](../needs.md#need-009) Wrong code does not compile
+- **Cites:** [DIAG-D001](../areas/DIAG.md#diag-d001) The error contract; [TRANS-D006](../areas/TRANS.md#trans-d006) The old state is found by its spelling, through defaults
+- **Terms:** `impl`, `transition`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="diag-r005"></a>DIAG-R005 The error for an unlisted state names the list
+
+> WHERE a state parameter has a state list, morphstate SHALL make the compile error for an unlisted state name the listed states.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
+- **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong
+- **Also refines:** [NEED-009](../needs.md#need-009) Wrong code does not compile, because the unlisted state does not compile
+- **Cites:** [DIAG-D001](../areas/DIAG.md#diag-d001) The error contract; [TYPE-D004](../areas/TYPE.md#type-d004) Sealed state lists, with the bound added by the macro
+- **Terms:** `compile error`, `state`, `state list`, `state parameter`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
+### <a id="diag-r006"></a>DIAG-R006 The error for an unlisted state names the trait
+
+> WHERE a state parameter has a state list, morphstate SHALL make the compile error for an unlisted state name the trait of the list.
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
+- **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong
+- **Cites:** [DIAG-D001](../areas/DIAG.md#diag-d001) The error contract; [TYPE-D004](../areas/TYPE.md#type-d004) Sealed state lists, with the bound added by the macro
+- **Terms:** `compile error`, `state`, `state list`, `state parameter`, `trait`
+- **Implemented in:** none
+- **Enforced in:** none
+- **Code mode:** unknown:not built yet
+
 ## Decisions
 
 ### <a id="diag-d001"></a>DIAG-D001 The error contract

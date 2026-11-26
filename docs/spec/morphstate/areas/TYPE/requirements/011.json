@@ -1,0 +1,58 @@
+{
+  "title": "Other items are rejected",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "statement": "IF the typestate attribute is on an item other than a struct with fields, THEN morphstate SHALL reject the item.",
+  "parents": [
+    {
+      "parent": "WONT-006",
+      "revision": "755a7ae02093"
+    },
+    {
+      "parent": "NEED-008",
+      "revision": "d1bf27c5449e",
+      "reason": "the mistake is reported as a compile error"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "costly",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "only a build of sample input shows what the macros accept or reject"
+      }
+    }
+  ],
+  "cites": {
+    "decisions": {
+      "TYPE-D007": {
+        "revision": "0e16e3f1b52d"
+      }
+    },
+    "terms": {
+      "struct": "6f3679c3792c",
+      "typestate attribute": "04df99c9237b"
+    }
+  },
+  "code_mode": {
+    "unknown": "not built yet"
+  }
+}

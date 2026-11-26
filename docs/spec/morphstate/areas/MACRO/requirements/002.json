@@ -1,0 +1,53 @@
+{
+  "title": "Generated code names items by absolute path",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "statement": "morphstate SHALL give generated code an absolute path for each item that the input does not name.",
+  "parents": [
+    {
+      "parent": "NEED-009",
+      "revision": "e076f15170f4"
+    }
+  ],
+  "risk": "medium",
+  "lock_in": "costly",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "a lint cannot tell an absolute path from a relative one in generated tokens, so snapshots of the expansion show it"
+      }
+    }
+  ],
+  "cites": {
+    "decisions": {
+      "MACRO-D002": {
+        "revision": "71434152cb5c"
+      }
+    },
+    "terms": {
+      "absolute path": "5ba66844ff9e",
+      "code": "6f99873cf04b"
+    }
+  },
+  "code_mode": {
+    "unknown": "not built yet"
+  }
+}

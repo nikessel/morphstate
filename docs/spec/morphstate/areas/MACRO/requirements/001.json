@@ -1,0 +1,64 @@
+{
+  "title": "An impl may be in any module",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "statement": "morphstate SHALL accept an impl with the transitions attribute in any module of the crate of its typestate type.",
+  "parents": [
+    {
+      "parent": "NEED-001",
+      "revision": "50925df105b2"
+    }
+  ],
+  "risk": "high",
+  "lock_in": "costly",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "only a build of sample input shows what the macros accept or reject"
+      }
+    }
+  ],
+  "cites": {
+    "decisions": {
+      "MACRO-D001": {
+        "revision": "1565d040fbb1"
+      }
+    },
+    "reports": {
+      "MACRO-E001": {
+        "revision": "dcd8f2e229f5",
+        "grade": {
+          "confidence": "high",
+          "likelihood": "very_likely"
+        }
+      }
+    },
+    "terms": {
+      "impl": "768833e0ad52",
+      "module": "5b8ffd58877a",
+      "transitions attribute": "d550d0ebe9e4",
+      "typestate type": "1bc064d68935"
+    }
+  },
+  "code_mode": {
+    "unknown": "not built yet"
+  }
+}
