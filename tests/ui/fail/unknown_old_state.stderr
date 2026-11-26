@@ -1,0 +1,11 @@
+error: `Placed` is not the state of any state parameter in this impl's type `Order<Cart>`; write the old state as the impl's type spells it
+  --> tests/ui/fail/unknown_old_state.rs:15:18
+   |
+15 |     #[transition(Placed => Shipped)]
+   |                  ^^^^^^
+
+error: `crate::Cart` is not the state of any state parameter in this impl's type `Order<Cart>`; write the old state as the impl's type spells it
+  --> tests/ui/fail/unknown_old_state.rs:21:18
+   |
+21 |     #[transition(crate::Cart => Placed)]
+   |                  ^^^^^^^^^^^

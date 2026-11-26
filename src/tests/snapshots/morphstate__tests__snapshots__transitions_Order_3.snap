@@ -1,0 +1,70 @@
+---
+source: src/tests/snapshots.rs
+expression: "prettyplease::unparse(&file)"
+---
+/**
+
+```mermaid
+stateDiagram-v2
+    %% morphstate Order S
+    state "Placed" as s_Placed
+    state "Shipped" as s_Shipped
+    s_Placed --> s_Shipped: ship
+    s_Placed --> s_Shipped: ship_later
+```
+*/
+impl Order<Placed, Paid> {
+    /// A failed shipment drops the order; `?` and `return` act on the body.
+    #[transition(__morphstate_spent)]
+    pub fn ship(mut self, code: u32) -> Result<Order<Shipped, Paid>, ShipError> {
+        let __morphstate_result = (|| -> Result<Shipped, ShipError> {
+            self.note = "shipping";
+            if code == 0 {
+                return Err(ShipError(code));
+            }
+            let code = checked(code)?;
+            Ok(Shipped {
+                address: self.stage.address,
+                code,
+            })
+        })();
+        match __morphstate_result {
+            ::core::result::Result::Ok(__morphstate_data0) => {
+                ::core::result::Result::Ok(Order {
+                    id: self.id,
+                    note: self.note,
+                    stage: __morphstate_data0,
+                    payment: self.payment,
+                })
+            }
+            ::core::result::Result::Err(__morphstate_error) => {
+                ::core::result::Result::Err(__morphstate_error)
+            }
+        }
+    }
+    /// The same, async.
+    #[transition(__morphstate_spent)]
+    pub async fn ship_later(self, code: u32) -> Result<Order<Shipped, Paid>, ShipError> {
+        let __morphstate_result = (async || -> Result<Shipped, ShipError> {
+            let code = checked(code)?;
+            Ok(Shipped {
+                address: self.stage.address,
+                code,
+            })
+        })()
+            .await;
+        match __morphstate_result {
+            ::core::result::Result::Ok(__morphstate_data0) => {
+                ::core::result::Result::Ok(Order {
+                    id: self.id,
+                    note: self.note,
+                    stage: __morphstate_data0,
+                    payment: self.payment,
+                })
+            }
+            ::core::result::Result::Err(__morphstate_error) => {
+                ::core::result::Result::Err(__morphstate_error)
+            }
+        }
+    }
+}

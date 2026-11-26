@@ -1,0 +1,9 @@
+[package]
+name = "morphstate-user2021"
+version = "0.0.0"
+edition = "2021"
+publish = false
+description = "Uses every feature of morphstate from a no_std crate of edition 2021."
+
+[dependencies]
+morphstate = { path = "../../.." }

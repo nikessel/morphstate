@@ -1,0 +1,34 @@
+---
+source: src/tests/snapshots.rs
+expression: "prettyplease::unparse(&file)"
+---
+/**
+
+```mermaid
+stateDiagram-v2
+    %% morphstate Order S
+    state "Cart" as s_Cart
+    state "Cancelled" as s_Cancelled
+    state "Placed" as s_Placed
+    state "Shipped" as s_Shipped
+    s_Cart --> s_Cancelled: cancel
+    s_Placed --> s_Cancelled: cancel
+    s_Shipped --> s_Cancelled: cancel
+    s_Cancelled --> s_Cancelled: cancel
+```
+*/
+impl<S: Stage, P: Payment> Order<S, P> {
+    /// A transition from every state of `S`.
+    #[must_use]
+    #[transition(__morphstate_spent)]
+    pub fn cancel(self) -> Order<Cancelled, P> {
+        let __morphstate_result = (|| -> Cancelled { Cancelled })();
+        let __morphstate_data0 = __morphstate_result;
+        Order {
+            id: self.id,
+            note: self.note,
+            stage: __morphstate_data0,
+            payment: self.payment,
+        }
+    }
+}

@@ -1,0 +1,28 @@
+---
+source: src/tests/snapshots.rs
+expression: "prettyplease::unparse(&file)"
+---
+/**
+
+```mermaid
+stateDiagram-v2
+    %% morphstate Holder S
+    state "Tagged<u8>" as s_Tagged_3c_u8_3e_
+    state "Borrowed<'a>" as s_Borrowed_3c__27_a_3e_
+    s_Tagged_3c_u8_3e_ --> s_Borrowed_3c__27_a_3e_: borrow
+```
+*/
+impl<'a, T> Holder<'a, T, Tagged<u8>, 2> {
+    #[must_use]
+    #[transition(__morphstate_spent)]
+    pub fn borrow(self) -> Holder<'a, T, Borrowed<'a>, 2> {
+        let __morphstate_result = (|| -> Borrowed<'a> { Borrowed(self.label) })();
+        let __morphstate_data0 = __morphstate_result;
+        Holder {
+            label: self.label,
+            value: self.value,
+            stage: __morphstate_data0,
+            raw: self.raw,
+        }
+    }
+}

@@ -1,0 +1,5 @@
+error: `Off` is the state of `L` and `R` in this impl's type `Pair<Off, Off>`; name the one to change, as in `#[transition(L: Off => ..)]`
+  --> tests/ui/fail/ambiguous_old_state.rs:15:18
+   |
+15 |     #[transition(Off => On)]
+   |                  ^^^

@@ -1,0 +1,5 @@
+error: `#[transitions]` goes on an inherent impl, not a trait impl: a transition changes the type of `self`, which no trait method declares
+  --> tests/ui/fail/trait_impl.rs:17:6
+   |
+17 | impl Place for Order<Cart> {
+   |      ^^^^^
