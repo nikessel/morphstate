@@ -1,0 +1,26 @@
+{
+  "name": "Compile errors",
+  "purpose": "Which mistakes are reported, by the macros or by the Rust compiler, where each report points and what it says.",
+  "may_depend_on": [
+    "CRATE",
+    "MACRO",
+    "TRANS",
+    "TYPE"
+  ],
+  "risk": "medium",
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ]
+}

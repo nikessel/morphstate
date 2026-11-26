@@ -21,7 +21,6 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | 2027-11-23 | review deferred: The non-goal is checked again every twelve months, as toulmin 0.6.0 recorded. | [WONT-003](needs.md#wont-003) No graph at run time |
 | 2027-11-23 | review deferred: The non-goal is checked again every twelve months, as toulmin 0.6.0 recorded. | [WONT-004](needs.md#wont-004) No values from stored rows |
 | 2027-11-23 | review deferred: The non-goal is checked again every twelve months, as toulmin 0.6.0 recorded. | [WONT-005](needs.md#wont-005) No traits generic over moves |
-| 2027-11-23 | review deferred: The non-goal is checked again every twelve months, as toulmin 0.6.0 recorded. | [WONT-006](needs.md#wont-006) No enum as a typestate type |
 | 2027-11-23 | review deferred: The non-goal is checked again every twelve months, as toulmin 0.6.0 recorded. | [WONT-007](needs.md#wont-007) No check of the whole graph |
 | 2027-11-23 | review deferred: The non-goal is checked again every twelve months, as toulmin 0.6.0 recorded. | [WONT-008](needs.md#wont-008) No state machine at run time |
 | when event `first-release` fires | link to [GROUP-001](needs.md#group-001) The author (nikessel) comes back | [NEED-001](needs.md#need-001) Methods only in valid states |
@@ -63,11 +62,16 @@ None.
 | question | 0 | 0 | 0 | 0 | 0 |
 | assumption | 0 | 0 | 0 | 0 | 0 |
 | spike | 0 | 0 | 0 | 0 | 0 |
-| term | | | | | 29 |
+| term | | | | | 72 |
 
 ## Areas
 
-None yet.
+- [CRATE](areas/CRATE.md) The crate: How morphstate is built and shipped: its crates, its dependencies, the Rust versions and platforms it supports, and how its behaviour is checked. (requirements: 0, decisions: 0)
+- [DIAG](areas/DIAG.md) Compile errors: Which mistakes are reported, by the macros or by the Rust compiler, where each report points and what it says. (requirements: 0, decisions: 0)
+- [DOC](areas/DOC.md) Documentation output: What the macros add to the documentation of an author's crate: the state diagrams and the script that joins them. (requirements: 0, decisions: 0)
+- [MACRO](areas/MACRO.md) How the macros read code and meet: How the macros read the code they are given, and how the macro on an impl learns the struct it belongs to; not what the generated methods do. (requirements: 0, decisions: 0)
+- [TRANS](areas/TRANS.md) Transitions: The methods that change the state of a value: how an author declares them, what their bodies mean, and what each kind returns. (requirements: 0, decisions: 0)
+- [TYPE](areas/TYPE.md) The typestate type: What the typestate attribute accepts on a struct and generates for it: state parameters, fields, state lists and the shapes of the struct; not the transitions. (requirements: 0, decisions: 0)
 
 ## Views
 

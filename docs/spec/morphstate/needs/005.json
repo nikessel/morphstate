@@ -8,6 +8,14 @@
   "rationale": [
     "It rests on the report EV-002 (session-1-needs.md)."
   ],
+  "review": {
+    "notes": [
+      {
+        "date": "2026-11-26",
+        "note": "The new term typestate type means what this item meant by the words; only its revision is recorded."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-11-23",
@@ -37,6 +45,19 @@
     {
       "date": "2026-11-26",
       "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
       "mode": "autonomous",
       "author": {
         "agent": {
@@ -80,6 +101,6 @@
   },
   "terms": {
     "state machine": "2a58b09f0d54",
-    "typestate": "a13fd3d7f46a"
+    "typestate type": "1bc064d68935"
   }
 }

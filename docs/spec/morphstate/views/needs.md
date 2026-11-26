@@ -27,7 +27,7 @@
 > morphstate SHALL let an author write a typestate type whose methods exist only in the states where calling them is valid.
 
 - **Status:** active since 2026-11-23
-- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Serves:** [GROUP-001](needs.md#group-001) The author (nikessel) (high/very_likely, review when event `first-release` fires)
 - **Serves:** [GROUP-002](needs.md#group-002) Rust developers who want a typestate API (low, review when event `first-release` fires)
 
@@ -63,7 +63,7 @@ It rests on the report EV-002 (session-1-needs.md).
 > morphstate SHALL let an author give a typestate type several independent states at once.
 
 - **Status:** active since 2026-11-23
-- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Serves:** [GROUP-001](needs.md#group-001) The author (nikessel) (high/very_likely, review when event `first-release` fires)
 - **Serves:** [GROUP-002](needs.md#group-002) Rust developers who want a typestate API (low, review when event `first-release` fires)
 
@@ -77,7 +77,7 @@ It rests on the report EV-002 (session-1-needs.md).
 > morphstate SHALL let a reader of the documentation see the state machine of a typestate type as a diagram.
 
 - **Status:** active since 2026-11-23
-- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Serves:** [GROUP-001](needs.md#group-001) The author (nikessel) (high/very_likely, review when event `first-release` fires)
 - **Serves:** [GROUP-002](needs.md#group-002) Rust developers who want a typestate API (low, review when event `first-release` fires)
 
@@ -195,8 +195,7 @@ No need asks for code generic over moves, and an author can write such a trait b
 > morphstate does not accept an enum as a typestate type, and it accepts an enum as a state.
 
 - **Status:** active since 2026-11-23
-- **Deferred:** review until 2027-11-23: The non-goal is checked again every twelve months, as toulmin 0.6.0 recorded.
-- **Last write:** 2026-11-26 amended at facts_only by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 
 The variants of an enum are already a state at run time, and no need asks for both kinds of state on one type.
 

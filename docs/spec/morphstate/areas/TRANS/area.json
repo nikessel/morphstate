@@ -1,0 +1,25 @@
+{
+  "name": "Transitions",
+  "purpose": "The methods that change the state of a value: how an author declares them, what their bodies mean, and what each kind returns.",
+  "may_depend_on": [
+    "CRATE",
+    "MACRO",
+    "TYPE"
+  ],
+  "risk": "high",
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ]
+}

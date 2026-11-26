@@ -1,0 +1,23 @@
+{
+  "name": "How the macros read code and meet",
+  "purpose": "How the macros read the code they are given, and how the macro on an impl learns the struct it belongs to; not what the generated methods do.",
+  "may_depend_on": [
+    "CRATE"
+  ],
+  "risk": "medium",
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ]
+}
