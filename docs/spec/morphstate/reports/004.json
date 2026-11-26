@@ -1,0 +1,36 @@
+{
+  "title": "Facts checked on 2026-11-26: syn 3, docs.rs scripts, Rust features",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "file": "facts-2026-11-26.md",
+  "grade": {
+    "confidence": "high",
+    "likelihood": "likely",
+    "review": {
+      "event": {
+        "named": {
+          "name": "first-release"
+        }
+      }
+    }
+  },
+  "content": "230f26665a4f"
+}

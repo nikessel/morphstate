@@ -23,6 +23,8 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | 2027-11-23 | review deferred: The non-goal is checked again every twelve months, as toulmin 0.6.0 recorded. | [WONT-005](needs.md#wont-005) No traits generic over moves |
 | 2027-11-23 | review deferred: The non-goal is checked again every twelve months, as toulmin 0.6.0 recorded. | [WONT-007](needs.md#wont-007) No check of the whole graph |
 | 2027-11-23 | review deferred: The non-goal is checked again every twelve months, as toulmin 0.6.0 recorded. | [WONT-008](needs.md#wont-008) No state machine at run time |
+| when event `first-release` fires | grade comes back | [EV-004](needs.md#ev-004) Facts checked on 2026-11-26: syn 3, docs.rs scripts, Rust features |
+| when event `first-release` fires | grade comes back | [MACRO-E001](areas/MACRO.md#macro-e001) Spike: linking an impl to its struct through the macro namespace |
 | when event `first-release` fires | link to [GROUP-001](needs.md#group-001) The author (nikessel) comes back | [NEED-001](needs.md#need-001) Methods only in valid states |
 | when event `first-release` fires | link to [GROUP-002](needs.md#group-002) Rust developers who want a typestate API comes back | [NEED-001](needs.md#need-001) Methods only in valid states |
 | when event `first-release` fires | link to [GROUP-001](needs.md#group-001) The author (nikessel) comes back | [NEED-002](needs.md#need-002) Data held by its state |
@@ -43,6 +45,7 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 | when event `first-release` fires | link to [GROUP-002](needs.md#group-002) Rust developers who want a typestate API comes back | [NEED-009](needs.md#need-009) Wrong code does not compile |
 | when event `first-release` fires | link to [GROUP-001](needs.md#group-001) The author (nikessel) comes back | [NEED-010](needs.md#need-010) No unsafe code generated |
 | when event `first-release` fires | link to [GROUP-002](needs.md#group-002) Rust developers who want a typestate API comes back | [NEED-010](needs.md#need-010) No unsafe code generated |
+| when event `first-release` fires | grade comes back | [TRANS-E001](areas/TRANS.md#trans-e001) Spike: running a transition body in a closure |
 
 ### Open questions
 
@@ -56,12 +59,12 @@ None.
 | non-goal | 0 | 7 | 0 | 0 | 7 |
 | group | 2 | 0 | 0 | 0 | 2 |
 | dimension | 0 | 1 | 0 | 0 | 1 |
-| report | 0 | 3 | 0 | 0 | 3 |
+| report | 3 | 3 | 0 | 0 | 6 |
 | requirement | 0 | 0 | 0 | 0 | 0 |
 | decision | 0 | 0 | 0 | 0 | 0 |
 | question | 0 | 0 | 0 | 0 | 0 |
 | assumption | 0 | 0 | 0 | 0 | 0 |
-| spike | 0 | 0 | 0 | 0 | 0 |
+| spike | 0 | 0 | 0 | 2 | 2 |
 | term | | | | | 72 |
 
 ## Areas

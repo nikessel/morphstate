@@ -261,3 +261,12 @@ Crates such as rust-fsm and sm do that, and a typestate type is for a state the 
 - **Last write:** 2026-11-24 created at options:human_first by nikessel
 - **Grade:** medium, review 2027-01-26
 - **Content reviewed at:** `095042153ef7`
+
+### <a id="ev-004"></a>EV-004 Facts checked on 2026-11-26: syn 3, docs.rs scripts, Rust features
+
+[facts-2026-11-26.md](../reports/facts-2026-11-26.md)
+
+- **Status:** proposed since 2026-11-26
+- **Last write:** 2026-11-26 created at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Grade:** high/likely, review when event `first-release` fires
+- **Content reviewed at:** `230f26665a4f`

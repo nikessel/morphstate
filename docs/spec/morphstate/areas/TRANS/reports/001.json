@@ -1,0 +1,36 @@
+{
+  "title": "Spike: running a transition body in a closure",
+  "status": {
+    "proposed": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "file": "body-closure-spike.md",
+  "grade": {
+    "confidence": "high",
+    "likelihood": "very_likely",
+    "review": {
+      "event": {
+        "named": {
+          "name": "first-release"
+        }
+      }
+    }
+  },
+  "content": "dd525a8200cf"
+}
