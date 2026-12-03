@@ -341,7 +341,7 @@ The methods that change the state of a value: how an author declares them, what 
 - **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong
 - **Cites:** [TRANS-D001](../areas/TRANS.md#trans-d001) Syntax of transitions
 - **Terms:** `impl`, `transition attribute`, `transitions attribute`
-- **Implemented in:** `src/transitions.rs::expand_outside`, `src/lib.rs:307-325`
+- **Implemented in:** `src/transitions.rs::expand_outside`, `src/lib.rs:308-326`
 - **Enforced in:** test: `tests/ui/fail/transition_outside.rs`
 - **Code mode:** autonomous
 

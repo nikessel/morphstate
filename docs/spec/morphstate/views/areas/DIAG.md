@@ -52,7 +52,7 @@ Which mistakes are reported, by the macros or by the Rust compiler, where each r
 - **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong
 - **Cites:** [CRATE-D004](../areas/CRATE.md#crate-d004) How the crate is verified; [DIAG-D001](../areas/DIAG.md#diag-d001) The error contract
 - **Terms:** `panic`
-- **Implemented in:** `src/lib.rs:274-332`
+- **Implemented in:** `src/lib.rs:274-333`
 - **Enforced in:** analysis: `Cargo.toml::lints::clippy::unwrap_used`, analysis: `Cargo.toml::lints::clippy::expect_used`, analysis: `Cargo.toml::lints::clippy::panic`, analysis: `Cargo.toml::lints::clippy::indexing_slicing`, analysis: `Cargo.toml::lints::clippy::unreachable`, test: `src/tests/mutations.rs::no_deletion_panics`
 - **Code mode:** autonomous
 

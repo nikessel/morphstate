@@ -143,14 +143,14 @@ The script comes with the `diagrams` feature, which is off by default (DOC-D002)
 > WHERE the `diagrams` feature is off, morphstate SHALL add neither a diagram nor a script to the documentation.
 
 - **Status:** active since 2026-12-03
-- **Last write:** 2026-12-03 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-12-03 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** medium; **lock-in:** costly
 - **Enforced by:** test (only the generated documentation shows the diagram)
 - **Refines:** [NEED-005](../needs.md#need-005) State diagram in the documentation
 - **Cites:** [DOC-D002](../areas/DOC.md#doc-d002) Diagrams come with a feature that is off
 - **Terms:** `feature`, `script`
 - **Implemented in:** `src/lib.rs::DIAGRAMS`, `src/machine.rs::<Machine>::read_struct`
-- **Enforced in:** test: `src/tests/diagrams.rs::without_the_feature_no_case_gets_a_diagram_or_the_script`
+- **Enforced in:** test: `src/tests/diagrams.rs::without_the_feature_no_case_gets_a_diagram_or_the_script`, test: `src/tests/diagrams.rs::the_macros_take_the_feature_from_cargo`
 - **Code mode:** autonomous
 
 ### <a id="doc-r010"></a>DOC-R010 The feature is off by default
@@ -158,14 +158,14 @@ The script comes with the `diagrams` feature, which is off by default (DOC-D002)
 > morphstate SHALL leave the `diagrams` feature off by default.
 
 - **Status:** active since 2026-12-03
-- **Last write:** 2026-12-03 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-12-03 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (the manifest of the crate holds the default and a test reads it)
 - **Refines:** [NEED-005](../needs.md#need-005) State diagram in the documentation
 - **Cites:** [DOC-D002](../areas/DOC.md#doc-d002) Diagrams come with a feature that is off
 - **Terms:** `default`, `feature`
 - **Implemented in:** `Cargo.toml:18-20`
-- **Enforced in:** test: `src/tests/diagrams.rs::the_feature_is_off_by_default`
+- **Enforced in:** test: `src/tests/diagrams.rs::the_feature_is_off_by_default`, test: `src/tests/diagrams.rs::the_macros_take_the_feature_from_cargo`
 - **Code mode:** autonomous
 
 ### <a id="doc-r011"></a>DOC-R011 The crate documentation draws its first example

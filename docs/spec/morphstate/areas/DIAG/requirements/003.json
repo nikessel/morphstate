@@ -67,6 +67,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "morphstate SHALL end each run of its macros without a panic.",
@@ -93,8 +106,8 @@
   "anchors": {
     "implementation": [
       {
-        "selector": "src/lib.rs:274-332",
-        "hash": "4b6a9b3962e6679800d415029118ed35108a480f"
+        "selector": "src/lib.rs:274-333",
+        "hash": "aa9f256adbbe8d47852e6970ddeb11367647dbdf"
       }
     ],
     "enforcer": [

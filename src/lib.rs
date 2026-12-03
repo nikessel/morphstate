@@ -221,9 +221,9 @@
 //!
 #![doc = include_str!("example_diagram.md")]
 //!
-//! The feature is off by default, so the documentation of a crate loads no script unless the
-//! crate asks for the diagrams. To draw them everywhere, turn the feature on where the crate
-//! depends on morphstate:
+//! The feature is off by default, so the documentation of a crate gets no diagram and loads no
+//! script unless a crate of its build asks for the diagrams (this page always shows the one
+//! above). To draw them everywhere, turn the feature on where the crate depends on morphstate:
 //!
 //! ```toml
 //! [dependencies]
@@ -283,7 +283,8 @@ const DIAGRAMS: bool = cfg!(feature = "diagrams");
 /// ```
 ///
 /// `diagram = false` keeps the [state diagrams](crate#state-diagrams) off for this struct when
-/// the `diagrams` feature is on.
+/// the `diagrams` feature is on. `diagram = true` is the default and cannot turn them on without
+/// the feature.
 ///
 /// Besides the struct, it generates the trait of each state list, and a hidden macro of the
 /// struct's name through which [`#[transitions]`](macro@transitions) reaches the struct. See the

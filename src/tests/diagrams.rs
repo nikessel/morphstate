@@ -136,17 +136,46 @@ fn the_feature_is_off_by_default() {
     let features = MANIFEST
         .split("\n[features]\n")
         .nth(1)
-        .and_then(|rest| rest.split("\n[").next())
-        .unwrap_or_default();
+        .and_then(|rest| rest.split("\n[").next());
+    let features = features.unwrap_or_default();
     assert!(
         features.lines().any(|l| l.starts_with("diagrams = []")),
         "{features}"
     );
-    let default = features.lines().find(|l| l.starts_with("default"));
-    assert!(
-        !default.is_some_and(|l| l.contains("diagrams")),
-        "{features}"
-    );
+    // Follow `default` through every feature it turns on.
+    let turns_on = |name: &str| -> Vec<String> {
+        let line = features
+            .lines()
+            .find(|l| l.split('=').next().unwrap().trim() == name);
+        let list = line
+            .and_then(|l| l.split_once('='))
+            .map_or("", |(_, list)| list);
+        list.split('"')
+            .skip(1)
+            .step_by(2)
+            .map(String::from)
+            .collect()
+    };
+    let (mut on, mut next) = (Vec::new(), turns_on("default"));
+    while let Some(name) = next.pop() {
+        if !on.contains(&name) {
+            next.extend(turns_on(&name));
+            on.push(name);
+        }
+    }
+    assert!(!on.iter().any(|name| name.contains("diagrams")), "{on:?}");
+}
+
+#[test]
+fn the_macros_take_the_feature_from_cargo() {
+    assert_eq!(crate::DIAGRAMS, cfg!(feature = "diagrams"));
+    for call in [
+        "const DIAGRAMS: bool = cfg!(feature = \"diagrams\");",
+        "typestate::expand(attr.into(), item.into(), DIAGRAMS)",
+        "transitions::expand_with(input.into(), DIAGRAMS)",
+    ] {
+        assert_eq!(LIB.matches(call).count(), 1, "{call}");
+    }
 }
 
 /// The crate documentation, whose first example the documentation draws.

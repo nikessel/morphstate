@@ -44,6 +44,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "morphstate SHALL leave the `diagrams` feature off by default.",
@@ -73,7 +99,12 @@
       {
         "class": "test",
         "selector": "src/tests/diagrams.rs::the_feature_is_off_by_default",
-        "hash": "6be1551b9c7049199951c13c96fa53d5620389e2"
+        "hash": "c1d2d884b097002aee5b18174c216622ab8003bb"
+      },
+      {
+        "class": "test",
+        "selector": "src/tests/diagrams.rs::the_macros_take_the_feature_from_cargo",
+        "hash": "55694e2cb6f2a583ef0963d3c9fd7ea0d9b84479"
       }
     ]
   },
