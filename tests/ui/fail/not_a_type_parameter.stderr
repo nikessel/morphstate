@@ -16,7 +16,7 @@ error: `S` is named twice; name each state parameter once
 14 | #[typestate(S, S)]
    |                ^
 
-error: `S` is not an option of `#[typestate]`; the only option is `diagram = false`. A default for a state parameter goes on the struct, as in `struct Order<S = Cart>`
+error: `S` is not an option of `#[typestate]`. A default for a state parameter goes on the struct, as in `struct Order<S = Cart>`
   --> tests/ui/fail/not_a_type_parameter.rs:19:16
    |
 19 | #[typestate(S, S = Cart)]

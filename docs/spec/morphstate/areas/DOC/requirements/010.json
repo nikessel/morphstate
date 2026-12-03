@@ -1,0 +1,123 @@
+{
+  "title": "The feature is off by default",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "statement": "morphstate SHALL leave the `diagrams` feature off by default.",
+  "parents": [
+    {
+      "parent": "NEED-005",
+      "revision": "6913c77e63dc"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "cheap",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "the manifest of the crate holds the default and a test reads it"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "Cargo.toml:18-20",
+        "hash": "99c8de585920cdf4f910fbab902a83957d8ca2fe"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "src/tests/diagrams.rs::the_feature_is_off_by_default",
+        "hash": "c1d2d884b097002aee5b18174c216622ab8003bb"
+      },
+      {
+        "class": "test",
+        "selector": "src/tests/diagrams.rs::the_macros_take_the_feature_from_cargo",
+        "hash": "55694e2cb6f2a583ef0963d3c9fd7ea0d9b84479"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "DOC-D002": {
+        "revision": "bf01833c1626"
+      }
+    },
+    "terms": {
+      "default": "8c3690864ee0",
+      "feature": "5f04934b0a21"
+    }
+  },
+  "code_mode": "autonomous"
+}

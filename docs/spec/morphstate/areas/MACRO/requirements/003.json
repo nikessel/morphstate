@@ -54,6 +54,45 @@
           "name": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "morphstate SHALL read nothing but the tokens that each macro is given.",
@@ -75,8 +114,8 @@
   "anchors": {
     "implementation": [
       {
-        "selector": "src/lib.rs:244-299",
-        "hash": "e864770b8a4e7efb9caa213391d5e50cc653cd7c"
+        "selector": "src/lib.rs:283-342",
+        "hash": "cc5d246c2c3018ccb5c7bbf211d2e4c65459bb25"
       }
     ],
     "enforcer": [

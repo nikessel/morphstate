@@ -80,3 +80,9 @@
 | <a id="term-typestate-type"></a>`typestate type` | noun (plural typestate types) | A struct that the typestate attribute marks, whose state parameters hold its states. | approved |
 | <a id="term-unsafe-code"></a>`unsafe code` | noun | Rust code inside an unsafe block or item, which the compiler does not check for memory safety. | approved |
 | <a id="term-visibility"></a>`visibility` | noun (plural visibilities) | Which code may name an item, as the pub keyword of the item says. | approved |
+
+## Terms of [DOC](areas/DOC.md) Documentation output
+
+| term | kind | definition | status |
+|---|---|---|---|
+| <a id="term-feature"></a>`feature` | noun (plural features) | A name that a crate lists in its `Cargo.toml`; a crate that depends on it may ask for it, and then gets what the name adds. | approved |

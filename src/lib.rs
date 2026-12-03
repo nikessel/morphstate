@@ -71,6 +71,11 @@
 //! shipped.ship(); // `ship` exists only on `Order<Cart>`
 //! ```
 //!
+//! With the [`diagrams` feature](#state-diagrams) on, the documentation of `Order` draws its
+//! states and the transitions between them:
+//!
+#![doc = include_str!("example_diagram.md")]
+//!
 //! # Depending on morphstate
 //!
 //! The macros work only where the crate depends on morphstate by the name `morphstate`. The
@@ -211,13 +216,38 @@
 //!
 //! # State diagrams
 //!
-//! The documentation of each `#[transitions]` impl gets a Mermaid state diagram of its
-//! transitions, one for each state parameter it changes. Each edge carries the name of its
-//! transition, and an edge to an error state reads "fails". The documentation of the struct gets
-//! a script that joins the diagrams of all its impls into one diagram for each state parameter,
-//! and draws them with Mermaid, loaded from a pinned release on jsDelivr with its integrity hash.
-//! Where scripts do not run, the diagrams show as text that still lists every edge.
-//! `#[typestate(S, diagram = false)]` turns the diagrams and the script off.
+//! With the `diagrams` feature on, the documentation of each `#[transitions]` impl gets a
+//! Mermaid state diagram of its transitions, one for each state parameter it changes. Each edge
+//! carries the name of its transition, and an edge to an error state reads "fails". The
+//! documentation of the struct gets a script that joins the diagrams of all its impls into one
+//! diagram for each state parameter, and draws them with Mermaid, loaded from a pinned release
+//! on jsDelivr with its integrity hash. Where scripts do not run, the diagrams show as text that
+//! still lists every edge. The diagram of `Order` at the top of this page is one.
+//!
+//! The feature is off by default, so the documentation of a crate gets no diagram and loads no
+//! script unless a crate of its build asks for the diagrams. To draw them everywhere, turn the
+//! feature on where the crate depends on morphstate:
+//!
+//! ```toml
+//! [dependencies]
+//! morphstate = { version = "0.1", features = ["diagrams"] }
+//! ```
+//!
+//! To draw them only on docs.rs, forward the feature from one of the crate's own, and name that
+//! one in the crate's docs.rs metadata; `cargo doc --features diagrams` then draws them locally:
+//!
+//! ```toml
+//! [features]
+//! diagrams = ["morphstate/diagrams"]
+//!
+//! [package.metadata.docs.rs]
+//! features = ["diagrams"]
+//! ```
+//!
+//! Cargo turns a feature on for the whole build, so once one crate of a build asks for the
+//! diagrams, every typestate type of that build gets them. With the feature on,
+//! `#[typestate(S, diagram = false)]` keeps them off for one struct. Without it the option does
+//! not exist and is a compile error, so a crate that writes it turns the feature on itself.
 //!
 //! # Guarantees
 //!
@@ -240,32 +270,45 @@ mod typestate;
 #[cfg(test)]
 mod tests;
 
+/// The examples of the README, run as documentation tests.
+#[cfg(doctest)]
+#[doc = include_str!("../README.md")]
+struct ReadmeDoctests;
+
 use proc_macro::TokenStream;
+
+/// Whether the `diagrams` feature is on, which adds the state diagrams to the documentation.
+const DIAGRAMS: bool = cfg!(feature = "diagrams");
 
 /// Make a struct a typestate type.
 ///
-/// The arguments name the state parameters, each with an optional state list, and the options:
+/// The arguments name the state parameters, each with an optional state list:
 ///
 /// ```text
 /// #[typestate(S)]
 /// #[typestate(S, P)]
 /// #[typestate(S: Stage in [Cart, Placed], P)]
-/// #[typestate(S, diagram = false)]
 /// ```
+///
+/// With the `diagrams` feature on, the option `diagram = false` keeps the
+/// [state diagrams](crate#state-diagrams) off for this struct, as in
+/// `#[typestate(S, diagram = false)]`; `diagram = true` is the default. Without the feature the
+/// attribute takes no option, and `diagram` is a compile error.
 ///
 /// Besides the struct, it generates the trait of each state list, and a hidden macro of the
 /// struct's name through which [`#[transitions]`](macro@transitions) reaches the struct. See the
 /// [crate documentation](crate#the-typestate-type).
 #[proc_macro_attribute]
 pub fn typestate(attr: TokenStream, item: TokenStream) -> TokenStream {
-    typestate::expand(attr.into(), item.into()).into()
+    typestate::expand(attr.into(), item.into(), DIAGRAMS).into()
 }
 
 /// Generate the transitions of an impl of a typestate type.
 ///
 /// It goes on an inherent impl, as in `#[transitions] impl Order<Cart> { .. }`, and takes no
 /// arguments. It generates each method that has [`#[transition]`](macro@transition), leaves the
-/// other items as written, and adds the impl's state diagram to its documentation. See the
+/// other items as written, and, with the `diagrams` feature on, adds the impl's state diagram
+/// to its documentation. See the
 /// [crate documentation](crate#transitions).
 #[proc_macro_attribute]
 pub fn transitions(attr: TokenStream, item: TokenStream) -> TokenStream {
@@ -295,5 +338,5 @@ pub fn transition(attr: TokenStream, item: TokenStream) -> TokenStream {
 #[doc(hidden)]
 #[proc_macro]
 pub fn __transitions_with(input: TokenStream) -> TokenStream {
-    transitions::expand_with(input.into()).into()
+    transitions::expand_with(input.into(), DIAGRAMS).into()
 }

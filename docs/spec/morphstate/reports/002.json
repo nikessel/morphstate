@@ -5,6 +5,14 @@
       "since": "2026-11-23"
     }
   },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-03",
+        "note": "Dropped the mention of the tool the spec was first written with, which a reader of the crate does not need; the needs are unchanged."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-11-23",
@@ -17,6 +25,19 @@
           "name": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "file": "session-1-needs.md",
@@ -26,5 +47,5 @@
       "date": "2027-01-26"
     }
   },
-  "content": "493356882cc3"
+  "content": "03379cdb8173"
 }

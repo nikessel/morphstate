@@ -1,1 +1,11 @@
-{}
+{
+  "feature": {
+    "kind": {
+      "noun": {
+        "plural": "features"
+      }
+    },
+    "definition": "A name that a crate lists in its `Cargo.toml`; a crate that depends on it may ask for it, and then gets what the name adds.",
+    "status": "approved"
+  }
+}

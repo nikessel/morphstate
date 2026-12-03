@@ -44,6 +44,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "IF the typestate attribute names something other than a type parameter of the struct, THEN morphstate SHALL reject the name.",
@@ -66,7 +79,7 @@
     "implementation": [
       {
         "selector": "src/machine.rs::<Machine>::read_struct",
-        "hash": "199e37eb3b467ab104325eebb21814f5f94cb6da"
+        "hash": "d241d64b8c2a6b3266ff102c15eead72346c388c"
       }
     ],
     "enforcer": [

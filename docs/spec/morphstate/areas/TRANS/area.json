@@ -18,6 +18,17 @@
         }
       },
       "reason": "The code comes in its own pull request on top of this spec, so that the spec is reviewed first."
+    },
+    {
+      "act": "review",
+      "until": {
+        "event": {
+          "named": {
+            "name": "first-release"
+          }
+        }
+      },
+      "reason": "The deferred build landed with the code pull request, which nikessel went over and merged, so the area is next checked when morphstate is published."
     }
   ],
   "writes": [
@@ -36,6 +47,19 @@
     },
     {
       "date": "2026-11-26",
+      "act": "deferred",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
       "act": "deferred",
       "mode": "autonomous",
       "author": {

@@ -3,6 +3,12 @@ source: src/tests/snapshots.rs
 expression: "prettyplease::unparse(&file)"
 ---
 /// A state parameter with no data field: the marker field is made anew.
+/**
+
+<div class="morphstate-diagrams" data-type="Door"></div>
+
+<script>..</script>
+*/
 pub struct Door<D: DoorState> {
     pub name: &'static str,
     pub opened: u32,
@@ -31,9 +37,9 @@ impl DoorState for Closed {}
 #[allow(unused_macros, non_snake_case)]
 macro_rules! __morphstate_Door {
     ($($tokens:tt)*) => {
-        ::morphstate::__transitions_with! { { D : DoorState in [Open, Closed], diagram =
-        false } { pub struct Door < D > { pub name : & 'static str, pub opened : u32, pub
-        state : PhantomData < fn () -> D >, } } $($tokens)* }
+        ::morphstate::__transitions_with! { { D : DoorState in [Open, Closed] } { pub
+        struct Door < D > { pub name : & 'static str, pub opened : u32, pub state :
+        PhantomData < fn () -> D >, } } $($tokens)* }
     };
 }
 #[doc(hidden)]

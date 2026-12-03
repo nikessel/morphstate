@@ -94,8 +94,9 @@ pub(crate) fn expand_outside(attr: TokenStream, item: TokenStream) -> TokenStrea
 }
 
 /// Expand the callback: `{ <typestate arguments> } { <struct> } <impl>`, as the struct's
-/// hidden macro writes it. Empty braces stand for a struct that had mistakes.
-pub(crate) fn expand_with(input: TokenStream) -> TokenStream {
+/// hidden macro writes it. Empty braces stand for a struct that had mistakes. `diagrams` says
+/// whether the `diagrams` feature is on.
+pub(crate) fn expand_with(input: TokenStream, diagrams: bool) -> TokenStream {
     let mut tokens = input.into_iter();
     let (Some(TokenTree::Group(attr)), Some(TokenTree::Group(strukt))) =
         (tokens.next(), tokens.next())
@@ -118,7 +119,7 @@ pub(crate) fn expand_with(input: TokenStream) -> TokenStream {
         // The struct's own errors stand for this impl's too.
         return without_transitions(item);
     }
-    let machine = match Machine::read(attr.stream(), strukt.stream()) {
+    let machine = match Machine::read(attr.stream(), strukt.stream(), diagrams) {
         (_, Ok(machine)) => machine,
         (_, Err(_)) => return without_transitions(item),
     };

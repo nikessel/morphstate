@@ -51,8 +51,7 @@ contention are excluded since the macros read no clock and no files and keep no 
 
 ## Context left out of the spec
 
-morphstate is expected to see little use; it is published in case someone needs it, and it is
-the first pilot of a rewrite with toulmin.
+morphstate is expected to see little use; it is published in case someone needs it.
 
 ## Review of the needs
 

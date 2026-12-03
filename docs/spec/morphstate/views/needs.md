@@ -84,7 +84,7 @@ It rests on the report EV-002 (session-1-needs.md).
 - **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Serves:** [GROUP-001](needs.md#group-001) The author (nikessel) (high/very_likely, review when event `first-release` fires)
 - **Serves:** [GROUP-002](needs.md#group-002) Rust developers who want a typestate API (low, review when event `first-release` fires)
-- **Refined by:** [DOC-R001](areas/DOC.md#doc-r001) A diagram for each transitions impl; [DOC-R002](areas/DOC.md#doc-r002) A script joins the diagrams; [DOC-R003](areas/DOC.md#doc-r003) Edges carry the name of the transition; [DOC-R004](areas/DOC.md#doc-r004) Diagrams can be turned off; [DOC-R005](areas/DOC.md#doc-r005) Each state has its own node; [DOC-R006](areas/DOC.md#doc-r006) Edges to an error state are marked; [DOC-R007](areas/DOC.md#doc-r007) A transition from any listed state; [DOC-R008](areas/DOC.md#doc-r008) A transition from any state
+- **Refined by:** [DOC-R001](areas/DOC.md#doc-r001) A diagram for each transitions impl; [DOC-R002](areas/DOC.md#doc-r002) A script joins the diagrams; [DOC-R003](areas/DOC.md#doc-r003) Edges carry the name of the transition; [DOC-R004](areas/DOC.md#doc-r004) Diagrams can be turned off; [DOC-R005](areas/DOC.md#doc-r005) Each state has its own node; [DOC-R006](areas/DOC.md#doc-r006) Edges to an error state are marked; [DOC-R007](areas/DOC.md#doc-r007) A transition from any listed state; [DOC-R008](areas/DOC.md#doc-r008) A transition from any state; [DOC-R009](areas/DOC.md#doc-r009) No diagrams without the feature; [DOC-R010](areas/DOC.md#doc-r010) The feature is off by default; [DOC-R011](areas/DOC.md#doc-r011) The documentation draws its first example; [DOC-R012](areas/DOC.md#doc-r012) The diagram option needs the feature; [DOC-R013](areas/DOC.md#doc-r013) The README draws the first example
 
 It rests on the report EV-002 (session-1-needs.md).
 
@@ -161,8 +161,8 @@ It rests on the report EV-002 (session-1-needs.md).
 > morphstate generates no builder that checks at compile time that each field is set once.
 
 - **Status:** active since 2026-11-23
-- **Deferred:** review until 2027-11-23: The non-goal is checked again every twelve months, as toulmin 0.6.0 recorded.
-- **Last write:** 2026-11-23 created at options:human_first by nikessel
+- **Deferred:** review until 2027-11-23: The non-goal is checked again every twelve months.
+- **Last write:** 2026-12-03 deferred at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 
 Crates such as bon and typed-builder do that well, and a builder of theirs can be the data inside a state.
 
@@ -172,8 +172,8 @@ Crates such as bon and typed-builder do that well, and a builder of theirs can b
 > morphstate gives no view of the states and their moves at run time.
 
 - **Status:** active since 2026-11-23
-- **Deferred:** review until 2027-11-23: The non-goal is checked again every twelve months, as toulmin 0.6.0 recorded.
-- **Last write:** 2026-11-23 created at options:human_first by nikessel
+- **Deferred:** review until 2027-11-23: The non-goal is checked again every twelve months.
+- **Last write:** 2026-12-03 deferred at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 
 The diagram serves a reader of the documentation, and no need asks a program to read the graph.
 
@@ -183,8 +183,8 @@ The diagram serves a reader of the documentation, and no need asks a program to 
 > morphstate does not rebuild a typed value from stored data and checks no stored data.
 
 - **Status:** active since 2026-11-23
-- **Deferred:** review until 2027-11-23: The non-goal is checked again every twelve months, as toulmin 0.6.0 recorded.
-- **Last write:** 2026-11-23 created at options:human_first by nikessel
+- **Deferred:** review until 2027-11-23: The non-goal is checked again every twelve months.
+- **Last write:** 2026-12-03 deferred at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 
 Storage belongs to the crate of the author, and statum covers it for those who need it.
 
@@ -194,8 +194,8 @@ Storage belongs to the crate of the author, and statum covers it for those who n
 > morphstate generates no trait for code that is generic over the moves of a type.
 
 - **Status:** active since 2026-11-23
-- **Deferred:** review until 2027-11-23: The non-goal is checked again every twelve months, as toulmin 0.6.0 recorded.
-- **Last write:** 2026-11-23 created at options:human_first by nikessel
+- **Deferred:** review until 2027-11-23: The non-goal is checked again every twelve months.
+- **Last write:** 2026-12-03 deferred at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 
 No need asks for code generic over moves, and an author can write such a trait by hand.
 
@@ -216,8 +216,8 @@ The variants of an enum are already a state at run time, and no need asks for bo
 > morphstate does not check that the start leads to each state, or that each state leads to an end.
 
 - **Status:** active since 2026-11-23
-- **Deferred:** review until 2027-11-23: The non-goal is checked again every twelve months, as toulmin 0.6.0 recorded.
-- **Last write:** 2026-11-23 created at options:human_first by nikessel
+- **Deferred:** review until 2027-11-23: The non-goal is checked again every twelve months.
+- **Last write:** 2026-12-03 deferred at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 
 The library checks each move on its own, and a check of the whole graph costs more than any need asks for.
 
@@ -227,8 +227,8 @@ The library checks each move on its own, and a check of the whole graph costs mo
 > morphstate keeps no state of a value as data at run time and handles no events.
 
 - **Status:** active since 2026-11-23
-- **Deferred:** review until 2027-11-23: The non-goal is checked again every twelve months, as toulmin 0.6.0 recorded.
-- **Last write:** 2026-11-23 created at options:human_first by nikessel
+- **Deferred:** review until 2027-11-23: The non-goal is checked again every twelve months.
+- **Last write:** 2026-12-03 deferred at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 
 Crates such as rust-fsm and sm do that, and a typestate type is for a state the compiler knows.
 
@@ -260,9 +260,9 @@ Crates such as rust-fsm and sm do that, and a typestate type is for a state the 
 [session-1-needs.md](../reports/session-1-needs.md)
 
 - **Status:** active since 2026-11-23
-- **Last write:** 2026-11-23 created at options:human_first by nikessel
+- **Last write:** 2026-12-03 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Grade:** high, review 2027-01-26
-- **Content reviewed at:** `493356882cc3`
+- **Content reviewed at:** `03379cdb8173`
 
 ### <a id="ev-003"></a>EV-003 Session 2 briefing: modelling states
 

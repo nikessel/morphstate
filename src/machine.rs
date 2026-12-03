@@ -7,7 +7,7 @@
 use crate::errors::Errors;
 use crate::tokens::{as_ident, bare, last_segment, mentions, spell};
 use proc_macro2::{Ident, Span, TokenStream, TokenTree};
-use syn::parse::{Parse, ParseStream};
+use syn::parse::{Parse, ParseStream, Parser};
 use syn::punctuated::Punctuated;
 use syn::{
     Attribute, Expr, Fields, GenericParam, Item, ItemStruct, LitBool, Member, Token, Type,
@@ -26,7 +26,8 @@ pub(crate) struct Machine {
     pub(crate) slots: Vec<Slot>,
     /// The fields, in order.
     pub(crate) fields: Vec<Field>,
-    /// Whether the documentation gets state diagrams.
+    /// Whether the documentation gets state diagrams: the `diagrams` feature is on and the
+    /// attribute does not set `diagram = false`.
     pub(crate) diagram: bool,
 }
 
@@ -92,21 +93,31 @@ struct Entry {
     list: Option<StateList>,
 }
 
-impl Parse for Args {
-    fn parse(input: ParseStream) -> syn::Result<Self> {
+impl Args {
+    /// Parse the arguments; `diagrams` says whether the `diagrams` feature is on, without which
+    /// the attribute takes no option.
+    fn parse(input: ParseStream, diagrams: bool) -> syn::Result<Self> {
         let mut entries = Vec::new();
         let mut diagram: Option<LitBool> = None;
         while !input.is_empty() {
             let ident: Ident = input.parse()?;
             if input.peek(Token![=]) && !input.peek(Token![=>]) {
                 input.parse::<Token![=]>()?;
+                if ident == "diagram" && !diagrams {
+                    return Err(syn::Error::new(
+                        ident.span(),
+                        "`diagram` is an option of the `diagrams` feature of morphstate, which is \
+                         off; turn it on where the crate depends on morphstate, as in \
+                         `morphstate = { version = \"0.1\", features = [\"diagrams\"] }`, or \
+                         remove the option",
+                    ));
+                }
                 if ident != "diagram" {
                     return Err(syn::Error::new(
                         ident.span(),
                         format!(
-                            "`{ident}` is not an option of `#[typestate]`; the only option is \
-                             `diagram = false`. A default for a state parameter goes on the \
-                             struct, as in `struct Order<S = Cart>`"
+                            "`{ident}` is not an option of `#[typestate]`. A default for a state \
+                             parameter goes on the struct, as in `struct Order<S = Cart>`"
                         ),
                     ));
                 }
@@ -156,9 +167,7 @@ impl Parse for Args {
         }
         Ok(Args { entries, diagram })
     }
-}
 
-impl Args {
     /// The arguments of an attribute that does not parse, as far as they can be read: the
     /// first name of each comma-separated part that is not an option, with no state list.
     fn names_only(attr: TokenStream) -> Args {
@@ -174,7 +183,8 @@ impl Args {
                         tokens.peek(),
                         Some(TokenTree::Punct(p)) if p.as_char() == '='
                     );
-                    let known = ident == "diagram" || entries.iter().any(|e: &Entry| e.ident == ident);
+                    let known =
+                        ident == "diagram" || entries.iter().any(|e: &Entry| e.ident == ident);
                     if !option && !known {
                         entries.push(Entry { ident, list: None });
                     }
@@ -193,13 +203,16 @@ impl Machine {
     /// Read a typestate type from the typestate attribute's arguments and the item under it.
     ///
     /// Every mistake found is reported, together. The struct is given back as parsed, whether
-    /// or not it has mistakes, when the item is a struct at all.
+    /// or not it has mistakes, when the item is a struct at all. `diagrams` says whether the
+    /// `diagrams` feature is on.
     pub(crate) fn read(
         attr: TokenStream,
         item: TokenStream,
+        diagrams: bool,
     ) -> (Option<ItemStruct>, syn::Result<Machine>) {
         let mut errors = Errors::default();
-        let args = match syn::parse2::<Args>(attr.clone()) {
+        let parser = |input: ParseStream| Args::parse(input, diagrams);
+        let args = match parser.parse2(attr.clone()) {
             Ok(args) => {
                 if args.entries.is_empty() {
                     errors.push(syn::Error::new(
@@ -257,14 +270,14 @@ impl Machine {
                  state; add a field, as in `struct Order<S> { stage: S }`",
             );
         }
-        let machine = Self::read_struct(&item, args, &mut errors);
+        let machine = Self::read_struct(&item, args, diagrams, &mut errors);
         match errors.finish() {
             Ok(()) => (Some(item), Ok(machine)),
             Err(error) => (Some(item), Err(error)),
         }
     }
 
-    fn read_struct(item: &ItemStruct, args: Args, errors: &mut Errors) -> Machine {
+    fn read_struct(item: &ItemStruct, args: Args, diagrams: bool, errors: &mut Errors) -> Machine {
         let mut slots = Vec::new();
         for param in &item.generics.params {
             match param {
@@ -402,7 +415,7 @@ impl Machine {
             params,
             slots,
             fields,
-            diagram: args.diagram.is_none_or(|lit| lit.value),
+            diagram: diagrams && args.diagram.is_none_or(|lit| lit.value),
         }
     }
 
