@@ -5,6 +5,14 @@
       "since": "2026-11-26"
     }
   },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-03",
+        "note": "nikessel merged the spec and code pull requests on 2026-12-03 with no change and no comment on this item. A merge is not a ruling on each decision, so the grade stays and comes back when morphstate is published."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-11-26",
@@ -22,6 +30,19 @@
     {
       "date": "2026-11-26",
       "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
       "mode": "autonomous",
       "author": {
         "agent": {
@@ -80,7 +101,7 @@
       "review": {
         "event": {
           "named": {
-            "name": "nikessel-review"
+            "name": "first-release"
           }
         }
       }

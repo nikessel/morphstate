@@ -22,6 +22,8 @@
 | decision | ruling | chosen | status | taken on behalf |
 |---|---|---|---|---|
 | [DOC-D001](areas/DOC.md#doc-d001) Diagrams: a Mermaid block per impl, joined by a script on the struct | Each impl adds a Mermaid diagram of its transitions to its docs, and a script on the struct joins them for each state parameter. | `blocks-and-join` | active | nikessel (medium) |
+| [DOC-D002](areas/DOC.md#doc-d002) Diagrams come with a feature that is off | The state diagrams come only with the feature `diagrams` of morphstate, which is off by default. | `feature-off` | active |  |
+| [DOC-D003](areas/DOC.md#doc-d003) The crate documentation draws its first example | The documentation of morphstate shows the drawn diagram of its first example. A test checks that diagram against what the macros give. | `checked-part` | active | nikessel (medium) |
 
 ## [MACRO](areas/MACRO.md) How the macros read code and meet
 

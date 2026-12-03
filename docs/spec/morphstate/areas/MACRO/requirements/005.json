@@ -70,6 +70,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "morphstate SHALL state in its documentation that its macros work only where a crate depends on it by the name morphstate.",
@@ -91,7 +104,7 @@
   "anchors": {
     "implementation": [
       {
-        "selector": "README.md:61-62",
+        "selector": "README.md:63-64",
         "hash": "d652170c928404004374c12d9f93ad1f21931352"
       },
       {
