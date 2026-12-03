@@ -5,7 +5,7 @@
 use super::corpus::cases;
 use crate::transitions;
 use proc_macro2::{Group, TokenStream, TokenTree};
-use std::panic::{catch_unwind, AssertUnwindSafe};
+use std::panic::{AssertUnwindSafe, catch_unwind};
 
 /// Each stream that `stream` gives with one of its token trees deleted, inside groups too.
 fn deletions(stream: &TokenStream) -> Vec<TokenStream> {
@@ -34,7 +34,7 @@ fn deletions(stream: &TokenStream) -> Vec<TokenStream> {
 
 #[test]
 fn deletions_reach_every_depth() {
-    let stream: TokenStream = quote::quote!(a(b[c]));
+    let stream: TokenStream = quote::quote!(a (b [c]));
     let spelled: Vec<String> = deletions(&stream)
         .iter()
         .map(|s| s.to_string().replace(' ', ""))
@@ -72,9 +72,5 @@ fn no_deletion_panics() {
         }
     }
     assert!(tried > 1000, "only {tried} mutations were tried");
-    assert!(
-        panicked.is_empty(),
-        "these inputs panicked:\n{}",
-        panicked.join("\n")
-    );
+    assert!(panicked.is_empty(), "these inputs panicked:\n{}", panicked.join("\n"));
 }
