@@ -4,7 +4,7 @@
 
 use crate::{transitions, typestate};
 use proc_macro2::TokenStream;
-use quote::{quote, ToTokens};
+use quote::{ToTokens, quote};
 use syn::{Attribute, Item, ItemImpl, ItemStruct, Meta, Type};
 
 /// The source of the typestate types of the run-time tests.

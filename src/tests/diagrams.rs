@@ -1,6 +1,6 @@
 //! The state diagrams in the documentation that the corpus generates.
 
-use super::corpus::{cases, cases_of, Case};
+use super::corpus::{Case, cases, cases_of};
 use proc_macro2::TokenStream;
 use syn::visit::Visit;
 use syn::{Expr, Lit, Meta};

@@ -10,8 +10,8 @@ use proc_macro2::{Ident, Span, TokenStream, TokenTree};
 use syn::parse::{Parse, ParseStream};
 use syn::punctuated::Punctuated;
 use syn::{
-    bracketed, Attribute, Expr, Fields, GenericParam, Item, ItemStruct, LitBool, Member, Token,
-    Type, Visibility,
+    Attribute, Expr, Fields, GenericParam, Item, ItemStruct, LitBool, Member, Token, Type,
+    Visibility, bracketed,
 };
 
 /// A typestate type, read from its attribute and its struct.

@@ -6,7 +6,7 @@ use crate::machine::{Machine, StateList};
 use crate::tokens::{lifetimes, mentions, spell};
 use proc_macro2::{Ident, Span, TokenStream};
 use quote::{format_ident, quote};
-use syn::{parse_quote, GenericParam, ItemStruct, TypeParamBound};
+use syn::{GenericParam, ItemStruct, TypeParamBound, parse_quote};
 
 /// Expand `#[typestate(..)]` on an item; `diagrams` says whether the `diagrams` feature is on.
 pub(crate) fn expand(attr: TokenStream, item: TokenStream, diagrams: bool) -> TokenStream {
