@@ -1,0 +1,118 @@
+{
+  "title": "The body runs as a closure",
+  "status": {
+    "active": {
+      "since": "2026-11-26"
+    }
+  },
+  "rationale": [
+    "`return` and `?` in the body act on the closure, as in an ordinary function of the return type that TRANS-R007 gives it."
+  ],
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "statement": "morphstate SHALL run the body of a transition as a closure.",
+  "parents": [
+    {
+      "parent": "NEED-003",
+      "revision": "00bbe9e1d030"
+    }
+  ],
+  "risk": "high",
+  "lock_in": "costly",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "only running the generated code shows what a transition returns"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/transition.rs::build",
+        "hash": "3cbf61a76d86d8552e3711eb66166f89160b8067"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/shared/checks.rs::return_and_question_mark_act_on_the_body",
+        "hash": "c5790774bcad2c997b389f56b6881eccb1aac9c3"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "TRANS-D003": {
+        "revision": "a4c0530b44a4"
+      }
+    },
+    "reports": {
+      "TRANS-E001": {
+        "revision": "f96724b6d282",
+        "grade": {
+          "confidence": "high",
+          "likelihood": "very_likely"
+        }
+      }
+    },
+    "terms": {
+      "body": "d865fc4d6c5b",
+      "closure": "e76ebccf2761",
+      "transition": "9f77f8a5f7f6"
+    }
+  },
+  "code_mode": "autonomous"
+}

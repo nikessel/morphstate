@@ -1,0 +1,97 @@
+{
+  "title": "Several state parameters change from one tuple",
+  "status": {
+    "active": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "statement": "WHEN a transition names a change of several state parameters, morphstate SHALL take the new data of each from one tuple that the body returns.",
+  "parents": [
+    {
+      "parent": "NEED-004",
+      "revision": "ba11c997b371"
+    }
+  ],
+  "risk": "medium",
+  "lock_in": "costly",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "only running the generated code shows what a transition returns"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/transition.rs::build",
+        "hash": "3cbf61a76d86d8552e3711eb66166f89160b8067"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/shared/checks.rs::several_state_parameters_change_from_one_tuple",
+        "hash": "131b4c95ea3cf0fb099d5c7054875fb0bd08e177"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "TRANS-D001": {
+        "revision": "3f9d0bcaff49"
+      },
+      "TRANS-D004": {
+        "revision": "d67f00decc58"
+      }
+    },
+    "terms": {
+      "body": "d865fc4d6c5b",
+      "state parameter": "4f18e2d400ce",
+      "transition": "9f77f8a5f7f6",
+      "tuple": "c826067c1335"
+    }
+  },
+  "code_mode": "autonomous"
+}

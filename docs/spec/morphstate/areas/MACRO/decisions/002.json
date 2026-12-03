@@ -1,0 +1,87 @@
+{
+  "title": "Guesses from tokens are confirmed by the compiler",
+  "status": {
+    "active": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "ruling": "The macros recognise `PhantomData`, `Result`, `Option` and states by their tokens, and the generated code names each by an absolute path.",
+  "chosen": {
+    "key": "absolute-paths",
+    "summary": "Recognise by the last segment of the path, then name the real item of core by an absolute path.",
+    "because": "A wrong guess then fails to compile and never compiles to other behaviour, and aliases such as `io::Result` still work."
+  },
+  "rejected": {
+    "last-segment": {
+      "summary": "Trust the last segment of the path, as the old crate did.",
+      "because": "A type of the same name from another crate compiles to code that means something else."
+    },
+    "refuse-aliases": {
+      "summary": "Accept only the exact paths of core.",
+      "because": "Common aliases such as `io::Result` would be refused for no gain."
+    }
+  },
+  "lock_in": "cheap",
+  "grounds": {
+    "reports": {
+      "EV-003": {
+        "revision": "091e46759c15",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "absolute path": "5ba66844ff9e",
+      "code": "6f99873cf04b",
+      "state": "745cefe3c433",
+      "token": "9f361783021f"
+    }
+  },
+  "context": [
+    "A macro sees tokens, not types. The old crate recognised `PhantomData` and `Result` by the last path segment (EV-003, point 2 of what went wrong), so another type named `PhantomData` would be treated as a marker field. The rule here keeps the recognition by tokens but makes every generated use name the real item: a marker field is rebuilt as `::core::marker::PhantomData`, and a fallible body is matched with `::core::result::Result::Ok(..)` / `Err(..)` and `::core::option::Option::Some(..)` / `None`. If the guess was wrong (a user type named `Result`), the match does not type-check and the build fails at that tokens' span. Aliases that are `core::result::Result` underneath (`io::Result<_>`, `anyhow::Result<_>`) type-check and work. A type alias of `PhantomData` is not recognised; its field then names a state parameter in a way TYPE-D003 rejects, with a message that says to write `PhantomData` itself. States are compared by their spelling (TRANS-D006). The default of a state parameter travels through the hidden macro of MACRO-D001 and resolves in the module of the impl, which may name a different type. So a default that a transition leaves unchanged is left out of the generated type, for the compiler to fill in, and where the generated code must spell a default out, it adds `let _: ::core::marker::PhantomData<Self> = ::core::marker::PhantomData::<Order<Cart, Unpaid>>;`, which fails to compile if the spelling names another type."
+  ],
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "high",
+      "likelihood": "likely",
+      "review": {
+        "event": {
+          "named": {
+            "name": "nikessel-review"
+          }
+        }
+      }
+    },
+    "why": "It keeps the convenience nikessel had and closes the gap the session-2 briefing listed."
+  }
+}

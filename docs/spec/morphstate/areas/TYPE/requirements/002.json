@@ -1,0 +1,132 @@
+{
+  "title": "Other generic parameters pass through",
+  "status": {
+    "active": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "statement": "morphstate SHALL pass each generic parameter of a typestate type that is not a state parameter through unchanged.",
+  "parents": [
+    {
+      "parent": "NEED-001",
+      "revision": "50925df105b2"
+    }
+  ],
+  "risk": "medium",
+  "lock_in": "costly",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "only a build of sample input shows what the macros accept or reject"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/typestate.rs::generate",
+        "hash": "62c89398ae92483bd725272c0a3b8abbbe5988cf"
+      },
+      {
+        "selector": "src/transition.rs::<Impl<'a>>::new",
+        "hash": "93bea354e7a923e9de7f750f5ba8a1f529d78bc2"
+      },
+      {
+        "selector": "src/tokens.rs::name_elided_lifetimes",
+        "hash": "930e9b482ac5c6b725dec20e89551a4644eacd17"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/shared/checks.rs::states_of_any_type",
+        "hash": "5178e4320628acf001ee8e99ef4ad45ea6cba49e"
+      },
+      {
+        "class": "test",
+        "selector": "tests/shared/checks.rs::an_impl_may_elide_its_lifetimes",
+        "hash": "d4c631ff7af8bdc443b00bdebb91ab366face3b0"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "TYPE-D001": {
+        "revision": "5fc4ba0f406d"
+      }
+    },
+    "terms": {
+      "generic parameter": "3de88358f852",
+      "state parameter": "4f18e2d400ce",
+      "typestate type": "1bc064d68935"
+    }
+  },
+  "code_mode": "autonomous"
+}

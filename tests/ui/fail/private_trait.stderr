@@ -1,0 +1,12 @@
+error[E0603]: trait `Stage` is private
+  --> tests/ui/fail/private_trait.rs:13:26
+   |
+13 | pub fn generic<S: inner::Stage>() {}
+   |                          ^^^^^ private trait
+   |
+note: the trait `Stage` is defined here
+  --> tests/ui/fail/private_trait.rs:7:5
+   |
+ 7 |     #[typestate(S: Stage in [Cart])]
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   = note: this error originates in the attribute macro `typestate` (in Nightly builds, run with -Z macro-backtrace for more info)

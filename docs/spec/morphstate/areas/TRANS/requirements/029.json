@@ -1,0 +1,105 @@
+{
+  "title": "One change for each state parameter",
+  "status": {
+    "active": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "statement": "IF a transition changes one state parameter twice, THEN morphstate SHALL reject the transition.",
+  "parents": [
+    {
+      "parent": "NEED-008",
+      "revision": "d1bf27c5449e"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "costly",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "only a build of sample input shows what the macros accept or reject"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/transition.rs::resolve",
+        "hash": "db01691ab1197bfe83a08f42db71bbd661a26273"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/ui/fail/changed_twice.rs",
+        "hash": "a28f70b874592168b990c66425caf63e97f4a2bc"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "TRANS-D001": {
+        "revision": "3f9d0bcaff49"
+      }
+    },
+    "terms": {
+      "state parameter": "4f18e2d400ce",
+      "transition": "9f77f8a5f7f6"
+    }
+  },
+  "code_mode": "autonomous"
+}

@@ -1,0 +1,47 @@
+---
+source: src/tests/snapshots.rs
+expression: "prettyplease::unparse(&file)"
+---
+/**
+
+```mermaid
+stateDiagram-v2
+    %% morphstate Order S
+    state "Cart" as s_Cart
+    state "Placed" as s_Placed
+    s_Cart --> s_Placed: checkout
+```
+*/
+/**
+
+```mermaid
+stateDiagram-v2
+    %% morphstate Order P
+    state "Unpaid" as s_Unpaid
+    state "Paid" as s_Paid
+    s_Unpaid --> s_Paid: checkout
+```
+*/
+impl Order<Cart, Unpaid> {
+    /// Changes both state parameters from one tuple.
+    #[must_use]
+    #[transition(__morphstate_spent)]
+    pub fn checkout(self, address: &'static str, amount: u32) -> Order<Placed, Paid> {
+        let __morphstate_result = (|| -> (Placed, Paid) {
+            (
+                Placed {
+                    address,
+                    items: self.stage.items,
+                },
+                Paid { amount },
+            )
+        })();
+        let (__morphstate_data0, __morphstate_data1) = __morphstate_result;
+        Order {
+            id: self.id,
+            note: self.note,
+            stage: __morphstate_data0,
+            payment: __morphstate_data1,
+        }
+    }
+}

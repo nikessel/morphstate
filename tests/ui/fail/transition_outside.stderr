@@ -1,0 +1,15 @@
+error: `#[transition]` works only on a method of an impl with `#[transitions]`; add `#[transitions]` to the impl
+  --> tests/ui/fail/transition_outside.rs:13:5
+   |
+13 |     #[transition(Cart => Placed)]
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: this error originates in the attribute macro `transition` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: `#[transition]` works only on a method of an impl with `#[transitions]`; add `#[transitions]` to the impl
+  --> tests/ui/fail/transition_outside.rs:19:1
+   |
+19 | #[transition(Cart => Placed)]
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: this error originates in the attribute macro `transition` (in Nightly builds, run with -Z macro-backtrace for more info)

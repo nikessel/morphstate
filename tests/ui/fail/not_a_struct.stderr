@@ -1,0 +1,29 @@
+error: an enum cannot be a typestate type, since its variants are a state at run time already; make it a struct, or use the enum as a state
+ --> tests/ui/fail/not_a_struct.rs:5:5
+  |
+5 | pub enum Stage<S> {
+  |     ^^^^
+
+error: a union cannot be a typestate type, since moving out of its fields needs unsafe code; make it a struct
+  --> tests/ui/fail/not_a_struct.rs:10:5
+   |
+10 | pub union Raw<S: Copy> {
+   |     ^^^^^
+
+error: a unit struct cannot be a typestate type, since it has no field to hold a state; add a field, as in `struct Order<S> { stage: S }`
+  --> tests/ui/fail/not_a_struct.rs:15:12
+   |
+15 | pub struct Unit;
+   |            ^^^^
+
+error: `S` is not a type parameter of `Unit`; a state parameter is a type parameter of the struct, as the `S` in `struct Unit<S>`
+  --> tests/ui/fail/not_a_struct.rs:14:13
+   |
+14 | #[typestate(S)]
+   |             ^
+
+error: `#[typestate]` goes on a struct with fields, as in `#[typestate(S)] struct Order<S> { stage: S }`
+  --> tests/ui/fail/not_a_struct.rs:18:1
+   |
+18 | pub fn order() {}
+   | ^^^^^^^^^^^^^^^^^

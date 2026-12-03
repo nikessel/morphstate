@@ -1,0 +1,97 @@
+{
+  "title": "The new data goes into the data field",
+  "status": {
+    "active": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "statement": "WHEN a transition changes a state parameter, morphstate SHALL put the data that the body returns into the data field of that state parameter.",
+  "parents": [
+    {
+      "parent": "NEED-002",
+      "revision": "3302a82f63c2"
+    }
+  ],
+  "risk": "high",
+  "lock_in": "costly",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "only running the generated code shows what a transition returns"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/transition.rs::literal",
+        "hash": "83233985814608280c598c59bbd78ecc306756c2"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/shared/checks.rs::the_new_data_goes_into_the_data_field",
+        "hash": "997e5a53898639b7f2a68b70b3902df3615a5970"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "TRANS-D003": {
+        "revision": "a4c0530b44a4"
+      },
+      "TYPE-D002": {
+        "revision": "38232e02aa9c"
+      }
+    },
+    "terms": {
+      "body": "d865fc4d6c5b",
+      "data field": "8ac88712138b",
+      "state parameter": "4f18e2d400ce",
+      "transition": "9f77f8a5f7f6"
+    }
+  },
+  "code_mode": "autonomous"
+}

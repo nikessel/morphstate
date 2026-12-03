@@ -1,0 +1,48 @@
+{
+  "title": "docs.rs runs the diagram script, and Mermaid draws there",
+  "status": {
+    "active": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "statement": "On `docs.rs`, the script that morphstate puts in the docs of a typestate type runs, and Mermaid draws its diagrams.",
+  "grade": {
+    "confidence": "medium",
+    "review": {
+      "event": {
+        "named": {
+          "name": "first-release"
+        }
+      }
+    }
+  },
+  "signpost": "The diagrams of the first release show as text on `docs.rs`."
+}

@@ -1,0 +1,17 @@
+# spottor's configuration. Written by the converter from toulmin.toml.
+[spec]
+vocabulary = "docs/spec/words.json"
+
+[guide]
+# nikessel chose guided disagreement for morphstate too (2026-11-26): the agent says something is wrong, not what.
+disagree = "guided"
+
+[activity]
+# Remind after this many writes above recommend since the last check-in. The agreed check-ins
+# are at each pull request (spec, then code), so the reminder is a backstop for long runs.
+checkin_after = 100
+
+[govern]
+# Every file under src is product code, and an item governs it or a rule below says why not.
+dirs = ["src"]
+exclude = { "src/tests" = "The crate's own unit tests, their corpus and their snapshots: they enforce requirements, and implement none." }

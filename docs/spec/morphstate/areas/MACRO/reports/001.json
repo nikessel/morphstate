@@ -1,0 +1,49 @@
+{
+  "title": "Spike: linking an impl to its struct through the macro namespace",
+  "status": {
+    "active": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "file": "namespace-link-spike.md",
+  "grade": {
+    "confidence": "high",
+    "likelihood": "very_likely",
+    "review": {
+      "event": {
+        "named": {
+          "name": "first-release"
+        }
+      }
+    }
+  },
+  "content": "6d05f47a38a8"
+}

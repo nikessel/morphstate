@@ -1,0 +1,28 @@
+error[E0308]: mismatched types
+  --> tests/ui/fail/body_type.rs:17:9
+   |
+15 |     #[transition(Cart => Placed)]
+   |                          ------ expected `Placed` because of return type
+16 |     pub fn place(self) -> _ {
+17 |         Shipped
+   |         ^^^^^^^ expected `Placed`, found `Shipped`
+
+error[E0308]: mismatched types
+  --> tests/ui/fail/body_type.rs:22:13
+   |
+22 |         Err((self, "no"))
+   |         --- ^^^^^^^^^^^^ expected `&str`, found `(Order<Cart>, &str)`
+   |         |
+   |         arguments to this enum variant are incorrect
+   |
+   = note: expected reference `&str`
+                  found tuple `(Order<Cart>, &str)`
+help: the type constructed contains `(Order<Cart>, &str)` due to the type of the argument passed
+  --> tests/ui/fail/body_type.rs:22:9
+   |
+22 |         Err((self, "no"))
+   |         ^^^^------------^
+   |             |
+   |             this argument influences the type of `Err`
+note: tuple variant defined here
+  --> $RUST/core/src/result.rs

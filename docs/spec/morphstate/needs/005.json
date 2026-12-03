@@ -1,0 +1,106 @@
+{
+  "title": "State diagram in the documentation",
+  "status": {
+    "active": {
+      "since": "2026-11-23"
+    }
+  },
+  "rationale": [
+    "It rests on the report EV-002 (session-1-needs.md)."
+  ],
+  "review": {
+    "notes": [
+      {
+        "date": "2026-11-26",
+        "note": "The new term typestate type means what this item meant by the words; only its revision is recorded."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-23",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "statement": "morphstate SHALL let a reader of the documentation see the state machine of a typestate type as a diagram.",
+  "serves": {
+    "GROUP-001": {
+      "revision": "19806ff48603",
+      "grade": {
+        "confidence": "high",
+        "likelihood": "very_likely",
+        "review": {
+          "event": {
+            "named": {
+              "name": "first-release"
+            }
+          }
+        }
+      }
+    },
+    "GROUP-002": {
+      "revision": "1b5dc12e452e",
+      "grade": {
+        "confidence": "low",
+        "review": {
+          "event": {
+            "named": {
+              "name": "first-release"
+            }
+          }
+        }
+      }
+    }
+  },
+  "terms": {
+    "state machine": "2a58b09f0d54",
+    "typestate type": "1bc064d68935"
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "title": "Generated code names items by absolute path",
+  "status": {
+    "active": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "statement": "morphstate SHALL give generated code an absolute path for each item that the input does not name.",
+  "parents": [
+    {
+      "parent": "NEED-009",
+      "revision": "e076f15170f4"
+    }
+  ],
+  "risk": "medium",
+  "lock_in": "costly",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "a lint cannot tell an absolute path from a relative one in generated tokens, so snapshots of the expansion show it"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/transition.rs::build",
+        "hash": "3cbf61a76d86d8552e3711eb66166f89160b8067"
+      },
+      {
+        "selector": "src/transition.rs::literal",
+        "hash": "83233985814608280c598c59bbd78ecc306756c2"
+      },
+      {
+        "selector": "src/typestate.rs::hidden_macro",
+        "hash": "9abeafa9e6a530e1de58355e5893ea29b3dd79fd"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/ui/pass/names_of_the_user.rs",
+        "hash": "f4ac8fbb91b6684bb1600c7b41213ab174af4c4a"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "MACRO-D002": {
+        "revision": "71434152cb5c"
+      }
+    },
+    "terms": {
+      "absolute path": "5ba66844ff9e",
+      "code": "6f99873cf04b"
+    }
+  },
+  "code_mode": "autonomous"
+}

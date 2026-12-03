@@ -1,0 +1,121 @@
+{
+  "title": "The attribute names the state parameters",
+  "status": {
+    "active": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "statement": "morphstate SHALL treat each type parameter that the typestate attribute names as a state parameter of the struct.",
+  "parents": [
+    {
+      "parent": "NEED-001",
+      "revision": "50925df105b2"
+    },
+    {
+      "parent": "NEED-004",
+      "revision": "ba11c997b371",
+      "reason": "the attribute can name several state parameters"
+    }
+  ],
+  "risk": "high",
+  "lock_in": "costly",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "only a build of sample input shows what the macros accept or reject"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/machine.rs::<Machine>::read_struct",
+        "hash": "199e37eb3b467ab104325eebb21814f5f94cb6da"
+      },
+      {
+        "selector": "src/machine.rs::<Machine>::read",
+        "hash": "599cfba91bbd5a0a0dc55220eb5633e22f1532b0"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/shared/checks.rs::several_state_parameters_change_from_one_tuple",
+        "hash": "131b4c95ea3cf0fb099d5c7054875fb0bd08e177"
+      },
+      {
+        "class": "test",
+        "selector": "tests/ui/fail/no_state_parameter.rs",
+        "hash": "120f4dade569a9b53ea125821fa2eced791efa3e"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "TYPE-D001": {
+        "revision": "5fc4ba0f406d"
+      }
+    },
+    "terms": {
+      "state parameter": "4f18e2d400ce",
+      "struct": "6f3679c3792c",
+      "type parameter": "f213b962ee2e",
+      "typestate attribute": "04df99c9237b"
+    }
+  },
+  "code_mode": "autonomous"
+}

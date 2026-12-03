@@ -1,0 +1,30 @@
+{
+  "title": "Session 2 briefing: modelling states",
+  "status": {
+    "active": {
+      "since": "2026-11-24"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-24",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
+  "file": "session-2-states.md",
+  "grade": {
+    "confidence": "medium",
+    "review": {
+      "date": "2027-01-26"
+    }
+  },
+  "content": "095042153ef7"
+}

@@ -1,0 +1,43 @@
+{
+  "title": "No traits generic over moves",
+  "status": {
+    "active": {
+      "since": "2026-11-23"
+    }
+  },
+  "rationale": [
+    "No need asks for code generic over moves, and an author can write such a trait by hand."
+  ],
+  "deferrals": [
+    {
+      "act": "review",
+      "until": {
+        "date": "2027-11-23"
+      },
+      "reason": "The non-goal is checked again every twelve months, as toulmin 0.6.0 recorded."
+    }
+  ],
+  "writes": [
+    {
+      "date": "2026-11-23",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "morphstate generates no trait for code that is generic over the moves of a type.",
+  "guards": [
+    "A builder adds a trait for each move, so that code can be written over any type with that move."
+  ],
+  "terms": {
+    "code": "6f99873cf04b",
+    "move": "673af543ba51",
+    "trait": "30c1bff53907"
+  }
+}

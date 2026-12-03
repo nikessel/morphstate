@@ -1,0 +1,95 @@
+{
+  "title": "Several typestate types in one module",
+  "status": {
+    "active": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "statement": "morphstate SHALL accept several typestate types in one module.",
+  "parents": [
+    {
+      "parent": "NEED-001",
+      "revision": "50925df105b2"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "costly",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "only a build of sample input shows what the macros accept or reject"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/typestate.rs::hidden_macro",
+        "hash": "9abeafa9e6a530e1de58355e5893ea29b3dd79fd"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/shared/checks.rs::several_typestate_types_in_one_module",
+        "hash": "9bbba1cfa1e628167f0cab7de7b30774ea787da0"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "MACRO-D001": {
+        "revision": "1565d040fbb1"
+      },
+      "TYPE-D004": {
+        "revision": "8795790feb14"
+      }
+    },
+    "terms": {
+      "module": "5b8ffd58877a",
+      "typestate type": "1bc064d68935"
+    }
+  },
+  "code_mode": "autonomous"
+}

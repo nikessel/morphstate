@@ -1,0 +1,93 @@
+{
+  "title": "Plain fields move unchanged",
+  "status": {
+    "active": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "statement": "WHEN a transition changes a state parameter, morphstate SHALL move each field that names no state parameter into the new value unchanged.",
+  "parents": [
+    {
+      "parent": "NEED-003",
+      "revision": "00bbe9e1d030"
+    }
+  ],
+  "risk": "high",
+  "lock_in": "costly",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "only running the generated code shows what a transition returns"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/transition.rs::literal",
+        "hash": "83233985814608280c598c59bbd78ecc306756c2"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/shared/checks.rs::plain_fields_move_unchanged",
+        "hash": "48791a5a33991dfeb92d6412478fd5a7723433f2"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "TYPE-D003": {
+        "revision": "1d6b98938592"
+      }
+    },
+    "terms": {
+      "move": "673af543ba51",
+      "state parameter": "4f18e2d400ce",
+      "transition": "9f77f8a5f7f6"
+    }
+  },
+  "code_mode": "autonomous"
+}

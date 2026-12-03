@@ -1,0 +1,74 @@
+{
+  "title": "No enum as a typestate type",
+  "status": {
+    "active": {
+      "since": "2026-11-23"
+    }
+  },
+  "rationale": [
+    "The variants of an enum are already a state at run time, and no need asks for both kinds of state on one type."
+  ],
+  "review": {
+    "rephrases": [
+      {
+        "from": "1a3650b7ab3f",
+        "to": "755a7ae02093"
+      }
+    ],
+    "notes": [
+      {
+        "date": "2026-11-26",
+        "note": "The new term typestate type means what this item meant by the words; only its revision is recorded."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-11-23",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "facts_only",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "kept"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "statement": "morphstate does not accept an enum as a typestate type, and it accepts an enum as a state.",
+  "guards": [
+    "A builder who supports structs and tuple structs adds enums as typestate types for symmetry."
+  ],
+  "terms": {
+    "enum": "37acf2ec4451",
+    "state": "745cefe3c433",
+    "typestate type": "1bc064d68935"
+  }
+}

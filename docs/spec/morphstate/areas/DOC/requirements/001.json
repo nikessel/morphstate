@@ -1,0 +1,111 @@
+{
+  "title": "A diagram for each transitions impl",
+  "status": {
+    "active": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "statement": "morphstate SHALL add to the documentation of each transitions impl a Mermaid state diagram of its transitions.",
+  "parents": [
+    {
+      "parent": "NEED-005",
+      "revision": "6913c77e63dc"
+    }
+  ],
+  "risk": "high",
+  "lock_in": "costly",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "only the generated documentation shows the diagram"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/diagram.rs::impl_block",
+        "hash": "fddb5726bab42c50aded66eb68cbaa7244c859ab"
+      },
+      {
+        "selector": "src/transitions.rs::expand_impl",
+        "hash": "ffe3021ccc5dd5997255c785188f2d40cf370e09"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "src/tests/diagrams.rs::each_transitions_impl_gets_a_diagram_for_each_parameter_it_changes",
+        "hash": "bb097655fb538bffc5a4d325fbc3460662918392"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "DOC-D001": {
+        "revision": "53b6ba8e69ec"
+      }
+    },
+    "terms": {
+      "Mermaid": "f4ac7610750b",
+      "impl": "768833e0ad52",
+      "state": "745cefe3c433",
+      "transition": "9f77f8a5f7f6"
+    }
+  },
+  "code_mode": "autonomous"
+}

@@ -1,0 +1,20 @@
+---
+source: src/tests/snapshots.rs
+expression: "prettyplease::unparse(&file)"
+---
+impl Door<Closed> {
+    #[must_use]
+    #[transition(__morphstate_spent)]
+    pub fn open(mut self) -> Door<Open> {
+        let __morphstate_result = (|| -> Open {
+            self.opened += 1;
+            Open
+        })();
+        let _ = __morphstate_result;
+        Door {
+            name: self.name,
+            opened: self.opened,
+            state: ::core::marker::PhantomData,
+        }
+    }
+}

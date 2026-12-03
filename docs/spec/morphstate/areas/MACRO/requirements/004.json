@@ -1,0 +1,114 @@
+{
+  "title": "Macros keep no state",
+  "status": {
+    "active": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "morphstate SHALL keep no state from one macro call to the next.",
+  "parents": [
+    {
+      "parent": "NEED-009",
+      "revision": "e076f15170f4"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "cheap",
+  "enforcers": [
+    {
+      "analysis": {
+        "why_not_stronger": "Rust cannot forbid a static at the type level, so Clippy refuses the types and macros that keep state"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/lib.rs:244-299",
+        "hash": "e864770b8a4e7efb9caa213391d5e50cc653cd7c"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "analysis",
+        "selector": "Cargo.toml::lints::clippy::disallowed_types",
+        "hash": "f91975508d70893d73b5f03c2ff8e01bf0e27a19"
+      },
+      {
+        "class": "analysis",
+        "selector": "Cargo.toml::lints::clippy::disallowed_macros",
+        "hash": "ac9120141983ff1fba1b680fc71e1d5547b7f663"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "MACRO-D003": {
+        "revision": "f78df2952d5a"
+      }
+    },
+    "reports": {
+      "EV-002": {
+        "revision": "5869bbc580b4",
+        "grade": {
+          "confidence": "high"
+        }
+      }
+    },
+    "terms": {
+      "state": "745cefe3c433"
+    }
+  },
+  "code_mode": "autonomous"
+}

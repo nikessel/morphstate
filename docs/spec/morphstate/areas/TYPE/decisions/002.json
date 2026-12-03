@@ -1,0 +1,90 @@
+{
+  "title": "The data of a state lives in the field typed by its state parameter",
+  "status": {
+    "active": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "ruling": "The data of a state lives in the one field whose type is exactly its state parameter, and code reads it through that field.",
+  "chosen": {
+    "key": "exact-field",
+    "summary": "The field whose whole type is the state parameter holds the data, as `stage: S`, read as `order.stage.address`.",
+    "because": "The author names the field and its visibility, nothing is generated in the struct, and it is what the old crate did."
+  },
+  "rejected": {
+    "accessors": {
+      "summary": "Accessor methods generated for the data of each state.",
+      "because": "They add names to the API for what a field already gives."
+    },
+    "field-attribute": {
+      "summary": "An attribute that marks the data field.",
+      "because": "The type already says which field it is, so the mark adds nothing."
+    },
+    "generated-field": {
+      "summary": "A data field that the macro adds to the struct, as `statum` does.",
+      "because": "The author would no longer see the full struct, and the name of the field would be the macro's."
+    }
+  },
+  "lock_in": "costly",
+  "grounds": {
+    "reports": {
+      "EV-003": {
+        "revision": "091e46759c15",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "terms": {
+      "code": "6f99873cf04b",
+      "state": "745cefe3c433",
+      "state parameter": "4f18e2d400ce"
+    }
+  },
+  "context": [
+    "Session-2 question 2. Shape: `#[typestate(S)] pub struct Order<S> { pub id: u64, pub stage: S }` with `pub struct Placed { pub address: String }`; in state `Placed`, code reads `order.stage.address`. A state parameter has at most one data field; two are an error at the second field (TYPE-D003). A state parameter used only through `PhantomData` holds no data in any state. Lock-in costly: the field is part of the author's API."
+  ],
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "high",
+      "likelihood": "likely",
+      "review": {
+        "event": {
+          "named": {
+            "name": "nikessel-review"
+          }
+        }
+      }
+    },
+    "why": "It keeps nikessel's old design, and session 1 stressed that states hold their data."
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "title": "One proc-macro crate, with its logic on proc_macro2",
+  "status": {
+    "active": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "ruling": "morphstate is one `proc-macro` crate with no crate for run time, and its logic works on `proc_macro2` tokens so that tests can call it.",
+  "chosen": {
+    "key": "one-crate",
+    "summary": "One `proc-macro` crate named morphstate, whose macros only convert tokens and call functions on `proc_macro2`.",
+    "because": "The generated code needs nothing at run time, so a second crate would only add a name to keep in step."
+  },
+  "rejected": {
+    "core-lib": {
+      "summary": "A third crate that holds the logic, shared by the macros and by tests.",
+      "because": "Tests can call functions on `proc_macro2` inside the one crate, so a third crate gains nothing."
+    },
+    "facade": {
+      "summary": "A small library crate that exports the macros of a second, `proc-macro` crate.",
+      "because": "It is the usual shape when a macro needs items at run time, and morphstate needs none."
+    }
+  },
+  "lock_in": "costly",
+  "grounds": {
+    "reports": {
+      "EV-001": {
+        "revision": "e1a420fcc1ee",
+        "grade": {
+          "confidence": "high"
+        }
+      }
+    },
+    "terms": {
+      "token": "9f361783021f"
+    }
+  },
+  "context": [
+    "A proc-macro crate can export only macros, so a crate that also needs traits or types at run time usually becomes a facade (`morphstate`) over a macro crate (`morphstate-macros`). The generated code here names only items of `core` (see MACRO-D002, syntactic guesses confirmed by the compiler), so no run-time crate is needed. The callback that MACRO-D001 (link through the macro namespace) uses is a hidden function-like macro of the same crate, `::morphstate::__transitions_with!`. Testing: the `#[proc_macro_attribute]` functions convert `proc_macro::TokenStream` to `proc_macro2::TokenStream` and call `expand_typestate(attr, item) -> proc_macro2::TokenStream`; unit tests and expansion snapshots call those functions directly. Cost of the choice: if a run-time item is ever needed (a trait the erased enum of TYPE-D008 would need, for one), the crate must split, which renames the macros' crate for users who name it in paths. The generated macro_rules already names `::morphstate::`, so the facade would have to keep that name."
+  ],
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "high",
+      "likelihood": "likely",
+      "review": {
+        "event": {
+          "named": {
+            "name": "nikessel-review"
+          }
+        }
+      }
+    },
+    "why": "The old crate was one proc-macro crate too, and nothing in the needs asks for items at run time."
+  }
+}

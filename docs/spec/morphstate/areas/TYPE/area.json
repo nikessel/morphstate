@@ -1,0 +1,50 @@
+{
+  "name": "The typestate type",
+  "purpose": "What the typestate attribute accepts on a struct and generates for it: state parameters, fields, state lists and the shapes of the struct; not the transitions.",
+  "may_depend_on": [
+    "CRATE",
+    "MACRO"
+  ],
+  "risk": "medium",
+  "deferrals": [
+    {
+      "act": "build",
+      "until": {
+        "event": {
+          "named": {
+            "name": "code-pr"
+          }
+        }
+      },
+      "reason": "The code comes in its own pull request on top of this spec, so that the spec is reviewed first."
+    }
+  ],
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "deferred",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ]
+}

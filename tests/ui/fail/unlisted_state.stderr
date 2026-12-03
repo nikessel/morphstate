@@ -1,0 +1,99 @@
+error[E0277]: `Lost` is not a state of `Order` that `S` lists
+  --> tests/ui/fail/unlisted_state.rs:13:18
+   |
+13 | pub fn lost() -> Order<Lost> {
+   |                  ^^^^^^^^^^^ not one of the states that `Stage` lists
+   |
+help: the trait `Stage` is not implemented for `Lost`
+  --> tests/ui/fail/unlisted_state.rs:6:1
+   |
+ 6 | pub struct Lost;
+   | ^^^^^^^^^^^^^^^
+   = note: the states of `S` in `Order`, which implement `Stage`, are: Cart, Placed
+   = note: an impl generic over `S` needs the bound `S: Stage`
+help: the following other types implement trait `Stage`
+  --> tests/ui/fail/unlisted_state.rs:8:1
+   |
+ 8 | #[typestate(S: Stage in [Cart, Placed])]
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   | |
+   | `Cart`
+   | `Placed`
+note: required by a bound in `Order`
+  --> tests/ui/fail/unlisted_state.rs:8:16
+   |
+ 8 | #[typestate(S: Stage in [Cart, Placed])]
+   |                ^^^^^ required by this bound in `Order`
+ 9 | pub struct Order<S> {
+   |            ----- required by a bound in this struct
+   = note: this error originates in the attribute macro `typestate` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: `S` is not a state of `Order` that `S` lists
+  --> tests/ui/fail/unlisted_state.rs:17:9
+   |
+17 | impl<S> Order<S> {
+   |         ^^^^^^^^ not one of the states that `Stage` lists
+   |
+   = note: the states of `S` in `Order`, which implement `Stage`, are: Cart, Placed
+   = note: an impl generic over `S` needs the bound `S: Stage`
+note: required by a bound in `Order`
+  --> tests/ui/fail/unlisted_state.rs:8:16
+   |
+ 8 | #[typestate(S: Stage in [Cart, Placed])]
+   |                ^^^^^ required by this bound in `Order`
+ 9 | pub struct Order<S> {
+   |            ----- required by a bound in this struct
+help: consider restricting type parameter `S` with trait `Stage`
+   |
+17 | impl<S: Stage> Order<S> {
+   |       +++++++
+
+error[E0277]: `S` is not a state of `Order` that `S` lists
+  --> tests/ui/fail/unlisted_state.rs:18:19
+   |
+18 |     pub fn stage(&self) -> &S {
+   |                   ^^^^ not one of the states that `Stage` lists
+   |
+   = note: the states of `S` in `Order`, which implement `Stage`, are: Cart, Placed
+   = note: an impl generic over `S` needs the bound `S: Stage`
+note: required by a bound in `Order`
+  --> tests/ui/fail/unlisted_state.rs:8:16
+   |
+ 8 | #[typestate(S: Stage in [Cart, Placed])]
+   |                ^^^^^ required by this bound in `Order`
+ 9 | pub struct Order<S> {
+   |            ----- required by a bound in this struct
+help: consider restricting type parameter `S` with trait `Stage`
+   |
+17 | impl<S: Stage> Order<S> {
+   |       +++++++
+
+error[E0277]: `Lost` is not a state of `Order` that `S` lists
+  --> tests/ui/fail/unlisted_state.rs:14:20
+   |
+14 |     Order { stage: Lost }
+   |                    ^^^^ not one of the states that `Stage` lists
+   |
+help: the trait `Stage` is not implemented for `Lost`
+  --> tests/ui/fail/unlisted_state.rs:6:1
+   |
+ 6 | pub struct Lost;
+   | ^^^^^^^^^^^^^^^
+   = note: the states of `S` in `Order`, which implement `Stage`, are: Cart, Placed
+   = note: an impl generic over `S` needs the bound `S: Stage`
+help: the following other types implement trait `Stage`
+  --> tests/ui/fail/unlisted_state.rs:8:1
+   |
+ 8 | #[typestate(S: Stage in [Cart, Placed])]
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   | |
+   | `Cart`
+   | `Placed`
+note: required by a bound in `Order`
+  --> tests/ui/fail/unlisted_state.rs:8:16
+   |
+ 8 | #[typestate(S: Stage in [Cart, Placed])]
+   |                ^^^^^ required by this bound in `Order`
+ 9 | pub struct Order<S> {
+   |            ----- required by a bound in this struct
+   = note: this error originates in the attribute macro `typestate` (in Nightly builds, run with -Z macro-backtrace for more info)

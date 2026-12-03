@@ -1,0 +1,115 @@
+{
+  "items": {
+    "MACRO-S001": {
+      "title": "Link an impl to its struct through the macro namespace",
+      "status": {
+        "retired": {
+          "since": "2026-11-26",
+          "cause": "finished"
+        }
+      },
+      "writes": [
+        {
+          "date": "2026-11-26",
+          "act": "created",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "linked",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "status",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        }
+      ],
+      "aim": "Can each impl of a typestate type reach the tokens of the struct, in any module, through a macro that is not public?",
+      "ends": {
+        "date": "2026-11-26"
+      },
+      "report": "MACRO-E001"
+    },
+    "TRANS-S001": {
+      "title": "Run a transition body in a closure",
+      "status": {
+        "retired": {
+          "since": "2026-11-26",
+          "cause": "finished"
+        }
+      },
+      "writes": [
+        {
+          "date": "2026-11-26",
+          "act": "created",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "linked",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "status",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        }
+      ],
+      "aim": "Can a closure run the body of a transition so that the body may move the old data, and return and ? act as in a function?",
+      "ends": {
+        "date": "2026-11-26"
+      },
+      "report": "TRANS-E001"
+    }
+  },
+  "tombstones": {}
+}

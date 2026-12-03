@@ -1,0 +1,94 @@
+{
+  "title": "The trait of a state list has the visibility of the struct",
+  "status": {
+    "active": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "statement": "morphstate SHALL give the trait of a state list the visibility of its typestate type.",
+  "parents": [
+    {
+      "parent": "NEED-001",
+      "revision": "50925df105b2"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "costly",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "only a build of sample input shows what the macros accept or reject"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/typestate.rs::state_lists",
+        "hash": "ff18b7aa7e21a2c2c175af379cafee6a02937127"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/ui/fail/private_trait.rs",
+        "hash": "ff3cf08d1ab2dee432dcd2780ccad4c028ad0b17"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "TYPE-D004": {
+        "revision": "8795790feb14"
+      }
+    },
+    "terms": {
+      "state list": "7ab6a8ed82d0",
+      "trait": "30c1bff53907",
+      "typestate type": "1bc064d68935",
+      "visibility": "de1a44173281"
+    }
+  },
+  "code_mode": "autonomous"
+}

@@ -1,0 +1,38 @@
+{
+  "title": "No values from stored rows",
+  "status": {
+    "active": {
+      "since": "2026-11-23"
+    }
+  },
+  "rationale": [
+    "Storage belongs to the crate of the author, and statum covers it for those who need it."
+  ],
+  "deferrals": [
+    {
+      "act": "review",
+      "until": {
+        "date": "2027-11-23"
+      },
+      "reason": "The non-goal is checked again every twelve months, as toulmin 0.6.0 recorded."
+    }
+  ],
+  "writes": [
+    {
+      "date": "2026-11-23",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "morphstate does not rebuild a typed value from stored data and checks no stored data.",
+  "guards": [
+    "A builder who stores values in any state adds a way to load them and check that the stored state is valid."
+  ]
+}

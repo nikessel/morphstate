@@ -1,0 +1,97 @@
+{
+  "title": "Unnamed state parameters keep their state",
+  "status": {
+    "active": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "statement": "morphstate SHALL keep the state of each state parameter that a transition does not change.",
+  "parents": [
+    {
+      "parent": "NEED-004",
+      "revision": "ba11c997b371"
+    }
+  ],
+  "risk": "high",
+  "lock_in": "costly",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "only running the generated code shows what a transition returns"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/transition.rs::<Impl<'a>>::type_with",
+        "hash": "e1037ba55256d3b7fbeb4c570ad7425f84a9d4f5"
+      },
+      {
+        "selector": "src/transition.rs::literal",
+        "hash": "83233985814608280c598c59bbd78ecc306756c2"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/shared/checks.rs::a_state_parameter_not_named_keeps_its_state",
+        "hash": "0fe7e61854a814227a7f9f0f4611e03b2fe26181"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "TRANS-D001": {
+        "revision": "3f9d0bcaff49"
+      }
+    },
+    "terms": {
+      "state": "745cefe3c433",
+      "state parameter": "4f18e2d400ce",
+      "transition": "9f77f8a5f7f6"
+    }
+  },
+  "code_mode": "autonomous"
+}

@@ -1,0 +1,104 @@
+{
+  "title": "Link an impl to its struct through the macro namespace",
+  "status": {
+    "active": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "ruling": "The typestate attribute binds a hidden macro under the name of the struct, and the transitions attribute calls it to read the struct.",
+  "chosen": {
+    "key": "namespace",
+    "summary": "A hidden macro, bound under the name of the struct in the macro namespace, gives the tokens of the struct to each impl.",
+    "because": "Each impl then sees the field names, the defaults and the state lists, in any module, with no public macro and no file read."
+  },
+  "rejected": {
+    "build-script": {
+      "summary": "A build script that reads the source of the crate.",
+      "because": "It reads files, which nikessel ruled out in session 1."
+    },
+    "macro-export": {
+      "summary": "A public macro, exported at the root of the crate, for each struct.",
+      "because": "It is public, and it fills the root of the crate with a name for each struct."
+    },
+    "module": {
+      "summary": "One attribute on an inline module that holds the struct and its impls.",
+      "because": "It forces one module on the author, and each change expands the whole module again."
+    },
+    "positional": {
+      "summary": "Hidden helpers named by the position of each state parameter, as the old crate had.",
+      "because": "The errors name the helpers, and with no field names a body cannot move the old data."
+    },
+    "trait-helpers": {
+      "summary": "Helpers as traits with an `on_unimplemented` attribute on each.",
+      "because": "The errors are better, but the impl still cannot see the field names or the defaults."
+    }
+  },
+  "lock_in": "costly",
+  "grounds": {
+    "reports": {
+      "EV-003": {
+        "revision": "091e46759c15",
+        "grade": {
+          "confidence": "medium"
+        }
+      },
+      "MACRO-E001": {
+        "revision": "dcd8f2e229f5",
+        "grade": {
+          "confidence": "high",
+          "likelihood": "very_likely"
+        }
+      }
+    },
+    "terms": {
+      "struct": "6f3679c3792c",
+      "transitions attribute": "d550d0ebe9e4",
+      "typestate attribute": "04df99c9237b"
+    }
+  },
+  "context": [
+    "An attribute macro sees only the item it is on, so `#[transitions]` cannot see the struct's fields, defaults or lists. The old crate generated helpers per state parameter, chosen by position (EV-003, the session-2 briefing, point 8 of what went wrong); they made a const parameter before a state parameter shift positions, gave errors that name generated items, and gave no field names, so a body could not move the old state's data (needed by TRANS-D003). Chosen shape, proven by the spike (MACRO-E001): `#[typestate] pub struct Order<S> {..}` also emits `#[doc(hidden)] macro_rules! __morphstate_Order { ($($t:tt)*) => { ::morphstate::__transitions_with! { { <struct tokens> } $($t)* } } }` and `#[doc(hidden)] pub(crate) use __morphstate_Order as Order;`. Then `#[transitions] impl Order<Cart> {..}` emits `Order! { impl Order<Cart> {..} }`, resolved by the same path the impl used for the struct. It works through `use`, full paths, globs, `super::`, a `pub use` re-export, a struct in a function body, and from Rust 1.85. Costs: (1) the dependency must be named `morphstate`, since the macro_rules calls `::morphstate::__transitions_with!`; (2) an impl on a struct without `#[typestate]`, or through a type alias, gets rustc's \"cannot find macro `Order` in this scope ... it is a struct, not a macro\", which points at the right tokens but does not name morphstate; (3) the name is taken in the struct's module in the macro namespace, and the documentation must say that the dependency keeps its name. `#[transitions]` on a trait impl is rejected, since a trait impl cannot hold a method that its trait does not declare. Option code shapes: the module option is `#[morphstate::machine] mod order { struct Order<S>..; impl Order<Cart>.. }`; the build script parses `src/**/*.rs` with syn. Lock-in costly: the user-facing syntax does not depend on it, but the generated items and the callback's input format do."
+  ],
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "medium",
+      "review": {
+        "event": {
+          "named": {
+            "name": "nikessel-review"
+          }
+        }
+      }
+    },
+    "why": "The mechanism is new to nikessel, it takes a name in the macro namespace, and it needs the dependency to keep its name."
+  }
+}

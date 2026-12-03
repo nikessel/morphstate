@@ -1,0 +1,86 @@
+{
+  "title": "No unsafe code generated",
+  "status": {
+    "active": {
+      "since": "2026-11-24"
+    }
+  },
+  "rationale": [
+    "It rests on the report EV-002 (session-1-needs.md)."
+  ],
+  "writes": [
+    {
+      "date": "2026-11-24",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "statement": "morphstate SHALL let an author use its macros with unsafe code in the generated code only where the author wrote unsafe code.",
+  "serves": {
+    "GROUP-001": {
+      "revision": "19806ff48603",
+      "grade": {
+        "confidence": "high",
+        "likelihood": "very_likely",
+        "review": {
+          "event": {
+            "named": {
+              "name": "first-release"
+            }
+          }
+        }
+      }
+    },
+    "GROUP-002": {
+      "revision": "1b5dc12e452e",
+      "grade": {
+        "confidence": "low",
+        "review": {
+          "event": {
+            "named": {
+              "name": "first-release"
+            }
+          }
+        }
+      }
+    }
+  },
+  "terms": {
+    "author": "638580d240b5",
+    "code": "6f99873cf04b",
+    "unsafe code": "e6c0f3637b9c"
+  }
+}

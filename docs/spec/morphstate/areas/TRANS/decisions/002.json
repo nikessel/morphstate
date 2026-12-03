@@ -1,0 +1,82 @@
+{
+  "title": "The return type uses the placeholder",
+  "status": {
+    "active": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "ruling": "The return type of a transition names the new value with the placeholder, and morphstate writes out the full type.",
+  "chosen": {
+    "key": "placeholder",
+    "summary": "The author writes `-> _`, `-> Result<_, E>` or `-> Option<_>`, and the generated method has the full type.",
+    "because": "The full type repeats what the transition attribute says, and the docs still show the full type."
+  },
+  "rejected": {
+    "full-type": {
+      "summary": "The author writes the full return type, as in `-> Order<Shipped, P>`.",
+      "because": "It repeats the transition attribute, and the macro would have to check that the two agree."
+    }
+  },
+  "lock_in": "costly",
+  "grounds": {
+    "reports": {
+      "EV-001": {
+        "revision": "e1a420fcc1ee",
+        "grade": {
+          "confidence": "high"
+        }
+      }
+    },
+    "terms": {
+      "placeholder": "51bc769f7747",
+      "return type": "aa9f8ef9c0c9",
+      "transition": "9f77f8a5f7f6"
+    }
+  },
+  "context": [
+    "The old crate used `_` the same way (EV-001). Substitution: the impl's self type `Order<Placed, P>` with `Placed` replaced by `Shipped` gives `Order<Shipped, P>`; the generated signature reads `-> Order<Shipped, P>`, `-> Result<Order<Shipped, P>, E>`, and so on, which rustdoc shows. `_` in return position is not valid Rust, so a method without `#[transition]` cannot use it by accident. Lock-in costly: the syntax is public."
+  ],
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "high",
+      "likelihood": "likely",
+      "review": {
+        "event": {
+          "named": {
+            "name": "nikessel-review"
+          }
+        }
+      }
+    },
+    "why": "It keeps nikessel's old syntax."
+  }
+}

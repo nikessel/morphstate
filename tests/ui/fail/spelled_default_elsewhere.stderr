@@ -1,0 +1,39 @@
+error[E0308]: mismatched types
+  --> tests/ui/fail/spelled_default_elsewhere.rs:25:25
+   |
+25 |         #[transition(B: Off => On)]
+   |                         ^^^ expected `PhantomData<Gate>`, found `PhantomData<Gate<Off, Off>>`
+   |
+   = note: `elsewhere::Off` and `gate::Off` have similar names, but are actually distinct types
+note: `elsewhere::Off` is defined in module `crate::elsewhere` of the current crate
+  --> tests/ui/fail/spelled_default_elsewhere.rs:20:5
+   |
+20 |     pub struct Off;
+   |     ^^^^^^^^^^^^^^
+note: `gate::Off` is defined in module `crate::gate` of the current crate
+  --> tests/ui/fail/spelled_default_elsewhere.rs:7:5
+   |
+ 7 |     pub struct Off;
+   |     ^^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+  --> tests/ui/fail/spelled_default_elsewhere.rs:9:5
+   |
+ 9 |     #[typestate(A, B)]
+   |     ^^^^^^^^^^^^^^^^^^ expected `elsewhere::Off`, found `gate::Off`
+...
+23 |     #[transitions]
+   |     -------------- in this attribute macro expansion
+   |
+   = note: `gate::Off` and `elsewhere::Off` have similar names, but are actually distinct types
+note: `gate::Off` is defined in module `crate::gate` of the current crate
+  --> tests/ui/fail/spelled_default_elsewhere.rs:7:5
+   |
+ 7 |     pub struct Off;
+   |     ^^^^^^^^^^^^^^
+note: `elsewhere::Off` is defined in module `crate::elsewhere` of the current crate
+  --> tests/ui/fail/spelled_default_elsewhere.rs:20:5
+   |
+20 |     pub struct Off;
+   |     ^^^^^^^^^^^^^^
+   = note: this error originates in the macro `::morphstate::__transitions_with` which comes from the expansion of the attribute macro `transitions` (in Nightly builds, run with -Z macro-backtrace for more info)

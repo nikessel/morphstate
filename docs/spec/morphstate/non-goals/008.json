@@ -1,0 +1,42 @@
+{
+  "title": "No state machine at run time",
+  "status": {
+    "active": {
+      "since": "2026-11-23"
+    }
+  },
+  "rationale": [
+    "Crates such as rust-fsm and sm do that, and a typestate type is for a state the compiler knows."
+  ],
+  "deferrals": [
+    {
+      "act": "review",
+      "until": {
+        "date": "2027-11-23"
+      },
+      "reason": "The non-goal is checked again every twelve months, as toulmin 0.6.0 recorded."
+    }
+  ],
+  "writes": [
+    {
+      "date": "2026-11-23",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "morphstate keeps no state of a value as data at run time and handles no events.",
+  "guards": [
+    "A builder who reads the words state machine adds a value that holds the current state and a function that moves it on each event."
+  ],
+  "terms": {
+    "event": "1349e0de2224",
+    "state": "745cefe3c433"
+  }
+}

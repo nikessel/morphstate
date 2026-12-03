@@ -1,0 +1,128 @@
+{
+  "title": "A script joins the diagrams",
+  "status": {
+    "active": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "statement": "morphstate SHALL give the documentation of each typestate type a script that joins its diagrams into one diagram for each state parameter.",
+  "parents": [
+    {
+      "parent": "NEED-005",
+      "revision": "6913c77e63dc"
+    }
+  ],
+  "risk": "high",
+  "lock_in": "costly",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "The script runs in a browser, which no type, lint or test here can run; a test checks that the struct carries the script, and its drawing was inspected in headless Chromium."
+      }
+    },
+    {
+      "inspection": {
+        "why_not_stronger": "only a browser runs the script, and the tests run none"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/diagram.rs::SCRIPT",
+        "hash": "1235859fbb0eefe8a990cc60950bf5d49b999cdc"
+      },
+      {
+        "selector": "src/diagram.rs::struct_doc",
+        "hash": "b7c8007638586555e4dec419de6172933980613f"
+      },
+      {
+        "selector": "src/typestate.rs::generate",
+        "hash": "62c89398ae92483bd725272c0a3b8abbbe5988cf"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "src/tests/diagrams.rs::the_struct_gets_the_script_that_joins_the_diagrams",
+        "hash": "57550f9d8178c202fc468b5f9cd349f6268d9c86"
+      },
+      {
+        "class": "inspection",
+        "selector": "src/diagram.rs::SCRIPT",
+        "hash": "1235859fbb0eefe8a990cc60950bf5d49b999cdc"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "DOC-D001": {
+        "revision": "53b6ba8e69ec"
+      }
+    },
+    "assumptions": {
+      "DOC-A001": {
+        "revision": "eb9c44bc469f",
+        "grade": {
+          "confidence": "medium"
+        }
+      }
+    },
+    "reports": {
+      "EV-004": {
+        "revision": "12afa9e8bf14",
+        "grade": {
+          "confidence": "high",
+          "likelihood": "likely"
+        }
+      }
+    },
+    "terms": {
+      "script": "a63d51d5ab23",
+      "state parameter": "4f18e2d400ce",
+      "typestate type": "1bc064d68935"
+    }
+  },
+  "code_mode": "autonomous"
+}

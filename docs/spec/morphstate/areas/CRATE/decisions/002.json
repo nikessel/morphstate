@@ -1,0 +1,78 @@
+{
+  "title": "Parse with syn 3",
+  "status": {
+    "active": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "ruling": "morphstate parses its input with `syn` 3.",
+  "chosen": {
+    "key": "syn3",
+    "summary": "`syn` 3, the current major release.",
+    "because": "The crates that most builds already hold use `syn` 3, so a build compiles `syn` once."
+  },
+  "rejected": {
+    "syn2": {
+      "summary": "`syn` 2, which the old crate and the spike used.",
+      "because": "A build that holds `serde_derive`, `thiserror` or `tokio` would compile `syn` twice."
+    }
+  },
+  "lock_in": "cheap",
+  "grounds": {
+    "reports": {
+      "EV-004": {
+        "revision": "12afa9e8bf14",
+        "grade": {
+          "confidence": "high",
+          "likelihood": "likely"
+        }
+      }
+    }
+  },
+  "context": [
+    "Facts in EV-004 (facts checked on 2026-11-26): syn 3.0.10 is the latest release (2026-11-09), its MSRV is 1.71, below morphstate's 1.85 (CRATE-D003), and serde_derive 1.0.229, thiserror-impl 2.0.21 and tokio-macros 2.7.2 depend on syn ^3. The namespace spike (MACRO-E001) used syn 2; nothing in it depends on the major version. The lock-in is cheap: syn is a private dependency of a proc-macro crate, so a later major change touches only morphstate's own code."
+  ],
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "high",
+      "likelihood": "likely",
+      "review": {
+        "event": {
+          "named": {
+            "name": "nikessel-review"
+          }
+        }
+      }
+    },
+    "why": "It follows the ecosystem, and syn is not visible to users."
+  }
+}

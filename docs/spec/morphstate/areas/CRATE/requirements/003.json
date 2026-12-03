@@ -1,0 +1,104 @@
+{
+  "title": "No unsafe code generated",
+  "status": {
+    "active": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "statement": "morphstate SHALL generate unsafe code only where its input holds unsafe code.",
+  "parents": [
+    {
+      "parent": "NEED-010",
+      "revision": "64bf136ac4e5"
+    }
+  ],
+  "risk": "high",
+  "lock_in": "costly",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "rustc does not lint unsafe code from the macro of another crate, so a test compares the unsafe tokens of each expansion with its input"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/transition.rs::build",
+        "hash": "3cbf61a76d86d8552e3711eb66166f89160b8067"
+      },
+      {
+        "selector": "src/typestate.rs::generate",
+        "hash": "62c89398ae92483bd725272c0a3b8abbbe5988cf"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "src/tests/no_unsafe.rs::the_expansion_adds_no_unsafe",
+        "hash": "5e7afba9f453c24d209209fbe2bc70d105d36d10"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "CRATE-D004": {
+        "revision": "33c725f9a0a9"
+      }
+    },
+    "reports": {
+      "EV-005": {
+        "revision": "a8214b76819b",
+        "grade": {
+          "confidence": "high",
+          "likelihood": "very_likely"
+        }
+      }
+    },
+    "terms": {
+      "unsafe code": "e6c0f3637b9c"
+    }
+  },
+  "code_mode": "autonomous"
+}

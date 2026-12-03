@@ -1,0 +1,595 @@
+{
+  "Clippy": {
+    "kind": "proper_noun",
+    "definition": "The tool of Rust that checks code for common mistakes and warns of them.",
+    "status": "approved"
+  },
+  "Mermaid": {
+    "kind": "proper_noun",
+    "definition": "A library of the web that draws diagrams on a page of documentation from text.",
+    "status": "approved"
+  },
+  "None": {
+    "kind": "proper_noun",
+    "definition": "The value of Option that holds no value.",
+    "status": "approved"
+  },
+  "Option": {
+    "kind": "proper_noun",
+    "definition": "The enum of core whose value is either Some with a value or None.",
+    "status": "approved"
+  },
+  "PhantomData": {
+    "kind": "proper_noun",
+    "definition": "The type of core that a struct holds to name a type parameter that no other field names; it holds no data.",
+    "status": "approved"
+  },
+  "Result": {
+    "kind": "proper_noun",
+    "definition": "The enum of core whose value is either a value or an error.",
+    "status": "approved"
+  },
+  "Rust": {
+    "kind": "proper_noun",
+    "definition": "The language that the library is written in and that its macros generate.",
+    "status": "approved"
+  },
+  "Self": {
+    "kind": "proper_noun",
+    "definition": "The Rust name, inside an impl, of the type that the impl is for.",
+    "status": "approved"
+  },
+  "absolute path": {
+    "kind": {
+      "noun": {
+        "plural": "absolute paths"
+      }
+    },
+    "definition": "A path that starts at the root of a crate, so that no name in the code around it can change what it names.",
+    "status": "approved"
+  },
+  "accepted input": {
+    "kind": {
+      "noun": {}
+    },
+    "definition": "Code given to a macro that the macro accepts and generates code from.",
+    "status": "approved"
+  },
+  "argument": {
+    "kind": {
+      "noun": {
+        "plural": "arguments"
+      }
+    },
+    "definition": "The type or value that a use of a generic item gives for one of its generic parameters.",
+    "status": "approved"
+  },
+  "async": {
+    "kind": {
+      "adjective": {}
+    },
+    "definition": "Said of a Rust function that returns a future, which runs its body when the caller awaits it.",
+    "status": "approved"
+  },
+  "attribute": {
+    "kind": {
+      "noun": {
+        "plural": "attributes"
+      }
+    },
+    "definition": "A Rust annotation, written before an item, that can run a macro on the item.",
+    "status": "approved"
+  },
+  "author": {
+    "kind": {
+      "noun": {
+        "plural": "authors"
+      }
+    },
+    "definition": "A person who writes Rust code that uses the macros of morphstate.",
+    "status": "approved"
+  },
+  "body": {
+    "kind": {
+      "noun": {
+        "plural": "bodies"
+      }
+    },
+    "definition": "The block of code of a function or a method.",
+    "status": "approved"
+  },
+  "bon": {
+    "kind": "proper_noun",
+    "definition": "A Rust crate that another spec item names, to say what it covers.",
+    "status": "approved"
+  },
+  "bound": {
+    "kind": {
+      "noun": {
+        "plural": "bounds"
+      }
+    },
+    "definition": "A trait that a type parameter must implement, written after the type parameter.",
+    "status": "approved"
+  },
+  "builder": {
+    "kind": {
+      "noun": {
+        "plural": "builders"
+      }
+    },
+    "definition": "A type whose methods set the fields of a value one by one before the value is made.",
+    "status": "approved"
+  },
+  "clone": {
+    "kind": {
+      "verb": {
+        "third": "clones",
+        "past": "cloned",
+        "past_participle": "cloned",
+        "gerund": "cloning"
+      }
+    },
+    "definition": "To make a second value from a value by a call to its clone method, so both can be used.",
+    "status": "approved"
+  },
+  "closure": {
+    "kind": {
+      "noun": {
+        "plural": "closures"
+      }
+    },
+    "definition": "A Rust function without a name, written inside other code, that can use the names around it.",
+    "status": "approved"
+  },
+  "code": {
+    "kind": {
+      "noun": {}
+    },
+    "definition": "Rust source text: what an author writes, and what the macros generate from it.",
+    "status": "approved"
+  },
+  "compile error": {
+    "kind": {
+      "noun": {
+        "plural": "compile errors"
+      }
+    },
+    "definition": "An error the Rust compiler reports at build time, which stops the build.",
+    "status": "approved"
+  },
+  "compiler": {
+    "kind": {
+      "noun": {
+        "plural": "compilers"
+      }
+    },
+    "definition": "The program that builds a Rust crate and runs its macros.",
+    "status": "approved"
+  },
+  "const parameter": {
+    "kind": {
+      "noun": {
+        "plural": "const parameters"
+      }
+    },
+    "definition": "A generic parameter that stands for a constant value.",
+    "status": "approved"
+  },
+  "copy": {
+    "kind": {
+      "verb": {
+        "third": "copies",
+        "past": "copied",
+        "past_participle": "copied",
+        "gerund": "copying"
+      }
+    },
+    "definition": "To make a second value with the same bits as a value whose type implements Copy, so both can be used.",
+    "status": "approved"
+  },
+  "core": {
+    "kind": "proper_noun",
+    "definition": "The part of the standard library that needs no operating system and no heap.",
+    "status": "approved"
+  },
+  "data field": {
+    "kind": {
+      "noun": {
+        "plural": "data fields"
+      }
+    },
+    "definition": "The field of a typestate type whose type is one of its state parameters, which holds the data of that state.",
+    "status": "approved"
+  },
+  "default": {
+    "kind": {
+      "noun": {
+        "plural": "defaults"
+      }
+    },
+    "definition": "The type that a type parameter takes where a use of the item leaves its argument out.",
+    "status": "approved"
+  },
+  "edition": {
+    "kind": {
+      "noun": {
+        "plural": "editions"
+      }
+    },
+    "definition": "A version of the Rust language that a crate chooses, such as 2021 or 2024.",
+    "status": "approved"
+  },
+  "enum": {
+    "kind": {
+      "noun": {
+        "plural": "enums"
+      }
+    },
+    "definition": "A Rust type whose value is one of several variants.",
+    "status": "approved"
+  },
+  "error state": {
+    "kind": {
+      "noun": {
+        "plural": "error states"
+      }
+    },
+    "definition": "A state that a failed transition puts the value in, with the error as the data of that state.",
+    "status": "approved"
+  },
+  "event": {
+    "kind": {
+      "noun": {
+        "plural": "events"
+      }
+    },
+    "definition": "An input at run time that a state machine reacts to.",
+    "status": "approved"
+  },
+  "generic parameter": {
+    "kind": {
+      "noun": {
+        "plural": "generic parameters"
+      }
+    },
+    "definition": "A name, written in angle brackets after the name of a Rust item, that each use of the item fills in.",
+    "status": "approved"
+  },
+  "graph": {
+    "kind": {
+      "noun": {
+        "plural": "graphs"
+      }
+    },
+    "definition": "The states of a type with the changes from one state to another, seen as points and lines.",
+    "status": "approved"
+  },
+  "impl": {
+    "kind": {
+      "noun": {
+        "plural": "impls"
+      }
+    },
+    "definition": "A Rust item that gives a type its methods.",
+    "status": "approved"
+  },
+  "import": {
+    "kind": {
+      "noun": {
+        "plural": "imports"
+      }
+    },
+    "definition": "A Rust use item, which brings the name of an item into a module.",
+    "status": "approved"
+  },
+  "library": {
+    "kind": {
+      "noun": {
+        "plural": "libraries"
+      }
+    },
+    "definition": "The library this spec is about: the macros it exports and the code they generate in the crate of an author.",
+    "status": "approved"
+  },
+  "lifetime": {
+    "kind": {
+      "noun": {
+        "plural": "lifetimes"
+      }
+    },
+    "definition": "A generic parameter that stands for how long a borrow lasts.",
+    "status": "approved"
+  },
+  "marker field": {
+    "kind": {
+      "noun": {
+        "plural": "marker fields"
+      }
+    },
+    "definition": "A field of a typestate type whose type is PhantomData of a type that names a state parameter.",
+    "status": "approved"
+  },
+  "module": {
+    "kind": {
+      "noun": {
+        "plural": "modules"
+      }
+    },
+    "definition": "A named part of a Rust crate that holds items.",
+    "status": "approved"
+  },
+  "move": {
+    "kind": {
+      "verb": {
+        "third": "moves",
+        "past": "moved",
+        "past_participle": "moved",
+        "gerund": "moving"
+      }
+    },
+    "definition": "To pass the ownership of a value to a new owner, after which the old name of the value can not be used.",
+    "status": "approved"
+  },
+  "must_use": {
+    "kind": "proper_noun",
+    "definition": "The Rust attribute that tells the compiler to warn where code drops the value that a call returns.",
+    "status": "approved"
+  },
+  "nikessel": {
+    "kind": "proper_noun",
+    "definition": "The person who wrote the first morphstate and for whom this spec is written.",
+    "status": "approved"
+  },
+  "panic": {
+    "kind": {
+      "noun": {
+        "plural": "panics"
+      }
+    },
+    "definition": "A stop of running Rust code; in a macro, it stops the build with a message that points at no code of the author.",
+    "status": "approved"
+  },
+  "path": {
+    "kind": {
+      "noun": {
+        "plural": "paths"
+      }
+    },
+    "definition": "A Rust name of an item, with the names of the modules that lead to it.",
+    "status": "approved"
+  },
+  "placeholder": {
+    "kind": {
+      "noun": {
+        "plural": "placeholders"
+      }
+    },
+    "definition": "The underscore in the return type of a transition, which stands for the value in the new state.",
+    "status": "approved"
+  },
+  "rejected input": {
+    "kind": {
+      "noun": {}
+    },
+    "definition": "Code given to a macro that the macro does not accept, which ends in a compile error.",
+    "status": "approved"
+  },
+  "return type": {
+    "kind": {
+      "noun": {
+        "plural": "return types"
+      }
+    },
+    "definition": "The type of the value that a function returns.",
+    "status": "approved"
+  },
+  "rust-fsm": {
+    "kind": "proper_noun",
+    "definition": "A Rust crate that another spec item names, to say what it covers.",
+    "status": "approved"
+  },
+  "script": {
+    "kind": {
+      "noun": {
+        "plural": "scripts"
+      }
+    },
+    "definition": "Code that a web browser runs on a page of documentation.",
+    "status": "approved"
+  },
+  "self": {
+    "kind": {
+      "noun": {}
+    },
+    "definition": "The Rust name, inside a method, of the value that the method is called on.",
+    "status": "approved"
+  },
+  "sm": {
+    "kind": "proper_noun",
+    "definition": "A Rust crate that another spec item names, to say what it covers.",
+    "status": "approved"
+  },
+  "standard library": {
+    "kind": {
+      "noun": {
+        "plural": "standard libraries"
+      }
+    },
+    "definition": "The Rust std crate; a crate without it uses only core.",
+    "status": "approved"
+  },
+  "state": {
+    "kind": {
+      "noun": {
+        "plural": "states"
+      }
+    },
+    "definition": "One of the types a value of a typestate type can be in, which decides the methods the value has; a state can hold data.",
+    "status": "approved"
+  },
+  "state list": {
+    "kind": {
+      "noun": {
+        "plural": "state lists"
+      }
+    },
+    "definition": "The list of states that the typestate attribute gives a state parameter, which closes the set of its states.",
+    "status": "approved"
+  },
+  "state machine": {
+    "kind": {
+      "noun": {
+        "plural": "state machines"
+      }
+    },
+    "definition": "The states of a type and the changes from one state to another, as one whole.",
+    "status": "approved"
+  },
+  "state parameter": {
+    "kind": {
+      "noun": {
+        "plural": "state parameters"
+      }
+    },
+    "definition": "A type parameter of a typestate type that the typestate attribute names, whose argument is the state of one independent part of a value.",
+    "status": "approved"
+  },
+  "statum": {
+    "kind": "proper_noun",
+    "definition": "A Rust crate that another spec item names, to say what it covers.",
+    "status": "approved"
+  },
+  "std": {
+    "kind": "proper_noun",
+    "definition": "The standard library of Rust.",
+    "status": "approved"
+  },
+  "struct": {
+    "kind": {
+      "noun": {
+        "plural": "structs"
+      }
+    },
+    "definition": "A Rust type with named fields.",
+    "status": "approved"
+  },
+  "token": {
+    "kind": {
+      "noun": {
+        "plural": "tokens"
+      }
+    },
+    "definition": "One unit of Rust source text, such as a name, a symbol or a literal, as a macro reads it.",
+    "status": "approved"
+  },
+  "trait": {
+    "kind": {
+      "noun": {
+        "plural": "traits"
+      }
+    },
+    "definition": "A Rust set of methods that types implement.",
+    "status": "approved"
+  },
+  "transition": {
+    "kind": {
+      "noun": {
+        "plural": "transitions"
+      }
+    },
+    "definition": "A method that takes a value in one state and returns the value in another state, which morphstate generates from a method an author marks.",
+    "status": "approved"
+  },
+  "transition attribute": {
+    "kind": {
+      "noun": {
+        "plural": "transition attributes"
+      }
+    },
+    "definition": "The attribute named transition on a method, which names the old state and the new state of a transition.",
+    "status": "approved"
+  },
+  "transitions attribute": {
+    "kind": {
+      "noun": {
+        "plural": "transitions attributes"
+      }
+    },
+    "definition": "The attribute named transitions on an impl, whose methods may carry the transition attribute.",
+    "status": "approved"
+  },
+  "tuple": {
+    "kind": {
+      "noun": {
+        "plural": "tuples"
+      }
+    },
+    "definition": "A Rust value that groups values by position, written in parentheses.",
+    "status": "approved"
+  },
+  "tuple struct": {
+    "kind": {
+      "noun": {
+        "plural": "tuple structs"
+      }
+    },
+    "definition": "A Rust struct whose fields are known by their position, not by name.",
+    "status": "approved"
+  },
+  "type parameter": {
+    "kind": {
+      "noun": {
+        "plural": "type parameters"
+      }
+    },
+    "definition": "A generic parameter that stands for a type.",
+    "status": "approved"
+  },
+  "typed-builder": {
+    "kind": "proper_noun",
+    "definition": "A Rust crate that another spec item names, to say what it covers.",
+    "status": "approved"
+  },
+  "typestate": {
+    "kind": {
+      "adjective": {}
+    },
+    "definition": "Said of a type whose state is a generic type, so the compiler knows the state of each value and allows only the methods of that state.",
+    "status": "approved"
+  },
+  "typestate attribute": {
+    "kind": {
+      "noun": {
+        "plural": "typestate attributes"
+      }
+    },
+    "definition": "The attribute named typestate, which an author puts on a struct to make it a typestate type.",
+    "status": "approved"
+  },
+  "typestate type": {
+    "kind": {
+      "noun": {
+        "plural": "typestate types"
+      }
+    },
+    "definition": "A struct that the typestate attribute marks, whose state parameters hold its states.",
+    "status": "approved"
+  },
+  "unsafe code": {
+    "kind": {
+      "noun": {}
+    },
+    "definition": "Rust code inside an unsafe block or item, which the compiler does not check for memory safety.",
+    "status": "approved"
+  },
+  "visibility": {
+    "kind": {
+      "noun": {
+        "plural": "visibilities"
+      }
+    },
+    "definition": "Which code may name an item, as the pub keyword of the item says.",
+    "status": "approved"
+  }
+}

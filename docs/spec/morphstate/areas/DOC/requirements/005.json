@@ -1,0 +1,114 @@
+{
+  "title": "Each state has its own node",
+  "status": {
+    "active": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "statement": "morphstate SHALL give each state of a diagram a node id that no other state of that diagram shares.",
+  "parents": [
+    {
+      "parent": "NEED-005",
+      "revision": "6913c77e63dc"
+    }
+  ],
+  "risk": "medium",
+  "lock_in": "costly",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "only the generated documentation shows the diagram"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/diagram.rs::node_id",
+        "hash": "1658fcf80f5f1439108639289d43ac72310f897c"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "src/diagram.rs::tests::different_spellings_never_share_a_node_id",
+        "hash": "48186a63b0ac3c5a68e69a918dfa836775cc728a"
+      },
+      {
+        "class": "test",
+        "selector": "src/tests/diagrams.rs::states_of_any_spelling_get_node_ids_of_their_own",
+        "hash": "e7eba342f46a98359b6cceede23b9d8d7abfb979"
+      },
+      {
+        "class": "test",
+        "selector": "src/diagram.rs::tests::a_quote_in_a_state_stays_inside_its_label",
+        "hash": "5a79cbc034d2beb6fe42218f58f9266d74840588"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "DOC-D001": {
+        "revision": "53b6ba8e69ec"
+      }
+    },
+    "terms": {
+      "state": "745cefe3c433"
+    }
+  },
+  "code_mode": "autonomous"
+}

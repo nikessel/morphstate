@@ -1,0 +1,121 @@
+{
+  "title": "The body runs in a closure that returns the new data",
+  "status": {
+    "active": {
+      "since": "2026-11-26"
+    }
+  },
+  "rationale": [
+    "Found while building: a state parameter may have no data field, only `PhantomData` markers. Its body still returns a value of the new state, as `-> _ { Open }`, so that the closure has the same type in every case; the generated code drops that value and makes each marker anew. The context above says the closure returns the data of the new state, which holds for a state parameter with a data field."
+  ],
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "ruling": "The body of a transition always runs in a closure with its return type written out, an async closure for an async method.",
+  "chosen": {
+    "key": "closure",
+    "summary": "The body returns the data of the new state, as `Ok(Shipped { .. })`, and `return` and `?` act as in a function of that type.",
+    "because": "`return` and `?` then mean the same in every kind, and the body may still move the old data."
+  },
+  "rejected": {
+    "inline-block": {
+      "summary": "Always a block inline in the generated method.",
+      "because": "`return` and `?` would leave the method with the type of the data."
+    },
+    "old-mix": {
+      "summary": "A block inline for the infallible kind and a closure that wraps in `Ok` for the others, as the old crate did.",
+      "because": "`return` means one thing in one kind and another in the next."
+    },
+    "wrap-tail": {
+      "summary": "A bare tail that the macro wraps in `Ok`.",
+      "because": "The tail and `return` would then disagree on what the body returns."
+    }
+  },
+  "lock_in": "costly",
+  "grounds": {
+    "reports": {
+      "EV-001": {
+        "revision": "e1a420fcc1ee",
+        "grade": {
+          "confidence": "high"
+        }
+      },
+      "EV-005": {
+        "revision": "a8214b76819b",
+        "grade": {
+          "confidence": "high",
+          "likelihood": "very_likely"
+        }
+      },
+      "TRANS-E001": {
+        "revision": "f96724b6d282",
+        "grade": {
+          "confidence": "high",
+          "likelihood": "very_likely"
+        }
+      }
+    },
+    "terms": {
+      "async": "074e994e25a0",
+      "body": "d865fc4d6c5b",
+      "closure": "e76ebccf2761",
+      "return type": "aa9f8ef9c0c9",
+      "transition": "9f77f8a5f7f6"
+    }
+  },
+  "context": [
+    "Shape of the generated code for `#[transition(Placed => Shipped)] fn try_ship(self, t: &str) -> Result<_, E> { if t.is_empty() { return Err(E); } Ok(Shipped { address: self.stage.address, tracking: t.into() }) }`: `match (|| -> ::core::result::Result<Shipped, E> { <body> })() { Ok(d) => Ok(Order { id: self.id, stage: d, payment: self.payment }), Err(e) => Err(e) }`. The declared return type of the closure, by kind (TRANS-D004), with D the new data (a tuple for several state parameters): (1) `-> _` gives D; (2) `Result<_, E>` gives `Result<D, E>`; (3) `Result<_, (Self, E)>` gives `Result<D, E>`, and the macro pairs the error with `self`; (4) `else F` with `Result<_, _>` gives `Result<D, F_data>`; (5) `Option<_>` gives `Option<D>`. An async method runs its body as `(async || -> T { <body> })().await`; async closures are stable from Rust 1.85. The spikes (TRANS-E001, then EV-005 through a real macro) showed: `?` and `return` act on the closure; the recoverable kind (3) needs the body to borrow only, which rustc enforces; what a closure captures follows the edition of the closure's span. The macro makes the closure tokens at `Span::call_site()`, which carry morphstate's edition 2024, so a sync body may move `self.stage.address` and the other fields move after it, on any user edition. An async body keeps the user's edition inside the async closure and fails on 2018 with E0382, so CRATE-D003 supports editions 2021 and 2024. Costs: a closure cannot `yield` or `break` out of the method; `return` in a body returns the data, not the value, which differs from an ordinary method and must be documented. The old crate (EV-001) mixed inline and closure, so `return` in the infallible kind left the method while in the fallible kind it was wrapped. Lock-in costly: the meaning of a body is public."
+  ],
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "medium",
+      "review": {
+        "event": {
+          "named": {
+            "name": "nikessel-review"
+          }
+        }
+      }
+    },
+    "why": "It changes what a body means from the old crate, and nikessel may prefer bodies that return the whole value."
+  }
+}

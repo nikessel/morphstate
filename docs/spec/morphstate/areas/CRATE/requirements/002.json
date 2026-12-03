@@ -1,0 +1,97 @@
+{
+  "title": "No unsafe code in the crate",
+  "status": {
+    "active": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "morphstate SHALL hold no unsafe code.",
+  "parents": [
+    {
+      "parent": "NEED-007",
+      "revision": "08296286cad0"
+    }
+  ],
+  "risk": "high",
+  "lock_in": "cheap",
+  "enforcers": [
+    "construction"
+  ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/lib.rs:230",
+        "hash": "45278f2248109693b052967212ceee7a005c7de7"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "construction",
+        "selector": "Cargo.toml::lints::rust::unsafe_code",
+        "hash": "fe37ea1be39ef82acebe3d651a0f28b8f1c16551"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "CRATE-D004": {
+        "revision": "33c725f9a0a9"
+      }
+    },
+    "terms": {
+      "unsafe code": "e6c0f3637b9c"
+    }
+  },
+  "code_mode": "autonomous"
+}

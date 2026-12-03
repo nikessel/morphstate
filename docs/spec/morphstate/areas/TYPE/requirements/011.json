@@ -1,0 +1,110 @@
+{
+  "title": "Other items are rejected",
+  "status": {
+    "active": {
+      "since": "2026-11-26"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-11-26",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "statement": "IF the typestate attribute is on an item other than a struct with fields, THEN morphstate SHALL reject the item.",
+  "parents": [
+    {
+      "parent": "WONT-006",
+      "revision": "755a7ae02093"
+    },
+    {
+      "parent": "NEED-008",
+      "revision": "d1bf27c5449e",
+      "reason": "the mistake is reported as a compile error"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "costly",
+  "enforcers": [
+    {
+      "test": {
+        "why_not_stronger": "only a build of sample input shows what the macros accept or reject"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/machine.rs::<Machine>::read",
+        "hash": "599cfba91bbd5a0a0dc55220eb5633e22f1532b0"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/ui/fail/not_a_struct.rs",
+        "hash": "742d67005b69cb8f1aa091f4347ad16eb5e54410"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "TYPE-D007": {
+        "revision": "0e16e3f1b52d"
+      }
+    },
+    "terms": {
+      "struct": "6f3679c3792c",
+      "typestate attribute": "04df99c9237b"
+    }
+  },
+  "code_mode": "autonomous"
+}
