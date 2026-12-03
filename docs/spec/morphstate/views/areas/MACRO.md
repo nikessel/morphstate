@@ -53,7 +53,7 @@ How the macros read the code they are given, and how the macro on an impl learns
 - **Refines:** [NEED-009](../needs.md#need-009) Wrong code does not compile
 - **Cites:** [MACRO-D003](../areas/MACRO.md#macro-d003) Macros read only their input, held by Clippy; [EV-002](../needs.md#ev-002) Session 1: needs and non-goals, as nikessel put them (2026-11-23)
 - **Terms:** `token`
-- **Implemented in:** `src/lib.rs:274-333`
+- **Implemented in:** `src/lib.rs:283-342`
 - **Enforced in:** analysis: `Cargo.toml::lints::clippy::disallowed_methods`, analysis: `Cargo.toml::lints::clippy::disallowed_macros`
 - **Code mode:** autonomous
 
@@ -68,7 +68,7 @@ How the macros read the code they are given, and how the macro on an impl learns
 - **Refines:** [NEED-009](../needs.md#need-009) Wrong code does not compile
 - **Cites:** [MACRO-D003](../areas/MACRO.md#macro-d003) Macros read only their input, held by Clippy; [EV-002](../needs.md#ev-002) Session 1: needs and non-goals, as nikessel put them (2026-11-23)
 - **Terms:** `state`
-- **Implemented in:** `src/lib.rs:274-333`
+- **Implemented in:** `src/lib.rs:283-342`
 - **Enforced in:** analysis: `Cargo.toml::lints::clippy::disallowed_types`, analysis: `Cargo.toml::lints::clippy::disallowed_macros`
 - **Code mode:** autonomous
 
@@ -83,8 +83,8 @@ How the macros read the code they are given, and how the macro on an impl learns
 - **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong
 - **Cites:** [MACRO-D001](../areas/MACRO.md#macro-d001) Link an impl to its struct through the macro namespace
 - **Terms:** `state`
-- **Implemented in:** `README.md:63-64`, `src/lib.rs:74-84`
-- **Enforced in:** inspection: `src/lib.rs:74-84`
+- **Implemented in:** `src/lib.rs:79-89`, `README.md:80-81`
+- **Enforced in:** inspection: `src/lib.rs:79-89`
 - **Code mode:** autonomous
 
 ## Decisions

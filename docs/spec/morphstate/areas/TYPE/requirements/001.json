@@ -70,6 +70,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "morphstate SHALL treat each type parameter that the typestate attribute names as a state parameter of the struct.",
@@ -101,7 +114,7 @@
       },
       {
         "selector": "src/machine.rs::<Machine>::read",
-        "hash": "883d2dd6677a869ba00e796931467259f61aaaf8"
+        "hash": "595fb6c03a318dbe7e3d8ddd855f73352d52f6ae"
       }
     ],
     "enforcer": [

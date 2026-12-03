@@ -1,0 +1,63 @@
+{
+  "title": "The diagram option exists only with the feature",
+  "status": {
+    "active": {
+      "since": "2026-12-03"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-03",
+      "act": "created",
+      "mode": {
+        "options": "human_first"
+      },
+      "author": {
+        "person": {
+          "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    }
+  ],
+  "ruling": "Without the `diagrams` feature, the typestate attribute takes no option, and `diagram` is a compile error that names the feature.",
+  "chosen": {
+    "key": "error-without-feature",
+    "summary": "With the feature off, `diagram = false` and `diagram = true` are compile errors that say to turn the feature on or to remove the option. With the feature on, `diagram = false` keeps the diagrams off for one struct, as before.",
+    "because": "nikessel asked that without the feature the option not exist at all."
+  },
+  "rejected": {
+    "ignored": {
+      "summary": "The option is accepted and does nothing without the feature, as the first code of the feature did",
+      "because": "nikessel asked that the option not exist without the feature, and an option that does nothing hides that the diagrams are off."
+    }
+  },
+  "lock_in": "cheap",
+  "grounds": {
+    "decisions": {
+      "DOC-D002": {
+        "revision": "bf01833c1626"
+      }
+    },
+    "terms": {
+      "compile error": "b0fa63f48fd0",
+      "feature": "5f04934b0a21",
+      "typestate attribute": "04df99c9237b"
+    }
+  },
+  "context": [
+    "On 2026-12-03, reviewing the pull request of the feature, nikessel said that without the `diagrams` feature the `diagram` option should not exist at all."
+  ]
+}

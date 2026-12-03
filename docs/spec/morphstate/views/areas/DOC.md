@@ -68,7 +68,7 @@ The script comes with the `diagrams` feature, which is off by default (DOC-D002)
 > WHERE the typestate attribute sets `diagram = false`, morphstate SHALL add no diagram for that typestate type.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-12-03 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** test (only the generated documentation shows the diagram)
 - **Refines:** [NEED-005](../needs.md#need-005) State diagram in the documentation
@@ -168,19 +168,55 @@ The script comes with the `diagrams` feature, which is off by default (DOC-D002)
 - **Enforced in:** test: `src/tests/diagrams.rs::the_feature_is_off_by_default`, test: `src/tests/diagrams.rs::the_macros_take_the_feature_from_cargo`
 - **Code mode:** autonomous
 
-### <a id="doc-r011"></a>DOC-R011 The crate documentation draws its first example
+### <a id="doc-r011"></a>DOC-R011 The documentation draws its first example
 
-> morphstate SHALL show in its own documentation the diagram that the macros give for its first example.
+> morphstate SHALL show the diagram that the macros give for its first example right after that example in its own documentation.
 
 - **Status:** active since 2026-12-03
 - **Last write:** 2026-12-03 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** cheap
 - **Enforced by:** test (only the generated documentation shows the diagram)
 - **Refines:** [NEED-005](../needs.md#need-005) State diagram in the documentation
-- **Cites:** [DOC-D003](../areas/DOC.md#doc-d003) The crate documentation draws its first example
-- **Implemented in:** `src/example_diagram.md`, `src/lib.rs:222`
+- **Cites:** [DOC-D005](../areas/DOC.md#doc-d005) The diagram is on the front page of the crate
+- **Implemented in:** `src/example_diagram.md`, `src/lib.rs:77`
 - **Enforced in:** test: `src/tests/diagrams.rs::the_crate_documentation_draws_the_diagram_of_its_first_example`
 - **Code mode:** autonomous
+
+docs.rs shows the documentation of the crate as its main page, where a reader who opens it first lands (DOC-D005).
+
+
+### <a id="doc-r012"></a>DOC-R012 The diagram option needs the feature
+
+> WHERE the `diagrams` feature is off, IF the typestate attribute sets `diagram`, THEN morphstate SHALL report a compile error that names the feature.
+
+- **Status:** active since 2026-12-03
+- **Last write:** 2026-12-03 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (a compile-fail test and a unit test of the parser check the error)
+- **Refines:** [NEED-005](../needs.md#need-005) State diagram in the documentation
+- **Cites:** [DOC-D004](../areas/DOC.md#doc-d004) The diagram option exists only with the feature
+- **Terms:** `compile error`, `feature`, `typestate attribute`
+- **Implemented in:** `src/machine.rs::<Args>::parse`
+- **Enforced in:** test: `src/tests/diagrams.rs::without_the_feature_the_diagram_option_is_an_error`, test: `tests/ui/diagrams_off/diagram_option.rs`
+- **Code mode:** autonomous
+
+### <a id="doc-r013"></a>DOC-R013 The README draws the first example
+
+> morphstate SHALL show in its README the diagram that the macros give for its first example, below a copy of that example.
+
+- **Status:** active since 2026-12-03
+- **Last write:** 2026-12-03 amended at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Risk:** low; **lock-in:** cheap
+- **Enforced by:** test (a test reads the README and compares it with the documentation)
+- **Refines:** [NEED-005](../needs.md#need-005) State diagram in the documentation
+- **Cites:** [DOC-D005](../areas/DOC.md#doc-d005) The diagram is on the front page of the crate
+- **Terms:** `copy`
+- **Implemented in:** `README.md`
+- **Enforced in:** test: `src/tests/diagrams.rs::the_readme_draws_the_diagram_of_the_same_first_example`
+- **Code mode:** autonomous
+
+The README is the page of morphstate on `crates.io`, where a reader first lands, and GitHub and `crates.io` draw its Mermaid block without a script (DOC-D005).
+
 
 ## Decisions
 
@@ -223,22 +259,34 @@ Built differently from the context above, which says node ids are numbered where
 On 2026-12-03, after the first code merged, nikessel asked to check that the state diagrams are a feature, to leave it off by default, and to show the diagrams in the documentation of morphstate. The first code had no feature: every typestate type got the diagrams, and only `diagram = false` turned them off for one struct. claude recorded this ruling as the one of nikessel; the name of the feature is the one of claude. Cargo turns a feature on for the whole build, so one crate that turns it on gives the diagrams to every typestate type of that build.
 
 
-### <a id="doc-d003"></a>DOC-D003 The crate documentation draws its first example
+### <a id="doc-d004"></a>DOC-D004 The diagram option exists only with the feature
 
-> The documentation of morphstate shows the drawn diagram of its first example. A test checks that diagram against what the macros give.
+> Without the `diagrams` feature, the typestate attribute takes no option, and `diagram` is a compile error that names the feature.
 
 - **Status:** active since 2026-12-03
 - **Last write:** 2026-12-03 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
-- **Chosen:** `checked-part`: A part of the documentation of morphstate holds the joined diagram of its first example and the script. A test expands the example and fails when the part differs. Because: The reader sees a real diagram on the page of morphstate, and the test keeps it the same as what the macros give.
-- **Rejected:** `docs-rs-feature`: Turn the feature on for the build of morphstate on `docs.rs` Because: A crate of macros cannot use its own macros in its documentation, so no typestate type would be there to draw.
-- **Rejected:** `image`: An image of a drawn diagram Because: It goes out of step with the code with no test to say so, and the crate would carry an image.
-- **Rejected:** `second-crate`: A second crate, published only for its documentation, with typestate types in it Because: It is one more crate to publish and keep, for one page.
-- **Rejected:** `words-only`: Say in words what the diagrams show Because: The reader would not see what the feature gives.
+- **Chosen:** `error-without-feature`: With the feature off, `diagram = false` and `diagram = true` are compile errors that say to turn the feature on or to remove the option. With the feature on, `diagram = false` keeps the diagrams off for one struct, as before. Because: nikessel asked that without the feature the option not exist at all.
+- **Rejected:** `ignored`: The option is accepted and does nothing without the feature, as the first code of the feature did Because: nikessel asked that the option not exist without the feature, and an option that does nothing hides that the diagrams are off.
 - **Lock-in:** cheap
 - **Grounds:** [DOC-D002](../areas/DOC.md#doc-d002) Diagrams come with a feature that is off
-- **Taken on behalf of:** nikessel (medium, review 2026-12-17): nikessel asked to show the diagrams in the documentation, which can also mean only to say in words what the feature gives.
+- **Terms:** `compile error`, `feature`, `typestate attribute`
 
-nikessel asked to show the diagrams in the documentation of morphstate while the feature stays off by default (DOC-D002). The documentation of a crate of macros holds no typestate type, so nothing there gets a diagram by itself.
+On 2026-12-03, reviewing the pull request of the feature, nikessel said that without the `diagrams` feature the `diagram` option should not exist at all.
+
+
+### <a id="doc-d005"></a>DOC-D005 The diagram is on the front page of the crate
+
+> The README, which `crates.io` shows as the page of morphstate, and the start of the crate documentation both draw the diagram of the first example. Tests check both against what the macros give.
+
+- **Status:** active since 2026-12-03
+- **Last write:** 2026-12-03 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Chosen:** `readme-and-start`: The README holds the first example of the crate documentation and its Mermaid block, which `crates.io` and GitHub draw. The crate documentation draws the same diagram right after its first example, with the script. Because: nikessel wants the diagrams where a reader first lands, the page of morphstate on `crates.io`.
+- **Rejected:** `image`: An image of the diagram in the README Because: `crates.io` and GitHub draw a Mermaid block themselves, so an image would only go out of step with the code.
+- **Rejected:** `section-only`: The diagram only in the section on diagrams of the crate documentation, as DOC-D003 had it Because: nikessel wants the diagram where a reader first lands, and a reader of `crates.io` sees the README only.
+- **Lock-in:** cheap
+- **Grounds:** [DOC-D002](../areas/DOC.md#doc-d002) Diagrams come with a feature that is off
+
+On 2026-12-03 nikessel said, of the first pull request of the feature, that the diagrams belong on the main page, where a reader lands on `crates.io` for the first time. morphstate is one crate, so its page on docs.rs and its README on `crates.io` are both that page. The source of `crates.io` draws a Mermaid block in a README, as GitHub does.
 
 
 ## Assumptions
@@ -253,3 +301,7 @@ nikessel asked to show the diagrams in the documentation of morphstate while the
 - **Signpost:** The diagrams of the first release show as text on `docs.rs`.
 - **Verdict:** open
 - **Cited by:** [DOC-R002](../areas/DOC.md#doc-r002) A script joins the diagrams; [DOC-D001](../areas/DOC.md#doc-d001) Diagrams: a Mermaid block per impl, joined by a script on the struct
+
+## Retired
+
+- <a id="doc-d003"></a>DOC-D003 The crate documentation draws its first example: retired 2026-12-03 (superseded by [DOC-D005](../areas/DOC.md#doc-d005) The diagram is on the front page of the crate)

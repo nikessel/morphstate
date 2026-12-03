@@ -1,0 +1,123 @@
+{
+  "items": {
+    "DOC-D003": {
+      "title": "The crate documentation draws its first example",
+      "status": {
+        "retired": {
+          "since": "2026-12-03",
+          "cause": {
+            "superseded_by": "DOC-D005"
+          }
+        }
+      },
+      "review": {
+        "notes": [
+          {
+            "date": "2026-12-03",
+            "note": "nikessel corrected this reading on 2026-12-03: the diagram belongs on the front page of the crate, the README that crates.io shows and the start of the crate documentation, not only in the section on diagrams. The reading was wrong, and DOC-D005 replaces it."
+          }
+        ]
+      },
+      "writes": [
+        {
+          "date": "2026-12-03",
+          "act": "created",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "act": "status",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "act": "reviewed",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "act": "status",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel",
+              "delegation": "delegated"
+            }
+          }
+        }
+      ],
+      "ruling": "The documentation of morphstate shows the drawn diagram of its first example. A test checks that diagram against what the macros give.",
+      "chosen": {
+        "key": "checked-part",
+        "summary": "A part of the documentation of morphstate holds the joined diagram of its first example and the script. A test expands the example and fails when the part differs.",
+        "because": "The reader sees a real diagram on the page of morphstate, and the test keeps it the same as what the macros give."
+      },
+      "rejected": {
+        "docs-rs-feature": {
+          "summary": "Turn the feature on for the build of morphstate on `docs.rs`",
+          "because": "A crate of macros cannot use its own macros in its documentation, so no typestate type would be there to draw."
+        },
+        "image": {
+          "summary": "An image of a drawn diagram",
+          "because": "It goes out of step with the code with no test to say so, and the crate would carry an image."
+        },
+        "second-crate": {
+          "summary": "A second crate, published only for its documentation, with typestate types in it",
+          "because": "It is one more crate to publish and keep, for one page."
+        },
+        "words-only": {
+          "summary": "Say in words what the diagrams show",
+          "because": "The reader would not see what the feature gives."
+        }
+      },
+      "lock_in": "cheap",
+      "grounds": {
+        "decisions": {
+          "DOC-D002": {
+            "revision": "bf01833c1626"
+          }
+        }
+      },
+      "context": [
+        "nikessel asked to show the diagrams in the documentation of morphstate while the feature stays off by default (DOC-D002). The documentation of a crate of macros holds no typestate type, so nothing there gets a diagram by itself."
+      ],
+      "on_behalf": {
+        "of": "nikessel",
+        "grade": {
+          "confidence": "medium",
+          "review": {
+            "date": "2026-12-17"
+          }
+        },
+        "why": "nikessel asked to show the diagrams in the documentation, which can also mean only to say in words what the feature gives."
+      }
+    }
+  },
+  "tombstones": {}
+}

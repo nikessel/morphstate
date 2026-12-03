@@ -17,7 +17,7 @@ Which mistakes are reported, by the macros or by the Rust compiler, where each r
 > morphstate SHALL report each mistake it finds in its input as a compile error at the tokens that are wrong.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-12-03 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** high; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong
@@ -52,7 +52,7 @@ Which mistakes are reported, by the macros or by the Rust compiler, where each r
 - **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong
 - **Cites:** [CRATE-D004](../areas/CRATE.md#crate-d004) How the crate is verified; [DIAG-D001](../areas/DIAG.md#diag-d001) The error contract
 - **Terms:** `panic`
-- **Implemented in:** `src/lib.rs:274-333`
+- **Implemented in:** `src/lib.rs:283-342`
 - **Enforced in:** analysis: `Cargo.toml::lints::clippy::unwrap_used`, analysis: `Cargo.toml::lints::clippy::expect_used`, analysis: `Cargo.toml::lints::clippy::panic`, analysis: `Cargo.toml::lints::clippy::indexing_slicing`, analysis: `Cargo.toml::lints::clippy::unreachable`, test: `src/tests/mutations.rs::no_deletion_panics`
 - **Code mode:** autonomous
 

@@ -11,7 +11,6 @@
 | [TYPE-D008](areas/TYPE.md#type-d008) No erased enum in the first release | nikessel | low, review when event `first-release` fires | nikessel built the erased enum in the old crate, so leaving it out may not be what they want. |
 | [TYPE-D009](areas/TYPE.md#type-d009) No methods per combination of states in the first release | nikessel | low, review when event `first-release` fires | nikessel built this in the old crate, so leaving it out may not be what they want. |
 | [DOC-D001](areas/DOC.md#doc-d001) Diagrams: a Mermaid block per impl, joined by a script on the struct | nikessel | medium, review when event `first-release` fires | It replaces nikessel's own design for diagrams, and it rests on a script that docs.rs may change how it treats. |
-| [DOC-D003](areas/DOC.md#doc-d003) The crate documentation draws its first example | nikessel | medium, review 2026-12-17 | nikessel asked to show the diagrams in the documentation, which can also mean only to say in words what the feature gives. |
 | [MACRO-D001](areas/MACRO.md#macro-d001) Link an impl to its struct through the macro namespace | nikessel | medium, review when event `first-release` fires | The mechanism is new to nikessel, it takes a name in the macro namespace, and it needs the dependency to keep its name. |
 | [TRANS-D003](areas/TRANS.md#trans-d003) The body runs in a closure that returns the new data | nikessel | medium, review when event `first-release` fires | It changes what a body means from the old crate, and nikessel may prefer bodies that return the whole value. |
 | [TRANS-D006](areas/TRANS.md#trans-d006) The old state is found by its spelling, through defaults | nikessel | medium, review when event `first-release` fires | Reading defaults is new, and spelling as the rule may surprise an author who writes the same state two ways. |
@@ -39,16 +38,15 @@ Each review point and deferral of an item in force. `spottor show ID` says wheth
 
 | when | what | item |
 |---|---|---|
-| 2026-12-17 | taken on behalf of nikessel: comes back | [DOC-D003](areas/DOC.md#doc-d003) The crate documentation draws its first example |
 | 2027-01-26 | grade comes back | [EV-001](needs.md#ev-001) The previous morphstate, as read from its code |
 | 2027-01-26 | grade comes back | [EV-002](needs.md#ev-002) Session 1: needs and non-goals, as nikessel put them (2026-11-23) |
 | 2027-01-26 | grade comes back | [EV-003](needs.md#ev-003) Session 2 briefing: modelling states |
-| 2027-11-23 | review deferred: The non-goal is checked again every twelve months, as toulmin 0.6.0 recorded. | [WONT-001](needs.md#wont-001) No builders that check fields |
-| 2027-11-23 | review deferred: The non-goal is checked again every twelve months, as toulmin 0.6.0 recorded. | [WONT-003](needs.md#wont-003) No graph at run time |
-| 2027-11-23 | review deferred: The non-goal is checked again every twelve months, as toulmin 0.6.0 recorded. | [WONT-004](needs.md#wont-004) No values from stored rows |
-| 2027-11-23 | review deferred: The non-goal is checked again every twelve months, as toulmin 0.6.0 recorded. | [WONT-005](needs.md#wont-005) No traits generic over moves |
-| 2027-11-23 | review deferred: The non-goal is checked again every twelve months, as toulmin 0.6.0 recorded. | [WONT-007](needs.md#wont-007) No check of the whole graph |
-| 2027-11-23 | review deferred: The non-goal is checked again every twelve months, as toulmin 0.6.0 recorded. | [WONT-008](needs.md#wont-008) No state machine at run time |
+| 2027-11-23 | review deferred: The non-goal is checked again every twelve months. | [WONT-001](needs.md#wont-001) No builders that check fields |
+| 2027-11-23 | review deferred: The non-goal is checked again every twelve months. | [WONT-003](needs.md#wont-003) No graph at run time |
+| 2027-11-23 | review deferred: The non-goal is checked again every twelve months. | [WONT-004](needs.md#wont-004) No values from stored rows |
+| 2027-11-23 | review deferred: The non-goal is checked again every twelve months. | [WONT-005](needs.md#wont-005) No traits generic over moves |
+| 2027-11-23 | review deferred: The non-goal is checked again every twelve months. | [WONT-007](needs.md#wont-007) No check of the whole graph |
+| 2027-11-23 | review deferred: The non-goal is checked again every twelve months. | [WONT-008](needs.md#wont-008) No state machine at run time |
 | when event `code-pr` fires | build deferred: The code comes in its own pull request on top of this spec, so that the spec is reviewed first. | area [CRATE](areas/CRATE.md) The crate |
 | when event `code-pr` fires | build deferred: The code comes in its own pull request on top of this spec, so that the spec is reviewed first. | area [DIAG](areas/DIAG.md) Compile errors |
 | when event `code-pr` fires | build deferred: The code comes in its own pull request on top of this spec, so that the spec is reviewed first. | area [DOC](areas/DOC.md) Documentation output |
@@ -123,8 +121,8 @@ None.
 | group | 0 | 2 | 0 | 0 | 2 |
 | dimension | 0 | 1 | 0 | 0 | 1 |
 | report | 0 | 7 | 0 | 0 | 7 |
-| requirement | 0 | 72 | 0 | 0 | 72 |
-| decision | 0 | 26 | 0 | 0 | 26 |
+| requirement | 0 | 74 | 0 | 0 | 74 |
+| decision | 0 | 27 | 0 | 1 | 28 |
 | question | 0 | 0 | 0 | 0 | 0 |
 | assumption | 0 | 1 | 0 | 0 | 1 |
 | spike | 0 | 0 | 0 | 2 | 2 |
@@ -134,7 +132,7 @@ None.
 
 - [CRATE](areas/CRATE.md) The crate: How morphstate is built and shipped: its crates, its dependencies, the Rust versions and platforms it supports, and how its behaviour is checked. (requirements: 4, decisions: 4)
 - [DIAG](areas/DIAG.md) Compile errors: Which mistakes are reported, by the macros or by the Rust compiler, where each report points and what it says. (requirements: 6, decisions: 1)
-- [DOC](areas/DOC.md) Documentation output: What the macros add to the documentation of an author's crate: the state diagrams and the script that joins them. (requirements: 11, decisions: 3)
+- [DOC](areas/DOC.md) Documentation output: What the macros add to the documentation of an author's crate: the state diagrams and the script that joins them. (requirements: 13, decisions: 4)
 - [MACRO](areas/MACRO.md) How the macros read code and meet: How the macros read the code they are given, and how the macro on an impl learns the struct it belongs to; not what the generated methods do. (requirements: 5, decisions: 3)
 - [TRANS](areas/TRANS.md) Transitions: The methods that change the state of a value: how an author declares them, what their bodies mean, and what each kind returns. (requirements: 32, decisions: 6)
 - [TYPE](areas/TYPE.md) The typestate type: What the typestate attribute accepts on a struct and generates for it: state parameters, fields, state lists and the shapes of the struct; not the transitions. (requirements: 14, decisions: 9)

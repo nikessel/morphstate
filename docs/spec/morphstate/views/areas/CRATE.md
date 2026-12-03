@@ -37,7 +37,7 @@ How morphstate is built and shipped: its crates, its dependencies, the Rust vers
 - **Refines:** [NEED-007](../needs.md#need-007) No unsafe code in the library
 - **Cites:** [CRATE-D004](../areas/CRATE.md#crate-d004) How the crate is verified
 - **Terms:** `unsafe code`
-- **Implemented in:** `src/lib.rs:256`
+- **Implemented in:** `src/lib.rs:260`
 - **Enforced in:** construction: `Cargo.toml::lints::rust::unsafe_code`
 - **Code mode:** autonomous
 
