@@ -7,7 +7,7 @@
 use crate::errors::Errors;
 use crate::tokens::{as_ident, bare, last_segment, mentions, spell};
 use proc_macro2::{Ident, Span, TokenStream, TokenTree};
-use syn::parse::{Parse, ParseStream};
+use syn::parse::{Parse, ParseStream, Parser};
 use syn::punctuated::Punctuated;
 use syn::{
     Attribute, Expr, Fields, GenericParam, Item, ItemStruct, LitBool, Member, Token, Type,
@@ -93,21 +93,31 @@ struct Entry {
     list: Option<StateList>,
 }
 
-impl Parse for Args {
-    fn parse(input: ParseStream) -> syn::Result<Self> {
+impl Args {
+    /// Parse the arguments; `diagrams` says whether the `diagrams` feature is on, without which
+    /// the attribute takes no option.
+    fn parse(input: ParseStream, diagrams: bool) -> syn::Result<Self> {
         let mut entries = Vec::new();
         let mut diagram: Option<LitBool> = None;
         while !input.is_empty() {
             let ident: Ident = input.parse()?;
             if input.peek(Token![=]) && !input.peek(Token![=>]) {
                 input.parse::<Token![=]>()?;
+                if ident == "diagram" && !diagrams {
+                    return Err(syn::Error::new(
+                        ident.span(),
+                        "`diagram` is an option of the `diagrams` feature of morphstate, which is \
+                         off; turn it on where the crate depends on morphstate, as in \
+                         `morphstate = { version = \"0.1\", features = [\"diagrams\"] }`, or \
+                         remove the option",
+                    ));
+                }
                 if ident != "diagram" {
                     return Err(syn::Error::new(
                         ident.span(),
                         format!(
-                            "`{ident}` is not an option of `#[typestate]`; the only option is \
-                             `diagram = false`. A default for a state parameter goes on the \
-                             struct, as in `struct Order<S = Cart>`"
+                            "`{ident}` is not an option of `#[typestate]`. A default for a state \
+                             parameter goes on the struct, as in `struct Order<S = Cart>`"
                         ),
                     ));
                 }
@@ -157,9 +167,7 @@ impl Parse for Args {
         }
         Ok(Args { entries, diagram })
     }
-}
 
-impl Args {
     /// The arguments of an attribute that does not parse, as far as they can be read: the
     /// first name of each comma-separated part that is not an option, with no state list.
     fn names_only(attr: TokenStream) -> Args {
@@ -203,7 +211,8 @@ impl Machine {
         diagrams: bool,
     ) -> (Option<ItemStruct>, syn::Result<Machine>) {
         let mut errors = Errors::default();
-        let args = match syn::parse2::<Args>(attr.clone()) {
+        let parser = |input: ParseStream| Args::parse(input, diagrams);
+        let args = match parser.parse2(attr.clone()) {
             Ok(args) => {
                 if args.entries.is_empty() {
                     errors.push(syn::Error::new(

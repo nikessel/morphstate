@@ -11,7 +11,7 @@ readme = "README.md"
 license = "MIT OR Apache-2.0"
 keywords = ["typestate", "state-machine", "proc-macro", "type-state"]
 categories = ["rust-patterns", "no-std::no-alloc"]
-include = ["src/**/*.rs", "src/example_diagram.md", "README.md", "LICENSE-*"]
+include = ["src/**/*.rs", "src/example_diagram.md", "src/tests/snapshots/*.snap", "tests/shared/machines.rs", "README.md", "LICENSE-*"]
 
 [lib]
 proc-macro = true

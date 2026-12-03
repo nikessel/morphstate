@@ -92,7 +92,7 @@ pub mod order {
 
     /// Transitions that name the struct by its full path, and one from the default state.
     pub mod paying {
-        use super::{PayError, Paid, Placed, Unpaid};
+        use super::{Paid, PayError, Placed, Unpaid};
 
         #[morphstate::transitions]
         impl crate::machines::order::Order<Placed> {
@@ -309,7 +309,7 @@ pub mod shapes {
     pub struct Closed;
 
     /// A state parameter with no data field: the marker field is made anew.
-    #[typestate(D: DoorState in [Open, Closed], diagram = false)]
+    #[typestate(D: DoorState in [Open, Closed])]
     pub struct Door<D> {
         pub name: &'static str,
         pub opened: u32,

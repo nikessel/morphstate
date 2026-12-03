@@ -108,11 +108,61 @@ fn the_struct_gets_the_script_that_joins_the_diagrams() {
     assert!(docs.contains("integrity = \"sha384-"));
 }
 
+/// A struct that keeps the diagrams off, with an impl of transitions.
+const DIAGRAM_FALSE: &str = "
+    #[typestate(D: DoorState in [Open, Closed], diagram = false)]
+    pub struct Door<D> {
+        pub state: D,
+    }
+
+    #[transitions]
+    impl Door<Closed> {
+        #[transition(Closed => Open)]
+        pub fn open(self) -> _ {
+            Open
+        }
+    }
+";
+
 #[test]
 fn diagram_false_turns_off_the_diagrams_and_the_script() {
-    assert!(!docs_of("typestate_Door").contains("<script>"));
-    assert!(!docs_of("transitions_Door_1").contains("mermaid"));
-    assert!(!docs_of("transitions_Door_2").contains("mermaid"));
+    let cases = cases_of(DIAGRAM_FALSE);
+    assert_eq!(cases.len(), 2);
+    for case in cases {
+        let docs = docs(case.expand());
+        assert!(!docs.contains("mermaid"), "{}", case.name());
+        assert!(!docs.contains("<script>"), "{}", case.name());
+    }
+}
+
+#[test]
+fn without_the_feature_the_diagram_option_is_an_error() {
+    for value in ["false", "true"] {
+        let attr: TokenStream = format!("S, diagram = {value}").parse().unwrap();
+        let item: TokenStream = "pub struct Order<S> { pub stage: S }".parse().unwrap();
+        let off = crate::typestate::expand(attr.clone(), item.clone(), false).to_string();
+        assert!(off.contains("compile_error"), "{off}");
+        assert!(
+            off.contains("`diagram` is an option of the `diagrams` feature"),
+            "{off}"
+        );
+        let on = crate::typestate::expand(attr, item, true).to_string();
+        assert!(!on.contains("compile_error"), "{on}");
+    }
+}
+
+#[test]
+fn an_unknown_option_reads_the_same_with_the_feature_on_or_off() {
+    let attr: TokenStream = "S, colour = 1".parse().unwrap();
+    let item: TokenStream = "pub struct Order<S> { pub stage: S }".parse().unwrap();
+    let off = crate::typestate::expand(attr.clone(), item.clone(), false).to_string();
+    let on = crate::typestate::expand(attr, item, true).to_string();
+    assert!(
+        off.contains("`colour` is not an option of `#[typestate]`"),
+        "{off}"
+    );
+    assert!(!off.contains("diagram"), "{off}");
+    assert_eq!(off, on);
 }
 
 #[test]
@@ -184,6 +234,13 @@ fn the_macros_take_the_feature_from_cargo() {
     reason = "the test reads the crate documentation at build time; the macros read nothing"
 )]
 const LIB: &str = include_str!("../lib.rs");
+
+/// The README, the front page of the crate on crates.io.
+#[allow(
+    clippy::disallowed_macros,
+    reason = "the test reads the README at build time; the macros read nothing"
+)]
+const README: &str = include_str!("../../README.md");
 
 /// The diagram that the crate documentation shows.
 #[allow(
@@ -258,5 +315,35 @@ fn the_crate_documentation_draws_the_diagram_of_its_first_example() {
     assert!(
         EXAMPLE_DIAGRAM == expected,
         "src/example_diagram.md is out of date; it should read:\n=====\n{expected}=====\n"
+    );
+}
+
+#[test]
+fn the_readme_draws_the_diagram_of_the_same_first_example() {
+    let readme: Vec<&str> = README
+        .lines()
+        .skip_while(|l| *l != "```rust")
+        .skip(1)
+        .take_while(|l| *l != "```")
+        .collect();
+    let lib: Vec<&str> = LIB
+        .lines()
+        .filter_map(|l| l.strip_prefix("//! ").or_else(|| l.strip_prefix("//!")))
+        .skip_while(|l| *l != "```")
+        .skip(1)
+        .take_while(|l| *l != "```")
+        .collect();
+    assert_eq!(
+        readme, lib,
+        "the README starts with the first example of the crate documentation"
+    );
+    let docs: Vec<String> = cases_of(&first_example())
+        .iter()
+        .map(|case| docs(case.expand()))
+        .collect();
+    let expected = joined(&docs, "Order", "S");
+    assert!(
+        README.contains(&expected),
+        "README.md should draw the first example as:\n=====\n{expected}=====\n"
     );
 }

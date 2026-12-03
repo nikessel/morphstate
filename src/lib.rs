@@ -71,6 +71,11 @@
 //! shipped.ship(); // `ship` exists only on `Order<Cart>`
 //! ```
 //!
+//! With the [`diagrams` feature](#state-diagrams) on, the documentation of `Order` draws its
+//! states and the transitions between them:
+//!
+#![doc = include_str!("example_diagram.md")]
+//!
 //! # Depending on morphstate
 //!
 //! The macros work only where the crate depends on morphstate by the name `morphstate`. The
@@ -217,13 +222,11 @@
 //! documentation of the struct gets a script that joins the diagrams of all its impls into one
 //! diagram for each state parameter, and draws them with Mermaid, loaded from a pinned release
 //! on jsDelivr with its integrity hash. Where scripts do not run, the diagrams show as text that
-//! still lists every edge. The `Order` of the first example draws as:
-//!
-#![doc = include_str!("example_diagram.md")]
+//! still lists every edge. The diagram of `Order` at the top of this page is one.
 //!
 //! The feature is off by default, so the documentation of a crate gets no diagram and loads no
-//! script unless a crate of its build asks for the diagrams (this page always shows the one
-//! above). To draw them everywhere, turn the feature on where the crate depends on morphstate:
+//! script unless a crate of its build asks for the diagrams. To draw them everywhere, turn the
+//! feature on where the crate depends on morphstate:
 //!
 //! ```toml
 //! [dependencies]
@@ -242,8 +245,9 @@
 //! ```
 //!
 //! Cargo turns a feature on for the whole build, so once one crate of a build asks for the
-//! diagrams, every typestate type of that build gets them. `#[typestate(S, diagram = false)]`
-//! keeps them off for one struct.
+//! diagrams, every typestate type of that build gets them. With the feature on,
+//! `#[typestate(S, diagram = false)]` keeps them off for one struct. Without it the option does
+//! not exist and is a compile error, so a crate that writes it turns the feature on itself.
 //!
 //! # Guarantees
 //!
@@ -266,6 +270,11 @@ mod typestate;
 #[cfg(test)]
 mod tests;
 
+/// The examples of the README, run as documentation tests.
+#[cfg(doctest)]
+#[doc = include_str!("../README.md")]
+struct ReadmeDoctests;
+
 use proc_macro::TokenStream;
 
 /// Whether the `diagrams` feature is on, which adds the state diagrams to the documentation.
@@ -273,18 +282,18 @@ const DIAGRAMS: bool = cfg!(feature = "diagrams");
 
 /// Make a struct a typestate type.
 ///
-/// The arguments name the state parameters, each with an optional state list, and the options:
+/// The arguments name the state parameters, each with an optional state list:
 ///
 /// ```text
 /// #[typestate(S)]
 /// #[typestate(S, P)]
 /// #[typestate(S: Stage in [Cart, Placed], P)]
-/// #[typestate(S, diagram = false)]
 /// ```
 ///
-/// `diagram = false` keeps the [state diagrams](crate#state-diagrams) off for this struct when
-/// the `diagrams` feature is on. `diagram = true` is the default and cannot turn them on without
-/// the feature.
+/// With the `diagrams` feature on, the option `diagram = false` keeps the
+/// [state diagrams](crate#state-diagrams) off for this struct, as in
+/// `#[typestate(S, diagram = false)]`; `diagram = true` is the default. Without the feature the
+/// attribute takes no option, and `diagram` is a compile error.
 ///
 /// Besides the struct, it generates the trait of each state list, and a hidden macro of the
 /// struct's name through which [`#[transitions]`](macro@transitions) reaches the struct. See the
