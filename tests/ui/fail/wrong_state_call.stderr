@@ -1,0 +1,10 @@
+error[E0599]: no method named `ship` found for struct `Order<Cart>` in the current scope
+  --> tests/ui/fail/wrong_state_call.rs:23:18
+   |
+ 9 | pub struct Order<S> {
+   | ------------------- method `ship` not found for this struct
+...
+23 |     let _ = cart.ship();
+   |                  ^^^^ method not found in `Order<Cart>`
+   |
+   = note: the method was found for `Order<Placed>`

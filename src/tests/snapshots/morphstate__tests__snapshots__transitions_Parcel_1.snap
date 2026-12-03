@@ -1,0 +1,155 @@
+---
+source: src/tests/snapshots.rs
+expression: "prettyplease::unparse(&file)"
+---
+/**
+
+```mermaid
+stateDiagram-v2
+    %% morphstate Parcel S
+    state "Sent" as s_Sent
+    state "Delivered" as s_Delivered
+    state "Lost" as s_Lost
+    s_Sent --> s_Delivered: deliver
+    s_Sent --> s_Lost: deliver fails
+    s_Sent --> s_Delivered: deliver_later
+    s_Sent --> s_Lost: deliver_later fails
+    s_Sent --> s_Delivered: try_deliver
+    s_Sent --> s_Delivered: deliver_or_keep
+    s_Sent --> s_Delivered: deliver_or_drop
+    s_Sent --> s_Delivered: hand_over
+```
+*/
+impl Parcel<Sent> {
+    /// On failure the parcel moves to `Lost`, with the error as its data.
+    #[transition(__morphstate_spent)]
+    pub fn deliver(self, arrived: bool) -> Result<Parcel<Delivered>, Parcel<Lost>> {
+        let __morphstate_result = (|| -> Result<Delivered, Lost> {
+            if !arrived {
+                return Err(Lost { reason: "gone" });
+            }
+            Ok(Delivered { to: self.at.to })
+        })();
+        match __morphstate_result {
+            ::core::result::Result::Ok(__morphstate_data0) => {
+                ::core::result::Result::Ok(Parcel {
+                    weight: self.weight,
+                    at: __morphstate_data0,
+                })
+            }
+            ::core::result::Result::Err(__morphstate_error) => {
+                ::core::result::Result::Err(Parcel {
+                    weight: self.weight,
+                    at: __morphstate_error,
+                })
+            }
+        }
+    }
+    /// The same, async.
+    #[transition(__morphstate_spent)]
+    pub async fn deliver_later(
+        self,
+        arrived: bool,
+    ) -> Result<Parcel<Delivered>, Parcel<Lost>> {
+        let __morphstate_result = (async || -> Result<Delivered, Lost> {
+            if arrived {
+                Ok(Delivered { to: self.at.to })
+            } else {
+                Err(Lost { reason: "late" })
+            }
+        })()
+            .await;
+        match __morphstate_result {
+            ::core::result::Result::Ok(__morphstate_data0) => {
+                ::core::result::Result::Ok(Parcel {
+                    weight: self.weight,
+                    at: __morphstate_data0,
+                })
+            }
+            ::core::result::Result::Err(__morphstate_error) => {
+                ::core::result::Result::Err(Parcel {
+                    weight: self.weight,
+                    at: __morphstate_error,
+                })
+            }
+        }
+    }
+    /// Async, dropping the parcel on `None`.
+    #[transition(__morphstate_spent)]
+    pub async fn try_deliver(
+        self,
+        to: Option<&'static str>,
+    ) -> Option<Parcel<Delivered>> {
+        let __morphstate_result = (async || -> Option<Delivered> {
+            Some(Delivered { to: to? })
+        })()
+            .await;
+        match __morphstate_result {
+            ::core::option::Option::Some(__morphstate_data0) => {
+                ::core::option::Option::Some(Parcel {
+                    weight: self.weight,
+                    at: __morphstate_data0,
+                })
+            }
+            ::core::option::Option::None => ::core::option::Option::None,
+        }
+    }
+    /// Async, handing the parcel back on failure.
+    #[transition(__morphstate_spent)]
+    pub async fn deliver_or_keep(
+        self,
+        ok: bool,
+    ) -> Result<Parcel<Delivered>, (Self, &'static str)> {
+        let __morphstate_result = (async || -> Result<Delivered, &'static str> {
+            if ok { Ok(Delivered { to: self.at.to }) } else { Err("not yet") }
+        })()
+            .await;
+        match __morphstate_result {
+            ::core::result::Result::Ok(__morphstate_data0) => {
+                ::core::result::Result::Ok(Parcel {
+                    weight: self.weight,
+                    at: __morphstate_data0,
+                })
+            }
+            ::core::result::Result::Err(__morphstate_error) => {
+                ::core::result::Result::Err((self, __morphstate_error))
+            }
+        }
+    }
+    /// Async, dropping the parcel on failure.
+    #[transition(__morphstate_spent)]
+    pub async fn deliver_or_drop(
+        self,
+        ok: bool,
+    ) -> Result<Parcel<Delivered>, &'static str> {
+        let __morphstate_result = (async || -> Result<Delivered, &'static str> {
+            if ok { Ok(Delivered { to: self.at.to }) } else { Err("dropped") }
+        })()
+            .await;
+        match __morphstate_result {
+            ::core::result::Result::Ok(__morphstate_data0) => {
+                ::core::result::Result::Ok(Parcel {
+                    weight: self.weight,
+                    at: __morphstate_data0,
+                })
+            }
+            ::core::result::Result::Err(__morphstate_error) => {
+                ::core::result::Result::Err(__morphstate_error)
+            }
+        }
+    }
+    /// Async, with no way to fail.
+    #[must_use]
+    #[transition(__morphstate_spent)]
+    pub async fn hand_over(self) -> Parcel<Delivered> {
+        let __morphstate_result = (async || -> Delivered {
+            Delivered { to: self.at.to }
+        })()
+            .await;
+        let __morphstate_data0 = __morphstate_result;
+        Parcel {
+            weight: self.weight,
+            at: __morphstate_data0,
+        }
+    }
+}

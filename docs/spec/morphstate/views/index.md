@@ -115,7 +115,7 @@ None.
 | group | 0 | 2 | 0 | 0 | 2 |
 | dimension | 0 | 1 | 0 | 0 | 1 |
 | report | 0 | 7 | 0 | 0 | 7 |
-| requirement | 0 | 68 | 0 | 0 | 68 |
+| requirement | 0 | 69 | 0 | 0 | 69 |
 | decision | 0 | 24 | 0 | 0 | 24 |
 | question | 0 | 0 | 0 | 0 | 0 |
 | assumption | 0 | 1 | 0 | 0 | 1 |
@@ -128,7 +128,7 @@ None.
 - [DIAG](areas/DIAG.md) Compile errors: Which mistakes are reported, by the macros or by the Rust compiler, where each report points and what it says. (requirements: 6, decisions: 1)
 - [DOC](areas/DOC.md) Documentation output: What the macros add to the documentation of an author's crate: the state diagrams and the script that joins them. (requirements: 8, decisions: 1)
 - [MACRO](areas/MACRO.md) How the macros read code and meet: How the macros read the code they are given, and how the macro on an impl learns the struct it belongs to; not what the generated methods do. (requirements: 5, decisions: 3)
-- [TRANS](areas/TRANS.md) Transitions: The methods that change the state of a value: how an author declares them, what their bodies mean, and what each kind returns. (requirements: 31, decisions: 6)
+- [TRANS](areas/TRANS.md) Transitions: The methods that change the state of a value: how an author declares them, what their bodies mean, and what each kind returns. (requirements: 32, decisions: 6)
 - [TYPE](areas/TYPE.md) The typestate type: What the typestate attribute accepts on a struct and generates for it: state parameters, fields, state lists and the shapes of the struct; not the transitions. (requirements: 14, decisions: 9)
 
 ## Views

@@ -1,0 +1,11 @@
+error: `L` changes twice in this transition; give each state parameter one change
+  --> tests/ui/fail/changed_twice.rs:15:35
+   |
+15 |     #[transition(L: Off => On, L: Off => Off)]
+   |                                   ^^^
+
+error: a method has one `#[transition]`; to change several state parameters at once, list the changes in one, as in `#[transition(Cart => Placed, Unpaid => Paid)]`
+  --> tests/ui/fail/changed_twice.rs:21:5
+   |
+21 |     #[transition(R: On => Off)]
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^

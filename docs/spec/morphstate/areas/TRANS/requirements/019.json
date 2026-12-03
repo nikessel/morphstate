@@ -31,6 +31,45 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "WHERE an impl leaves a state parameter to its default, morphstate SHALL accept a transition from that default state.",
@@ -49,6 +88,34 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/transition.rs::<Impl<'a>>::argument",
+        "hash": "b211b7640c9db3cf8ed116feee037d01e14c20f7"
+      },
+      {
+        "selector": "src/transition.rs::resolve",
+        "hash": "db01691ab1197bfe83a08f42db71bbd661a26273"
+      },
+      {
+        "selector": "src/tokens.rs::substitute",
+        "hash": "15b68844163d06f068fa763e048953952f9f0e51"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/shared/checks.rs::a_transition_from_a_default_state",
+        "hash": "e031493dbf2db2a29e3957f984dcc69bdf4aa26f"
+      },
+      {
+        "class": "test",
+        "selector": "tests/shared/checks.rs::a_default_names_the_impls_arguments",
+        "hash": "a2278f4d2af09ab189d4086bf1d57a8e654176c4"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "TRANS-D006": {
@@ -63,7 +130,5 @@
       "transition": "9f77f8a5f7f6"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

@@ -6,71 +6,72 @@ Each requirement with its enforcers and anchors. A stale link is one whose targe
 
 | requirement | status | enforced by | implemented in | enforced in | code mode | stale links |
 |---|---|---|---|---|---|---|
-| [CRATE-R001](areas/CRATE.md#crate-r001) Generated code needs only core | active | test | none | none | unknown:not built yet | none |
-| [CRATE-R002](areas/CRATE.md#crate-r002) No unsafe code in the crate | active | construction | none | none | unknown:not built yet | none |
-| [CRATE-R003](areas/CRATE.md#crate-r003) No unsafe code generated | active | test | none | none | unknown:not built yet | none |
-| [CRATE-R004](areas/CRATE.md#crate-r004) Editions 2021 and 2024 | active | test | none | none | unknown:not built yet | none |
-| [DIAG-R001](areas/DIAG.md#diag-r001) Errors point at the wrong tokens | active | test | none | none | unknown:not built yet | none |
-| [DIAG-R002](areas/DIAG.md#diag-r002) Every mistake in one build | active | test | none | none | unknown:not built yet | none |
-| [DIAG-R003](areas/DIAG.md#diag-r003) No panic | active | test | none | none | unknown:not built yet | none |
-| [DIAG-R004](areas/DIAG.md#diag-r004) Calls in a wrong state do not compile | active | test | none | none | unknown:not built yet | none |
-| [DIAG-R005](areas/DIAG.md#diag-r005) The error for an unlisted state names the list | active | test | none | none | unknown:not built yet | none |
-| [DIAG-R006](areas/DIAG.md#diag-r006) The error for an unlisted state names the trait | active | test | none | none | unknown:not built yet | none |
-| [DOC-R001](areas/DOC.md#doc-r001) A diagram for each transitions impl | active | test | none | none | unknown:not built yet | none |
-| [DOC-R002](areas/DOC.md#doc-r002) A script joins the diagrams | active | inspection | none | none | unknown:not built yet | none |
-| [DOC-R003](areas/DOC.md#doc-r003) Edges carry the name of the transition | active | test | none | none | unknown:not built yet | none |
-| [DOC-R004](areas/DOC.md#doc-r004) Diagrams can be turned off | active | test | none | none | unknown:not built yet | none |
-| [DOC-R005](areas/DOC.md#doc-r005) Each state has its own node | active | test | none | none | unknown:not built yet | none |
-| [DOC-R006](areas/DOC.md#doc-r006) Edges to an error state are marked | active | test | none | none | unknown:not built yet | none |
-| [DOC-R007](areas/DOC.md#doc-r007) A transition from any listed state | active | test | none | none | unknown:not built yet | none |
-| [DOC-R008](areas/DOC.md#doc-r008) A transition from any state | active | test | none | none | unknown:not built yet | none |
-| [MACRO-R001](areas/MACRO.md#macro-r001) An impl may be in any module | active | test | none | none | unknown:not built yet | none |
-| [MACRO-R002](areas/MACRO.md#macro-r002) Generated code names items by absolute path | active | test | none | none | unknown:not built yet | none |
-| [MACRO-R003](areas/MACRO.md#macro-r003) Macros read only their input | active | analysis | none | none | unknown:not built yet | none |
-| [MACRO-R004](areas/MACRO.md#macro-r004) Macros keep no state | active | analysis | none | none | unknown:not built yet | none |
-| [MACRO-R005](areas/MACRO.md#macro-r005) The documentation names the dependency | active | inspection | none | none | unknown:not built yet | none |
-| [TRANS-R001](areas/TRANS.md#trans-r001) A transition returns the value in the new state | active | test | none | none | unknown:not built yet | none |
-| [TRANS-R002](areas/TRANS.md#trans-r002) Plain fields move unchanged | active | test | none | none | unknown:not built yet | none |
-| [TRANS-R003](areas/TRANS.md#trans-r003) The new data goes into the data field | active | test | none | none | unknown:not built yet | none |
-| [TRANS-R004](areas/TRANS.md#trans-r004) Marker fields are made anew | active | test | none | none | unknown:not built yet | none |
-| [TRANS-R005](areas/TRANS.md#trans-r005) Unnamed state parameters keep their state | active | test | none | none | unknown:not built yet | none |
-| [TRANS-R006](areas/TRANS.md#trans-r006) The body runs as a closure | active | test | none | none | unknown:not built yet | none |
-| [TRANS-R007](areas/TRANS.md#trans-r007) The return type of the body closure | active | test | none | none | unknown:not built yet | none |
-| [TRANS-R008](areas/TRANS.md#trans-r008) The body of a recoverable transition returns the error alone | active | test | none | none | unknown:not built yet | none |
-| [TRANS-R009](areas/TRANS.md#trans-r009) The body of a transition with an error state returns its data | active | test | none | none | unknown:not built yet | none |
-| [TRANS-R010](areas/TRANS.md#trans-r010) An async body runs as an async closure | active | test | none | none | unknown:not built yet | none |
-| [TRANS-R011](areas/TRANS.md#trans-r011) The body may move the old data | active | test | none | none | unknown:not built yet | none |
-| [TRANS-R012](areas/TRANS.md#trans-r012) A failed Result transition returns the error alone | active | test | none | none | unknown:not built yet | none |
-| [TRANS-R013](areas/TRANS.md#trans-r013) A failed transition can hand back the old value | active | test | none | none | unknown:not built yet | none |
-| [TRANS-R014](areas/TRANS.md#trans-r014) A failed transition can go to its error state | active | test | none | none | unknown:not built yet | none |
-| [TRANS-R015](areas/TRANS.md#trans-r015) A failed Option transition returns None alone | active | test | none | none | unknown:not built yet | none |
-| [TRANS-R016](areas/TRANS.md#trans-r016) Async transitions | active | test | none | none | unknown:not built yet | none |
-| [TRANS-R017](areas/TRANS.md#trans-r017) Several state parameters change from one tuple | active | test | none | none | unknown:not built yet | none |
-| [TRANS-R018](areas/TRANS.md#trans-r018) A transition takes self by value | active | test | none | none | unknown:not built yet | none |
-| [TRANS-R019](areas/TRANS.md#trans-r019) Transitions from a default state | active | test | none | none | unknown:not built yet | none |
-| [TRANS-R020](areas/TRANS.md#trans-r020) Transitions from any state | active | test | none | none | unknown:not built yet | none |
-| [TRANS-R021](areas/TRANS.md#trans-r021) Transitions are must_use | active | test | none | none | unknown:not built yet | none |
-| [TRANS-R022](areas/TRANS.md#trans-r022) A transition attribute outside a transitions impl is rejected | active | test | none | none | unknown:not built yet | none |
-| [TRANS-R023](areas/TRANS.md#trans-r023) Other methods stay unchanged | active | test | none | none | unknown:not built yet | none |
-| [TRANS-R024](areas/TRANS.md#trans-r024) An old state the impl does not have is rejected | active | test | none | none | unknown:not built yet | none |
-| [TRANS-R025](areas/TRANS.md#trans-r025) A transition may name its state parameter | active | test | none | none | unknown:not built yet | none |
-| [TRANS-R026](areas/TRANS.md#trans-r026) An old state that matches several arguments is rejected | active | test | none | none | unknown:not built yet | none |
-| [TRANS-R027](areas/TRANS.md#trans-r027) A return type of no allowed form is rejected | active | test | none | none | unknown:not built yet | none |
-| [TRANS-R028](areas/TRANS.md#trans-r028) A named state parameter must have the old state | active | test | none | none | unknown:not built yet | none |
-| [TRANS-R029](areas/TRANS.md#trans-r029) One change for each state parameter | active | test | none | none | unknown:not built yet | none |
-| [TRANS-R030](areas/TRANS.md#trans-r030) A trait impl is rejected | active | test | none | none | unknown:not built yet | none |
-| [TRANS-R031](areas/TRANS.md#trans-r031) A spelled default is checked | active | test | none | none | unknown:not built yet | none |
-| [TYPE-R001](areas/TYPE.md#type-r001) The attribute names the state parameters | active | test | none | none | unknown:not built yet | none |
-| [TYPE-R002](areas/TYPE.md#type-r002) Other generic parameters pass through | active | test | none | none | unknown:not built yet | none |
-| [TYPE-R003](areas/TYPE.md#type-r003) The data field of a state parameter | active | test | none | none | unknown:not built yet | none |
-| [TYPE-R004](areas/TYPE.md#type-r004) Two data fields for one state parameter are rejected | active | test | none | none | unknown:not built yet | none |
-| [TYPE-R005](areas/TYPE.md#type-r005) Other uses of a state parameter in a field are rejected | active | test | none | none | unknown:not built yet | none |
-| [TYPE-R006](areas/TYPE.md#type-r006) A state list generates a trait | active | test | none | none | unknown:not built yet | none |
-| [TYPE-R007](areas/TYPE.md#type-r007) The trait of a state list is sealed | active | test | none | none | unknown:not built yet | none |
-| [TYPE-R008](areas/TYPE.md#type-r008) The struct is bounded by the trait of its state list | active | test | none | none | unknown:not built yet | none |
-| [TYPE-R009](areas/TYPE.md#type-r009) The trait of a state list has the visibility of the struct | active | test | none | none | unknown:not built yet | none |
-| [TYPE-R010](areas/TYPE.md#type-r010) Tuple structs | active | test | none | none | unknown:not built yet | none |
-| [TYPE-R011](areas/TYPE.md#type-r011) Other items are rejected | active | test | none | none | unknown:not built yet | none |
-| [TYPE-R012](areas/TYPE.md#type-r012) Any type is a state | active | test | none | none | unknown:not built yet | none |
-| [TYPE-R013](areas/TYPE.md#type-r013) A name that is not a type parameter is rejected | active | test | none | none | unknown:not built yet | none |
-| [TYPE-R014](areas/TYPE.md#type-r014) Several typestate types in one module | active | test | none | none | unknown:not built yet | none |
+| [CRATE-R001](areas/CRATE.md#crate-r001) Generated code needs only core | active | test | `src/transition.rs::build`, `src/transition.rs::literal`, `src/typestate.rs::hidden_macro` | test: `tests/crates/user2021/src/lib.rs`, test: `tests/crates/user2024/src/lib.rs` | autonomous | none |
+| [CRATE-R002](areas/CRATE.md#crate-r002) No unsafe code in the crate | active | construction | `src/lib.rs:230` | construction: `Cargo.toml::lints::rust::unsafe_code` | autonomous | none |
+| [CRATE-R003](areas/CRATE.md#crate-r003) No unsafe code generated | active | test | `src/transition.rs::build`, `src/typestate.rs::generate` | test: `src/tests/no_unsafe.rs::the_expansion_adds_no_unsafe` | autonomous | none |
+| [CRATE-R004](areas/CRATE.md#crate-r004) Editions 2021 and 2024 | active | test | `src/transition.rs::build` | test: `tests/crates/user2021/src/lib.rs`, test: `tests/crates/user2024/src/lib.rs` | autonomous | none |
+| [DIAG-R001](areas/DIAG.md#diag-r001) Errors point at the wrong tokens | active | test | `src/errors.rs` | test: `tests/ui.rs::ui` | autonomous | none |
+| [DIAG-R002](areas/DIAG.md#diag-r002) Every mistake in one build | active | test | `src/errors.rs`, `src/machine.rs::<Machine>::read`, `src/transition.rs::expand` | test: `tests/ui/fail/many_mistakes.rs`, test: `tests/ui/fail/parse_error_and_more.rs` | autonomous | none |
+| [DIAG-R003](areas/DIAG.md#diag-r003) No panic | active | analysis, test | `src/lib.rs:244-299` | analysis: `Cargo.toml::lints::clippy::unwrap_used`, analysis: `Cargo.toml::lints::clippy::expect_used`, analysis: `Cargo.toml::lints::clippy::panic`, analysis: `Cargo.toml::lints::clippy::indexing_slicing`, analysis: `Cargo.toml::lints::clippy::unreachable`, test: `src/tests/mutations.rs::no_deletion_panics` | autonomous | none |
+| [DIAG-R004](areas/DIAG.md#diag-r004) Calls in a wrong state do not compile | active | test | `src/transitions.rs::expand_impl` | test: `tests/ui/fail/wrong_state_call.rs` | autonomous | none |
+| [DIAG-R005](areas/DIAG.md#diag-r005) The error for an unlisted state names the list | active | test | `src/typestate.rs::state_lists` | test: `tests/ui/fail/unlisted_state.rs` | autonomous | none |
+| [DIAG-R006](areas/DIAG.md#diag-r006) The error for an unlisted state names the trait | active | test | `src/typestate.rs::state_lists` | test: `tests/ui/fail/unlisted_state.rs` | autonomous | none |
+| [DOC-R001](areas/DOC.md#doc-r001) A diagram for each transitions impl | active | test | `src/diagram.rs::impl_block`, `src/transitions.rs::expand_impl` | test: `src/tests/diagrams.rs::each_transitions_impl_gets_a_diagram_for_each_parameter_it_changes` | autonomous | none |
+| [DOC-R002](areas/DOC.md#doc-r002) A script joins the diagrams | active | test, inspection | `src/diagram.rs::SCRIPT`, `src/diagram.rs::struct_doc`, `src/typestate.rs::generate` | test: `src/tests/diagrams.rs::the_struct_gets_the_script_that_joins_the_diagrams`, inspection: `src/diagram.rs::SCRIPT` | autonomous | none |
+| [DOC-R003](areas/DOC.md#doc-r003) Edges carry the name of the transition | active | test | `src/transition.rs::edges`, `src/diagram.rs::impl_block` | test: `src/tests/diagrams.rs::edges_carry_the_name_of_their_transition` | autonomous | none |
+| [DOC-R004](areas/DOC.md#doc-r004) Diagrams can be turned off | active | test | `src/typestate.rs::generate`, `src/transitions.rs::expand_impl` | test: `src/tests/diagrams.rs::diagram_false_turns_off_the_diagrams_and_the_script` | autonomous | none |
+| [DOC-R005](areas/DOC.md#doc-r005) Each state has its own node | active | test | `src/diagram.rs::node_id` | test: `src/diagram.rs::tests::different_spellings_never_share_a_node_id`, test: `src/tests/diagrams.rs::states_of_any_spelling_get_node_ids_of_their_own`, test: `src/diagram.rs::tests::a_quote_in_a_state_stays_inside_its_label` | autonomous | none |
+| [DOC-R006](areas/DOC.md#doc-r006) Edges to an error state are marked | active | test | `src/transition.rs::edges`, `src/diagram.rs::impl_block` | test: `src/tests/diagrams.rs::edges_to_an_error_state_are_marked_as_failures` | autonomous | none |
+| [DOC-R007](areas/DOC.md#doc-r007) A transition from any listed state | active | test | `src/transition.rs::edges` | test: `src/tests/diagrams.rs::a_transition_from_a_listed_parameter_starts_at_each_listed_state` | autonomous | none |
+| [DOC-R008](areas/DOC.md#doc-r008) A transition from any state | active | test | `src/transition.rs::edges`, `src/diagram.rs::impl_block` | test: `src/tests/diagrams.rs::a_transition_from_a_parameter_without_a_list_starts_at_any_state` | autonomous | none |
+| [MACRO-R001](areas/MACRO.md#macro-r001) An impl may be in any module | active | test | `src/typestate.rs::hidden_macro`, `src/transitions.rs::expand` | test: `tests/shared/checks.rs::a_state_parameter_not_named_keeps_its_state` | autonomous | none |
+| [MACRO-R002](areas/MACRO.md#macro-r002) Generated code names items by absolute path | active | test | `src/transition.rs::build`, `src/transition.rs::literal`, `src/typestate.rs::hidden_macro` | test: `tests/ui/pass/names_of_the_user.rs` | autonomous | none |
+| [MACRO-R003](areas/MACRO.md#macro-r003) Macros read only their input | active | analysis | `src/lib.rs:244-299` | analysis: `Cargo.toml::lints::clippy::disallowed_methods`, analysis: `Cargo.toml::lints::clippy::disallowed_macros` | autonomous | none |
+| [MACRO-R004](areas/MACRO.md#macro-r004) Macros keep no state | active | analysis | `src/lib.rs:244-299` | analysis: `Cargo.toml::lints::clippy::disallowed_types`, analysis: `Cargo.toml::lints::clippy::disallowed_macros` | autonomous | none |
+| [MACRO-R005](areas/MACRO.md#macro-r005) The documentation names the dependency | active | inspection | `README.md:61-62`, `src/lib.rs:74-84` | inspection: `src/lib.rs:74-84` | autonomous | none |
+| [TRANS-R001](areas/TRANS.md#trans-r001) A transition returns the value in the new state | active | test | `src/transition.rs::build` | test: `tests/shared/checks.rs::a_transition_returns_the_value_in_its_new_state` | autonomous | none |
+| [TRANS-R002](areas/TRANS.md#trans-r002) Plain fields move unchanged | active | test | `src/transition.rs::literal` | test: `tests/shared/checks.rs::plain_fields_move_unchanged` | autonomous | none |
+| [TRANS-R003](areas/TRANS.md#trans-r003) The new data goes into the data field | active | test | `src/transition.rs::literal` | test: `tests/shared/checks.rs::the_new_data_goes_into_the_data_field` | autonomous | none |
+| [TRANS-R004](areas/TRANS.md#trans-r004) Marker fields are made anew | active | test | `src/transition.rs::literal` | test: `tests/shared/checks.rs::marker_fields_are_made_anew` | autonomous | none |
+| [TRANS-R005](areas/TRANS.md#trans-r005) Unnamed state parameters keep their state | active | test | `src/transition.rs::<Impl<'a>>::type_with`, `src/transition.rs::literal` | test: `tests/shared/checks.rs::a_state_parameter_not_named_keeps_its_state` | autonomous | none |
+| [TRANS-R006](areas/TRANS.md#trans-r006) The body runs as a closure | active | test | `src/transition.rs::build` | test: `tests/shared/checks.rs::return_and_question_mark_act_on_the_body` | autonomous | none |
+| [TRANS-R007](areas/TRANS.md#trans-r007) The return type of the body closure | active | test | `src/transition.rs::build`, `src/tokens.rs::fill_placeholders` | test: `tests/ui/fail/body_type.rs`, test: `src/tests/snapshots.rs::expansions` | autonomous | none |
+| [TRANS-R008](areas/TRANS.md#trans-r008) The body of a recoverable transition returns the error alone | active | test | `src/transition.rs::build`, `src/transition.rs::kind_of` | test: `tests/shared/checks.rs::a_failed_transition_hands_back_the_old_value` | autonomous | none |
+| [TRANS-R009](areas/TRANS.md#trans-r009) The body of a transition with an error state returns its data | active | test | `src/transition.rs::build` | test: `tests/shared/checks.rs::a_failed_transition_goes_to_its_error_state` | autonomous | none |
+| [TRANS-R010](areas/TRANS.md#trans-r010) An async body runs as an async closure | active | test | `src/transition.rs::build` | test: `tests/shared/checks.rs::async_transitions_of_each_kind` | autonomous | none |
+| [TRANS-R011](areas/TRANS.md#trans-r011) The body may move the old data | active | test | `src/transition.rs::build` | test: `tests/shared/checks.rs::the_body_moves_the_old_data` | autonomous | none |
+| [TRANS-R012](areas/TRANS.md#trans-r012) A failed Result transition returns the error alone | active | test | `src/transition.rs::build` | test: `tests/shared/checks.rs::a_failed_result_transition_returns_the_error_alone` | autonomous | none |
+| [TRANS-R013](areas/TRANS.md#trans-r013) A failed transition can hand back the old value | active | test | `src/transition.rs::build` | test: `tests/shared/checks.rs::a_failed_transition_hands_back_the_old_value` | autonomous | none |
+| [TRANS-R014](areas/TRANS.md#trans-r014) A failed transition can go to its error state | active | test | `src/transition.rs::build` | test: `tests/shared/checks.rs::a_failed_transition_goes_to_its_error_state` | autonomous | none |
+| [TRANS-R015](areas/TRANS.md#trans-r015) A failed Option transition returns None alone | active | test | `src/transition.rs::build` | test: `tests/shared/checks.rs::a_failed_option_transition_returns_none` | autonomous | none |
+| [TRANS-R016](areas/TRANS.md#trans-r016) Async transitions | active | test | `src/transition.rs::build` | test: `tests/shared/checks.rs::async_transitions_of_each_kind` | autonomous | none |
+| [TRANS-R017](areas/TRANS.md#trans-r017) Several state parameters change from one tuple | active | test | `src/transition.rs::build` | test: `tests/shared/checks.rs::several_state_parameters_change_from_one_tuple` | autonomous | none |
+| [TRANS-R018](areas/TRANS.md#trans-r018) A transition takes self by value | active | test | `src/transition.rs::expand` | test: `tests/ui/fail/receiver.rs`, test: `tests/shared/checks.rs::a_receiver_may_be_written_with_its_type` | autonomous | none |
+| [TRANS-R019](areas/TRANS.md#trans-r019) Transitions from a default state | active | test | `src/transition.rs::<Impl<'a>>::argument`, `src/transition.rs::resolve`, `src/tokens.rs::substitute` | test: `tests/shared/checks.rs::a_transition_from_a_default_state`, test: `tests/shared/checks.rs::a_default_names_the_impls_arguments` | autonomous | none |
+| [TRANS-R020](areas/TRANS.md#trans-r020) Transitions from any state | active | test | `src/transition.rs::resolve` | test: `tests/shared/checks.rs::a_transition_from_any_state` | autonomous | none |
+| [TRANS-R021](areas/TRANS.md#trans-r021) Transitions are must_use | active | test | `src/transition.rs::build` | test: `tests/ui/fail/must_use.rs` | autonomous | none |
+| [TRANS-R022](areas/TRANS.md#trans-r022) A transition attribute outside a transitions impl is rejected | active | test | `src/transitions.rs::expand_outside`, `src/lib.rs:274-292` | test: `tests/ui/fail/transition_outside.rs` | autonomous | none |
+| [TRANS-R023](areas/TRANS.md#trans-r023) Other methods stay unchanged | active | test | `src/transitions.rs::expand_impl` | test: `tests/shared/checks.rs::other_methods_stay_unchanged` | autonomous | none |
+| [TRANS-R024](areas/TRANS.md#trans-r024) An old state the impl does not have is rejected | active | test | `src/transition.rs::resolve`, `src/tokens.rs::spell` | test: `tests/ui/fail/unknown_old_state.rs` | autonomous | none |
+| [TRANS-R025](areas/TRANS.md#trans-r025) A transition may name its state parameter | active | test | `src/transition.rs::resolve` | test: `tests/shared/checks.rs::a_transition_names_its_state_parameter` | autonomous | none |
+| [TRANS-R026](areas/TRANS.md#trans-r026) An old state that matches several arguments is rejected | active | test | `src/transition.rs::resolve` | test: `tests/ui/fail/ambiguous_old_state.rs` | autonomous | none |
+| [TRANS-R027](areas/TRANS.md#trans-r027) A return type of no allowed form is rejected | active | test | `src/transition.rs::kind_of` | test: `tests/ui/fail/return_type.rs` | autonomous | none |
+| [TRANS-R028](areas/TRANS.md#trans-r028) A named state parameter must have the old state | active | test | `src/transition.rs::resolve` | test: `tests/ui/fail/named_parameter.rs` | autonomous | none |
+| [TRANS-R029](areas/TRANS.md#trans-r029) One change for each state parameter | active | test | `src/transition.rs::resolve` | test: `tests/ui/fail/changed_twice.rs` | autonomous | none |
+| [TRANS-R030](areas/TRANS.md#trans-r030) A trait impl is rejected | active | test | `src/transitions.rs::expand` | test: `tests/ui/fail/trait_impl.rs` | autonomous | none |
+| [TRANS-R031](areas/TRANS.md#trans-r031) A spelled default is checked | active | test | `src/transition.rs::build`, `src/transition.rs::<Impl<'_>>::spelled_through` | test: `tests/shared/checks.rs::a_spelled_default_is_the_default`, test: `tests/ui/fail/spelled_default_elsewhere.rs` | autonomous | none |
+| [TRANS-R032](areas/TRANS.md#trans-r032) An error state goes with one change | active | test | `src/transition.rs::expand` | test: `tests/ui/fail/error_state_with_several_changes.rs` | autonomous | none |
+| [TYPE-R001](areas/TYPE.md#type-r001) The attribute names the state parameters | active | test | `src/machine.rs::<Machine>::read_struct`, `src/machine.rs::<Machine>::read` | test: `tests/shared/checks.rs::several_state_parameters_change_from_one_tuple`, test: `tests/ui/fail/no_state_parameter.rs` | autonomous | none |
+| [TYPE-R002](areas/TYPE.md#type-r002) Other generic parameters pass through | active | test | `src/typestate.rs::generate`, `src/transition.rs::<Impl<'a>>::new`, `src/tokens.rs::name_elided_lifetimes` | test: `tests/shared/checks.rs::states_of_any_type`, test: `tests/shared/checks.rs::an_impl_may_elide_its_lifetimes` | autonomous | none |
+| [TYPE-R003](areas/TYPE.md#type-r003) The data field of a state parameter | active | test | `src/machine.rs::field_role` | test: `tests/shared/checks.rs::the_new_data_goes_into_the_data_field` | autonomous | none |
+| [TYPE-R004](areas/TYPE.md#type-r004) Two data fields for one state parameter are rejected | active | test | `src/machine.rs::<Machine>::read_struct` | test: `tests/ui/fail/two_data_fields.rs` | autonomous | none |
+| [TYPE-R005](areas/TYPE.md#type-r005) Other uses of a state parameter in a field are rejected | active | test | `src/machine.rs::rejected_mention`, `src/tokens.rs::mentions` | test: `tests/ui/fail/state_inside_another_type.rs` | autonomous | none |
+| [TYPE-R006](areas/TYPE.md#type-r006) A state list generates a trait | active | test | `src/typestate.rs::state_lists` | test: `tests/ui/fail/unlisted_state.rs` | autonomous | none |
+| [TYPE-R007](areas/TYPE.md#type-r007) The trait of a state list is sealed | active | test | `src/typestate.rs::state_lists` | test: `tests/ui/fail/sealed.rs` | autonomous | none |
+| [TYPE-R008](areas/TYPE.md#type-r008) The struct is bounded by the trait of its state list | active | test | `src/typestate.rs::generate` | test: `tests/ui/fail/unlisted_state.rs` | autonomous | none |
+| [TYPE-R009](areas/TYPE.md#type-r009) The trait of a state list has the visibility of the struct | active | test | `src/typestate.rs::state_lists` | test: `tests/ui/fail/private_trait.rs` | autonomous | none |
+| [TYPE-R010](areas/TYPE.md#type-r010) Tuple structs | active | test | `src/machine.rs::<Machine>::read_struct`, `src/transition.rs::literal` | test: `tests/shared/checks.rs::tuple_structs` | autonomous | none |
+| [TYPE-R011](areas/TYPE.md#type-r011) Other items are rejected | active | test | `src/machine.rs::<Machine>::read` | test: `tests/ui/fail/not_a_struct.rs` | autonomous | none |
+| [TYPE-R012](areas/TYPE.md#type-r012) Any type is a state | active | test | `src/typestate.rs::impl_generics`, `src/tokens.rs::lifetimes` | test: `tests/shared/checks.rs::states_of_any_type`, test: `tests/shared/checks.rs::a_state_may_bind_lifetimes_of_its_own` | autonomous | none |
+| [TYPE-R013](areas/TYPE.md#type-r013) A name that is not a type parameter is rejected | active | test | `src/machine.rs::<Machine>::read_struct` | test: `tests/ui/fail/not_a_type_parameter.rs` | autonomous | none |
+| [TYPE-R014](areas/TYPE.md#type-r014) Several typestate types in one module | active | test | `src/typestate.rs::hidden_macro` | test: `tests/shared/checks.rs::several_typestate_types_in_one_module` | autonomous | none |

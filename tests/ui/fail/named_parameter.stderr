@@ -1,0 +1,11 @@
+error: `R` is `On` in this impl's type `Pair<Off, On>`, not `Off`
+  --> tests/ui/fail/named_parameter.rs:15:21
+   |
+15 |     #[transition(R: Off => On)]
+   |                     ^^^
+
+error: `Q` is not a state parameter of `Pair`; its state parameters are L, R
+  --> tests/ui/fail/named_parameter.rs:20:18
+   |
+20 |     #[transition(Q: Off => On)]
+   |                  ^

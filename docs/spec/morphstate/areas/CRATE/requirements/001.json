@@ -31,6 +31,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "morphstate SHALL generate code that needs only core.",
@@ -49,6 +62,34 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/transition.rs::build",
+        "hash": "3cbf61a76d86d8552e3711eb66166f89160b8067"
+      },
+      {
+        "selector": "src/transition.rs::literal",
+        "hash": "83233985814608280c598c59bbd78ecc306756c2"
+      },
+      {
+        "selector": "src/typestate.rs::hidden_macro",
+        "hash": "9abeafa9e6a530e1de58355e5893ea29b3dd79fd"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/crates/user2021/src/lib.rs",
+        "hash": "b3bbd02d3ee53ca6e1635774c596ed54fd1ab6b3"
+      },
+      {
+        "class": "test",
+        "selector": "tests/crates/user2024/src/lib.rs",
+        "hash": "a4f2361d6c2a6501c08947d7411c86a9961d2161"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "CRATE-D001": {
@@ -63,7 +104,5 @@
       "core": "161e196d6e64"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

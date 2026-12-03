@@ -1,0 +1,23 @@
+---
+source: src/tests/snapshots.rs
+expression: "prettyplease::unparse(&file)"
+---
+/**
+
+```mermaid
+stateDiagram-v2
+    %% morphstate Signal S
+    state "Red" as s_Red
+    state "Green" as s_Green
+    s_Red --> s_Green: go
+```
+*/
+impl Signal<Red> {
+    #[must_use]
+    #[transition(__morphstate_spent)]
+    pub fn go(self) -> Signal<Green> {
+        let __morphstate_result = (|| -> Green { Green })();
+        let __morphstate_data0 = __morphstate_result;
+        Signal { at: __morphstate_data0 }
+    }
+}

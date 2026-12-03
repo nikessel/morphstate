@@ -1,0 +1,29 @@
+error: `T` is not a type parameter of `Broken`; a state parameter is a type parameter of the struct, as the `S` in `struct Broken<S>`
+ --> tests/ui/fail/many_mistakes.rs:8:16
+  |
+8 | #[typestate(S, T)]
+  |                ^
+
+error: a field may hold the state parameter `S` only as its whole type, as in `stage: S`, or inside `PhantomData`; a change of state cannot rebuild `Option<S>`. To hold optional or several values, put the `Option` or the collection inside the state type
+  --> tests/ui/fail/many_mistakes.rs:11:16
+   |
+11 |     pub maybe: Option<S>,
+   |                ^^^^^^^^^
+
+error: `Placed` is not the state of any state parameter in this impl's type `Order<Cart>`; write the old state as the impl's type spells it
+  --> tests/ui/fail/many_mistakes.rs:21:18
+   |
+21 |     #[transition(Placed => Shipped)]
+   |                  ^^^^^^
+
+error: a transition takes `self` or `mut self`: it changes the type of the value, which needs the value itself
+  --> tests/ui/fail/many_mistakes.rs:27:18
+   |
+27 |     pub fn place(&self) -> Vec<_> {
+   |                  ^^^^^
+
+error: a transition returns `_`, `Result<_, E>`, `Result<_, (Self, E)>`, `Result<_, _>` with an error state, or `Option<_>`, where `_` stands for the value in its new state; `Vec<_>` is none of them
+  --> tests/ui/fail/many_mistakes.rs:27:28
+   |
+27 |     pub fn place(&self) -> Vec<_> {
+   |                            ^^^^^^

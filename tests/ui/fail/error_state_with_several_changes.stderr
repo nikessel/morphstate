@@ -1,0 +1,5 @@
+error: an error state goes with one change; split this transition, or leave out `else`
+  --> tests/ui/fail/error_state_with_several_changes.rs:18:49
+   |
+18 |     #[transition(Cart => Placed, Unpaid => Paid else Lost)]
+   |                                                 ^^^^

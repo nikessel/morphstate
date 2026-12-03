@@ -1,0 +1,50 @@
+[package]
+name = "morphstate"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+authors = ["Niklas Sarup-Lytzen"]
+description = "Typestate structs whose states hold their data, with generated transitions"
+repository = "https://github.com/nikessel/morphstate"
+documentation = "https://docs.rs/morphstate"
+readme = "README.md"
+license = "MIT OR Apache-2.0"
+keywords = ["typestate", "state-machine", "proc-macro", "type-state"]
+categories = ["rust-patterns", "no-std::no-alloc"]
+include = ["src/**/*.rs", "README.md", "LICENSE-*"]
+
+[lib]
+proc-macro = true
+
+[dependencies]
+proc-macro2 = "1.0.95"
+quote = "1.0.40"
+syn = { version = "3.0.10", default-features = false, features = ["full", "parsing", "printing", "proc-macro", "visit", "visit-mut", "clone-impls"] }
+
+[dev-dependencies]
+insta = "1.43"
+prettyplease = "0.3"
+proc-macro2 = { version = "1.0.95", features = ["span-locations"] }
+trybuild = "1.0.105"
+morphstate-user2021 = { path = "tests/crates/user2021" }
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "deny"
+
+[lints.clippy]
+# The macros read nothing but their input and keep no state; clippy.toml lists what that rules out.
+disallowed_methods = "deny"
+disallowed_types = "deny"
+disallowed_macros = "deny"
+# A macro reports a mistake as a compile error, never as a panic.
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+indexing_slicing = "deny"
+unreachable = "deny"
+todo = "deny"
+unimplemented = "deny"
+
+[workspace]
+members = ["tests/crates/user2021", "tests/crates/user2024"]

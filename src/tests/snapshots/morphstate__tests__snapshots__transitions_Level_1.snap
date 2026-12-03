@@ -1,0 +1,26 @@
+---
+source: src/tests/snapshots.rs
+expression: "prettyplease::unparse(&file)"
+---
+/**
+
+```mermaid
+stateDiagram-v2
+    %% morphstate Level S
+    state "Low" as s_Low
+    state "High" as s_High
+    s_Low --> s_High: raise
+```
+*/
+impl Level<Low> {
+    #[must_use]
+    #[transition(__morphstate_spent)]
+    pub fn raise(self) -> Level<High> {
+        let __morphstate_result = (|| -> High { High(self.1.0 + 1) })();
+        let __morphstate_data0 = __morphstate_result;
+        Level {
+            0: self.0,
+            1: __morphstate_data0,
+        }
+    }
+}

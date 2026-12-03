@@ -31,6 +31,19 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "WHERE a transition returns `Self` with its error, morphstate SHALL give the closure of its body the error alone as its error type.",
@@ -49,6 +62,25 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/transition.rs::build",
+        "hash": "3cbf61a76d86d8552e3711eb66166f89160b8067"
+      },
+      {
+        "selector": "src/transition.rs::kind_of",
+        "hash": "e2b3d019bd4d9128c2ed017d2fcf5494a8d9d57c"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/shared/checks.rs::a_failed_transition_hands_back_the_old_value",
+        "hash": "bc7a07daba278a8d8abba3b8a3d0743fcbd80cb4"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "TRANS-D003": {
@@ -64,7 +96,5 @@
       "transition": "9f77f8a5f7f6"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

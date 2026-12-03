@@ -1,0 +1,66 @@
+# The macros read nothing but the tokens they are given, and keep nothing from one call to the
+# next. Clippy holds both: the calls below read files, the environment, other processes, the
+# network or a clock, and the types and macros below keep state between calls.
+disallowed-methods = [
+    { path = "std::fs::read", reason = "a macro reads only its input" },
+    { path = "std::fs::read_to_string", reason = "a macro reads only its input" },
+    { path = "std::fs::read_dir", reason = "a macro reads only its input" },
+    { path = "std::fs::metadata", reason = "a macro reads only its input" },
+    { path = "std::fs::write", reason = "a macro writes nothing" },
+    { path = "std::fs::File::open", reason = "a macro reads only its input" },
+    { path = "std::fs::File::create", reason = "a macro writes nothing" },
+    { path = "std::fs::OpenOptions::open", reason = "a macro reads only its input" },
+    { path = "std::env::var", reason = "a macro reads only its input" },
+    { path = "std::env::var_os", reason = "a macro reads only its input" },
+    { path = "std::env::vars", reason = "a macro reads only its input" },
+    { path = "std::env::vars_os", reason = "a macro reads only its input" },
+    { path = "std::env::args", reason = "a macro reads only its input" },
+    { path = "std::env::args_os", reason = "a macro reads only its input" },
+    { path = "std::env::current_dir", reason = "a macro reads only its input" },
+    { path = "std::env::current_exe", reason = "a macro reads only its input" },
+    { path = "std::env::temp_dir", reason = "a macro reads only its input" },
+    { path = "std::process::Command::new", reason = "a macro starts no process" },
+    { path = "std::net::TcpStream::connect", reason = "a macro reads only its input" },
+    { path = "std::net::TcpListener::bind", reason = "a macro reads only its input" },
+    { path = "std::net::UdpSocket::bind", reason = "a macro reads only its input" },
+    { path = "std::time::SystemTime::now", reason = "a macro reads no clock" },
+    { path = "std::time::Instant::now", reason = "a macro reads no clock" },
+    { path = "proc_macro::Span::file", reason = "a macro reads only its input" },
+    { path = "proc_macro::Span::local_file", reason = "a macro reads only its input" },
+]
+disallowed-types = [
+    { path = "std::cell::Cell", reason = "a macro keeps no state" },
+    { path = "std::cell::RefCell", reason = "a macro keeps no state" },
+    { path = "std::cell::OnceCell", reason = "a macro keeps no state" },
+    { path = "std::sync::Mutex", reason = "a macro keeps no state" },
+    { path = "std::sync::RwLock", reason = "a macro keeps no state" },
+    { path = "std::sync::OnceLock", reason = "a macro keeps no state" },
+    { path = "std::sync::LazyLock", reason = "a macro keeps no state" },
+    { path = "std::sync::atomic::AtomicBool", reason = "a macro keeps no state" },
+    { path = "std::sync::atomic::AtomicUsize", reason = "a macro keeps no state" },
+    { path = "std::sync::atomic::AtomicU32", reason = "a macro keeps no state" },
+    { path = "std::sync::atomic::AtomicU64", reason = "a macro keeps no state" },
+    { path = "std::sync::atomic::AtomicI8", reason = "a macro keeps no state" },
+    { path = "std::sync::atomic::AtomicI16", reason = "a macro keeps no state" },
+    { path = "std::sync::atomic::AtomicI32", reason = "a macro keeps no state" },
+    { path = "std::sync::atomic::AtomicI64", reason = "a macro keeps no state" },
+    { path = "std::sync::atomic::AtomicIsize", reason = "a macro keeps no state" },
+    { path = "std::sync::atomic::AtomicU8", reason = "a macro keeps no state" },
+    { path = "std::sync::atomic::AtomicU16", reason = "a macro keeps no state" },
+    { path = "std::sync::atomic::AtomicPtr", reason = "a macro keeps no state" },
+    { path = "std::sync::Once", reason = "a macro keeps no state" },
+    { path = "std::cell::LazyCell", reason = "a macro keeps no state" },
+    { path = "std::fs::File", reason = "a macro reads only its input" },
+]
+disallowed-macros = [
+    { path = "std::thread_local", reason = "a macro keeps no state" },
+    { path = "std::include", reason = "a macro reads only its input" },
+    { path = "std::include_str", reason = "a macro reads only its input" },
+    { path = "std::include_bytes", reason = "a macro reads only its input" },
+    { path = "std::env", reason = "a macro reads only its input" },
+    { path = "std::option_env", reason = "a macro reads only its input" },
+]
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-panic-in-tests = true
+allow-indexing-slicing-in-tests = true

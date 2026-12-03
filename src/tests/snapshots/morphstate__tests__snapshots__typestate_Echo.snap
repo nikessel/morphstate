@@ -1,0 +1,28 @@
+---
+source: src/tests/snapshots.rs
+expression: "prettyplease::unparse(&file)"
+---
+/// Defaults that name an earlier parameter of the struct.
+#[derive(Debug)]
+/**
+
+<div class="morphstate-diagrams" data-type="Echo"></div>
+
+<script>..</script>
+*/
+pub struct Echo<T, U = T, S = Off> {
+    pub first: T,
+    pub second: U,
+    pub stage: S,
+}
+#[doc(hidden)]
+#[allow(unused_macros, non_snake_case)]
+macro_rules! __morphstate_Echo {
+    ($($tokens:tt)*) => {
+        ::morphstate::__transitions_with! { { S } { pub struct Echo < T, U = T, S = Off >
+        { pub first : T, pub second : U, pub stage : S, } } $($tokens)* }
+    };
+}
+#[doc(hidden)]
+#[allow(unused_imports)]
+pub(crate) use __morphstate_Echo as Echo;

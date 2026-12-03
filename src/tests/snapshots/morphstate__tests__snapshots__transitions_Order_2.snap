@@ -1,0 +1,46 @@
+---
+source: src/tests/snapshots.rs
+expression: "prettyplease::unparse(&file)"
+---
+/**
+
+```mermaid
+stateDiagram-v2
+    %% morphstate Order P
+    state "Unpaid" as s_Unpaid
+    state "Paid" as s_Paid
+    s_Unpaid --> s_Paid: pay
+```
+*/
+impl crate::machines::order::Order<Placed> {
+    /// A failed payment hands the order back, still unpaid; the body only borrows.
+    #[morphstate::transition(__morphstate_spent)]
+    pub fn pay(
+        self,
+        amount: u32,
+    ) -> Result<crate::machines::order::Order<Placed, Paid>, (Self, PayError)> {
+        let _: ::core::marker::PhantomData<Self> = ::core::marker::PhantomData::<
+            crate::machines::order::Order<Placed, Unpaid>,
+        >;
+        let __morphstate_result = (|| -> Result<Paid, PayError> {
+            if amount < 10 {
+                return Err(PayError::TooLittle);
+            }
+            let _still_here = &self.note;
+            Ok(Paid { amount })
+        })();
+        match __morphstate_result {
+            ::core::result::Result::Ok(__morphstate_data0) => {
+                ::core::result::Result::Ok(crate::machines::order::Order {
+                    id: self.id,
+                    note: self.note,
+                    stage: self.stage,
+                    payment: __morphstate_data0,
+                })
+            }
+            ::core::result::Result::Err(__morphstate_error) => {
+                ::core::result::Result::Err((self, __morphstate_error))
+            }
+        }
+    }
+}

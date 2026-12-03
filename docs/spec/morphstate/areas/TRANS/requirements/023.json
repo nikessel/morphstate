@@ -31,6 +31,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "morphstate SHALL leave each method of an impl with the transitions attribute that has no transition attribute unchanged.",
@@ -49,6 +75,21 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/transitions.rs::expand_impl",
+        "hash": "ffe3021ccc5dd5997255c785188f2d40cf370e09"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/shared/checks.rs::other_methods_stay_unchanged",
+        "hash": "bd21e79a6ac34042b3aefefd1d647a728843f448"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "TRANS-D001": {
@@ -61,7 +102,5 @@
       "transitions attribute": "d550d0ebe9e4"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

@@ -31,6 +31,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "morphstate SHALL generate each transition only in the impl that holds it.",
@@ -49,6 +75,21 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/transitions.rs::expand_impl",
+        "hash": "ffe3021ccc5dd5997255c785188f2d40cf370e09"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/ui/fail/wrong_state_call.rs",
+        "hash": "b0fa9a1cd207d77842ebafa3d5608081df4d7dce"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "DIAG-D001": {
@@ -63,7 +104,5 @@
       "transition": "9f77f8a5f7f6"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

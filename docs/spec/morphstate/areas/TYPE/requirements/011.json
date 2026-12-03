@@ -31,6 +31,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "IF the typestate attribute is on an item other than a struct with fields, THEN morphstate SHALL reject the item.",
@@ -54,6 +80,21 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/machine.rs::<Machine>::read",
+        "hash": "599cfba91bbd5a0a0dc55220eb5633e22f1532b0"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/ui/fail/not_a_struct.rs",
+        "hash": "742d67005b69cb8f1aa091f4347ad16eb5e54410"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "TYPE-D007": {
@@ -65,7 +106,5 @@
       "typestate attribute": "04df99c9237b"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

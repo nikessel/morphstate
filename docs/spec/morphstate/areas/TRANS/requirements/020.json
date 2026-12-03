@@ -31,6 +31,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "WHERE the old state of a transition is a type parameter of its impl, morphstate SHALL accept the transition from each state.",
@@ -49,6 +75,21 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/transition.rs::resolve",
+        "hash": "db01691ab1197bfe83a08f42db71bbd661a26273"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "tests/shared/checks.rs::a_transition_from_any_state",
+        "hash": "7cb8cb185d5c7b09d2985ff03aac47bc4976ce68"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "TRANS-D006": {
@@ -62,7 +103,5 @@
       "type parameter": "f213b962ee2e"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

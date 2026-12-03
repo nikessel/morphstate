@@ -1,0 +1,30 @@
+---
+source: src/tests/snapshots.rs
+expression: "prettyplease::unparse(&file)"
+---
+/**
+
+```mermaid
+stateDiagram-v2
+    %% morphstate Gate B
+    state "Off" as s_Off
+    state "On" as s_On
+    s_Off --> s_On: open_b
+```
+*/
+impl Gate {
+    /// Changing `B` spells out the default of `A`, which the build checks.
+    #[must_use]
+    #[transition(__morphstate_spent)]
+    pub fn open_b(self) -> Gate<Off, On> {
+        let _: ::core::marker::PhantomData<Self> = ::core::marker::PhantomData::<
+            Gate<Off, Off>,
+        >;
+        let __morphstate_result = (|| -> On { On(2) })();
+        let __morphstate_data0 = __morphstate_result;
+        Gate {
+            a: self.a,
+            b: __morphstate_data0,
+        }
+    }
+}

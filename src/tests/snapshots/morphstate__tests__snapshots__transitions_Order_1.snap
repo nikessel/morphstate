@@ -1,0 +1,60 @@
+---
+source: src/tests/snapshots.rs
+expression: "prettyplease::unparse(&file)"
+---
+/**
+
+```mermaid
+stateDiagram-v2
+    %% morphstate Order S
+    state "Cart" as s_Cart
+    state "Placed" as s_Placed
+    s_Cart --> s_Placed: place
+    s_Cart --> s_Placed: try_place
+```
+*/
+impl<P: Payment> Order<Cart, P> {
+    /// Moves the items out of the old state into the new one.
+    #[must_use]
+    #[transition(__morphstate_spent)]
+    pub fn place(self, address: &'static str) -> Order<Placed, P> {
+        let __morphstate_result = (|| -> Placed {
+            Placed {
+                address,
+                items: self.stage.items,
+            }
+        })();
+        let __morphstate_data0 = __morphstate_result;
+        Order {
+            id: self.id,
+            note: self.note,
+            stage: __morphstate_data0,
+            payment: self.payment,
+        }
+    }
+    /// Fails with `None` when there is no address.
+    #[transition(__morphstate_spent)]
+    pub fn try_place(self, address: Option<&'static str>) -> Option<Order<Placed, P>> {
+        let __morphstate_result = (|| -> Option<Placed> {
+            Some(Placed {
+                address: address?,
+                items: self.stage.items,
+            })
+        })();
+        match __morphstate_result {
+            ::core::option::Option::Some(__morphstate_data0) => {
+                ::core::option::Option::Some(Order {
+                    id: self.id,
+                    note: self.note,
+                    stage: __morphstate_data0,
+                    payment: self.payment,
+                })
+            }
+            ::core::option::Option::None => ::core::option::Option::None,
+        }
+    }
+    /// Not a transition: stays as written.
+    pub fn items(&self) -> u32 {
+        self.stage.items
+    }
+}

@@ -1,0 +1,5 @@
+error: `S` already has its data field `stage`; a state parameter has one data field, and other fields name it only inside `PhantomData`
+ --> tests/ui/fail/two_data_fields.rs:7:16
+  |
+7 |     pub again: S,
+  |                ^

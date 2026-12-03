@@ -31,6 +31,32 @@
           "delegation": "delegated"
         }
       }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel",
+          "delegation": "delegated"
+        }
+      }
     }
   ],
   "statement": "morphstate SHALL label each edge of a diagram with the name of its transition.",
@@ -49,6 +75,25 @@
       }
     }
   ],
+  "anchors": {
+    "implementation": [
+      {
+        "selector": "src/transition.rs::edges",
+        "hash": "33e0ecb0c8a33d94c82ba8445aa52cd1721d42ed"
+      },
+      {
+        "selector": "src/diagram.rs::impl_block",
+        "hash": "fddb5726bab42c50aded66eb68cbaa7244c859ab"
+      }
+    ],
+    "enforcer": [
+      {
+        "class": "test",
+        "selector": "src/tests/diagrams.rs::edges_carry_the_name_of_their_transition",
+        "hash": "98aec5c310fa8c6d71b046f7e87247ebe43fd03a"
+      }
+    ]
+  },
   "cites": {
     "decisions": {
       "DOC-D001": {
@@ -59,7 +104,5 @@
       "transition": "9f77f8a5f7f6"
     }
   },
-  "code_mode": {
-    "unknown": "not built yet"
-  }
+  "code_mode": "autonomous"
 }

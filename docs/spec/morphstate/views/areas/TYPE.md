@@ -16,185 +16,185 @@ What the typestate attribute accepts on a struct and generates for it: state par
 > morphstate SHALL treat each type parameter that the typestate attribute names as a state parameter of the struct.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** high; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-001](../needs.md#need-001) Methods only in valid states
 - **Also refines:** [NEED-004](../needs.md#need-004) Several independent states, because the attribute can name several state parameters
 - **Cites:** [TYPE-D001](../areas/TYPE.md#type-d001) State parameters are named in the attribute
 - **Terms:** `state parameter`, `struct`, `type parameter`, `typestate attribute`
-- **Implemented in:** none
-- **Enforced in:** none
-- **Code mode:** unknown:not built yet
+- **Implemented in:** `src/machine.rs::<Machine>::read_struct`, `src/machine.rs::<Machine>::read`
+- **Enforced in:** test: `tests/shared/checks.rs::several_state_parameters_change_from_one_tuple`, test: `tests/ui/fail/no_state_parameter.rs`
+- **Code mode:** autonomous
 
 ### <a id="type-r002"></a>TYPE-R002 Other generic parameters pass through
 
 > morphstate SHALL pass each generic parameter of a typestate type that is not a state parameter through unchanged.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** medium; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-001](../needs.md#need-001) Methods only in valid states
 - **Cites:** [TYPE-D001](../areas/TYPE.md#type-d001) State parameters are named in the attribute
 - **Terms:** `generic parameter`, `state parameter`, `typestate type`
-- **Implemented in:** none
-- **Enforced in:** none
-- **Code mode:** unknown:not built yet
+- **Implemented in:** `src/typestate.rs::generate`, `src/transition.rs::<Impl<'a>>::new`, `src/tokens.rs::name_elided_lifetimes`
+- **Enforced in:** test: `tests/shared/checks.rs::states_of_any_type`, test: `tests/shared/checks.rs::an_impl_may_elide_its_lifetimes`
+- **Code mode:** autonomous
 
 ### <a id="type-r003"></a>TYPE-R003 The data field of a state parameter
 
 > morphstate SHALL treat a field whose type is a state parameter as the data field of that state parameter.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** high; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-002](../needs.md#need-002) Data held by its state
 - **Cites:** [TYPE-D002](../areas/TYPE.md#type-d002) The data of a state lives in the field typed by its state parameter; [TYPE-D003](../areas/TYPE.md#type-d003) Three roles of a field; any other use of a state parameter is rejected
 - **Terms:** `data field`, `state parameter`
-- **Implemented in:** none
-- **Enforced in:** none
-- **Code mode:** unknown:not built yet
+- **Implemented in:** `src/machine.rs::field_role`
+- **Enforced in:** test: `tests/shared/checks.rs::the_new_data_goes_into_the_data_field`
+- **Code mode:** autonomous
 
 ### <a id="type-r004"></a>TYPE-R004 Two data fields for one state parameter are rejected
 
 > IF two fields of a typestate type have the same state parameter as their type, THEN morphstate SHALL reject the struct.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-002](../needs.md#need-002) Data held by its state
 - **Also refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong, because the mistake is reported as a compile error
 - **Cites:** [TYPE-D002](../areas/TYPE.md#type-d002) The data of a state lives in the field typed by its state parameter
 - **Terms:** `state parameter`, `struct`, `typestate type`
-- **Implemented in:** none
-- **Enforced in:** none
-- **Code mode:** unknown:not built yet
+- **Implemented in:** `src/machine.rs::<Machine>::read_struct`
+- **Enforced in:** test: `tests/ui/fail/two_data_fields.rs`
+- **Code mode:** autonomous
 
 ### <a id="type-r005"></a>TYPE-R005 Other uses of a state parameter in a field are rejected
 
 > IF the type of a field names a state parameter and is neither that state parameter nor a PhantomData, THEN morphstate SHALL reject the field.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** medium; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-003](../needs.md#need-003) No code to move fields
 - **Also refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong, because the mistake is reported as a compile error
 - **Cites:** [MACRO-D002](../areas/MACRO.md#macro-d002) Guesses from tokens are confirmed by the compiler; [TYPE-D003](../areas/TYPE.md#type-d003) Three roles of a field; any other use of a state parameter is rejected
 - **Terms:** `PhantomData`, `state parameter`
-- **Implemented in:** none
-- **Enforced in:** none
-- **Code mode:** unknown:not built yet
+- **Implemented in:** `src/machine.rs::rejected_mention`, `src/tokens.rs::mentions`
+- **Enforced in:** test: `tests/ui/fail/state_inside_another_type.rs`
+- **Code mode:** autonomous
 
 ### <a id="type-r006"></a>TYPE-R006 A state list generates a trait
 
 > WHERE a state parameter has a state list, morphstate SHALL generate a trait that each listed state implements.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** medium; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-001](../needs.md#need-001) Methods only in valid states
 - **Cites:** [TYPE-D004](../areas/TYPE.md#type-d004) Sealed state lists, with the bound added by the macro
 - **Terms:** `state`, `state list`, `state parameter`, `trait`
-- **Implemented in:** none
-- **Enforced in:** none
-- **Code mode:** unknown:not built yet
+- **Implemented in:** `src/typestate.rs::state_lists`
+- **Enforced in:** test: `tests/ui/fail/unlisted_state.rs`
+- **Code mode:** autonomous
 
 ### <a id="type-r007"></a>TYPE-R007 The trait of a state list is sealed
 
 > WHERE a state parameter has a state list, morphstate SHALL keep other crates from implementing the trait of the list.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** high; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-009](../needs.md#need-009) Wrong code does not compile
 - **Cites:** [TYPE-D004](../areas/TYPE.md#type-d004) Sealed state lists, with the bound added by the macro
 - **Terms:** `state list`, `state parameter`, `trait`
-- **Implemented in:** none
-- **Enforced in:** none
-- **Code mode:** unknown:not built yet
+- **Implemented in:** `src/typestate.rs::state_lists`
+- **Enforced in:** test: `tests/ui/fail/sealed.rs`
+- **Code mode:** autonomous
 
 ### <a id="type-r008"></a>TYPE-R008 The struct is bounded by the trait of its state list
 
 > WHERE a state parameter has a state list, morphstate SHALL bound the state parameter in the struct by the trait of the list.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** medium; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-009](../needs.md#need-009) Wrong code does not compile
 - **Cites:** [TYPE-D004](../areas/TYPE.md#type-d004) Sealed state lists, with the bound added by the macro
 - **Terms:** `bound`, `state list`, `state parameter`, `struct`, `trait`
-- **Implemented in:** none
-- **Enforced in:** none
-- **Code mode:** unknown:not built yet
+- **Implemented in:** `src/typestate.rs::generate`
+- **Enforced in:** test: `tests/ui/fail/unlisted_state.rs`
+- **Code mode:** autonomous
 
 ### <a id="type-r009"></a>TYPE-R009 The trait of a state list has the visibility of the struct
 
 > morphstate SHALL give the trait of a state list the visibility of its typestate type.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-001](../needs.md#need-001) Methods only in valid states
 - **Cites:** [TYPE-D004](../areas/TYPE.md#type-d004) Sealed state lists, with the bound added by the macro
 - **Terms:** `state list`, `trait`, `typestate type`, `visibility`
-- **Implemented in:** none
-- **Enforced in:** none
-- **Code mode:** unknown:not built yet
+- **Implemented in:** `src/typestate.rs::state_lists`
+- **Enforced in:** test: `tests/ui/fail/private_trait.rs`
+- **Code mode:** autonomous
 
 ### <a id="type-r010"></a>TYPE-R010 Tuple structs
 
 > morphstate SHALL accept a tuple struct as a typestate type.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-001](../needs.md#need-001) Methods only in valid states
 - **Cites:** [TYPE-D007](../areas/TYPE.md#type-d007) Structs with named fields and tuple structs
 - **Terms:** `tuple struct`, `typestate type`
-- **Implemented in:** none
-- **Enforced in:** none
-- **Code mode:** unknown:not built yet
+- **Implemented in:** `src/machine.rs::<Machine>::read_struct`, `src/transition.rs::literal`
+- **Enforced in:** test: `tests/shared/checks.rs::tuple_structs`
+- **Code mode:** autonomous
 
 ### <a id="type-r011"></a>TYPE-R011 Other items are rejected
 
 > IF the typestate attribute is on an item other than a struct with fields, THEN morphstate SHALL reject the item.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 reviewed at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [WONT-006](../needs.md#wont-006) No enum as a typestate type
 - **Also refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong, because the mistake is reported as a compile error
 - **Cites:** [TYPE-D007](../areas/TYPE.md#type-d007) Structs with named fields and tuple structs
 - **Terms:** `struct`, `typestate attribute`
-- **Implemented in:** none
-- **Enforced in:** none
-- **Code mode:** unknown:not built yet
+- **Implemented in:** `src/machine.rs::<Machine>::read`
+- **Enforced in:** test: `tests/ui/fail/not_a_struct.rs`
+- **Code mode:** autonomous
 
 ### <a id="type-r012"></a>TYPE-R012 Any type is a state
 
 > morphstate SHALL accept any type as a state.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** medium; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-002](../needs.md#need-002) Data held by its state
 - **Also refines:** [WONT-006](../needs.md#wont-006) No enum as a typestate type, because it accepts an enum as a state
 - **Cites:** [TYPE-D006](../areas/TYPE.md#type-d006) A state may be any type
 - **Terms:** `state`
-- **Implemented in:** none
-- **Enforced in:** none
-- **Code mode:** unknown:not built yet
+- **Implemented in:** `src/typestate.rs::impl_generics`, `src/tokens.rs::lifetimes`
+- **Enforced in:** test: `tests/shared/checks.rs::states_of_any_type`, test: `tests/shared/checks.rs::a_state_may_bind_lifetimes_of_its_own`
+- **Code mode:** autonomous
 
 A state may be a unit struct, a struct with data, a tuple struct, an enum, a generic type or a type with lifetimes. WONT-006 rules out only an enum as the typestate type itself.
 
@@ -204,30 +204,30 @@ A state may be a unit struct, a struct with data, a tuple struct, an enum, a gen
 > IF the typestate attribute names something other than a type parameter of the struct, THEN morphstate SHALL reject the name.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong
 - **Cites:** [TYPE-D001](../areas/TYPE.md#type-d001) State parameters are named in the attribute
 - **Terms:** `struct`, `type parameter`, `typestate attribute`
-- **Implemented in:** none
-- **Enforced in:** none
-- **Code mode:** unknown:not built yet
+- **Implemented in:** `src/machine.rs::<Machine>::read_struct`
+- **Enforced in:** test: `tests/ui/fail/not_a_type_parameter.rs`
+- **Code mode:** autonomous
 
 ### <a id="type-r014"></a>TYPE-R014 Several typestate types in one module
 
 > morphstate SHALL accept several typestate types in one module.
 
 - **Status:** active since 2026-11-26
-- **Last write:** 2026-11-26 status at autonomous by claude (claude-opus-5-5) for nikessel, delegated
+- **Last write:** 2026-11-26 linked at autonomous by claude (claude-opus-5-5) for nikessel, delegated
 - **Risk:** low; **lock-in:** costly
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
 - **Refines:** [NEED-001](../needs.md#need-001) Methods only in valid states
 - **Cites:** [MACRO-D001](../areas/MACRO.md#macro-d001) Link an impl to its struct through the macro namespace; [TYPE-D004](../areas/TYPE.md#type-d004) Sealed state lists, with the bound added by the macro
 - **Terms:** `module`, `typestate type`
-- **Implemented in:** none
-- **Enforced in:** none
-- **Code mode:** unknown:not built yet
+- **Implemented in:** `src/typestate.rs::hidden_macro`
+- **Enforced in:** test: `tests/shared/checks.rs::several_typestate_types_in_one_module`
+- **Code mode:** autonomous
 
 ## Decisions
 
