@@ -2,7 +2,7 @@
 //! `unsafe` token of its input does. rustc does not lint the output of another crate's macro
 //! for unsafe code, so `#![forbid(unsafe_code)]` in a user crate cannot show this.
 
-use super::corpus::{Case, cases};
+use super::corpus::{cases, Case};
 use crate::typestate;
 use proc_macro2::{LineColumn, Span, TokenStream, TokenTree};
 use quote::ToTokens;
@@ -83,5 +83,8 @@ fn the_expansion_adds_no_unsafe() {
         }
     }
     // The cases with `unsafe` in their input keep it, so the check above has tokens to see.
-    assert!(seen_unsafe >= 3, "only {seen_unsafe} `unsafe` tokens were seen");
+    assert!(
+        seen_unsafe >= 3,
+        "only {seen_unsafe} `unsafe` tokens were seen"
+    );
 }

@@ -53,8 +53,10 @@ impl Order<Placed> {
 - A transition returns the new value, or a `Result` or `Option` of it: on failure the value is
   dropped, handed back unchanged, or moved to an error state. Async transitions work the same.
 - A state list generates a sealed trait, so a state outside the list does not compile.
-- Each impl's documentation gets a Mermaid state diagram, and the struct's documentation joins
-  them into one diagram of the whole machine.
+- With the `diagrams` feature on, each impl's documentation gets a Mermaid state diagram, and
+  the struct's documentation joins them into one diagram of the whole machine. The feature is
+  off by default; the crate documentation shows a drawn example and how to turn it on for
+  docs.rs only.
 - The generated code needs only `core`, holds no `unsafe` that its input does not, and works on
   editions 2021 and 2024 from Rust 1.85.
 

@@ -11,10 +11,14 @@ readme = "README.md"
 license = "MIT OR Apache-2.0"
 keywords = ["typestate", "state-machine", "proc-macro", "type-state"]
 categories = ["rust-patterns", "no-std::no-alloc"]
-include = ["src/**/*.rs", "README.md", "LICENSE-*"]
+include = ["src/**/*.rs", "src/example_diagram.md", "README.md", "LICENSE-*"]
 
 [lib]
 proc-macro = true
+
+[features]
+# Adds a Mermaid state diagram of each typestate type to its documentation.
+diagrams = []
 
 [dependencies]
 proc-macro2 = "1.0.95"

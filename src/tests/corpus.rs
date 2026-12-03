@@ -4,7 +4,7 @@
 
 use crate::{transitions, typestate};
 use proc_macro2::TokenStream;
-use quote::{ToTokens, quote};
+use quote::{quote, ToTokens};
 use syn::{Attribute, Item, ItemImpl, ItemStruct, Meta, Type};
 
 /// The source of the typestate types of the run-time tests.
@@ -49,19 +49,30 @@ impl Case {
         }
     }
 
-    /// Expand the case.
+    /// Expand the case with the `diagrams` feature on.
     pub(super) fn expand(&self) -> TokenStream {
-        match self {
-            Case::Typestate { attr, item, .. } => typestate::expand(attr.clone(), item.clone()),
-            Case::Transitions { .. } => transitions::expand_with(self.callback_input()),
-        }
+        self.expand_diagrams(true)
     }
 
-    /// Expand the case with its inputs replaced, in the order of [`Case::inputs`].
+    /// Expand the case with the `diagrams` feature on or off.
+    pub(super) fn expand_diagrams(&self, diagrams: bool) -> TokenStream {
+        self.expand_with_diagrams(&self.inputs(), diagrams)
+    }
+
+    /// Expand the case with its inputs replaced, in the order of [`Case::inputs`], with the
+    /// `diagrams` feature on.
     pub(super) fn expand_with(&self, inputs: &[TokenStream]) -> TokenStream {
+        self.expand_with_diagrams(inputs, true)
+    }
+
+    fn expand_with_diagrams(&self, inputs: &[TokenStream], diagrams: bool) -> TokenStream {
         match (self, inputs) {
-            (Case::Typestate { .. }, [attr, item]) => typestate::expand(attr.clone(), item.clone()),
-            (Case::Transitions { .. }, [input]) => transitions::expand_with(input.clone()),
+            (Case::Typestate { .. }, [attr, item]) => {
+                typestate::expand(attr.clone(), item.clone(), diagrams)
+            }
+            (Case::Transitions { .. }, [input]) => {
+                transitions::expand_with(input.clone(), diagrams)
+            }
             _ => TokenStream::new(),
         }
     }
@@ -78,7 +89,12 @@ impl Case {
 
 /// Every case of the corpus, in the order of the file.
 pub(super) fn cases() -> Vec<Case> {
-    let file = syn::parse_file(MACHINES).unwrap();
+    cases_of(MACHINES)
+}
+
+/// Every case of a source file, in the order of the file.
+pub(super) fn cases_of(source: &str) -> Vec<Case> {
+    let file = syn::parse_file(source).unwrap();
     let mut structs = Vec::new();
     let mut impls = Vec::new();
     collect(&file.items, &mut structs, &mut impls);
@@ -122,7 +138,11 @@ pub(super) fn cases() -> Vec<Case> {
 
 /// Gather the structs under `#[typestate]`, with the attribute's arguments, and the impls under
 /// `#[transitions]`, each without its attribute, from these items and the modules among them.
-fn collect(items: &[Item], structs: &mut Vec<(TokenStream, ItemStruct)>, impls: &mut Vec<ItemImpl>) {
+fn collect(
+    items: &[Item],
+    structs: &mut Vec<(TokenStream, ItemStruct)>,
+    impls: &mut Vec<ItemImpl>,
+) {
     for item in items {
         match item {
             Item::Struct(item) => {

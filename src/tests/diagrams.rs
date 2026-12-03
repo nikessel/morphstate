@@ -1,6 +1,6 @@
 //! The state diagrams in the documentation that the corpus generates.
 
-use super::corpus::{Case, cases};
+use super::corpus::{cases, cases_of, Case};
 use proc_macro2::TokenStream;
 use syn::visit::Visit;
 use syn::{Expr, Lit, Meta};
@@ -47,7 +47,10 @@ fn edges_carry_the_name_of_their_transition() {
     assert!(docs.contains("    state \"Cart\" as s_Cart\n"));
     assert!(docs.contains("    s_Cart --> s_Placed: place\n"));
     assert!(docs.contains("    s_Cart --> s_Placed: try_place\n"));
-    assert!(!docs.contains(": items"), "a method that is no transition has no edge");
+    assert!(
+        !docs.contains(": items"),
+        "a method that is no transition has no edge"
+    );
 }
 
 #[test]
@@ -68,7 +71,11 @@ fn a_transition_from_a_listed_parameter_starts_at_each_listed_state() {
 
 #[test]
 fn a_transition_from_a_parameter_without_a_list_starts_at_any_state() {
-    let strukt: syn::ItemStruct = syn::parse_quote!(pub struct Task<S> { pub stage: S });
+    let strukt: syn::ItemStruct = syn::parse_quote!(
+        pub struct Task<S> {
+            pub stage: S,
+        }
+    );
     let item: syn::ItemImpl = syn::parse_quote! {
         impl<S> Task<S> {
             #[transition(S => Done)]
@@ -106,4 +113,121 @@ fn diagram_false_turns_off_the_diagrams_and_the_script() {
     assert!(!docs_of("typestate_Door").contains("<script>"));
     assert!(!docs_of("transitions_Door_1").contains("mermaid"));
     assert!(!docs_of("transitions_Door_2").contains("mermaid"));
+}
+
+#[test]
+fn without_the_feature_no_case_gets_a_diagram_or_the_script() {
+    for case in cases() {
+        let docs = docs(case.expand_diagrams(false));
+        assert!(!docs.contains("mermaid"), "{}", case.name());
+        assert!(!docs.contains("<script>"), "{}", case.name());
+    }
+}
+
+/// The manifest, whose features say what is on by default.
+#[allow(
+    clippy::disallowed_macros,
+    reason = "the test reads the manifest at build time; the macros read nothing"
+)]
+const MANIFEST: &str = include_str!("../../Cargo.toml");
+
+#[test]
+fn the_feature_is_off_by_default() {
+    let features = MANIFEST
+        .split("\n[features]\n")
+        .nth(1)
+        .and_then(|rest| rest.split("\n[").next())
+        .unwrap_or_default();
+    assert!(
+        features.lines().any(|l| l.starts_with("diagrams = []")),
+        "{features}"
+    );
+    let default = features.lines().find(|l| l.starts_with("default"));
+    assert!(
+        !default.is_some_and(|l| l.contains("diagrams")),
+        "{features}"
+    );
+}
+
+/// The crate documentation, whose first example the documentation draws.
+#[allow(
+    clippy::disallowed_macros,
+    reason = "the test reads the crate documentation at build time; the macros read nothing"
+)]
+const LIB: &str = include_str!("../lib.rs");
+
+/// The diagram that the crate documentation shows.
+#[allow(
+    clippy::disallowed_macros,
+    reason = "the test reads the crate documentation at build time; the macros read nothing"
+)]
+const EXAMPLE_DIAGRAM: &str = include_str!("../example_diagram.md");
+
+/// The items of the first example of the crate documentation, as source.
+fn first_example() -> String {
+    let code: Vec<&str> = LIB
+        .lines()
+        .filter_map(|l| l.strip_prefix("//! ").or_else(|| l.strip_prefix("//!")))
+        .skip_while(|l| *l != "```")
+        .skip(1)
+        .take_while(|l| *l != "```")
+        .collect();
+    let body: syn::Block = syn::parse_str(&format!("{{ {} }}", code.join("\n"))).unwrap();
+    body.stmts
+        .iter()
+        .filter_map(|stmt| match stmt {
+            syn::Stmt::Item(item) => Some(quote::ToTokens::to_token_stream(item).to_string()),
+            _ => None,
+        })
+        .collect::<Vec<_>>()
+        .join("\n")
+}
+
+/// The blocks of one state parameter joined into one, as the script joins them: each line
+/// once, in the order first seen.
+fn joined(docs: &[String], type_name: &str, param: &str) -> String {
+    let marker = format!("%% morphstate {type_name} {param}");
+    let mut lines: Vec<&str> = Vec::new();
+    for doc in docs {
+        for block in doc.split("```mermaid\n").skip(1) {
+            let block = block.split("```").next().unwrap_or_default();
+            if !block.contains(&marker) {
+                continue;
+            }
+            for line in block.lines() {
+                let trimmed = line.trim();
+                if trimmed.is_empty() || trimmed == "stateDiagram-v2" || trimmed.starts_with("%%") {
+                    continue;
+                }
+                if !lines.contains(&line) {
+                    lines.push(line);
+                }
+            }
+        }
+    }
+    format!(
+        "```mermaid\nstateDiagram-v2\n    {marker}\n{}\n```\n",
+        lines.join("\n")
+    )
+}
+
+#[test]
+fn the_crate_documentation_draws_the_diagram_of_its_first_example() {
+    let docs: Vec<String> = cases_of(&first_example())
+        .iter()
+        .map(|case| docs(case.expand()))
+        .collect();
+    let expected = format!(
+        "{}\n{}",
+        joined(&docs, "Order", "S"),
+        crate::diagram::script_doc().trim_start()
+    );
+    assert!(
+        expected.contains("s_Cart --> s_Placed: place"),
+        "{expected}"
+    );
+    assert!(
+        EXAMPLE_DIAGRAM == expected,
+        "src/example_diagram.md is out of date; it should read:\n=====\n{expected}=====\n"
+    );
 }

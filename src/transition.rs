@@ -15,12 +15,12 @@ use crate::tokens::{
 };
 use crate::transitions::{is_transition, spent};
 use proc_macro2::{Ident, Span, TokenStream};
-use quote::{ToTokens, quote, quote_spanned};
-use syn::spanned::Spanned;
+use quote::{quote, quote_spanned, ToTokens};
 use syn::parse::{Parse, ParseStream};
+use syn::spanned::Spanned;
 use syn::{
-    Attribute, GenericArgument, GenericParam, ImplItemFn, ItemImpl, LifetimeParam, Meta, Path,
-    PathArguments, ReceiverKind, ReturnType, Token, Type, parse_quote,
+    parse_quote, Attribute, GenericArgument, GenericParam, ImplItemFn, ItemImpl, LifetimeParam,
+    Meta, Path, PathArguments, ReceiverKind, ReturnType, Token, Type,
 };
 
 /// What the impl around the transitions gives: its type's arguments and its parameters.
@@ -164,9 +164,7 @@ impl<'a> Impl<'a> {
     /// The impl's type as a message spells it, with every default filled in.
     fn spelled(&self) -> String {
         let args: Vec<String> = (0..self.machine.slots.len())
-            .map(|slot| {
-                self.written(slot).unwrap_or_else(|| "_".to_owned())
-            })
+            .map(|slot| self.written(slot).unwrap_or_else(|| "_".to_owned()))
             .collect();
         let lifetimes: Vec<String> = self.lifetimes.iter().map(spell).collect();
         let all: Vec<String> = lifetimes.into_iter().chain(args).collect();
@@ -196,14 +194,14 @@ impl Parse for Spec {
         let mut changes = Vec::new();
         let mut else_state = None;
         loop {
-            let name = if input.peek(syn::Ident) && input.peek2(Token![:]) && !input.peek2(Token![::])
-            {
-                let name: Ident = input.parse()?;
-                input.parse::<Token![:]>()?;
-                Some(name)
-            } else {
-                None
-            };
+            let name =
+                if input.peek(syn::Ident) && input.peek2(Token![:]) && !input.peek2(Token![::]) {
+                    let name: Ident = input.parse()?;
+                    input.parse::<Token![:]>()?;
+                    Some(name)
+                } else {
+                    None
+                };
             let from: Type = input.parse()?;
             input.parse::<Token![=>]>().map_err(|e| {
                 syn::Error::new(
@@ -221,9 +219,9 @@ impl Parse for Spec {
                     input.parse::<Token![,]>()?;
                 }
                 if !input.is_empty() {
-                    return Err(input.error(
-                        "`else` and its error state come last, after every change",
-                    ));
+                    return Err(
+                        input.error("`else` and its error state come last, after every change")
+                    );
                 }
                 break;
             }
@@ -272,7 +270,12 @@ pub(crate) struct Generated {
 /// Generate one transition.
 pub(crate) fn expand(cx: &Impl<'_>, mut method: ImplItemFn) -> syn::Result<Generated> {
     let mut errors = Errors::default();
-    let attrs: Vec<Attribute> = method.attrs.iter().filter(|a| is_transition(a)).cloned().collect();
+    let attrs: Vec<Attribute> = method
+        .attrs
+        .iter()
+        .filter(|a| is_transition(a))
+        .cloned()
+        .collect();
     method.attrs.retain(|a| !is_transition(a));
     for extra in attrs.iter().skip(1) {
         errors.at(
@@ -292,7 +295,10 @@ pub(crate) fn expand(cx: &Impl<'_>, mut method: ImplItemFn) -> syn::Result<Gener
         }
     });
 
-    let receiver = method.sig.receiver().map(|r| (r.self_token, r.kind.clone()));
+    let receiver = method
+        .sig
+        .receiver()
+        .map(|r| (r.self_token, r.kind.clone()));
     let self_token = match &receiver {
         Some((token, ReceiverKind::Value)) => Some(*token),
         Some((token, ReceiverKind::Typed(_, ty))) if as_ident(ty).is_some_and(|i| i == "Self") => {
@@ -326,9 +332,11 @@ pub(crate) fn expand(cx: &Impl<'_>, mut method: ImplItemFn) -> syn::Result<Gener
     let Some(spec) = spec else {
         // The return type is still checked, as the change would have it if it had parsed.
         let has_else = attrs.first().is_some_and(|attr| match &attr.meta {
-            Meta::List(list) => list.tokens.clone().into_iter().any(|t| {
-                matches!(t, proc_macro2::TokenTree::Ident(ident) if ident == "else")
-            }),
+            Meta::List(list) => list
+                .tokens
+                .clone()
+                .into_iter()
+                .any(|t| matches!(t, proc_macro2::TokenTree::Ident(ident) if ident == "else")),
             _ => false,
         });
         errors.take(kind_of(&method, has_else));
@@ -357,7 +365,12 @@ pub(crate) fn expand(cx: &Impl<'_>, mut method: ImplItemFn) -> syn::Result<Gener
     let (new_type, mut spelled_default) = cx.type_with(&changes)?;
     let else_target = match (&spec.else_state, resolved.first()) {
         (Some((_, state)), Some(first)) => {
-            let slot = cx.machine.params.get(first.param).map(|p| p.slot).unwrap_or(0);
+            let slot = cx
+                .machine
+                .params
+                .get(first.param)
+                .map(|p| p.slot)
+                .unwrap_or(0);
             let (ty, spelled) = cx.type_with(&[(slot, state)])?;
             spelled_default |= spelled;
             Some((state.clone(), ty))
@@ -365,8 +378,22 @@ pub(crate) fn expand(cx: &Impl<'_>, mut method: ImplItemFn) -> syn::Result<Gener
         _ => None,
     };
 
-    let edges = edges(cx, &method, &resolved, spec.else_state.as_ref().map(|(_, s)| s));
-    method = build(cx, method, &kind, &resolved, new_type, else_target, spelled_default, self_token);
+    let edges = edges(
+        cx,
+        &method,
+        &resolved,
+        spec.else_state.as_ref().map(|(_, s)| s),
+    );
+    method = build(
+        cx,
+        method,
+        &kind,
+        &resolved,
+        new_type,
+        else_target,
+        spelled_default,
+        self_token,
+    );
     if let Some(attr) = attrs.first() {
         method.attrs.push(spent(attr));
     }
@@ -516,9 +543,7 @@ fn resolve(cx: &Impl<'_>, spec: &Spec, errors: &mut Errors) -> Vec<Resolved> {
                     .params
                     .iter()
                     .enumerate()
-                    .filter(|(_, p)| {
-                        cx.written(p.slot).is_some_and(|arg| arg == from)
-                    })
+                    .filter(|(_, p)| cx.written(p.slot).is_some_and(|arg| arg == from))
                     .map(|(i, _)| i)
                     .collect();
                 match matching.as_slice() {
@@ -590,7 +615,12 @@ fn edges(
     for change in resolved {
         let starts: Vec<Start> = match as_ident(&change.from) {
             Some(ident) if cx.type_params.contains(ident) => {
-                match cx.machine.params.get(change.param).and_then(|p| p.list.as_ref()) {
+                match cx
+                    .machine
+                    .params
+                    .get(change.param)
+                    .and_then(|p| p.list.as_ref())
+                {
                     Some(list) => list.states.iter().map(|s| Start::State(spell(s))).collect(),
                     None => vec![Start::Any],
                 }
@@ -647,8 +677,13 @@ fn build(
         several => parse_quote!((#(#several),*)),
     };
     // The pattern that takes the new data apart; `_` for a state parameter with no data field.
-    let has_field =
-        |param: usize| cx.machine.params.get(param).and_then(|p| p.data_field).is_some();
+    let has_field = |param: usize| {
+        cx.machine
+            .params
+            .get(param)
+            .and_then(|p| p.data_field)
+            .is_some()
+    };
     let data_pattern = {
         let parts: Vec<TokenStream> = resolved
             .iter()
@@ -797,8 +832,7 @@ fn build(
     }};
     method.block = block;
     method.sig.output = parse_quote!(-> #method_type);
-    if matches!(kind, Kind::Plain) && !method.attrs.iter().any(|a| a.path().is_ident("must_use"))
-    {
+    if matches!(kind, Kind::Plain) && !method.attrs.iter().any(|a| a.path().is_ident("must_use")) {
         method.attrs.push(parse_quote!(#[must_use]));
     }
     method
@@ -808,7 +842,11 @@ impl Impl<'_> {
     /// The impl's type with every argument through the last of `old_states` spelled out,
     /// defaults included, and each slot of `old_states` given its old state as written.
     fn spelled_through(&self, old_states: &[(usize, &Type)]) -> Option<Type> {
-        let last = old_states.iter().map(|(slot, _)| slot + 1).max().unwrap_or(0);
+        let last = old_states
+            .iter()
+            .map(|(slot, _)| slot + 1)
+            .max()
+            .unwrap_or(0);
         let mut args = Vec::new();
         for slot in 0..last.max(self.given.len()) {
             match old_states.iter().find(|(s, _)| *s == slot) {

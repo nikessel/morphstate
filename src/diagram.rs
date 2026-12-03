@@ -184,13 +184,18 @@ const SCRIPT: &str = r##"(function () {
 
 /// The documentation the struct gets: a place for the joined diagrams, and the script.
 pub(crate) fn struct_doc(type_name: &str) -> String {
+    format!(
+        "\n\n<div class=\"morphstate-diagrams\" data-type=\"{type_name}\"></div>{}",
+        script_doc()
+    )
+}
+
+/// The script, as documentation.
+pub(crate) fn script_doc() -> String {
     let script = SCRIPT
         .replace("MERMAID_URL", MERMAID_URL)
         .replace("MERMAID_SRI", MERMAID_SRI);
-    format!(
-        "\n\n<div class=\"morphstate-diagrams\" data-type=\"{type_name}\"></div>\n\n\
-         <script>\n{script}\n</script>\n"
-    )
+    format!("\n\n<script>\n{script}\n</script>\n")
 }
 
 #[cfg(test)]
@@ -208,14 +213,38 @@ mod tests {
     #[test]
     fn different_spellings_never_share_a_node_id() {
         let spellings = [
-            "a_b", "a<b", "a>b", "a b", "a_3c_b", "a::b", "a:b", "(a, b)", "(a,b)", "a", "A",
-            "Tagged<u8>", "Tagged_u8", "any", "s_any", "&'a str", "[u8; 4]", "é",
+            "a_b",
+            "a<b",
+            "a>b",
+            "a b",
+            "a_3c_b",
+            "a::b",
+            "a:b",
+            "(a, b)",
+            "(a,b)",
+            "a",
+            "A",
+            "Tagged<u8>",
+            "Tagged_u8",
+            "any",
+            "s_any",
+            "&'a str",
+            "[u8; 4]",
+            "é",
         ];
         let ids: Vec<String> = spellings.iter().map(|s| node_id(s)).collect();
         for (i, id) in ids.iter().enumerate() {
             assert!(id.starts_with("s_"), "{id}");
-            assert!(id.chars().all(|c| c.is_ascii_alphanumeric() || c == '_'), "{id}");
-            assert_eq!(ids.iter().filter(|other| *other == id).count(), 1, "{}", spellings[i]);
+            assert!(
+                id.chars().all(|c| c.is_ascii_alphanumeric() || c == '_'),
+                "{id}"
+            );
+            assert_eq!(
+                ids.iter().filter(|other| *other == id).count(),
+                1,
+                "{}",
+                spellings[i]
+            );
         }
         assert!(!ids.contains(&ANY_ID.to_owned()));
     }
@@ -232,7 +261,10 @@ mod tests {
             .lines()
             .find(|line| line.contains("Tagged"))
             .unwrap_or_default();
-        assert_eq!(line, "    state \"Tagged<'#quot;'>\" as s_Tagged_3c__27__22__27__3e_");
+        assert_eq!(
+            line,
+            "    state \"Tagged<'#quot;'>\" as s_Tagged_3c__27__22__27__3e_"
+        );
         assert_eq!(line.matches('"').count(), 2);
     }
 
