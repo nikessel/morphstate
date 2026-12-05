@@ -6,7 +6,27 @@
     }
   },
   "context": {
-    "overview": "Session 1 (EV-002, Core dimensions) kept malformed input in scope; NEED-008 asks for errors that point at the mistake. Mechanics: each check returns `syn::Result`, errors are gathered with `syn::Error::combine` and emitted as one `compile_error!` set; parsing uses `syn::parse` and never `unwrap` on user input, and the mutation corpus of CRATE-D004 checks there is no panic. Left to rustc: E0392 (a state parameter used in no field), E0119 (a state listed twice), E0599 (a method called in the wrong state, the core of NEED-009), and the `on_unimplemented` message of a sealed list (TYPE-D004). Each message names the rule and the fix, as in \"a field may hold `S` only as its whole type or inside `PhantomData`; to hold an optional state, put the `Option` inside the state type\"."
+    "summary": "What morphstate does when its input is wrong: where an error points, how many errors one build shows, what a message says, and which mistakes it leaves to the Rust compiler. A proc macro's errors are the only help an author gets when the macro is misused.",
+    "overview": "A proc macro reports a mistake by emitting `compile_error!` at a span (a range of the user's tokens); rustc shows it there. If the macro panics instead, rustc shows only \"proc macro panicked\" at the attribute, with no place in the input.\n\nSession 1 (EV-002, Core dimensions) put malformed input in scope, and NEED-008 asks for errors that say what is wrong. Some mistakes the macros cannot see or the compiler already reports well: a state parameter used in no field (E0392), a state listed twice (E0119), a method called in the wrong state (E0599, the core of NEED-009), and a state missing from a sealed list (TYPE-D004, which can carry its own message).\n\nThe question has three parts: whether to stop at the first mistake or gather them, whether to check again what rustc checks, and how far to go to avoid a panic.",
+    "detail": "Gathering errors with `syn`:\n\n```rust\nlet mut errors: Option<syn::Error> = None;\nfor field in &item.fields {\n    if let Err(e) = check_field(field) {\n        match &mut errors { Some(all) => all.combine(e), None => errors = Some(e) }\n    }\n}\nif let Some(e) = errors { return e.to_compile_error(); }\n```\n\nA message that names the rule and the fix: \"a field may hold `S` only as its whole type or inside `PhantomData`; to hold an optional state, put the `Option` inside the state type\".\n\nThe hard case for gathering is a parse error: after one, the rest of the input may not parse, so later checks would report noise. Stopping at the first mistake avoids that, at the cost of one build per mistake.\n\nChecking in the macro what rustc reports lets morphstate word the message in its own terms, but the author then sees two errors for one mistake, and the macro's copy can drift from the compiler's rule.",
+    "record": "The question came from the agent's batch of decisions on 2026-11-26 (commit 3ffc7ec). The previous crate (EV-001) reported where a mistake surfaced rather than where it was made: a missing case showed where the trait was used, and a wrong position gave a confusing \"no method\" error. nikessel said nothing on this question before it was decided, beyond keeping malformed input in scope in session 1.",
+    "refs": [
+      {
+        "item": "EV-001",
+        "revision": "a9dc205b28cd"
+      },
+      {
+        "item": "EV-002",
+        "revision": "e11b1b65c3d3"
+      },
+      {
+        "item": "TYPE-D004",
+        "revision": "8795790feb14"
+      }
+    ],
+    "as_of": {
+      "revision": "0f6d5fc627ff"
+    }
   },
   "review": {
     "notes": [
@@ -68,17 +88,69 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
+  "question": "How should the macros report a mistake in their input?",
   "options": {
     "contract": {
-      "summary": "Errors at the wrong tokens that say what to write, all at once, never a panic, and the compiler where it does well."
+      "summary": "Errors at the wrong tokens that say what to write, all at once, never a panic, and the compiler where it does well.",
+      "gain": "The author sees every mistake of one input in one build, each at its place with a fix, and no message twice.",
+      "cost": "Every check must return a `syn::Result` and go on after an error, so the parser is more code, and the messages and their tests need care to keep.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "errors.combine(syn::Error::new_spanned(&field.ty, \"a field may hold `S` only as its whole type\"));"
+        }
+      ]
     },
     "duplicate-rustc": {
-      "summary": "Check in the macro what the compiler already reports, such as an unused parameter."
+      "summary": "Check in the macro what the compiler already reports, such as an unused parameter.",
+      "gain": "Every message about a typestate type is worded in morphstate's own terms and points where the macro chooses.",
+      "cost": "The author sees the compiler's error and the macro's for the same mistake, and the macro must follow the compiler's rule as it changes.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "error: state parameter `P` is used by no field\nerror[E0392]: type parameter `P` is never used"
+        }
+      ]
     },
     "first-only": {
-      "summary": "Stop at the first mistake."
+      "summary": "Stop at the first mistake.",
+      "gain": "The simplest parser: each check returns at once with `?`, and no later error can be noise caused by an earlier one.",
+      "cost": "The author fixes one mistake per build, which is slow when the macro's rules are new to them.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "let machine = Machine::read(&item)?;"
+        }
+      ]
     }
   },
   "ruling": "Each mistake the macros can see is a compile error at the wrong tokens that says what to write, and the macros never panic.",

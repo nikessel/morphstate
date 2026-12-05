@@ -5,6 +5,21 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "A panic in a proc macro shows only \"proc macro panicked\" at the attribute, with no place or fix, so it defeats NEED-008.",
+    "overview": "It covers any input, including input no person would write. Clippy denies the calls in morphstate that can panic; a panic inside `syn` or `quote` is outside its reach, so the mutation corpus of CRATE-D004 expands every input with one token tree deleted and checks that none panics. Inputs far from any sample are not covered.",
+    "record": "Drafted on 2026-11-26 (commit 935cd3e) from DIAG-D001; malformed input was kept in scope in session 1 (EV-002, Core dimensions).",
+    "refs": [
+      {
+        "item": "EV-002",
+        "revision": "e11b1b65c3d3"
+      }
+    ],
+    "as_of": {
+      "revision": "accd2bdee402",
+      "code": "0ad4d41f417a"
+    }
+  },
   "review": {
     "notes": [
       {
@@ -99,6 +114,18 @@
     {
       "date": "2026-12-05",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

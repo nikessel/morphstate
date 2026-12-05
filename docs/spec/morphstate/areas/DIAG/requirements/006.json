@@ -5,6 +5,21 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "An impl generic over a listed state parameter needs the list's trait as a bound, so the error must name that trait for the author to write it.",
+    "overview": "It covers state parameters with a state list (TYPE-D004). The label of the `on_unimplemented` message names the trait, and a note says that an impl generic over the parameter needs the bound, as in `S: Stage`. DIAG-R005 covers the listed states in the same message.",
+    "record": "Drafted on 2026-11-26 (commit 935cd3e) from TYPE-D004 and DIAG-D001.",
+    "refs": [
+      {
+        "item": "TYPE-D004",
+        "revision": "8795790feb14"
+      }
+    ],
+    "as_of": {
+      "revision": "dc670fd21c6f",
+      "code": "9a71b7dcde29"
+    }
+  },
   "review": {
     "notes": [
       {
@@ -53,6 +68,18 @@
     {
       "date": "2026-12-05",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

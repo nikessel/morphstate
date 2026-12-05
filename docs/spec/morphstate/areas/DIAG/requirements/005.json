@@ -5,6 +5,21 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "When a state outside a sealed list is used, the author needs to see which states are allowed, not only that the bound failed (NEED-008, NEED-009).",
+    "overview": "It covers state parameters with a state list (TYPE-D004). The macro puts `#[diagnostic::on_unimplemented]` on the list's trait, with a note that names the listed states, so the E0277 error reads, for example, \"the states of `S` in `Order`, which implement `Stage`, are: Cart, Placed\".",
+    "record": "Drafted on 2026-11-26 (commit 935cd3e) from TYPE-D004 and DIAG-D001.",
+    "refs": [
+      {
+        "item": "TYPE-D004",
+        "revision": "8795790feb14"
+      }
+    ],
+    "as_of": {
+      "revision": "e061f250d7f8",
+      "code": "9a71b7dcde29"
+    }
+  },
   "review": {
     "notes": [
       {
@@ -53,6 +68,18 @@
     {
       "date": "2026-12-05",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {
