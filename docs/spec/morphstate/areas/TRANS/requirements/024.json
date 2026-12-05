@@ -5,6 +5,15 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "An old state that matches no argument of the impl's type is a typo or a different spelling; the error says how the impl spells its states (NEED-008).",
+    "overview": "It covers old states that match no argument of the impl's type with its defaults filled in, compared by spelling (TRANS-D006): `crate::Cart` does not match `Cart`.",
+    "record": "Drafted on 2026-11-26 (commit 935cd3e), from TRANS-D006.",
+    "as_of": {
+      "revision": "9a229ac122ea",
+      "code": "d6a9cbacc53b"
+    }
+  },
   "review": {
     "notes": [
       {
@@ -77,6 +86,18 @@
     {
       "date": "2026-12-05",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

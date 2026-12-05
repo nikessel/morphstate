@@ -5,6 +5,15 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "A caller that must not lose the value on failure, such as a retry, needs it back unchanged with the error, without cloning it first (NEED-003).",
+    "overview": "It covers `Result<_, (Self, E)>`, recognised by the token `Self` first in the tuple; `Err(e)` from the body becomes `Err((self, e))`.",
+    "record": "Drafted on 2026-11-26 (commit 935cd3e), from TRANS-D004 and the spike TRANS-E001.",
+    "as_of": {
+      "revision": "dcb21ac1fae0",
+      "code": "fd656174fbda"
+    }
+  },
   "review": {
     "notes": [
       {
@@ -53,6 +62,18 @@
     {
       "date": "2026-12-05",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

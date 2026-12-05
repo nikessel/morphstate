@@ -5,6 +5,15 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "A borrowed or boxed receiver cannot change the type of the value, so a transition with one would not do what it says; the error says why (NEED-008).",
+    "overview": "It covers `&self`, `&mut self`, `self: Box<Self>` and other typed receivers, and a method with no receiver. `self: Self` is accepted as `self`. Other methods of the impl keep any receiver (TRANS-R023).",
+    "record": "Drafted on 2026-11-26 (commit 935cd3e), from TRANS-D005.",
+    "as_of": {
+      "revision": "44e6a62970ba",
+      "code": "01591780c504"
+    }
+  },
   "review": {
     "notes": [
       {
@@ -77,6 +86,18 @@
     {
       "date": "2026-12-05",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {
