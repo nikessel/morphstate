@@ -1,15 +1,11 @@
 error: `#[transition]` works only on a method of an impl with `#[transitions]`; add `#[transitions]` to the impl
-  --> tests/ui/fail/transition_outside.rs:13:5
+  --> tests/ui/fail/transition_outside.rs:14:12
    |
-13 |     #[transition(Cart => Placed)]
-   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-   |
-   = note: this error originates in the attribute macro `transition` (in Nightly builds, run with -Z macro-backtrace for more info)
+14 |     pub fn place(self) -> Order<Placed> {
+   |            ^^^^^
 
 error: `#[transition]` works only on a method of an impl with `#[transitions]`; add `#[transitions]` to the impl
-  --> tests/ui/fail/transition_outside.rs:19:1
+  --> tests/ui/fail/transition_outside.rs:20:8
    |
-19 | #[transition(Cart => Placed)]
-   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-   |
-   = note: this error originates in the attribute macro `transition` (in Nightly builds, run with -Z macro-backtrace for more info)
+20 | pub fn free() {}
+   |        ^^^^

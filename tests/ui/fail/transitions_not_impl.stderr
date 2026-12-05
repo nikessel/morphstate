@@ -1,0 +1,5 @@
+error: `#[transitions]` goes on an impl of a typestate type, as in `#[transitions] impl Order<Cart> { .. }`
+  --> tests/ui/fail/transitions_not_impl.rs:12:8
+   |
+12 | pub fn place(order: Order<Cart>) -> Order<Cart> {
+   |        ^^^^^

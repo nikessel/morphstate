@@ -91,7 +91,7 @@ pub(crate) fn callback_copy(item: &ItemStruct) -> ItemStruct {
 /// the macro hands over nothing.
 fn hidden_macro(item: &ItemStruct, attr: Option<&TokenStream>) -> TokenStream {
     let name = &item.ident;
-    let hidden = format_ident!("__morphstate_{}", name, span = Span::call_site());
+    let hidden = format_ident!("__morphstate_{}", name, span = Span::mixed_site());
     let payload = match attr {
         Some(attr) => quote! { { #attr } { #item } },
         None => quote! { {} {} },
@@ -122,7 +122,7 @@ fn state_lists(machine: &Machine, item: &ItemStruct) -> TokenStream {
     }
     let name = &machine.ident;
     let vis = &machine.vis;
-    let sealed = format_ident!("__morphstate_sealed_{}", name, span = Span::call_site());
+    let sealed = format_ident!("__morphstate_sealed_{}", name, span = Span::mixed_site());
     let sealed_traits = lists.iter().map(|(_, list)| {
         let trait_ident = &list.trait_ident;
         quote! { pub trait #trait_ident {} }

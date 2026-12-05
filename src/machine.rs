@@ -212,15 +212,11 @@ impl Machine {
     ) -> (Option<ItemStruct>, syn::Result<Machine>) {
         let mut errors = Errors::default();
         let parser = |input: ParseStream| Args::parse(input, diagrams);
+        // Whether the arguments, read without mistakes, name no state parameter.
+        let mut unnamed = false;
         let args = match parser.parse2(attr.clone()) {
             Ok(args) => {
-                if args.entries.is_empty() {
-                    errors.push(syn::Error::new(
-                        Span::call_site(),
-                        "`#[typestate]` names the struct's state parameters, as in \
-                         `#[typestate(S)]` for `struct Order<S>`",
-                    ));
-                }
+                unnamed = args.entries.is_empty();
                 args
             }
             Err(error) => {
@@ -231,38 +227,42 @@ impl Machine {
         };
         let item = match syn::parse2::<Item>(item) {
             Ok(item) => item,
-            Err(error) => {
-                errors.push(error);
-                return (None, Err(errors_or(errors)));
-            }
+            Err(error) => return (None, Err(errors.ending_with(error))),
         };
         let item = match item {
             Item::Struct(item) => item,
             Item::Enum(item) => {
-                errors.at(
+                let error = syn::Error::new_spanned(
                     item.enum_token,
                     "an enum cannot be a typestate type, since its variants are a state at run \
                      time already; make it a struct, or use the enum as a state",
                 );
-                return (None, Err(errors_or(errors)));
+                return (None, Err(errors.ending_with(error)));
             }
             Item::Union(item) => {
-                errors.at(
+                let error = syn::Error::new_spanned(
                     item.union_token,
                     "a union cannot be a typestate type, since moving out of its fields needs \
                      unsafe code; make it a struct",
                 );
-                return (None, Err(errors_or(errors)));
+                return (None, Err(errors.ending_with(error)));
             }
             other => {
-                errors.at(
+                let error = syn::Error::new_spanned(
                     other,
                     "`#[typestate]` goes on a struct with fields, as in \
                      `#[typestate(S)] struct Order<S> { stage: S }`",
                 );
-                return (None, Err(errors_or(errors)));
+                return (None, Err(errors.ending_with(error)));
             }
         };
+        if unnamed {
+            errors.at(
+                &item.ident,
+                "`#[typestate]` names the struct's state parameters, as in \
+                 `#[typestate(S)]` for `struct Order<S>`",
+            );
+        }
         if let Fields::Unit = item.fields {
             errors.at(
                 &item.ident,
@@ -493,11 +493,4 @@ fn name_of_field(item: &ItemStruct, index: usize) -> String {
         .nth(index)
         .and_then(|f| f.ident.as_ref().map(ToString::to_string))
         .unwrap_or_else(|| index.to_string())
-}
-
-fn errors_or(errors: Errors) -> syn::Error {
-    match errors.finish() {
-        Err(error) => error,
-        Ok(()) => syn::Error::new(Span::call_site(), "the input could not be read"),
-    }
 }

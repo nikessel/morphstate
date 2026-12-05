@@ -1,15 +1,11 @@
 error: `#[typestate]` names the struct's state parameters, as in `#[typestate(S)]` for `struct Order<S>`
- --> tests/ui/fail/no_state_parameter.rs:4:1
+ --> tests/ui/fail/no_state_parameter.rs:5:12
   |
-4 | #[typestate]
-  | ^^^^^^^^^^^^
-  |
-  = note: this error originates in the attribute macro `typestate` (in Nightly builds, run with -Z macro-backtrace for more info)
+5 | pub struct Order<S> {
+  |            ^^^^^
 
 error: `#[typestate]` names the struct's state parameters, as in `#[typestate(S)]` for `struct Order<S>`
- --> tests/ui/fail/no_state_parameter.rs:9:1
-  |
-9 | #[typestate()]
-  | ^^^^^^^^^^^^^^
-  |
-  = note: this error originates in the attribute macro `typestate` (in Nightly builds, run with -Z macro-backtrace for more info)
+  --> tests/ui/fail/no_state_parameter.rs:10:12
+   |
+10 | pub struct Parcel<S> {
+   |            ^^^^^^
