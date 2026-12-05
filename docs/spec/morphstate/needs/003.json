@@ -6,7 +6,22 @@
     }
   },
   "context": {
-    "overview": "It rests on the report EV-002 (session-1-needs.md)."
+    "summary": "Rust has no type-changing `..self`, so by hand every change of state rebuilds the whole struct. Without help, each transition repeats every field.",
+    "overview": "The old crate's README counted 59 hand-written lines against 31 for a three-transition, five-field example (EV-001). Session 1 ruled that a change of state moves the other fields into the new value, in Rust's sense of move: nothing is copied or cloned, and an author who needs the old value clones it first.",
+    "record": "From nikessel's session 1 on 2026-11-23 (EV-002), answered before any options were shown. Reworded on 2026-12-05 to spottor 0.1.0's need pattern, with the response unchanged.",
+    "refs": [
+      {
+        "item": "EV-002",
+        "revision": "e11b1b65c3d3"
+      },
+      {
+        "item": "EV-001",
+        "revision": "a9dc205b28cd"
+      }
+    ],
+    "as_of": {
+      "revision": "661bb6e625c2"
+    }
   },
   "review": {
     "rephrases": [
@@ -54,6 +69,18 @@
     {
       "date": "2026-12-05",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

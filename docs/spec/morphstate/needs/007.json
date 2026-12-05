@@ -6,7 +6,18 @@
     }
   },
   "context": {
-    "overview": "It rests on the report EV-002 (session-1-needs.md)."
+    "summary": "An author depending on morphstate should not have to audit unsafe code in it. Without it, the dependency widens what the author must trust.",
+    "overview": "Session 1 split the need for no unsafe code in two: none in the library (this need) and none added by the macros (NEED-010). It limits morphstate, not its users: the library accepts all code an author gives it, unsafe code included.",
+    "record": "From nikessel's session 1 on 2026-11-23 (EV-002), answered before any options were shown. Reworded on 2026-12-05 to spottor 0.1.0's need pattern, with the response unchanged.",
+    "refs": [
+      {
+        "item": "EV-002",
+        "revision": "e11b1b65c3d3"
+      }
+    ],
+    "as_of": {
+      "revision": "eb9c014cdcd2"
+    }
   },
   "review": {
     "rephrases": [
@@ -54,6 +65,18 @@
     {
       "date": "2026-12-05",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

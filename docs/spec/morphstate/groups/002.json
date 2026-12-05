@@ -5,6 +5,13 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "Rust developers who want a typestate API but may not know how macros work; morphstate is published in case someone needs it.",
+    "overview": "Session 1 named any author who wants to make invalid states impossible to represent as the audience (EV-002), while expecting little use. They read the docs and the errors, not the macro source, so NEED-005 and NEED-008 matter most to them.",
+    "as_of": {
+      "revision": "1b5dc12e452e"
+    }
+  },
   "writes": [
     {
       "date": "2026-11-26",
@@ -22,6 +29,18 @@
       "date": "2026-11-26",
       "act": "status",
       "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",

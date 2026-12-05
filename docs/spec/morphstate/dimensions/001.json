@@ -5,6 +5,13 @@
       "since": "2026-11-23"
     }
   },
+  "context": {
+    "summary": "The one fault dimension that applies to a compile-time macro: the code it is given is accepted or rejected.",
+    "overview": "Session 1 went through the core dimensions (EV-002). Malformed input was kept; process crash, CPU load and memory pressure were left out as not a priority; clock jump, full disk, power loss and contention were left out since the macros read no clock and no files and keep no state (MACRO-R003, MACRO-R004).",
+    "as_of": {
+      "revision": "f4f8f8ebc700"
+    }
+  },
   "writes": [
     {
       "date": "2026-11-23",
@@ -13,6 +20,18 @@
       "author": {
         "person": {
           "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }

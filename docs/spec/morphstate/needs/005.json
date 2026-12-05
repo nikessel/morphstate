@@ -6,7 +6,18 @@
     }
   },
   "context": {
-    "overview": "It rests on the report EV-002 (session-1-needs.md)."
+    "summary": "Generated state diagrams help people understand the code, which matters more now that more code is written by AI. Without them, a reader reconstructs the machine from impls.",
+    "overview": "Session 1 named the diagrams as a reason to use morphstate. The reader is someone reading the generated documentation, on docs.rs or locally, not a program; a graph at run time is WONT-003. How diagrams are drawn and shown is the DOC area.",
+    "record": "From nikessel's session 1 on 2026-11-23 (EV-002), answered before any options were shown. Reworded on 2026-12-05 to spottor 0.1.0's need pattern, with the response unchanged.",
+    "refs": [
+      {
+        "item": "EV-002",
+        "revision": "e11b1b65c3d3"
+      }
+    ],
+    "as_of": {
+      "revision": "8d0b42d98674"
+    }
   },
   "review": {
     "rephrases": [
@@ -72,6 +83,18 @@
     {
       "date": "2026-12-05",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

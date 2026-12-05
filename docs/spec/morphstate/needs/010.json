@@ -6,7 +6,22 @@
     }
   },
   "context": {
-    "overview": "It rests on the report EV-002 (session-1-needs.md)."
+    "summary": "An author who writes no unsafe code should get none from the macros. Without it, `#![forbid(unsafe_code)]` in their crate would not show what the macros add.",
+    "overview": "The second half of session 1's need for no unsafe code (NEED-007 is the library): the macros' output holds unsafe code only where the author wrote unsafe code in the input. EV-005 showed that rustc does not lint unsafe code that comes from another crate's macro, so only the tokens the macros produce can show it.",
+    "record": "From nikessel's session 1 on 2026-11-23 (EV-002), answered before any options were shown. Reworded on 2026-12-05 to spottor 0.1.0's need pattern, with the response unchanged.",
+    "refs": [
+      {
+        "item": "EV-002",
+        "revision": "e11b1b65c3d3"
+      },
+      {
+        "item": "EV-005",
+        "revision": "7e0be3b31d55"
+      }
+    ],
+    "as_of": {
+      "revision": "ccc16909752a"
+    }
   },
   "review": {
     "rephrases": [
@@ -54,6 +69,18 @@
     {
       "date": "2026-12-05",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

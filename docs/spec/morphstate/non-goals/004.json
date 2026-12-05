@@ -6,7 +6,18 @@
     }
   },
   "context": {
-    "overview": "Storage belongs to the crate of the author, and statum covers it for those who need it."
+    "summary": "Excludes rebuilding typed values from stored data or checking stored state: storage belongs to the author's crate, and statum covers it for those who need it.",
+    "overview": "A value that is stored in some state must be loaded again, which invites a generated loader that checks the stored state. That ties morphstate to formats and storage; it could be added later as a separate feature.",
+    "record": "Agreed by nikessel in session 1 on 2026-11-23 (EV-002).",
+    "refs": [
+      {
+        "item": "EV-002",
+        "revision": "e11b1b65c3d3"
+      }
+    ],
+    "as_of": {
+      "revision": "0eda9adb9946"
+    }
   },
   "deferrals": [
     {
@@ -32,6 +43,18 @@
       "date": "2026-12-03",
       "act": "deferred",
       "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",

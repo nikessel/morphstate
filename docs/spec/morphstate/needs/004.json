@@ -6,7 +6,22 @@
     }
   },
   "context": {
-    "overview": "It rests on the report EV-001 (old-morphstate-overview.md).\n\nIt rests on the report EV-002 (session-1-needs.md)."
+    "summary": "A value often has more than one thing that changes on its own, as an order's stage and its payment. Without it, the states must be multiplied into one.",
+    "overview": "The old crate supported several state dimensions on one struct (EV-001), and session 1 kept that. Each state parameter changes by its own transitions while the others keep their state, and one transition may change several at once.",
+    "record": "From the old crate (EV-001) and nikessel's session 1 on 2026-11-23 (EV-002). Reworded on 2026-12-05 to spottor 0.1.0's need pattern, with the response unchanged.",
+    "refs": [
+      {
+        "item": "EV-001",
+        "revision": "a9dc205b28cd"
+      },
+      {
+        "item": "EV-002",
+        "revision": "e11b1b65c3d3"
+      }
+    ],
+    "as_of": {
+      "revision": "f8b0f53ddf81"
+    }
   },
   "review": {
     "rephrases": [
@@ -72,6 +87,18 @@
     {
       "date": "2026-12-05",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

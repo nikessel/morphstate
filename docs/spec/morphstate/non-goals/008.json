@@ -6,7 +6,18 @@
     }
   },
   "context": {
-    "overview": "Crates such as rust-fsm and sm do that, and a typestate type is for a state the compiler knows."
+    "summary": "Excludes a run-time state machine that holds the current state and handles events: rust-fsm and sm do that, and a typestate type is for a state the compiler knows.",
+    "overview": "The words \"state machine\" invite a value with a current state and an event handler. That is a different design with different users; mixing it in would blur what morphstate is for.",
+    "record": "Agreed by nikessel in session 1 on 2026-11-23 (EV-002).",
+    "refs": [
+      {
+        "item": "EV-002",
+        "revision": "e11b1b65c3d3"
+      }
+    ],
+    "as_of": {
+      "revision": "ac85acf801d5"
+    }
   },
   "deferrals": [
     {
@@ -32,6 +43,18 @@
       "date": "2026-12-03",
       "act": "deferred",
       "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
