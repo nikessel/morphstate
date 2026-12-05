@@ -194,6 +194,18 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "morphstate SHALL end each run of its macros without a panic.",
@@ -219,7 +231,7 @@
   ],
   "anchors": {
     "implementation": [
-      "src/lib.rs:284-343"
+      "src/lib.rs:290-349"
     ],
     "enforcer": [
       {

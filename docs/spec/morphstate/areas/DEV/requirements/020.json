@@ -1,0 +1,107 @@
+{
+  "title": "Deserializing goes through the constructor",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "A derived `Deserialize` fills the fields straight from the input and skips the constructor that checks them. The shared lint `deser_bypasses_constructor` flags that pairing.",
+    "overview": "The lint flags a struct or enum that derives `serde::Deserialize` and has an associated function without `self` that returns `Result<Self, E>` (with `E` not `Infallible`) or `Option<Self>`, unless the type carries `#[serde(try_from = \"..\")]` or `#[serde(from = \"..\")]`. A written `Deserialize` impl is left alone. morphstate does not depend on serde today, so nothing derives `Deserialize`.",
+    "record": "Added on 2026-12-05 by the coordinator's ruling that every shared lint run here holds a requirement.",
+    "as_of": {
+      "revision": "1fd2f6036ab4",
+      "code": "1f1eb07c21e6"
+    }
+  },
+  "allow": {
+    "L005": "@shapes-of-one-lint"
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "morphstate SHALL derive `Deserialize` on no type that has a constructor returning `Result<Self, _>` or `Option<Self>`, unless the type takes the `serde` attribute `try_from` or `from`.",
+  "parents": [
+    {
+      "parent": "NEED-012",
+      "revision": "6c8381f01b1c"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "patch",
+  "enforcers": [
+    {
+      "analysis": {
+        "why_not_stronger": "@lint"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/lib.rs::lints::dev_lints::deser_bypasses_constructor"
+    ],
+    "enforcer": [
+      {
+        "class": "analysis",
+        "selector": "src/lib.rs::lints::dev_lints::deser_bypasses_constructor"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "DEV-D008": {
+        "revision": "3dd01281de79"
+      }
+    },
+    "terms": {
+      "attribute": "a81ae53cb3c7"
+    }
+  }
+}

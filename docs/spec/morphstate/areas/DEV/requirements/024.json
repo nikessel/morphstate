@@ -1,0 +1,105 @@
+{
+  "title": "Restricted paths stay in their modules",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "Some paths belong in one module only. The shared lint `restricted_use` applies the rules of `[restricted_use]` in `dylint.toml`, where Clippy's lists cannot allow a module.",
+    "overview": "Each rule names paths (a function, a type, or a module with `*`) and the modules that may use them; a use anywhere else is flagged, and so is an allowed module where the rule never fires. `dylint.toml` holds no rule today, so the lint flags nothing: MACRO-D003 refuses files, the environment and the clock in all of morphstate through Clippy, with no module allowed, and calls for a lint of this kind only where Clippy cannot hold a rule.",
+    "record": "Added on 2026-12-05 by the coordinator's ruling that every shared lint run here holds a requirement.",
+    "as_of": {
+      "revision": "3f0b1b68dd55",
+      "code": "0cb7550e5d52"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "morphstate SHALL use each path that a rule of `restricted_use` in `dylint.toml` names only inside the modules that the rule allows.",
+  "parents": [
+    {
+      "parent": "MACRO-R003",
+      "revision": "81ccbe92cf00"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "patch",
+  "enforcers": [
+    {
+      "analysis": {
+        "why_not_stronger": "@lint"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/lib.rs::lints::dev_lints::restricted_use"
+    ],
+    "enforcer": [
+      {
+        "class": "analysis",
+        "selector": "src/lib.rs::lints::dev_lints::restricted_use"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "MACRO-D003": {
+        "revision": "f78df2952d5a"
+      }
+    },
+    "terms": {
+      "module": "5b8ffd58877a",
+      "path": "740b9f452041"
+    }
+  }
+}

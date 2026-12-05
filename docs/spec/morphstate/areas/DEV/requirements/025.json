@@ -1,0 +1,104 @@
+{
+  "title": "No hash order in written output",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "A hash container iterates in a new order on each run, so a value written from one differs each time. The shared lint `unordered_in_output` flags it in written types.",
+    "overview": "The lint flags a field that holds a `HashMap` or `HashSet`, also inside another type's generic arguments, in a struct or enum that implements `serde::Serialize` or `std::fmt::Display`; for `Serialize` alone a skipped field or one with its own `serialize_with` is left alone. Clippy's `disallowed_types` list already refuses `HashMap`, `HashSet` and `RandomState` in all of morphstate's code, since a macro's output is the same on every run (MACRO-D003); the lint keeps the rule for written types if that list changes.",
+    "record": "Added on 2026-12-05 by the coordinator's ruling that every shared lint run here holds a requirement.",
+    "as_of": {
+      "revision": "f2fbcc912b1b",
+      "code": "a3d2616d9f77"
+    }
+  },
+  "allow": {
+    "L005": "@shapes-of-one-lint"
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "morphstate SHALL hold no `HashMap` or `HashSet` in a field of a type that implements `Serialize` or `Display`.",
+  "parents": [
+    {
+      "parent": "MACRO-R003",
+      "revision": "81ccbe92cf00"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "patch",
+  "enforcers": [
+    {
+      "analysis": {
+        "why_not_stronger": "@lint"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/lib.rs::lints::dev_lints::unordered_in_output"
+    ],
+    "enforcer": [
+      {
+        "class": "analysis",
+        "selector": "src/lib.rs::lints::dev_lints::unordered_in_output"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "MACRO-D003": {
+        "revision": "f78df2952d5a"
+      }
+    }
+  }
+}

@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "A failure that the code turns into a value goes on as if nothing happened, and the developer meets the bug far from its cause, or never.",
-    "overview": "The shapes: an error swapped for a default, a number cut short by a cast, a must-use result dropped, or an error that is only text and so cannot be matched. morphstate's errors become compile errors for an author (DIAG-D001), so an error dropped inside the macros is a mistake in the author's input that no one is told about. The lints under DEV-D002, DEV-D003 and DEV-D004 hold this need.",
+    "overview": "The shapes: an error swapped for a default, a number cut short by a cast, a must-use result dropped, an error that is only text and so cannot be matched, code that branches on an error message, or a value built without the check its type stands for. morphstate's errors become compile errors for an author (DIAG-D001), so an error dropped inside the macros is a mistake in the author's input that no one is told about. The lints under DEV-D002, DEV-D003, DEV-D004 and DEV-D008 hold this need.",
     "record": "Written with the DEV area on 2026-12-05, from nikessel's instruction that the three repos share one set of lints, each holding a rule of the DEV spec.",
     "as_of": {
       "revision": "6c8381f01b1c"
@@ -29,6 +29,18 @@
     {
       "date": "2026-12-05",
       "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

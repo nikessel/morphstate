@@ -127,11 +127,11 @@
     "hash": "45278f2248109693b052967212ceee7a005c7de7",
     "mode": "autonomous"
   },
-  "src/lib.rs:284-343": {
+  "src/lib.rs:290-349": {
     "hash": "9803ec04f748b78e2fe75cc3e2030bdac77d517a",
     "mode": "autonomous"
   },
-  "src/lib.rs:318-336": {
+  "src/lib.rs:324-342": {
     "hash": "6b79701b2e46919a4b1e4f5fb7d54072b7540912",
     "mode": "autonomous"
   },
@@ -163,6 +163,18 @@
     "hash": "47329d3881773cb2539fe2bf780725b9512cf031",
     "mode": "autonomous"
   },
+  "src/lib.rs::lints::dev_lints::deser_bypasses_constructor": {
+    "hash": "6922e52ce307a4446824508280c855b307e5e35f",
+    "mode": "autonomous"
+  },
+  "src/lib.rs::lints::dev_lints::emptiness_refused_at_runtime": {
+    "hash": "aa5b3549321ceb8e876f68900cdcd33342529c85",
+    "mode": "autonomous"
+  },
+  "src/lib.rs::lints::dev_lints::error_message_branch": {
+    "hash": "64a34678316093f3068c7ae9a9245b249e6075e0",
+    "mode": "autonomous"
+  },
   "src/lib.rs::lints::dev_lints::ignored_test_without_reason": {
     "hash": "2dabde7640f4d9483f2dc70fd8b383af2763837d",
     "mode": "autonomous"
@@ -175,6 +187,18 @@
     "hash": "50984b8cac5869ea74e33b90a99292b2ddef5da4",
     "mode": "autonomous"
   },
+  "src/lib.rs::lints::dev_lints::public_newtype_field": {
+    "hash": "de09721c2d11d956e3c06bf954778e64b6125adb",
+    "mode": "autonomous"
+  },
+  "src/lib.rs::lints::dev_lints::real_sleep_in_test": {
+    "hash": "5d15cdeeea7ee2c30450107b477d0eef8bdf4dc2",
+    "mode": "autonomous"
+  },
+  "src/lib.rs::lints::dev_lints::restricted_use": {
+    "hash": "78d5184e70cffa519a30f2c5ba47a71dfb2aa545",
+    "mode": "autonomous"
+  },
   "src/lib.rs::lints::dev_lints::silent_error_fallback": {
     "hash": "f51fbe4171b84853865992b9df86ae93f71b2bc2",
     "mode": "autonomous"
@@ -185,6 +209,10 @@
   },
   "src/lib.rs::lints::dev_lints::test_without_assertion": {
     "hash": "cc7055bb5bf8a758609a2ae6d2facf4a502c6010",
+    "mode": "autonomous"
+  },
+  "src/lib.rs::lints::dev_lints::unordered_in_output": {
+    "hash": "b4e9d308d0551642f2de34b463257c91b6bde486",
     "mode": "autonomous"
   },
   "src/lib.rs::lints::dev_lints::unsafe_in_quote": {
