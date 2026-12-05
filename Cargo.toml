@@ -49,6 +49,18 @@ indexing_slicing = "deny"
 unreachable = "deny"
 todo = "deny"
 unimplemented = "deny"
+# Every suppression is an `#[expect]` that says why; it fails once the lint stops firing.
+allow_attributes = "deny"
+allow_attributes_without_reason = "deny"
+# No value marked `#[must_use]` is thrown away unseen.
+let_underscore_must_use = "deny"
+# No debugging leftovers: a macro prints nothing.
+dbg_macro = "deny"
+print_stdout = "deny"
+print_stderr = "deny"
+# A public function says when it fails and when it panics.
+missing_errors_doc = "deny"
+missing_panics_doc = "deny"
 
 [workspace]
 members = ["tests/crates/user2021", "tests/crates/user2024"]

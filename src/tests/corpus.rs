@@ -8,7 +8,7 @@ use quote::{ToTokens, quote};
 use syn::{Attribute, Item, ItemImpl, ItemStruct, Meta, Type};
 
 /// The source of the typestate types of the run-time tests.
-#[allow(
+#[expect(
     clippy::disallowed_macros,
     reason = "the test reads its own corpus at build time; the macros read nothing"
 )]

@@ -175,7 +175,7 @@ fn without_the_feature_no_case_gets_a_diagram_or_the_script() {
 }
 
 /// The manifest, whose features say what is on by default.
-#[allow(
+#[expect(
     clippy::disallowed_macros,
     reason = "the test reads the manifest at build time; the macros read nothing"
 )]
@@ -229,21 +229,21 @@ fn the_macros_take_the_feature_from_cargo() {
 }
 
 /// The crate documentation, whose first example the documentation draws.
-#[allow(
+#[expect(
     clippy::disallowed_macros,
     reason = "the test reads the crate documentation at build time; the macros read nothing"
 )]
 const LIB: &str = include_str!("../lib.rs");
 
 /// The README, the front page of the crate on crates.io.
-#[allow(
+#[expect(
     clippy::disallowed_macros,
     reason = "the test reads the README at build time; the macros read nothing"
 )]
 const README: &str = include_str!("../../README.md");
 
 /// The diagram that the crate documentation shows.
-#[allow(
+#[expect(
     clippy::disallowed_macros,
     reason = "the test reads the crate documentation at build time; the macros read nothing"
 )]

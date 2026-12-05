@@ -14,7 +14,10 @@ stateDiagram-v2
 */
 impl Signal<Green> {
     /// The receiver written with its type.
-    #[allow(clippy::needless_arbitrary_self_type)]
+    #[expect(
+        clippy::needless_arbitrary_self_type,
+        reason = "the check covers a receiver written with its type, `self: Self`"
+    )]
     #[must_use]
     #[transition(__morphstate_spent)]
     pub fn stop(self: Self) -> Signal<Red> {

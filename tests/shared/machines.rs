@@ -274,7 +274,10 @@ pub mod delivery {
     impl Signal<Green> {
         /// The receiver written with its type.
         #[transition(Green => Red)]
-        #[allow(clippy::needless_arbitrary_self_type)]
+        #[expect(
+            clippy::needless_arbitrary_self_type,
+            reason = "the check covers a receiver written with its type, `self: Self`"
+        )]
         pub fn stop(self: Self) -> _ {
             Red
         }

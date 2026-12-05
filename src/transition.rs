@@ -366,7 +366,12 @@ pub(crate) fn expand(cx: &Impl<'_>, mut method: ImplItemFn) -> syn::Result<Gener
     };
 
     let edges = edges(cx, &method, &resolved, spec.else_state.as_ref().map(|(_, s)| s));
-    method = build(cx, method, &kind, &resolved, new_type, else_target, spelled_default, self_token);
+    let target = Target {
+        new_type,
+        else_target,
+        spelled_default,
+    };
+    method = build(cx, method, &kind, &resolved, target, self_token);
     if let Some(attr) = attrs.first() {
         method.attrs.push(spent(attr));
     }
@@ -621,18 +626,30 @@ fn edges(
     out
 }
 
+/// The types a transition returns into.
+struct Target {
+    /// The type of the value after the change.
+    new_type: Type,
+    /// The error state and the type of the value in it, for a transition with `else`.
+    else_target: Option<(Type, Type)>,
+    /// Whether a slot left to its default was spelled out in one of the types.
+    spelled_default: bool,
+}
+
 /// Write the generated method: its full return type and its body.
-#[allow(clippy::too_many_arguments)]
 fn build(
     cx: &Impl<'_>,
     mut method: ImplItemFn,
     kind: &Kind,
     resolved: &[Resolved],
-    new_type: Type,
-    else_target: Option<(Type, Type)>,
-    spelled_default: bool,
+    target: Target,
     self_token: Token![self],
 ) -> ImplItemFn {
+    let Target {
+        new_type,
+        else_target,
+        spelled_default,
+    } = target;
     let local = |name: &str| Ident::new(name, Span::mixed_site());
     let result = local("__morphstate_result");
     let error = local("__morphstate_error");
