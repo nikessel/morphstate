@@ -5,9 +5,9 @@
       "since": "2026-11-26"
     }
   },
-  "rationale": [
-    "Built differently from the context above, which says node ids are numbered where two would clash: each id is `s_` followed by the spelling of the state, with every character other than an ASCII letter or digit written as an escape of its code point. Two different spellings then never share an id, in any order of the edges, so no numbering is needed and an id does not depend on which other states the diagram holds."
-  ],
+  "context": {
+    "overview": "Built differently from the context above, which says node ids are numbered where two would clash: each id is `s_` followed by the spelling of the state, with every character other than an ASCII letter or digit written as an escape of its code point. Two different spellings then never share an id, in any order of the edges, so no numbering is needed and an id does not depend on which other states the diagram holds.\n\nShape: each `#[transitions]` impl gets a doc block ```` ```mermaid ```` with `stateDiagram-v2` and one line per edge per state parameter, `Placed --> Shipped: ship`, an error-state edge labelled `ship fails`, a generic old state drawn from each listed state, or from one node for any state where the parameter has no list, each state with a node id of its own (a state such as `Tagged<u8>` is no valid id, so ids are made from the tokens and numbered where two would clash, with the state as written as the label), and a comment line `%% morphstate Order S` that marks it. The struct's docs get a small inline `<script>` that finds the marked blocks on the page, joins the blocks of each state parameter into one diagram, and loads Mermaid from a pinned jsdelivr URL with SRI. Without JS, or before the script runs, the blocks show as text, which still lists the edges. `#[typestate(S, diagram = false)]` turns it off. EV-004: docs.rs sends no CSP, so the inline script runs; whether Mermaid then renders there is DOC-A001 (an assumption). Old crate (EV-001): a header script the user wired into `[package.metadata.docs.rs]`, which read rustdoc's HTML structure. Lock-in cheap: docs are not API."
+  },
   "review": {
     "notes": [
       {
@@ -20,85 +20,85 @@
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "amended",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-12-03",
       "act": "reviewed",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     }
   ],
+  "options": {
+    "blocks-and-join": {
+      "summary": "A marked Mermaid block for each impl, a script on the struct that joins and draws them, and text where the script does not run."
+    },
+    "edges-on-struct": {
+      "summary": "The author lists the transitions on the struct as well."
+    },
+    "header-script": {
+      "summary": "The old script in the header of the page, which read the page of `rustdoc` and which the author had to wire into `Cargo.toml`."
+    },
+    "module-attribute": {
+      "summary": "One attribute on a module that sees the whole machine."
+    },
+    "per-impl-only": {
+      "summary": "Only the diagram of each impl."
+    },
+    "svg": {
+      "summary": "An image drawn at compile time."
+    }
+  },
   "ruling": "Each impl adds a Mermaid diagram of its transitions to its docs, and a script on the struct joins them for each state parameter.",
   "chosen": {
     "key": "blocks-and-join",
-    "summary": "A marked Mermaid block for each impl, a script on the struct that joins and draws them, and text where the script does not run.",
     "because": "Each impl knows only its own transitions, so the whole machine can only be drawn on the page of the struct, where all impls meet."
   },
   "rejected": {
-    "edges-on-struct": {
-      "summary": "The author lists the transitions on the struct as well.",
-      "because": "It repeats each transition and can disagree with the methods."
-    },
-    "header-script": {
-      "summary": "The old script in the header of the page, which read the page of `rustdoc` and which the author had to wire into `Cargo.toml`.",
-      "because": "It broke when `rustdoc` changed its pages, and each author had to set it up."
-    },
-    "module-attribute": {
-      "summary": "One attribute on a module that sees the whole machine.",
-      "because": "MACRO-D001 already rejects one module for the machine."
-    },
-    "per-impl-only": {
-      "summary": "Only the diagram of each impl.",
-      "because": "The reader would not see the whole machine, which NEED-005 asks for."
-    },
-    "svg": {
-      "summary": "An image drawn at compile time.",
-      "because": "No macro sees all impls at once, so it could only draw a part."
-    }
+    "edges-on-struct": "It repeats each transition and can disagree with the methods.",
+    "header-script": "It broke when `rustdoc` changed its pages, and each author had to set it up.",
+    "module-attribute": "MACRO-D001 already rejects one module for the machine.",
+    "per-impl-only": "The reader would not see the whole machine, which NEED-005 asks for.",
+    "svg": "No macro sees all impls at once, so it could only draw a part."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "assumptions": {
       "DOC-A001": {
@@ -132,9 +132,6 @@
       "transition": "9f77f8a5f7f6"
     }
   },
-  "context": [
-    "Shape: each `#[transitions]` impl gets a doc block ```` ```mermaid ```` with `stateDiagram-v2` and one line per edge per state parameter, `Placed --> Shipped: ship`, an error-state edge labelled `ship fails`, a generic old state drawn from each listed state, or from one node for any state where the parameter has no list, each state with a node id of its own (a state such as `Tagged<u8>` is no valid id, so ids are made from the tokens and numbered where two would clash, with the state as written as the label), and a comment line `%% morphstate Order S` that marks it. The struct's docs get a small inline `<script>` that finds the marked blocks on the page, joins the blocks of each state parameter into one diagram, and loads Mermaid from a pinned jsdelivr URL with SRI. Without JS, or before the script runs, the blocks show as text, which still lists the edges. `#[typestate(S, diagram = false)]` turns it off. EV-004: docs.rs sends no CSP, so the inline script runs; whether Mermaid then renders there is DOC-A001 (an assumption). Old crate (EV-001): a header script the user wired into `[package.metadata.docs.rs]`, which read rustdoc's HTML structure. Lock-in cheap: docs are not API."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

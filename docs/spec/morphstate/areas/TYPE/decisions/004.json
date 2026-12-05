@@ -5,6 +5,9 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "overview": "Session-2 question 4. Shape: `#[typestate(S: Stage in [Cart, Placed, Shipped])]` generates `pub trait Stage: __morphstate_sealed::Stage {}` with the struct's visibility, the supertrait in a `#[doc(hidden)]` module named for the struct (`__morphstate_sealed_Order`, so several typestate types may share a module), `impl Stage for Cart {}` for each listed state, and `#[diagnostic::on_unimplemented(message = \"`{Self}` is not a state of `Order`\", note = \"the states of `S` are: Cart, Placed, Shipped; a generic impl needs the bound `S: Stage`\")]`. The note covers `impl<S> Order<S>`, which the added bound makes an error. The struct then reads `struct Order<S: Stage>`. Fixes point 5 of what went wrong (EV-003): the bound was the author's to write. Point 3 (states compared as token strings) goes: a state listed twice is two impls of one trait, which rustc rejects as E0119, so `Idle` and `crate::Idle` are found to be the same. Point 4 stays: inside the defining crate a child module can implement the hidden supertrait; doing so names an item in a `__morphstate` module, which is a clear sign of intent. A trait named like the struct, or two state parameters sharing a trait name, give rustc's E0428, which DIAG-D001 leaves to it. The list is optional; an open state parameter accepts any type. Lock-in costly: the syntax and the generated trait are public."
+  },
   "review": {
     "notes": [
       {
@@ -17,64 +20,65 @@
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-12-03",
       "act": "reviewed",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     }
   ],
+  "options": {
+    "author-bound": {
+      "summary": "Leave the bound to the author, as the old crate did."
+    },
+    "crate-sealing": {
+      "summary": "Claim sealing inside the crate as well."
+    },
+    "no-sealing": {
+      "summary": "No state lists; every state parameter is open."
+    },
+    "seal-and-bound": {
+      "summary": "`S: Stage in [A, B]` generates the trait `Stage`, sealed against other crates, and bounds `S` by it."
+    }
+  },
   "ruling": "A state list generates a sealed trait that each listed state implements, and the macro adds the bound of that trait to the state parameter.",
   "chosen": {
     "key": "seal-and-bound",
-    "summary": "`S: Stage in [A, B]` generates the trait `Stage`, sealed against other crates, and bounds `S` by it.",
     "because": "It keeps the old syntax, and the list then does what it says with no bound to forget."
   },
   "rejected": {
-    "author-bound": {
-      "summary": "Leave the bound to the author, as the old crate did.",
-      "because": "A list without the bound restricts nothing, and nothing warns the author."
-    },
-    "crate-sealing": {
-      "summary": "Claim sealing inside the crate as well.",
-      "because": "Stable Rust cannot hide an item from the child modules of a crate, so the claim would be false."
-    },
-    "no-sealing": {
-      "summary": "No state lists; every state parameter is open.",
-      "because": "An author could not close the set of states, which other crates could then grow."
-    }
+    "author-bound": "A list without the bound restricts nothing, and nothing warns the author.",
+    "crate-sealing": "Stable Rust cannot hide an item from the child modules of a crate, so the claim would be false.",
+    "no-sealing": "An author could not close the set of states, which other crates could then grow."
   },
-  "lock_in": "costly",
+  "lock_in": "major",
   "grounds": {
     "reports": {
       "EV-003": {
@@ -92,9 +96,6 @@
       "trait": "30c1bff53907"
     }
   },
-  "context": [
-    "Session-2 question 4. Shape: `#[typestate(S: Stage in [Cart, Placed, Shipped])]` generates `pub trait Stage: __morphstate_sealed::Stage {}` with the struct's visibility, the supertrait in a `#[doc(hidden)]` module named for the struct (`__morphstate_sealed_Order`, so several typestate types may share a module), `impl Stage for Cart {}` for each listed state, and `#[diagnostic::on_unimplemented(message = \"`{Self}` is not a state of `Order`\", note = \"the states of `S` are: Cart, Placed, Shipped; a generic impl needs the bound `S: Stage`\")]`. The note covers `impl<S> Order<S>`, which the added bound makes an error. The struct then reads `struct Order<S: Stage>`. Fixes point 5 of what went wrong (EV-003): the bound was the author's to write. Point 3 (states compared as token strings) goes: a state listed twice is two impls of one trait, which rustc rejects as E0119, so `Idle` and `crate::Idle` are found to be the same. Point 4 stays: inside the defining crate a child module can implement the hidden supertrait; doing so names an item in a `__morphstate` module, which is a clear sign of intent. A trait named like the struct, or two state parameters sharing a trait name, give rustc's E0428, which DIAG-D001 leaves to it. The list is optional; an open state parameter accepts any type. Lock-in costly: the syntax and the generated trait are public."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

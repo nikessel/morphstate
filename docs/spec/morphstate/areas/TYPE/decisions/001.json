@@ -5,6 +5,9 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "overview": "Session-2 question 1. The old crate wrote `#[typestate(S, P)] struct Order<'a, T, S, P, const N: usize> {..}`: each name must be a type parameter, and lifetimes, const parameters and other type parameters pass through every change unchanged (EV-003, Dimensions). statum takes the first parameter only; state-shift generates the parameters; typestate allows one. The old crate's word 'dimension' is 'state parameter' in this spec. Lock-in costly: the attribute's syntax is public."
+  },
   "review": {
     "notes": [
       {
@@ -17,64 +20,65 @@
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-12-03",
       "act": "reviewed",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     }
   ],
+  "options": {
+    "every-type-parameter": {
+      "summary": "Every type parameter of the struct is a state parameter."
+    },
+    "named-in-attribute": {
+      "summary": "The attribute lists the state parameters by name."
+    },
+    "one-parameter": {
+      "summary": "One state parameter only, as `statum` has."
+    },
+    "state-on-parameter": {
+      "summary": "An attribute on each state parameter, as in `struct Order<#[state] S>`."
+    }
+  },
   "ruling": "The typestate attribute names the state parameters, as in `typestate(S, P)`, and every other generic parameter passes through unchanged.",
   "chosen": {
     "key": "named-in-attribute",
-    "summary": "The attribute lists the state parameters by name.",
     "because": "It is what the old crate did, it reads at the top of the struct, and the other generic parameters stay plain Rust."
   },
   "rejected": {
-    "every-type-parameter": {
-      "summary": "Every type parameter of the struct is a state parameter.",
-      "because": "The struct could then have no type parameter of its own, such as the type of an id."
-    },
-    "one-parameter": {
-      "summary": "One state parameter only, as `statum` has.",
-      "because": "NEED-004 asks for several independent states at once."
-    },
-    "state-on-parameter": {
-      "summary": "An attribute on each state parameter, as in `struct Order<#[state] S>`.",
-      "because": "Attributes on generic parameters are rare and harder to read."
-    }
+    "every-type-parameter": "The struct could then have no type parameter of its own, such as the type of an id.",
+    "one-parameter": "NEED-004 asks for several independent states at once.",
+    "state-on-parameter": "Attributes on generic parameters are rare and harder to read."
   },
-  "lock_in": "costly",
+  "lock_in": "major",
   "grounds": {
     "reports": {
       "EV-003": {
@@ -90,9 +94,6 @@
       "typestate attribute": "04df99c9237b"
     }
   },
-  "context": [
-    "Session-2 question 1. The old crate wrote `#[typestate(S, P)] struct Order<'a, T, S, P, const N: usize> {..}`: each name must be a type parameter, and lifetimes, const parameters and other type parameters pass through every change unchanged (EV-003, Dimensions). statum takes the first parameter only; state-shift generates the parameters; typestate allows one. The old crate's word 'dimension' is 'state parameter' in this spec. Lock-in costly: the attribute's syntax is public."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

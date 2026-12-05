@@ -9,39 +9,36 @@
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "linked",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     }
@@ -54,7 +51,7 @@
     }
   ],
   "risk": "high",
-  "lock_in": "costly",
+  "lock_in": "major",
   "enforcers": [
     {
       "test": {
@@ -64,16 +61,12 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/transition.rs::build",
-        "hash": "3cbf61a76d86d8552e3711eb66166f89160b8067"
-      }
+      "src/transition.rs::build"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/shared/checks.rs::the_body_moves_the_old_data",
-        "hash": "b1b2e8edfe417d392122fdcc3fe002e272079168"
+        "selector": "tests/shared/checks.rs::the_body_moves_the_old_data"
       }
     ]
   },
@@ -98,6 +91,5 @@
       "state": "745cefe3c433",
       "transition": "9f77f8a5f7f6"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

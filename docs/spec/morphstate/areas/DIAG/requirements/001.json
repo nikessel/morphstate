@@ -9,52 +9,48 @@
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "linked",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-12-03",
       "act": "reviewed",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     }
@@ -67,7 +63,7 @@
     }
   ],
   "risk": "high",
-  "lock_in": "costly",
+  "lock_in": "major",
   "enforcers": [
     {
       "test": {
@@ -77,16 +73,12 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/errors.rs",
-        "hash": "9a56a5dc75120e67332570852208890d0839913f"
-      }
+      "src/errors.rs"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/ui.rs::ui",
-        "hash": "c550ac421764ffd6957bf4057d70608c11af6326"
+        "selector": "tests/ui.rs::ui"
       }
     ]
   },
@@ -100,6 +92,5 @@
       "compile error": "b0fa63f48fd0",
       "token": "9f361783021f"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

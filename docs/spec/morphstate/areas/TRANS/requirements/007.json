@@ -9,52 +9,48 @@
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "linked",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "linked",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     }
@@ -67,7 +63,7 @@
     }
   ],
   "risk": "high",
-  "lock_in": "costly",
+  "lock_in": "major",
   "enforcers": [
     {
       "test": {
@@ -77,25 +73,17 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/transition.rs::build",
-        "hash": "3cbf61a76d86d8552e3711eb66166f89160b8067"
-      },
-      {
-        "selector": "src/tokens.rs::fill_placeholders",
-        "hash": "bea803b0c8db15cb0504beaf60cceb57994d4f9c"
-      }
+      "src/transition.rs::build",
+      "src/tokens.rs::fill_placeholders"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/ui/fail/body_type.rs",
-        "hash": "4cdd251adb20e6f63fb90e741b9552f441b44370"
+        "selector": "tests/ui/fail/body_type.rs"
       },
       {
         "class": "test",
-        "selector": "src/tests/snapshots.rs::expansions",
-        "hash": "254d3cd7a479e086f5fa56be63fa6a46a6821591"
+        "selector": "src/tests/snapshots.rs::expansions"
       }
     ]
   },
@@ -115,6 +103,5 @@
       "return type": "aa9f8ef9c0c9",
       "transition": "9f77f8a5f7f6"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

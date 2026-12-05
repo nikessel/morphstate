@@ -5,9 +5,9 @@
       "since": "2026-11-26"
     }
   },
-  "rationale": [
-    "The context above writes the default in the attribute, as `#[typestate(S, P = Unpaid)]`; that is a slip. The attribute takes no defaults: a default is written on the struct, as `#[typestate(S, P)] struct Order<S, P = Unpaid>`, and the macro reads it from there."
-  ],
+  "context": {
+    "overview": "The context above writes the default in the attribute, as `#[typestate(S, P = Unpaid)]`; that is a slip. The attribute takes no defaults: a default is written on the struct, as `#[typestate(S, P)] struct Order<S, P = Unpaid>`, and the macro reads it from there.\n\nWith `#[typestate(S, P = Unpaid)] struct Order<S, P = Unpaid>`, `#[transitions] impl Order<Cart>` is `Order<Cart, Unpaid>`; the old crate could not see the default and asked the author to write the state out (EV-003, point 6 of what went wrong). Through MACRO-D001 the struct's tokens are at hand, so the default fills the gap. The old state may be a type parameter of the impl: `impl<S: Stage> Order<S> { #[transition(S => Cancelled)] fn cancel(self) -> _ }` is a transition from every state. Spelling means tokens: `Cart` and `crate::Cart` do not match, which gives an error at the transition (\"`crate::Cart` is not an argument of `Order<Cart>`\"). Two arguments with the same spelling need the parameter name (TRANS-D001). The tokens of a default resolve in the module of the impl, not of the struct, so per MACRO-D002 each default the generated code spells out is checked against the impl's own type, and a wrong match fails to compile."
+  },
   "review": {
     "notes": [
       {
@@ -20,73 +20,73 @@
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "amended",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-12-03",
       "act": "reviewed",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     }
   ],
+  "options": {
+    "parameter-always": {
+      "summary": "Name the state parameter in each transition."
+    },
+    "spelling-with-defaults": {
+      "summary": "Match the old state token by token against each argument of the type of the impl, with the defaults of the struct filled in."
+    },
+    "trait-matching": {
+      "summary": "Find the state parameter through traits at compile time."
+    }
+  },
   "ruling": "morphstate finds the state parameter that a transition changes by matching its old state against the arguments of the type of the impl.",
   "chosen": {
     "key": "spelling-with-defaults",
-    "summary": "Match the old state token by token against each argument of the type of the impl, with the defaults of the struct filled in.",
     "because": "The macro now sees the struct, so an impl that leaves a state to its default works, and a wrong match fails to compile."
   },
   "rejected": {
-    "parameter-always": {
-      "summary": "Name the state parameter in each transition.",
-      "because": "TRANS-D001 lets the author name it where the old state does not tell, which is rare."
-    },
-    "trait-matching": {
-      "summary": "Find the state parameter through traits at compile time.",
-      "because": "It needs a trait for each state, which an open state parameter does not have."
-    }
+    "parameter-always": "TRANS-D001 lets the author name it where the old state does not tell, which is rare.",
+    "trait-matching": "It needs a trait for each state, which an open state parameter does not have."
   },
-  "lock_in": "costly",
+  "lock_in": "major",
   "grounds": {
     "decisions": {
       "MACRO-D001": {
@@ -112,9 +112,6 @@
       "transition": "9f77f8a5f7f6"
     }
   },
-  "context": [
-    "With `#[typestate(S, P = Unpaid)] struct Order<S, P = Unpaid>`, `#[transitions] impl Order<Cart>` is `Order<Cart, Unpaid>`; the old crate could not see the default and asked the author to write the state out (EV-003, point 6 of what went wrong). Through MACRO-D001 the struct's tokens are at hand, so the default fills the gap. The old state may be a type parameter of the impl: `impl<S: Stage> Order<S> { #[transition(S => Cancelled)] fn cancel(self) -> _ }` is a transition from every state. Spelling means tokens: `Cart` and `crate::Cart` do not match, which gives an error at the transition (\"`crate::Cart` is not an argument of `Order<Cart>`\"). Two arguments with the same spelling need the parameter name (TRANS-D001). The tokens of a default resolve in the module of the impl, not of the struct, so per MACRO-D002 each default the generated code spells out is checked against the impl's own type, and a wrong match fails to compile."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

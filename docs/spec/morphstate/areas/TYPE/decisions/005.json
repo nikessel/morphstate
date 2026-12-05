@@ -5,6 +5,9 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "overview": "Session-2 question 5. Point 7 of what went wrong (EV-003): anyone who can see the fields can build a value in any combination of states. That is plain Rust and holds for every typestate library without hidden fields; the answer is field visibility: private fields plus `impl Order<Cart> { pub fn new(..) -> Self }` written by the author means other modules can only start in `Cart`. A default on a state parameter (`S = Cart`) is plain Rust and stays allowed; TRANS-D006 reads it. Lock-in cheap: a constructor can be added later."
+  },
   "review": {
     "notes": [
       {
@@ -17,64 +20,65 @@
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-12-03",
       "act": "reviewed",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     }
   ],
+  "options": {
+    "author-builds": {
+      "summary": "The first value is a struct literal or a constructor that the author writes."
+    },
+    "builder": {
+      "summary": "A builder for the first value, as `statum` has."
+    },
+    "generated-new": {
+      "summary": "A constructor generated from the defaults of the state parameters."
+    },
+    "start-marker": {
+      "summary": "A start state named in the attribute, with a constructor only for it."
+    }
+  },
   "ruling": "morphstate generates no constructor and has no start state, so the author builds the first value and controls who may build it.",
   "chosen": {
     "key": "author-builds",
-    "summary": "The first value is a struct literal or a constructor that the author writes.",
     "because": "Field visibility already says who may build a value in a state, and it is what the old crate did."
   },
   "rejected": {
-    "builder": {
-      "summary": "A builder for the first value, as `statum` has.",
-      "because": "WONT-001 rules out builders that check fields."
-    },
-    "generated-new": {
-      "summary": "A constructor generated from the defaults of the state parameters.",
-      "because": "It needs data for each start state, which a default does not give."
-    },
-    "start-marker": {
-      "summary": "A start state named in the attribute, with a constructor only for it.",
-      "because": "Code that can see the fields can still build any state, so the marker would promise what it cannot hold."
-    }
+    "builder": "WONT-001 rules out builders that check fields.",
+    "generated-new": "It needs data for each start state, which a default does not give.",
+    "start-marker": "Code that can see the fields can still build any state, so the marker would promise what it cannot hold."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-003": {
@@ -89,9 +93,6 @@
       "state": "745cefe3c433"
     }
   },
-  "context": [
-    "Session-2 question 5. Point 7 of what went wrong (EV-003): anyone who can see the fields can build a value in any combination of states. That is plain Rust and holds for every typestate library without hidden fields; the answer is field visibility: private fields plus `impl Order<Cart> { pub fn new(..) -> Self }` written by the author means other modules can only start in `Cart`. A default on a state parameter (`S = Cart`) is plain Rust and stays allowed; TRANS-D006 reads it. Lock-in cheap: a constructor can be added later."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

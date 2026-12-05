@@ -9,52 +9,48 @@
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "linked",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "linked",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     }
@@ -67,7 +63,7 @@
     }
   ],
   "risk": "medium",
-  "lock_in": "costly",
+  "lock_in": "major",
   "enforcers": [
     {
       "test": {
@@ -77,26 +73,20 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/diagram.rs::node_id",
-        "hash": "1658fcf80f5f1439108639289d43ac72310f897c"
-      }
+      "src/diagram.rs::node_id"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "src/diagram.rs::tests::different_spellings_never_share_a_node_id",
-        "hash": "48186a63b0ac3c5a68e69a918dfa836775cc728a"
+        "selector": "src/diagram.rs::tests::different_spellings_never_share_a_node_id"
       },
       {
         "class": "test",
-        "selector": "src/tests/diagrams.rs::states_of_any_spelling_get_node_ids_of_their_own",
-        "hash": "e7eba342f46a98359b6cceede23b9d8d7abfb979"
+        "selector": "src/tests/diagrams.rs::states_of_any_spelling_get_node_ids_of_their_own"
       },
       {
         "class": "test",
-        "selector": "src/diagram.rs::tests::a_quote_in_a_state_stays_inside_its_label",
-        "hash": "5a79cbc034d2beb6fe42218f58f9266d74840588"
+        "selector": "src/diagram.rs::tests::a_quote_in_a_state_stays_inside_its_label"
       }
     ]
   },
@@ -109,6 +99,5 @@
     "terms": {
       "state": "745cefe3c433"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

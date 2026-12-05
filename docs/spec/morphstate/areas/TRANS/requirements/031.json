@@ -9,39 +9,36 @@
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "linked",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     }
@@ -54,7 +51,7 @@
     }
   ],
   "risk": "high",
-  "lock_in": "costly",
+  "lock_in": "major",
   "enforcers": [
     {
       "test": {
@@ -64,25 +61,17 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/transition.rs::build",
-        "hash": "3cbf61a76d86d8552e3711eb66166f89160b8067"
-      },
-      {
-        "selector": "src/transition.rs::<Impl<'_>>::spelled_through",
-        "hash": "5c538ac7b78c3a42c89eee110aa753f321e517d1"
-      }
+      "src/transition.rs::build",
+      "src/transition.rs::<Impl<'_>>::spelled_through"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/shared/checks.rs::a_spelled_default_is_the_default",
-        "hash": "3d46541e23b05f6a9c2f117ab545b18d602bb1de"
+        "selector": "tests/shared/checks.rs::a_spelled_default_is_the_default"
       },
       {
         "class": "test",
-        "selector": "tests/ui/fail/spelled_default_elsewhere.rs",
-        "hash": "16bd34779b7e19f36c8a633ede22b291c7725374"
+        "selector": "tests/ui/fail/spelled_default_elsewhere.rs"
       }
     ]
   },
@@ -100,6 +89,5 @@
       "default": "8c3690864ee0",
       "state parameter": "4f18e2d400ce"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

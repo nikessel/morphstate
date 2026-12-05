@@ -9,46 +9,43 @@
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "linked",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "linked",
-      "mode": "autonomous",
+      "mode": "before:autonomous",
       "author": {
         "person": {
           "name": "nikessel"
@@ -58,39 +55,36 @@
     {
       "date": "2026-12-03",
       "act": "linked",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-12-03",
       "act": "linked",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-12-03",
       "act": "linked",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     }
@@ -103,7 +97,7 @@
     }
   ],
   "risk": "high",
-  "lock_in": "costly",
+  "lock_in": "major",
   "enforcers": [
     {
       "analysis": {
@@ -118,41 +112,32 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/lib.rs:283-342",
-        "hash": "cc5d246c2c3018ccb5c7bbf211d2e4c65459bb25"
-      }
+      "src/lib.rs:283-342"
     ],
     "enforcer": [
       {
         "class": "analysis",
-        "selector": "Cargo.toml::lints::clippy::unwrap_used",
-        "hash": "595a2abde3e99747c6109f5ba57f5becde9fe5f8"
+        "selector": "Cargo.toml::lints::clippy::unwrap_used"
       },
       {
         "class": "analysis",
-        "selector": "Cargo.toml::lints::clippy::expect_used",
-        "hash": "9baa38dbcc1414ece1f80dd36dc59b5ae85a7046"
+        "selector": "Cargo.toml::lints::clippy::expect_used"
       },
       {
         "class": "analysis",
-        "selector": "Cargo.toml::lints::clippy::panic",
-        "hash": "c51540ed0a03a4c9782a0eff7ebb71658a4b0e04"
+        "selector": "Cargo.toml::lints::clippy::panic"
       },
       {
         "class": "analysis",
-        "selector": "Cargo.toml::lints::clippy::indexing_slicing",
-        "hash": "5fc9a94d9b4893f7b8a3d04d1e1832dcfa1fffa3"
+        "selector": "Cargo.toml::lints::clippy::indexing_slicing"
       },
       {
         "class": "analysis",
-        "selector": "Cargo.toml::lints::clippy::unreachable",
-        "hash": "ae0bf9441b6a7bb4d9ffc442be6ba83579da7a84"
+        "selector": "Cargo.toml::lints::clippy::unreachable"
       },
       {
         "class": "test",
-        "selector": "src/tests/mutations.rs::no_deletion_panics",
-        "hash": "af3ae7dcb8ef1f7ef0edd1794b2a44583ab78ef2"
+        "selector": "src/tests/mutations.rs::no_deletion_panics"
       }
     ]
   },
@@ -168,6 +153,5 @@
     "terms": {
       "panic": "5e1526ec305f"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

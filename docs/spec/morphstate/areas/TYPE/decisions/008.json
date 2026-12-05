@@ -5,6 +5,9 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "overview": "The old crate (EV-001) could generate an 'erased' enum over every combination of listed states, so a value could be stored in a collection or a field whose state is unknown at compile time, and matched later. It needs a closed state list for each state parameter. None of NEED-001 to NEED-010 asks for it, and WONT-008 (no state machine at run time) says morphstate keeps no state of a value as data at run time; an erased enum holds the state as its variant, so it sits close to that line. Adding it later is additive (a new option in the attribute). Lowest confidence of all decisions: nikessel built this in the old crate, so they may want it back."
+  },
   "review": {
     "notes": [
       {
@@ -17,56 +20,57 @@
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-12-03",
       "act": "reviewed",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     }
   ],
+  "options": {
+    "erased-enum": {
+      "summary": "An enum with one variant for each combination of listed states, as the old crate generated."
+    },
+    "none-yet": {
+      "summary": "No erased enum until a need asks for it."
+    }
+  },
   "ruling": "The first release of morphstate generates no enum that holds a value in any of its states.",
   "chosen": {
     "key": "none-yet",
-    "summary": "No erased enum until a need asks for it.",
     "because": "No need asks for it, and a value whose state is data at run time is close to what WONT-008 rules out."
   },
   "rejected": {
-    "erased-enum": {
-      "summary": "An enum with one variant for each combination of listed states, as the old crate generated.",
-      "because": "It is a large feature with no need behind it, and it can come later without a break."
-    }
+    "erased-enum": "It is a large feature with no need behind it, and it can come later without a break."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-001": {
@@ -81,9 +85,6 @@
       "state": "745cefe3c433"
     }
   },
-  "context": [
-    "The old crate (EV-001) could generate an 'erased' enum over every combination of listed states, so a value could be stored in a collection or a field whose state is unknown at compile time, and matched later. It needs a closed state list for each state parameter. None of NEED-001 to NEED-010 asks for it, and WONT-008 (no state machine at run time) says morphstate keeps no state of a value as data at run time; an erased enum holds the state as its variant, so it sits close to that line. Adding it later is additive (a new option in the attribute). Lowest confidence of all decisions: nikessel built this in the old crate, so they may want it back."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

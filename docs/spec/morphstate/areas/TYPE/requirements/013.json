@@ -9,52 +9,48 @@
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "linked",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-12-03",
       "act": "reviewed",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     }
@@ -67,7 +63,7 @@
     }
   ],
   "risk": "low",
-  "lock_in": "costly",
+  "lock_in": "major",
   "enforcers": [
     {
       "test": {
@@ -77,16 +73,12 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/machine.rs::<Machine>::read_struct",
-        "hash": "d241d64b8c2a6b3266ff102c15eead72346c388c"
-      }
+      "src/machine.rs::<Machine>::read_struct"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/ui/fail/not_a_type_parameter.rs",
-        "hash": "9bf5acc722dc808f69981a6857df3c2841eb4dc2"
+        "selector": "tests/ui/fail/not_a_type_parameter.rs"
       }
     ]
   },
@@ -101,6 +93,5 @@
       "type parameter": "f213b962ee2e",
       "typestate attribute": "04df99c9237b"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

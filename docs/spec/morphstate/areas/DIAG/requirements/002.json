@@ -9,91 +9,84 @@
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "linked",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "linked",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "reviewed",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-12-03",
       "act": "reviewed",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-12-03",
       "act": "reviewed",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     }
@@ -106,7 +99,7 @@
     }
   ],
   "risk": "medium",
-  "lock_in": "costly",
+  "lock_in": "major",
   "enforcers": [
     {
       "test": {
@@ -116,29 +109,18 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/errors.rs",
-        "hash": "9a56a5dc75120e67332570852208890d0839913f"
-      },
-      {
-        "selector": "src/machine.rs::<Machine>::read",
-        "hash": "595fb6c03a318dbe7e3d8ddd855f73352d52f6ae"
-      },
-      {
-        "selector": "src/transition.rs::expand",
-        "hash": "bb5cafa1e085d5ac84327c40f94eed56323a7e92"
-      }
+      "src/errors.rs",
+      "src/machine.rs::<Machine>::read",
+      "src/transition.rs::expand"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/ui/fail/many_mistakes.rs",
-        "hash": "3027a82051e452c4f8e174571e35e62a53a1bea7"
+        "selector": "tests/ui/fail/many_mistakes.rs"
       },
       {
         "class": "test",
-        "selector": "tests/ui/fail/parse_error_and_more.rs",
-        "hash": "c5b234496359190d5163a847609cbe107658fb71"
+        "selector": "tests/ui/fail/parse_error_and_more.rs"
       }
     ]
   },
@@ -148,6 +130,5 @@
         "revision": "0f6d5fc627ff"
       }
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

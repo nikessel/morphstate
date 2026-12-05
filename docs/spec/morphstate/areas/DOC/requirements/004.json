@@ -9,65 +9,60 @@
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "linked",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "reviewed",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-12-03",
       "act": "reviewed",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     }
@@ -80,7 +75,7 @@
     }
   ],
   "risk": "low",
-  "lock_in": "costly",
+  "lock_in": "major",
   "enforcers": [
     {
       "test": {
@@ -90,20 +85,13 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/typestate.rs::generate",
-        "hash": "62c89398ae92483bd725272c0a3b8abbbe5988cf"
-      },
-      {
-        "selector": "src/transitions.rs::expand_impl",
-        "hash": "ffe3021ccc5dd5997255c785188f2d40cf370e09"
-      }
+      "src/typestate.rs::generate",
+      "src/transitions.rs::expand_impl"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "src/tests/diagrams.rs::diagram_false_turns_off_the_diagrams_and_the_script",
-        "hash": "91a3a54f965f9ba429b31e32659a909e951b656c"
+        "selector": "src/tests/diagrams.rs::diagram_false_turns_off_the_diagrams_and_the_script"
       }
     ]
   },
@@ -117,6 +105,5 @@
       "typestate attribute": "04df99c9237b",
       "typestate type": "1bc064d68935"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

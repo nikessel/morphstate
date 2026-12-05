@@ -5,13 +5,14 @@
       "since": "2026-12-03"
     }
   },
+  "context": {
+    "overview": "On 2026-12-03 nikessel said, of the first pull request of the feature, that the diagrams belong on the main page, where a reader lands on `crates.io` for the first time. morphstate is one crate, so its page on docs.rs and its README on `crates.io` are both that page. The source of `crates.io` draws a Mermaid block in a README, as GitHub does."
+  },
   "writes": [
     {
       "date": "2026-12-03",
       "act": "created",
-      "mode": {
-        "options": "human_first"
-      },
+      "mode": "before:options:owner_first",
       "author": {
         "person": {
           "name": "nikessel"
@@ -21,42 +22,42 @@
     {
       "date": "2026-12-03",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     }
   ],
+  "options": {
+    "image": {
+      "summary": "An image of the diagram in the README"
+    },
+    "readme-and-start": {
+      "summary": "The README holds the first example of the crate documentation and its Mermaid block, which `crates.io` and GitHub draw. The crate documentation draws the same diagram right after its first example, with the script."
+    },
+    "section-only": {
+      "summary": "The diagram only in the section on diagrams of the crate documentation, as DOC-D003 had it"
+    }
+  },
   "ruling": "The README, which `crates.io` shows as the page of morphstate, and the start of the crate documentation both draw the diagram of the first example. Tests check both against what the macros give.",
   "chosen": {
     "key": "readme-and-start",
-    "summary": "The README holds the first example of the crate documentation and its Mermaid block, which `crates.io` and GitHub draw. The crate documentation draws the same diagram right after its first example, with the script.",
     "because": "nikessel wants the diagrams where a reader first lands, the page of morphstate on `crates.io`."
   },
   "rejected": {
-    "image": {
-      "summary": "An image of the diagram in the README",
-      "because": "`crates.io` and GitHub draw a Mermaid block themselves, so an image would only go out of step with the code."
-    },
-    "section-only": {
-      "summary": "The diagram only in the section on diagrams of the crate documentation, as DOC-D003 had it",
-      "because": "nikessel wants the diagram where a reader first lands, and a reader of `crates.io` sees the README only."
-    }
+    "image": "`crates.io` and GitHub draw a Mermaid block themselves, so an image would only go out of step with the code.",
+    "section-only": "nikessel wants the diagram where a reader first lands, and a reader of `crates.io` sees the README only."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "decisions": {
       "DOC-D002": {
         "revision": "bf01833c1626"
       }
     }
-  },
-  "context": [
-    "On 2026-12-03 nikessel said, of the first pull request of the feature, that the diagrams belong on the main page, where a reader lands on `crates.io` for the first time. morphstate is one crate, so its page on docs.rs and its README on `crates.io` are both that page. The source of `crates.io` draws a Mermaid block in a README, as GitHub does."
-  ]
+  }
 }

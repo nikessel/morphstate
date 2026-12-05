@@ -5,6 +5,9 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "overview": "Session-2 question 7. Shape: `#[typestate(S)] struct Order<S>(u64, S);` with `self.1.address` to read the data. A transition rebuilds the struct by index (`Order(self.0, new_data)`). Unions are rejected because moving out of a union field is unsafe, which would break NEED-010. A unit struct cannot name its parameter in any field, so rustc would reject it anyway."
+  },
   "review": {
     "notes": [
       {
@@ -17,60 +20,61 @@
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-12-03",
       "act": "reviewed",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     }
   ],
+  "options": {
+    "named-and-tuple": {
+      "summary": "Both struct shapes with fields, and the data field of a tuple struct is found by its type."
+    },
+    "named-only": {
+      "summary": "Only structs with named fields, as the old crate had."
+    },
+    "unit": {
+      "summary": "Unit structs as well."
+    }
+  },
   "ruling": "The typestate attribute accepts structs with named fields and tuple structs, and it rejects other items.",
   "chosen": {
     "key": "named-and-tuple",
-    "summary": "Both struct shapes with fields, and the data field of a tuple struct is found by its type.",
     "because": "Session 1 ruled that tuple structs are supported and that an enum is not a typestate type."
   },
   "rejected": {
-    "named-only": {
-      "summary": "Only structs with named fields, as the old crate had.",
-      "because": "It goes against the ruling of session 1 on tuple structs."
-    },
-    "unit": {
-      "summary": "Unit structs as well.",
-      "because": "A unit struct has no field to hold a state, so its states could hold no data."
-    }
+    "named-only": "It goes against the ruling of session 1 on tuple structs.",
+    "unit": "A unit struct has no field to hold a state, so its states could hold no data."
   },
-  "lock_in": "costly",
+  "lock_in": "major",
   "grounds": {
     "reports": {
       "EV-002": {
@@ -86,9 +90,6 @@
       "typestate attribute": "04df99c9237b"
     }
   },
-  "context": [
-    "Session-2 question 7. Shape: `#[typestate(S)] struct Order<S>(u64, S);` with `self.1.address` to read the data. A transition rebuilds the struct by index (`Order(self.0, new_data)`). Unions are rejected because moving out of a union field is unsafe, which would break NEED-010. A unit struct cannot name its parameter in any field, so rustc would reject it anyway."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {
