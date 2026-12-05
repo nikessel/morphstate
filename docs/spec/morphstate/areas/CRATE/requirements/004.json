@@ -5,6 +5,25 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "Users write their structs and transition bodies in the edition of their own crate, so the macros must give code that builds on each edition CRATE-D003 supports.",
+    "overview": "It covers editions 2021 and 2024, the ones CRATE-D003 names; 2018 is not tested. The edition matters where the generated code mixes the macro's tokens with the user's: what a closure around a transition body captures follows the edition of its span (EV-005), and an async body keeps the user's edition.\n\nTwo sample crates, one per edition, hold the same source, so a construct that builds on one edition and not the other fails the tests.",
+    "record": "Drafted on 2026-11-26 (commit 935cd3e) under NEED-002, since moving the data held by the old state is what the editions change. The reason for leaving 2018 out was corrected the same day by EV-005.",
+    "refs": [
+      {
+        "item": "EV-005",
+        "revision": "7e0be3b31d55"
+      },
+      {
+        "item": "CRATE-D003",
+        "revision": "7a4b539dd793"
+      }
+    ],
+    "as_of": {
+      "revision": "10841aace37b",
+      "code": "59e95ffd3a6a"
+    }
+  },
   "review": {
     "notes": [
       {
@@ -53,6 +72,18 @@
     {
       "date": "2026-12-05",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

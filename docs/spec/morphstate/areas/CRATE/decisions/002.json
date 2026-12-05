@@ -1,12 +1,27 @@
 {
-  "title": "Parse with syn 3",
+  "title": "The major version of syn",
   "status": {
     "active": {
       "since": "2026-11-26"
     }
   },
   "context": {
-    "overview": "Facts in EV-004 (facts checked on 2026-11-26): syn 3.0.10 is the latest release (2026-11-09), its MSRV is 1.71, below morphstate's 1.85 (CRATE-D003), and serde_derive 1.0.229, thiserror-impl 2.0.21 and tokio-macros 2.7.2 depend on syn ^3. The namespace spike (MACRO-E001) used syn 2; nothing in it depends on the major version. The lock-in is cheap: syn is a private dependency of a proc-macro crate, so a later major change touches only morphstate's own code."
+    "summary": "Which major version of `syn`, the parser most proc macros use, morphstate builds on. Two major versions are in use, and a build compiles each version that any of its crates asks for.",
+    "overview": "`syn` parses Rust source into a syntax tree. A proc-macro crate depends on one major version; when the crates of a user's build ask for two, both are compiled, which costs build time on every clean build.\n\nThe facts were checked on 2026-11-26 (EV-004): `syn` 3.0.10 is the newest release and needs Rust 1.71, below the release CRATE-D003 weighs. The derive crates behind `serde`, `thiserror` and `tokio` ask for `syn` 3. The previous crate used `syn` 3 (EV-001), and the namespace spike (MACRO-E001) used `syn` 2 and found nothing tied to the major version.\n\n`syn` is a private dependency: no type of it shows in morphstate's API, so changing the major version later touches only morphstate's own code.",
+    "record": "The question came from the agent's batch of decisions on 2026-11-26 (commit 3ffc7ec), after the facts of EV-004 were checked for it. nikessel said nothing on it before it was decided.",
+    "refs": [
+      {
+        "item": "EV-004",
+        "revision": "48f290a6eadb"
+      },
+      {
+        "item": "MACRO-E001",
+        "revision": "cb68fdba0bbd"
+      }
+    ],
+    "as_of": {
+      "revision": "ab62167ea144"
+    }
   },
   "review": {
     "notes": [
@@ -68,14 +83,69 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
+  "question": "Which major version of `syn` should morphstate parse its input with?",
   "options": {
     "syn2": {
-      "summary": "`syn` 2, which the old crate and the spike used."
+      "summary": "`syn` 2, which the namespace spike used.",
+      "gain": "The longest-used version, with the most examples and answers, and the spike's code carries over unchanged.",
+      "cost": "A build that already holds `syn` 3 through other crates compiles `syn` a second time, and a move to 3 is likely later anyway.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "toml",
+          "text": "syn = { version = \"2\", default-features = false, features = [\"full\", \"parsing\", \"printing\", \"proc-macro\"] }"
+        }
+      ]
     },
     "syn3": {
-      "summary": "`syn` 3, the current major release."
+      "summary": "`syn` 3, the current major release.",
+      "gain": "It matches the derive crates most builds already hold, so `syn` is compiled once, and it gets fixes and new syntax first.",
+      "cost": "A newer major version has had less time in use, and code or examples written for `syn` 2 may need small changes.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "toml",
+          "text": "syn = { version = \"3\", default-features = false, features = [\"full\", \"parsing\", \"printing\", \"proc-macro\"] }"
+        }
+      ]
     }
   },
   "ruling": "morphstate parses its input with `syn` 3.",

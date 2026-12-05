@@ -1,12 +1,40 @@
 {
-  "title": "Oldest Rust release 1.85, edition 2024; user crates on editions 2021 and 2024",
+  "title": "The oldest Rust release and the editions supported",
   "status": {
     "active": {
       "since": "2026-11-26"
     }
   },
   "context": {
-    "overview": "MSRV is the oldest stable Rust that builds the crate. Edition 2024 is stable from 1.85 (EV-004). `#[diagnostic::on_unimplemented]`, used by the sealed state lists of TYPE-D004, is stable from 1.78. Async closures, used for async bodies by TRANS-D003, are stable from 1.85. What a closure captures follows the edition of its span (EV-005): the macro makes the closure tokens, so a sync body may move old data on any edition, but an async body keeps the user's edition and fails on 2018 with E0382. A 2018 user crate would still get every other feature; the requirements state only editions 2021 and 2024 as supported, so the test suite does not cover 2018. Raising the MSRV later is a minor-version change by common practice; lowering it is cheap too."
+    "summary": "The oldest stable Rust that builds morphstate (its MSRV), the edition its own code is written in, and the editions of the user crates it supports. The choice decides which language features the design may use and who can use the crate.",
+    "overview": "The MSRV (minimum supported Rust version) is the oldest stable release that builds the crate. An edition is a set of language rules a crate opts into; a crate of one edition can use a macro crate of any other.\n\nTwo features of the design set a floor (EV-004): `#[diagnostic::on_unimplemented]`, which gives the sealed state lists of TYPE-D004 their error message, is stable from 1.78; edition 2024 and async closures, which TRANS-D003 weighs for async bodies, are stable from 1.85.\n\nThe editions of user crates matter because of closures. What a closure captures follows the edition of its tokens' span (EV-005): from edition 2021 a closure captures single fields, on 2018 the whole of `self`. Tokens the macro makes carry the macro crate's edition, but the tokens of an async body carry the user's, so on 2018 an async body that moves part of the old state fails with E0382. Every supported edition also costs a test crate.\n\nIt touches CRATE-R004, the sealing of TYPE-D004 and the async bodies of TRANS-D003.",
+    "detail": "The failing case on edition 2018, from EV-005:\n\n```rust\n#[transition(Cart => Placed)]\nasync fn place(self) -> Result<_, String> {\n    let address = self.stage.address;   // moves a field of the old state\n    Ok(Placed { address })               // E0382 on 2018: `self` was moved whole\n}\n```\n\nA sync body compiles on 2018 too, because the macro makes the closure tokens itself. So leaving 2018 out costs only async bodies; supporting it costs a third test crate and a rule that async bodies on 2018 cannot move old data.\n\nRaising an MSRV is commonly treated as a minor-version change, and lowering it costs nothing, so the choice can move later.",
+    "record": "The question came from the agent's batch of decisions on 2026-11-26 (commit 3ffc7ec). The previous crate had MSRV 1.85, checked only with `cargo check --lib` (EV-001). The edition reasons were first taken from the body spike (TRANS-E001); an independent review on 2026-11-26 questioned them, and the macro spike (EV-005) corrected them: the 2018 failure holds for async bodies only. nikessel said nothing on the question before it was decided.",
+    "refs": [
+      {
+        "item": "EV-001",
+        "revision": "a9dc205b28cd"
+      },
+      {
+        "item": "EV-004",
+        "revision": "48f290a6eadb"
+      },
+      {
+        "item": "EV-005",
+        "revision": "7e0be3b31d55"
+      },
+      {
+        "item": "TYPE-D004",
+        "revision": "8795790feb14"
+      },
+      {
+        "item": "TRANS-D003",
+        "revision": "a4c0530b44a4"
+      }
+    ],
+    "as_of": {
+      "revision": "7a4b539dd793"
+    }
   },
   "review": {
     "notes": [
@@ -68,17 +96,81 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
+  "question": "Which oldest Rust release should morphstate build with, and which editions should it accept in user crates?",
   "options": {
     "edition-2018": {
-      "summary": "Support user crates of edition 2018 as well."
+      "summary": "Support user crates of edition 2018 as well.",
+      "gain": "Older code bases that never moved to 2021 can use the crate, with sync bodies working in full.",
+      "cost": "A third test crate, and a documented rule that an async body on 2018 cannot move data out of the old state.",
+      "shapes": [
+        {
+          "level": "detail",
+          "lang": "text",
+          "text": "tests/crates/user2018   # a third sample crate, every feature but async moves"
+        }
+      ]
     },
     "msrv-178": {
-      "summary": "Rust 1.78, the oldest release with the `on_unimplemented` attribute, with the crate on edition 2021."
+      "summary": "Rust 1.78, the oldest release with the `on_unimplemented` attribute, with the crate on edition 2021.",
+      "gain": "Seven more releases of the compiler can build the crate, which helps users pinned to an older toolchain, such as some embedded ones.",
+      "cost": "No async closures, so async bodies need another shape, and the crate is written in an older edition.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "toml",
+          "text": "[package]\nedition = \"2021\"\nrust-version = \"1.78\""
+        }
+      ]
     },
     "msrv-185": {
-      "summary": "Rust 1.85 as the oldest release, edition 2024 for the crate, and editions 2021 and 2024 for user crates."
+      "summary": "Rust 1.85 as the oldest release, edition 2024 for the crate, and editions 2021 and 2024 for user crates.",
+      "gain": "Every feature the design weighs is available, the crate is written in the newest edition, and two test crates cover the supported editions.",
+      "cost": "Users on a compiler older than 1.85, released in February 2025, cannot use the crate, and 2018 crates are not tested.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "toml",
+          "text": "[package]\nedition = \"2024\"\nrust-version = \"1.85\""
+        }
+      ]
     }
   },
   "ruling": "morphstate builds with Rust 1.85 and later, is written in edition 2024, and supports user crates of the 2021 and 2024 editions.",

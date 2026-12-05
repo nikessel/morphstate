@@ -5,6 +5,21 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "A crate without the standard library, such as firmware, can use morphstate only if the code it generates names nothing outside `core` (NEED-006).",
+    "overview": "It covers every item the expansion names: paths are written as `::core::...`, never `::std::...`, and nothing needs `alloc`. It leaves out the user's own code, which the macros pass through as written.\n\nThe two sample crates declare `#![no_std]` and use every feature, so a stray `std` path fails their build. A path that only some input reaches is caught only if a sample uses that input.",
+    "record": "Drafted with the requirements of every area on 2026-11-26 (commit 935cd3e), from NEED-006 and nikessel's wish in session 1 (EV-002, Footprint) that it suit an IoT device as well as a server.",
+    "refs": [
+      {
+        "item": "EV-002",
+        "revision": "e11b1b65c3d3"
+      }
+    ],
+    "as_of": {
+      "revision": "6df73a4716dd",
+      "code": "07e78744d7b3"
+    }
+  },
   "review": {
     "notes": [
       {
@@ -53,6 +68,18 @@
     {
       "date": "2026-12-05",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {
