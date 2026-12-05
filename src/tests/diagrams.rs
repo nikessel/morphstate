@@ -192,7 +192,13 @@ fn the_feature_is_off_by_default() {
         features.lines().any(|l| l.starts_with("diagrams = []")),
         "{features}"
     );
-    // Follow `default` through every feature it turns on.
+    let on = on_by_default(features);
+    assert!(!on.iter().any(|name| name.contains("diagrams")), "{on:?}");
+}
+
+/// The features `default` turns on, followed through every feature each one turns on, given the
+/// `[features]` table of a manifest.
+fn on_by_default(features: &str) -> Vec<String> {
     let turns_on = |name: &str| -> Vec<String> {
         let line = features
             .lines()
@@ -213,7 +219,7 @@ fn the_feature_is_off_by_default() {
             on.push(name);
         }
     }
-    assert!(!on.iter().any(|name| name.contains("diagrams")), "{on:?}");
+    on
 }
 
 #[test]

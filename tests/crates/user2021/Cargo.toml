@@ -7,3 +7,7 @@ description = "Uses every feature of morphstate from a no_std crate of edition 2
 
 [dependencies]
 morphstate = { path = "../../.." }
+
+[lints.rust]
+# `dylint_lib` is set when lints/run.sh builds the crate under the dev-lints driver.
+unexpected_cfgs = { level = "deny", check-cfg = ['cfg(dylint_lib, values(any()))'] }

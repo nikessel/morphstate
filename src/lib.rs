@@ -258,6 +258,19 @@
 //! - A mistake in the input is a compile error at the tokens that are wrong, and every mistake
 //!   of one input is reported in the same build.
 #![forbid(unsafe_code)]
+// The dev-lints this crate relies on, one line each so that the DEV spec anchors each one;
+// lints/run.sh runs them (see lints/shared/README.md).
+#![cfg_attr(dylint_lib = "dev_lints", deny(bogus_allow_reason))]
+#![cfg_attr(dylint_lib = "dev_lints", deny(silent_error_fallback))]
+#![cfg_attr(dylint_lib = "dev_lints", deny(string_error))]
+#![cfg_attr(dylint_lib = "dev_lints", deny(lossy_as_conversion))]
+#![cfg_attr(dylint_lib = "dev_lints", deny(ignored_test_without_reason))]
+#![cfg_attr(dylint_lib = "dev_lints", deny(test_without_assertion))]
+#![cfg_attr(dylint_lib = "dev_lints", deny(branch_in_test))]
+#![cfg_attr(dylint_lib = "dev_lints", deny(unsafe_in_quote))]
+#![cfg_attr(dylint_lib = "dev_lints", deny(non_absolute_path_in_quote))]
+#![cfg_attr(dylint_lib = "dev_lints", deny(call_site_error))]
+#![cfg_attr(dylint_lib = "dev_lints", deny(call_site_ident))]
 
 mod diagram;
 mod errors;
