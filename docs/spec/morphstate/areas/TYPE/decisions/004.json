@@ -1,12 +1,28 @@
 {
-  "title": "Sealed state lists, with the bound added by the macro",
+  "title": "Whether the set of states can be closed",
   "status": {
     "active": {
       "since": "2026-11-26"
     }
   },
   "context": {
-    "overview": "Session-2 question 4. Shape: `#[typestate(S: Stage in [Cart, Placed, Shipped])]` generates `pub trait Stage: __morphstate_sealed::Stage {}` with the struct's visibility, the supertrait in a `#[doc(hidden)]` module named for the struct (`__morphstate_sealed_Order`, so several typestate types may share a module), `impl Stage for Cart {}` for each listed state, and `#[diagnostic::on_unimplemented(message = \"`{Self}` is not a state of `Order`\", note = \"the states of `S` are: Cart, Placed, Shipped; a generic impl needs the bound `S: Stage`\")]`. The note covers `impl<S> Order<S>`, which the added bound makes an error. The struct then reads `struct Order<S: Stage>`. Fixes point 5 of what went wrong (EV-003): the bound was the author's to write. Point 3 (states compared as token strings) goes: a state listed twice is two impls of one trait, which rustc rejects as E0119, so `Idle` and `crate::Idle` are found to be the same. Point 4 stays: inside the defining crate a child module can implement the hidden supertrait; doing so names an item in a `__morphstate` module, which is a clear sign of intent. A trait named like the struct, or two state parameters sharing a trait name, give rustc's E0428, which DIAG-D001 leaves to it. The list is optional; an open state parameter accepts any type. Lock-in costly: the syntax and the generated trait are public."
+    "summary": "Whether an author can close the set of states a state parameter accepts, and against whom: other crates, or also the defining crate. An open set lets anyone add a state the author never planned for.",
+    "overview": "A sealed trait is a public trait whose supertrait is private, so code that cannot name the supertrait cannot implement the trait. A state list such as `S: Stage in [Cart, Placed]` could generate such a trait for the listed states.\n\nThe old crate (EV-003, Sealing) generated the trait but left the bound `S: Stage` on the struct to the author, so a list without the bound restricted nothing (point 5 of what went wrong). Its seal was weak inside the defining crate, since a child module can name a private module (point 4); stable Rust has no way to hide an item from a crate's own child modules. It compared listed states as token strings, so `Idle` and `crate::Idle` counted as two (point 3).\n\nWhat the list generates is public: its trait, the trait's visibility and the error for an unlisted state (DIAG-R005, DIAG-R006). It touches TYPE-R006 to TYPE-R009 and TYPE-R014.",
+    "detail": "A list could expand to:\n\n```rust\n#[doc(hidden)] mod __morphstate_sealed_Order { pub trait Stage {} }\n#[diagnostic::on_unimplemented(message = \"`{Self}` is not a state of `Order` that `S` lists\", ..)]\npub trait Stage: __morphstate_sealed_Order::Stage {}\nimpl __morphstate_sealed_Order::Stage for Cart {}\nimpl Stage for Cart {}\n// and, if the macro adds the bound:\npub struct Order<S: Stage> { .. }\n```\n\nNaming the hidden module after the struct lets several typestate types share a module. A state listed twice becomes two impls of one trait, which rustc rejects (E0119) whatever the spelling. A trait named like the struct, or two lists with one trait name, give rustc's E0428.\n\nThe hard case for an added bound: `impl<S> Order<S>` then fails unless it repeats `S: Stage`, so the error should say so. Inside the defining crate, a child module can still implement the hidden supertrait, but only by naming an item in a `__morphstate` module.",
+    "record": "Session-2 question 4 of the briefing (EV-003), which was written to put to nikessel before any options were shown. On 2026-11-26 nikessel handed the open questions of the sessions to the agent, and this one was decided in the agent's batch of that day (commit 3ffc7ec).",
+    "refs": [
+      {
+        "item": "EV-003",
+        "revision": "8e02b63b862a"
+      },
+      {
+        "item": "DIAG-D001",
+        "revision": "0f6d5fc627ff"
+      }
+    ],
+    "as_of": {
+      "revision": "8795790feb14"
+    }
   },
   "review": {
     "notes": [
@@ -68,20 +84,79 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
+  "question": "Can an author close the set of states of a state parameter, and how?",
   "options": {
     "author-bound": {
-      "summary": "Leave the bound to the author, as the old crate did."
+      "summary": "Leave the bound to the author, as the old crate did.",
+      "gain": "The struct compiles exactly as written, and an author may leave a state parameter unbounded on purpose.",
+      "cost": "A list without the bound restricts nothing, and nothing warns the author that it does not.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "#[typestate(S: Stage in [Cart, Placed])] struct Order<S: Stage> { .. }"
+        }
+      ]
     },
     "crate-sealing": {
-      "summary": "Claim sealing inside the crate as well."
+      "summary": "Claim sealing inside the crate as well.",
+      "gain": "The documentation could promise a closed set without a caveat, which is simpler to state.",
+      "cost": "Stable Rust cannot hide an item from a crate's child modules, so the promise would be false."
     },
     "no-sealing": {
-      "summary": "No state lists; every state parameter is open."
+      "summary": "No state lists; every state parameter is open.",
+      "gain": "Less syntax and no generated trait, and any type can be a state where the author wants it.",
+      "cost": "An author cannot close the set of states, so other crates can add states and generic code cannot list them."
     },
     "seal-and-bound": {
-      "summary": "`S: Stage in [A, B]` generates the trait `Stage`, sealed against other crates, and bounds `S` by it."
+      "summary": "`S: Stage in [A, B]` generates the trait `Stage`, sealed against other crates, and bounds `S` by it.",
+      "gain": "The list does what it says with nothing more to write, other crates cannot add a state, and the error for an unlisted state can name the list.",
+      "cost": "Every generic impl must repeat the bound, and the seal holds against other crates only, not the crate's own modules.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "#[typestate(S: Stage in [Cart, Placed])] struct Order<S> { .. }   // becomes Order<S: Stage>"
+        }
+      ]
     }
   },
   "ruling": "A state list generates a sealed trait that each listed state implements, and the macro adds the bound of that trait to the state parameter.",

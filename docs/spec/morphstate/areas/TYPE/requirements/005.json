@@ -5,6 +5,15 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "A field such as `Option<S>` cannot be rebuilt for a new state, so the macro rejects it at the field with the fix, before generated code fails (TYPE-D003).",
+    "overview": "It covers any field type that names a state parameter other than the parameter itself or a `PhantomData`, such as `Vec<S>`, `Box<S>`, `&S` or `(S, u8)`. The message says to put the wrapper inside the state type. A type alias of `PhantomData` is rejected too, with a note to write `PhantomData` (MACRO-D002).",
+    "record": "Drafted on 2026-11-26 (commit 935cd3e), from TYPE-D003 and MACRO-D002.",
+    "as_of": {
+      "revision": "f662656aa80a",
+      "code": "cd1349085277"
+    }
+  },
   "review": {
     "notes": [
       {
@@ -65,6 +74,18 @@
     {
       "date": "2026-12-05",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

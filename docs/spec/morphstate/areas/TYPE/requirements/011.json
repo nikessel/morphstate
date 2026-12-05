@@ -5,6 +5,15 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "An enum is not a typestate type (WONT-006), and a unit struct or union cannot hold a state; refusing them with a message beats a confusing failure later.",
+    "overview": "It covers enums, unions, unit structs and any other item under the attribute. The error is at the item and says what the attribute accepts.",
+    "record": "Drafted on 2026-11-26 (commit 935cd3e), from TYPE-D007 and WONT-006.",
+    "as_of": {
+      "revision": "298c2a71cd59",
+      "code": "5befd4964419"
+    }
+  },
   "review": {
     "notes": [
       {
@@ -89,6 +98,18 @@
     {
       "date": "2026-12-05",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

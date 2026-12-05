@@ -5,6 +5,15 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "The macros must know which type parameters are states before they can generate a transition; the author says so in the attribute (TYPE-D001).",
+    "overview": "It covers each name in `#[typestate(S, P: Stage in [..])]`, any number of them (NEED-004). A name that is no type parameter of the struct is TYPE-R013. A sample with two state parameters checks both change from one transition.",
+    "record": "Drafted with the requirements of every area on 2026-11-26 (commit 935cd3e), from TYPE-D001.",
+    "as_of": {
+      "revision": "2897570c03f2",
+      "code": "553b4a3de1cf"
+    }
+  },
   "review": {
     "notes": [
       {
@@ -89,6 +98,18 @@
     {
       "date": "2026-12-05",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {
