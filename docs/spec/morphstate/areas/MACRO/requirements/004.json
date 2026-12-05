@@ -11,7 +11,7 @@
     "record": "From session 1 (EV-002, Core dimensions), drafted on 2026-11-26 (commit 935cd3e).",
     "as_of": {
       "revision": "de7b05e73e69",
-      "code": "dc34e78a2e65"
+      "code": "0e956e178b34"
     }
   },
   "review": {
@@ -108,6 +108,18 @@
     {
       "date": "2026-12-05",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

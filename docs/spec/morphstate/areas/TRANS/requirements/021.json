@@ -11,7 +11,7 @@
     "record": "Drafted on 2026-11-26 (commit 935cd3e), from TRANS-D004.",
     "as_of": {
       "revision": "82c8af0cbb17",
-      "code": "f673dba2e97d"
+      "code": "e7d5f80487c0"
     }
   },
   "review": {
@@ -51,6 +51,30 @@
       "date": "2026-11-26",
       "act": "linked",
       "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",

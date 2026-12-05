@@ -11,7 +11,7 @@
     "record": "Drafted on 2026-11-26 (commit 935cd3e), from TYPE-D006.",
     "as_of": {
       "revision": "e79902a8280a",
-      "code": "acdb9ee4b7b4"
+      "code": "0816cec97b36"
     }
   },
   "review": {
@@ -75,6 +75,30 @@
       "date": "2026-11-26",
       "act": "linked",
       "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",

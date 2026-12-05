@@ -1,0 +1,150 @@
+{
+  "title": "No unsafe token written in a quote",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "`unsafe` written in a quote reaches the user's crate unseen, against CRATE-R003. The shared lint `unsafe_in_quote` flags it; the test of CRATE-R003 still checks interpolated tokens.",
+    "overview": "The shared lint `unsafe_in_quote` flags each `unsafe` keyword written in the input of those macros, called bare or by a `quote::` or `syn::` path. Interpolations (`#x`) are the caller's tokens and are not checked; nor is the span expression of the `_spanned` forms, `unsafe` in a string, or `r#unsafe`. The test of CRATE-R003 still checks what comes in through interpolation.",
+    "as_of": {
+      "revision": "f7c810e2a8ee",
+      "code": "6d8c69d9a122"
+    }
+  },
+  "allow": {
+    "L005": "@shapes-of-one-lint"
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-05",
+        "note": "CRATE-R003 changed only to name this lint in its test's why_not_stronger and its overview; this requirement still serves it as written."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "morphstate SHALL write no `unsafe` token in the input of `quote!`, `quote_spanned!`, `parse_quote!` or `parse_quote_spanned!`.",
+  "parents": [
+    {
+      "parent": "CRATE-R003",
+      "revision": "721a0946b245"
+    }
+  ],
+  "risk": "medium",
+  "lock_in": "patch",
+  "enforcers": [
+    {
+      "analysis": {
+        "why_not_stronger": "@lint"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/lib.rs::lints::dev_lints::unsafe_in_quote"
+    ],
+    "enforcer": [
+      {
+        "class": "analysis",
+        "selector": "src/lib.rs::lints::dev_lints::unsafe_in_quote"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "DEV-D006": {
+        "revision": "cc94f3f63c78"
+      }
+    },
+    "terms": {
+      "token": "9f361783021f"
+    }
+  }
+}

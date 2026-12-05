@@ -26,6 +26,10 @@
       {
         "date": "2026-12-05",
         "note": "EV-002 lost one clause naming toulmin at nikessel's request in PR #3, and nothing this item rests on was in it."
+      },
+      {
+        "date": "2026-12-05",
+        "note": "Records the revision of the term lint, which the DEV area added; the decision reads the same."
       }
     ]
   },
@@ -113,6 +117,18 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "question": "What should hold the rule that the macros read only their input?",
@@ -154,7 +170,8 @@
       }
     },
     "terms": {
-      "Clippy": "1c1e9762dc63"
+      "Clippy": "1c1e9762dc63",
+      "lint": "0ea265ef733e"
     }
   }
 }

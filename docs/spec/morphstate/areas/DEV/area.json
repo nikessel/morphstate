@@ -1,0 +1,48 @@
+{
+  "name": "Development practices",
+  "purpose": "How morphstate's own source is written and checked: the practices its developer follows, and the lints that hold each rule of them. What the macros do for an author belongs to the other areas; DEV holds only the rules for the code that does it.",
+  "may_depend_on": [
+    "CRATE",
+    "DIAG",
+    "MACRO"
+  ],
+  "risk": "low",
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ]
+}

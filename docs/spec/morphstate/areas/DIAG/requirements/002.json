@@ -11,7 +11,7 @@
     "record": "Drafted on 2026-11-26 (commit 935cd3e) from DIAG-D001.",
     "as_of": {
       "revision": "95d4e474f8ad",
-      "code": "27e3e6f34b0a"
+      "code": "cfc49e47c245"
     }
   },
   "review": {
@@ -122,6 +122,30 @@
     {
       "date": "2026-12-05",
       "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
       "mode": "autonomous",
       "author": {
         "agent": {

@@ -1,0 +1,127 @@
+{
+  "title": "No cast that can lose part of a number",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "A cast that narrows, flips sign or crosses between integer and float can change the number without a word. The shared lint `lossy_as_conversion` flags each such `as`.",
+    "overview": "The shared lint `lossy_as_conversion`, Clippy's `as_conversions` narrowed, flags each `as` cast but pure coercions, `dyn` targets, widening that keeps the sign on 32- and 64-bit targets, and a fieldless `#[repr(int)]` enum to an integer wide enough for it.",
+    "as_of": {
+      "revision": "3638a2d7d68e",
+      "code": "0984de8f701d"
+    }
+  },
+  "allow": {
+    "L005": "@shapes-of-one-lint"
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "morphstate SHALL use no `as` cast that narrows a number, changes its sign, or turns it between integer and float.",
+  "parents": [
+    {
+      "parent": "NEED-012",
+      "revision": "6c8381f01b1c"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "patch",
+  "enforcers": [
+    {
+      "analysis": {
+        "why_not_stronger": "@lint"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/lib.rs::lints::dev_lints::lossy_as_conversion"
+    ],
+    "enforcer": [
+      {
+        "class": "analysis",
+        "selector": "src/lib.rs::lints::dev_lints::lossy_as_conversion"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "DEV-D004": {
+        "revision": "5871c108080d"
+      }
+    }
+  }
+}

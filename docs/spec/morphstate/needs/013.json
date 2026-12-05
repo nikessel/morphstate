@@ -1,0 +1,75 @@
+{
+  "title": "Exceptions say why",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "Every lint of morphstate is deny. Where a rule is wrong for one place, the code says so with an `#[expect]` and a reason a reviewer can judge.",
+    "overview": "An exception without a reason, or with one that says nothing, passes review unseen and stays after the reason for it is gone. `#[expect]` also fails when the lint stops firing, so a stale exception shows itself. DEV-D001 holds this need.",
+    "record": "Written with the DEV area on 2026-12-05, from nikessel's instruction that every lint is deny, every hit is fixed, and an expect carries a reason.",
+    "as_of": {
+      "revision": "7d981b045f76"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "The developer needs morphstate to give a reason at each place where its code turns a lint off.",
+  "serves": {
+    "GROUP-003": {
+      "revision": "8f3d67cbe653",
+      "grade": {
+        "confidence": "high",
+        "likelihood": "very_likely",
+        "review": {
+          "event": {
+            "named": {
+              "name": "first-release"
+            }
+          }
+        }
+      }
+    }
+  },
+  "terms": {
+    "code": "6f99873cf04b",
+    "lint": "0ea265ef733e"
+  }
+}

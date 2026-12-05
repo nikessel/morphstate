@@ -36,6 +36,10 @@
       "excluded": "It can happen, and handling it is not worth its cost: a panic in a macro stops the build, and what is lost is a clear error message."
     }
   },
+  "reasons": {
+    "lint": "no type can keep a shape out of the source code, so a lint finds it in every build",
+    "shapes-of-one-lint": "the `and` or `or` joins the shapes that one lint flags, in the object of one act"
+  },
   "events": {
     "code-pr": {
       "how_you_will_know": "The pull request with the first code of morphstate merges to main.",
@@ -667,6 +671,30 @@
       "date": "2026-12-03",
       "act": "setup",
       "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "setup",
+      "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",

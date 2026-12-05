@@ -1,0 +1,104 @@
+{
+  "title": "The type of an error in the code",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "A failure inside the macros must reach the code that turns it into a compile error with its place. This decision says what type such an error has (NEED-012).",
+    "overview": "morphstate's errors are `syn::Error` values, each with the span of the tokens at fault, gathered as DIAG-D001 lays out. The shared lint `string_error` flags a function that returns `Result<_, String>` and a variant of an exported error enum that holds only a `String`. morphstate lists no function in its `exempt_fns` setting. The code had no such error when the lint came.",
+    "record": "Written with the DEV area on 2026-12-05, from the lint list the three repos agreed.",
+    "refs": [
+      {
+        "item": "DIAG-D001",
+        "revision": "0f6d5fc627ff"
+      }
+    ],
+    "as_of": {
+      "revision": "3b030499bd4c"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "What type does an error in morphstate's code have?",
+  "options": {
+    "text": {
+      "summary": "An error may be a `String` where the caller only prints it.",
+      "gain": "The least code: `format!` at the place of failure, and `?` with `map_err(|e| e.to_string())` across library calls.",
+      "cost": "The caller cannot match the error, recover from one case and not another, or keep the source error, and a test can only compare text.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "fn read(item: &ItemStruct) -> Result<Machine, String>"
+        }
+      ]
+    },
+    "typed": {
+      "summary": "An error is a type the caller can match: `syn::Error` for a mistake in the input, or an enum with one variant per case. No function returns `Result<_, String>`, and no variant of an exported error enum holds only a `String`.",
+      "gain": "The caller can tell one failure from another, keep its span, and combine it with others into one compile error (DIAG-D001).",
+      "cost": "A new kind of failure needs a variant or a `syn::Error` with a span, not just a `format!`.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "fn read(item: &ItemStruct) -> syn::Result<Machine>"
+        }
+      ]
+    }
+  },
+  "ruling": "morphstate's code gives each error a type its caller can match, never a bare `String`.",
+  "chosen": {
+    "key": "typed",
+    "because": "Every error of the macros ends as a `syn::Error` at the tokens that are wrong, so text alone would lose the place."
+  },
+  "rejected": {
+    "text": "Text has no span, so the caller could not put the compile error at the tokens that are wrong."
+  },
+  "lock_in": "patch",
+  "grounds": {
+    "terms": {
+      "code": "6f99873cf04b"
+    }
+  },
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "high",
+      "likelihood": "very_likely",
+      "review": {
+        "event": {
+          "named": {
+            "name": "first-release"
+          }
+        }
+      }
+    },
+    "why": "The code already used `syn::Error` everywhere, and nikessel agreed the lint list that holds it."
+  }
+}

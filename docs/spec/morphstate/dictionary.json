@@ -301,6 +301,15 @@
     "definition": "A generic parameter that stands for how long a borrow lasts.",
     "status": "approved"
   },
+  "lint": {
+    "kind": {
+      "noun": {
+        "plural": "lints"
+      }
+    },
+    "definition": "A rule that a tool checks in the source of morphstate at build time, failing at each place that breaks it: a rule of the Rust compiler, of Clippy, or of the shared library `dev_lints` that `lints/run.sh` runs.",
+    "status": "approved"
+  },
   "marker field": {
     "kind": {
       "noun": {
