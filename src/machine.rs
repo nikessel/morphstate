@@ -354,7 +354,8 @@ impl Machine {
 
         let names: Vec<Ident> = params.iter().map(|p| p.ident.clone()).collect();
         let mut fields = Vec::new();
-        for (index, field) in item.fields.iter().enumerate() {
+        // `number` counts in the type a tuple field's member takes, so no conversion can fail.
+        for ((index, field), number) in item.fields.iter().enumerate().zip(0_u32..) {
             let member = match &field.ident {
                 Some(ident) => {
                     let mut ident = ident.clone();
@@ -362,7 +363,7 @@ impl Machine {
                     Member::Named(ident)
                 }
                 None => Member::Unnamed(syn::Index {
-                    index: u32::try_from(index).unwrap_or(u32::MAX),
+                    index: number,
                     span: Span::call_site(),
                 }),
             };
