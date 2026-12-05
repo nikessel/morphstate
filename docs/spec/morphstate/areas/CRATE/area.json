@@ -4,17 +4,6 @@
   "risk": "low",
   "deferrals": [
     {
-      "act": "build",
-      "until": {
-        "event": {
-          "named": {
-            "name": "code-pr"
-          }
-        }
-      },
-      "reason": "The code comes in its own pull request on top of this spec, so that the spec is reviewed first."
-    },
-    {
       "act": "review",
       "until": {
         "event": {

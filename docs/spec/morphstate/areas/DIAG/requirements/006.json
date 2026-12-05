@@ -5,6 +5,14 @@
       "since": "2026-11-26"
     }
   },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-05",
+        "note": "NEED-008 was reworded to the need pattern of spottor 0.1.0, keeping the response word for word, so what this item refines is unchanged."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-11-26",
@@ -41,13 +49,25 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "WHERE a state parameter has a state list, morphstate SHALL make the compile error for an unlisted state name the trait of the list.",
   "parents": [
     {
       "parent": "NEED-008",
-      "revision": "d1bf27c5449e"
+      "revision": "a06dea0fd15d"
     }
   ],
   "risk": "low",

@@ -8,6 +8,14 @@
   "context": {
     "overview": "The README is the page of morphstate on `crates.io`, where a reader first lands, and GitHub and `crates.io` draw its Mermaid block without a script (DOC-D005)."
   },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-05",
+        "note": "NEED-005 was reworded to the need pattern of spottor 0.1.0, keeping the response word for word, so what this item refines is unchanged."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-12-03",
@@ -68,13 +76,25 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "morphstate SHALL show in its README the diagram that the macros give for its first example, below a copy of that example.",
   "parents": [
     {
       "parent": "NEED-005",
-      "revision": "6913c77e63dc"
+      "revision": "8d0b42d98674"
     }
   ],
   "risk": "low",

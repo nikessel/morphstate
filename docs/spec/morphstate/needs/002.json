@@ -8,6 +8,14 @@
   "context": {
     "overview": "It rests on the report EV-002 (session-1-needs.md)."
   },
+  "review": {
+    "rephrases": [
+      {
+        "from": "3302a82f63c2",
+        "to": "73e49d854c15"
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-11-23",
@@ -42,9 +50,21 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
-  "statement": "morphstate SHALL let an author keep the data of one state inside that state.",
+  "statement": "nikessel needs morphstate to let an author keep the data of one state inside that state.",
   "serves": {
     "GROUP-001": {
       "revision": "19806ff48603",
@@ -76,6 +96,7 @@
   },
   "terms": {
     "author": "638580d240b5",
+    "nikessel": "51f2718343f9",
     "state": "745cefe3c433"
   }
 }

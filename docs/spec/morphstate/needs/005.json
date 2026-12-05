@@ -9,6 +9,12 @@
     "overview": "It rests on the report EV-002 (session-1-needs.md)."
   },
   "review": {
+    "rephrases": [
+      {
+        "from": "6913c77e63dc",
+        "to": "8d0b42d98674"
+      }
+    ],
     "notes": [
       {
         "date": "2026-11-26",
@@ -62,9 +68,21 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
-  "statement": "morphstate SHALL let a reader of the documentation see the state machine of a typestate type as a diagram.",
+  "statement": "nikessel needs morphstate to let a reader of the documentation see the state machine of a typestate type as a diagram.",
   "serves": {
     "GROUP-001": {
       "revision": "19806ff48603",
@@ -95,6 +113,7 @@
     }
   },
   "terms": {
+    "nikessel": "51f2718343f9",
     "state machine": "2a58b09f0d54",
     "typestate type": "1bc064d68935"
   }

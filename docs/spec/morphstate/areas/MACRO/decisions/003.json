@@ -8,6 +8,14 @@
   "context": {
     "overview": "Transcribed from nikessel's own ruling in session 1 (EV-002, Review of the needs, last point): the rule that the macros read only the code they are given is enforced by stock Clippy if Clippy can (its `disallowed_methods` lint, set up in `clippy.toml`), and by a dylint lint only if it can not. Written at facts_only, with no on_behalf, because the choice is nikessel's and not the agent's. The plan for the lists: `disallowed_methods` and `disallowed_types` cover `std::fs`, `std::env`, `std::process`, `std::net` and `std::time::SystemTime::now`; `include_str!` and `include_bytes!` are not used in the crate (a proc macro cannot use them on user files anyway). Session 1 (EV-002, Core dimensions) also gives that the macros read no clock and keep no state; the same lists hold it, with `disallowed_types` for `std::sync` and `std::cell` and `disallowed_macros` for `thread_local`. Clippy sees morphstate's own code only; its dependencies `proc-macro2`, `quote` and `syn` read nothing during expansion."
   },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-05",
+        "note": "EV-002 lost one clause naming toulmin at nikessel's request in PR #3, and nothing this item rests on was in it."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-11-26",
@@ -25,6 +33,18 @@
       "date": "2026-11-26",
       "act": "status",
       "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
+      "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
@@ -54,7 +74,7 @@
   "grounds": {
     "reports": {
       "EV-002": {
-        "revision": "5869bbc580b4",
+        "revision": "e11b1b65c3d3",
         "grade": {
           "confidence": "high"
         }

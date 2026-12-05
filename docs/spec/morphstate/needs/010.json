@@ -8,6 +8,14 @@
   "context": {
     "overview": "It rests on the report EV-002 (session-1-needs.md)."
   },
+  "review": {
+    "rephrases": [
+      {
+        "from": "64bf136ac4e5",
+        "to": "ccc16909752a"
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-11-24",
@@ -42,9 +50,21 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
-  "statement": "morphstate SHALL let an author use its macros with unsafe code in the generated code only where the author wrote unsafe code.",
+  "statement": "nikessel needs morphstate to let an author use its macros with unsafe code in the generated code only where the author wrote unsafe code.",
   "serves": {
     "GROUP-001": {
       "revision": "19806ff48603",
@@ -77,6 +97,7 @@
   "terms": {
     "author": "638580d240b5",
     "code": "6f99873cf04b",
+    "nikessel": "51f2718343f9",
     "unsafe code": "e6c0f3637b9c"
   }
 }
