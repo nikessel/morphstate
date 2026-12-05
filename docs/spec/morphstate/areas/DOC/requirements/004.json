@@ -5,6 +5,15 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "An author may not want a diagram, or its script, on a given type's docs, even when the build has the feature on.",
+    "overview": "It covers one typestate type: `#[typestate(S, diagram = false)]` leaves out its blocks and its script. Since Cargo unites features across a build, this is how one crate keeps them off when another crate turns the feature on. Without the feature the option is an error (DOC-R012).",
+    "record": "Drafted on 2026-11-26 (commit 935cd3e) from DOC-D001; the previous crate had no such option (EV-001).",
+    "as_of": {
+      "revision": "7baafda0e8f3",
+      "code": "313e6aedb542"
+    }
+  },
   "review": {
     "notes": [
       {
@@ -77,6 +86,18 @@
     {
       "date": "2026-12-05",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

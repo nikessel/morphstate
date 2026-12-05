@@ -5,6 +5,15 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "Without a state list the macros cannot know the states a generic old state stands for, so the diagram draws one node that stands for any.",
+    "overview": "It covers impls generic over a state parameter that has no list (TYPE-D005): the edge starts at a node labelled \"any state\".",
+    "record": "Drafted on 2026-11-26 (commit 935cd3e) from DOC-D001.",
+    "as_of": {
+      "revision": "74783f7730fe",
+      "code": "adcd2fbb0c05"
+    }
+  },
   "review": {
     "notes": [
       {
@@ -65,6 +74,18 @@
     {
       "date": "2026-12-05",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

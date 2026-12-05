@@ -6,7 +6,13 @@
     }
   },
   "context": {
-    "overview": "docs.rs shows the documentation of the crate as its main page, where a reader who opens it first lands (DOC-D005)."
+    "summary": "docs.rs shows the crate documentation as morphstate's main page, where a first-time reader lands, so the diagram belongs right after its first example (DOC-D005).",
+    "overview": "It covers `src/lib.rs`'s first example. A test expands that example and checks that the diagram after it is the one the macros give, so the two cannot drift apart.",
+    "record": "Drafted on 2026-12-03 under DOC-D003 and moved to the start of the documentation the same day after nikessel's review (DOC-D005).",
+    "as_of": {
+      "revision": "cc139c127c5a",
+      "code": "33dd4836a24d"
+    }
   },
   "review": {
     "notes": [
@@ -104,6 +110,18 @@
     {
       "date": "2026-12-05",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

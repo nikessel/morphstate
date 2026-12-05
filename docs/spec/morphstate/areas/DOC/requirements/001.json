@@ -6,7 +6,13 @@
     }
   },
   "context": {
-    "overview": "Diagrams come with the `diagrams` feature, which is off by default (DOC-D002)."
+    "summary": "Each impl is expanded on its own, so its diagram is the piece the macro can draw; the script of DOC-R002 joins the pieces (NEED-005, DOC-D001).",
+    "overview": "It covers every `#[transitions]` impl of a type whose diagrams are on: one marked Mermaid block for each state parameter the impl changes. It leaves out impls with no transition. DOC-R003 to DOC-R008 say what the block draws.",
+    "record": "Drafted with the requirements of every area on 2026-11-26 (commit 935cd3e); the WHERE clause was added on 2026-12-03 with the feature of DOC-D002.",
+    "as_of": {
+      "revision": "2e89c9a0f11d",
+      "code": "c81c308a6897"
+    }
   },
   "review": {
     "notes": [
@@ -92,6 +98,18 @@
     {
       "date": "2026-12-05",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

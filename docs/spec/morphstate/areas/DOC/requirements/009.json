@@ -5,6 +5,15 @@
       "since": "2026-12-03"
     }
   },
+  "context": {
+    "summary": "nikessel asked that a crate get the diagrams and their script only when it asks for them (DOC-D002).",
+    "overview": "It covers every typestate type and impl of a build without the feature: no Mermaid block and no script. A test builds the cases with the feature off, and another checks that the macros read the feature from Cargo.",
+    "record": "Added on 2026-12-03 with the feature, after nikessel's request (DOC-D002).",
+    "as_of": {
+      "revision": "500f5d0ed004",
+      "code": "1447ee3b4f2a"
+    }
+  },
   "review": {
     "rephrases": [
       {
@@ -83,6 +92,18 @@
     {
       "date": "2026-12-05",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

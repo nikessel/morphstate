@@ -6,7 +6,19 @@
     }
   },
   "context": {
-    "overview": "The script comes with the `diagrams` feature, which is off by default (DOC-D002). It joins the diagrams into one diagram for each state parameter."
+    "summary": "A reader wants the whole machine of a state parameter in one diagram, which only the struct's page can show, where every impl's block meets (NEED-005, DOC-D001).",
+    "overview": "It covers the script on the struct's docs: it finds the blocks marked with its type, joins them per state parameter and loads a pinned Mermaid release with an integrity hash. That it runs on docs.rs is DOC-A001. A test checks the script is there; an inspection of `SCRIPT` covers what it does, since no test runs it in a browser.",
+    "record": "Drafted on 2026-11-26 (commit 935cd3e); the WHERE clause was added on 2026-12-03 (DOC-D002).",
+    "refs": [
+      {
+        "item": "DOC-A001",
+        "revision": "775ee61de542"
+      }
+    ],
+    "as_of": {
+      "revision": "ea7beb4dc4d0",
+      "code": "765eaeadc810"
+    }
   },
   "review": {
     "notes": [
@@ -92,6 +104,18 @@
     {
       "date": "2026-12-05",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {
