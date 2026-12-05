@@ -5,6 +5,15 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "An expansion that reads files, the environment or a clock can differ between builds of the same source; nikessel ruled the macros read only their input (MACRO-D003).",
+    "overview": "It covers morphstate's own code, which Clippy's `disallowed_methods` and `disallowed_macros` lists hold. Its dependencies are outside Clippy's reach; `proc-macro2`, `quote` and `syn` read nothing during expansion. A path the lists do not name is not caught.",
+    "record": "From nikessel's session-1 ruling (EV-002), drafted on 2026-11-26 (commit 935cd3e).",
+    "as_of": {
+      "revision": "81ccbe92cf00",
+      "code": "45ba2b1419c1"
+    }
+  },
   "review": {
     "notes": [
       {
@@ -99,6 +108,18 @@
     {
       "date": "2026-12-05",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

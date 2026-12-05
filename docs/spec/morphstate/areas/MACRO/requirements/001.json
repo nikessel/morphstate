@@ -5,6 +5,21 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "Authors split a type's transitions across modules as their code grows, and NEED-001 holds only if an impl anywhere in the crate gets its transitions.",
+    "overview": "It covers impls in the struct's module or any other module of the same crate, reaching the struct by `use`, a full path, a glob or `super::`. It leaves out impls in another crate, which Rust's orphan rule forbids anyway. The link is MACRO-D001's hidden macro; the spike (MACRO-E001) tried each path form, and the shared test machines put transitions in submodules.",
+    "record": "Drafted with the requirements of every area on 2026-11-26 (commit 935cd3e), from MACRO-D001.",
+    "refs": [
+      {
+        "item": "MACRO-E001",
+        "revision": "cb68fdba0bbd"
+      }
+    ],
+    "as_of": {
+      "revision": "6b45563850cd",
+      "code": "149e3795516f"
+    }
+  },
   "review": {
     "notes": [
       {
@@ -53,6 +68,18 @@
     {
       "date": "2026-12-05",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

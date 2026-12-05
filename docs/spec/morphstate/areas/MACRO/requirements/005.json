@@ -5,6 +5,15 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "A crate that renames the dependency gets an error about an unresolved `::morphstate::` path, which is hard to trace without a word in the docs (MACRO-D001).",
+    "overview": "It covers the section \"Depending on morphstate\" of the crate documentation, which says the macros need the name `morphstate` and why. Only a reader can check what the documentation says, so it is held by inspection.",
+    "record": "Drafted on 2026-11-26 (commit 935cd3e), from the first cost MACRO-D001's spike found.",
+    "as_of": {
+      "revision": "eb490f92428a",
+      "code": "520bb825332b"
+    }
+  },
   "review": {
     "notes": [
       {
@@ -113,6 +122,18 @@
     {
       "date": "2026-12-05",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

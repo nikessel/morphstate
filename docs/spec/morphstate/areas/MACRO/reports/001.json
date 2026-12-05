@@ -5,6 +5,19 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "A spike that tested whether the `typestate` macro can hand the struct's tokens to every impl through a hidden macro bound under the struct's name in the macro namespace.",
+    "overview": "Run on 2026-11-26 in a scratch workspace, with the full macro source in the report so it can be rebuilt. It tried the link through `use`, full paths, globs, `super::`, re-exports and a struct in a function body. MACRO-D001 and MACRO-R001 rest on it.",
+    "refs": [
+      {
+        "item": "MACRO-D001",
+        "revision": "1565d040fbb1"
+      }
+    ],
+    "as_of": {
+      "revision": "cb68fdba0bbd"
+    }
+  },
   "writes": [
     {
       "date": "2026-11-26",
@@ -22,6 +35,18 @@
       "date": "2026-11-26",
       "act": "status",
       "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",

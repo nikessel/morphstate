@@ -1,12 +1,32 @@
 {
-  "title": "Guesses from tokens are confirmed by the compiler",
+  "title": "Types the macros see only as tokens",
   "status": {
     "active": {
       "since": "2026-11-26"
     }
   },
   "context": {
-    "overview": "A macro sees tokens, not types. The old crate recognised `PhantomData` and `Result` by the last path segment (EV-003, point 2 of what went wrong), so another type named `PhantomData` would be treated as a marker field. The rule here keeps the recognition by tokens but makes every generated use name the real item: a marker field is rebuilt as `::core::marker::PhantomData`, and a fallible body is matched with `::core::result::Result::Ok(..)` / `Err(..)` and `::core::option::Option::Some(..)` / `None`. If the guess was wrong (a user type named `Result`), the match does not type-check and the build fails at that tokens' span. Aliases that are `core::result::Result` underneath (`io::Result<_>`, `anyhow::Result<_>`) type-check and work. A type alias of `PhantomData` is not recognised; its field then names a state parameter in a way TYPE-D003 rejects, with a message that says to write `PhantomData` itself. States are compared by their spelling (TRANS-D006). The default of a state parameter travels through the hidden macro of MACRO-D001 and resolves in the module of the impl, which may name a different type. So a default that a transition leaves unchanged is left out of the generated type, for the compiler to fill in, and where the generated code must spell a default out, it adds `let _: ::core::marker::PhantomData<Self> = ::core::marker::PhantomData::<Order<Cart, Unpaid>>;`, which fails to compile if the spelling names another type."
+    "summary": "How the macros recognise `PhantomData`, `Result`, `Option` and states, which they see only as tokens, never as types. A wrong guess could make the generated code mean something other than what the author wrote.",
+    "overview": "A proc macro runs before type checking, so `Result` in a signature is just an identifier: it may be `core::result::Result`, an alias such as `io::Result<T>`, or a user type of the same name. The old crate trusted the last segment of the path (EV-003, point 2 of what went wrong), so any type named `PhantomData` counted as a marker.\n\nThe macros must still guess, from tokens, which fields are markers (TYPE-D003), which bodies are fallible (TRANS-D002) and which states are the same (TRANS-D006). The question is what happens when the guess is wrong: whether the generated code then fails to compile, or compiles to something else, and which spellings an author may use. It touches MACRO-R002, TRANS-R031 and TYPE-R005.",
+    "detail": "A guess that the compiler confirms: the macro recognises `Result` by its last segment, then matches with absolute paths.\n\n```rust\nmatch body {\n    ::core::result::Result::Ok(data)  => ::core::result::Result::Ok(Order { stage: data, ..moved }),\n    ::core::result::Result::Err(e)    => ::core::result::Result::Err(e),\n}\n```\n\nIf `Result` was a user type, this does not type-check, and the error points at the return type. `io::Result<_>` and `anyhow::Result<_>` are `core::result::Result` underneath and work.\n\nThe hard cases: a type alias of `PhantomData` is not recognised, so its field mentions a state parameter in a way TYPE-D003 rejects, and the message must say to write `PhantomData` itself. A default of a state parameter resolves in the module of the impl, which may name another type; where the generated code must spell a default out, a line such as `let _: ::core::marker::PhantomData<Self> = ::core::marker::PhantomData::<Order<Cart, Unpaid>>;` makes a wrong spelling fail to compile.",
+    "record": "Points 2 and 3 of what went wrong in the session-2 briefing (EV-003). The question came from the agent's batch of decisions on 2026-11-26 (commit 3ffc7ec); nikessel said nothing on it before it was decided.",
+    "refs": [
+      {
+        "item": "EV-003",
+        "revision": "8e02b63b862a"
+      },
+      {
+        "item": "TYPE-D003",
+        "revision": "1d6b98938592"
+      },
+      {
+        "item": "TRANS-D006",
+        "revision": "82433a9b0090"
+      }
+    ],
+    "as_of": {
+      "revision": "71434152cb5c"
+    }
   },
   "review": {
     "notes": [
@@ -68,17 +88,81 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
+  "question": "How should the macros treat `PhantomData`, `Result`, `Option` and states, which they see only as tokens?",
   "options": {
     "absolute-paths": {
-      "summary": "Recognise by the last segment of the path, then name the real item of core by an absolute path."
+      "summary": "Recognise by the last segment of the path, then name the real item of core by an absolute path.",
+      "gain": "Any spelling that is the real type underneath works, aliases included, and a wrong guess fails to compile instead of meaning something else.",
+      "cost": "A wrong guess surfaces as a type error in generated code, which is less clear than a message from the macro, and an alias of `PhantomData` is not recognised.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "::core::result::Result::Ok(data) => .."
+        }
+      ]
     },
     "last-segment": {
-      "summary": "Trust the last segment of the path, as the old crate did."
+      "summary": "Trust the last segment of the path, as the old crate did.",
+      "gain": "The simplest rule, and generated code may use the names as the author wrote them, so every alias works.",
+      "cost": "A user type named `Result` or `PhantomData` is taken for core's, and the code may compile to behaviour the author did not mean.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "Result::Ok(data) => ..   // whatever `Result` names here"
+        }
+      ]
     },
     "refuse-aliases": {
-      "summary": "Accept only the exact paths of core."
+      "summary": "Accept only the exact paths of core.",
+      "gain": "No guess at all: the macro knows exactly what each type is, and the error for anything else is its own.",
+      "cost": "Authors must write `core::result::Result<_, E>` or the bare name, and common aliases such as `io::Result<_>` are refused.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "error: write `Result<_, E>`, not the alias `io::Result<_>`"
+        }
+      ]
     }
   },
   "ruling": "The macros recognise `PhantomData`, `Result`, `Option` and states by their tokens, and the generated code names each by an absolute path.",
