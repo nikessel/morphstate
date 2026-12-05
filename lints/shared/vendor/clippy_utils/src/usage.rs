@@ -6,9 +6,7 @@ use core::ops::ControlFlow;
 use hir::def::Res;
 use rustc_hir::intravisit::{self, Visitor};
 use rustc_hir::{self as hir, Expr, ExprKind, HirId, HirIdSet};
-use rustc_hir_typeck::expr_use_visitor::{
-    Delegate, ExprUseVisitor, Place, PlaceBase, PlaceWithHirId,
-};
+use rustc_hir_typeck::expr_use_visitor::{Delegate, ExprUseVisitor, Place, PlaceBase, PlaceWithHirId};
 use rustc_lint::LateContext;
 use rustc_middle::hir::nested_filter;
 use rustc_middle::mir::FakeReadCause;
@@ -30,11 +28,7 @@ pub fn mutated_variables<'tcx>(expr: &'tcx Expr<'_>, cx: &LateContext<'tcx>) -> 
     Some(delegate.used_mutably)
 }
 
-pub fn is_potentially_mutated<'tcx>(
-    variable: HirId,
-    expr: &'tcx Expr<'_>,
-    cx: &LateContext<'tcx>,
-) -> bool {
+pub fn is_potentially_mutated<'tcx>(variable: HirId, expr: &'tcx Expr<'_>, cx: &LateContext<'tcx>) -> bool {
     mutated_variables(expr, cx).is_none_or(|mutated| mutated.contains(&variable))
 }
 
@@ -44,7 +38,7 @@ pub fn is_potentially_local_place(local_id: HirId, place: &Place<'_>) -> bool {
         PlaceBase::Upvar(_) => {
             // Conservatively assume yes.
             true
-        }
+        },
         _ => false,
     }
 }
@@ -59,14 +53,14 @@ impl MutVarsDelegate {
         match cat.place.base {
             PlaceBase::Local(id) => {
                 self.used_mutably.insert(id);
-            }
+            },
             PlaceBase::Upvar(_) => {
                 //FIXME: This causes false negatives. We can't get the `NodeId` from
                 //`Categorization::Upvar(_)`. So we search for any `Upvar`s in the
                 //`while`-body, not just the ones in the condition.
                 self.skip = true;
-            }
-            _ => {}
+            },
+            _ => {},
         }
     }
 }
@@ -189,9 +183,7 @@ pub fn contains_todo_unimplement_macro(cx: &LateContext<'_>, expr: &'_ Expr<'_>)
 pub fn contains_return_break_continue_macro(expression: &Expr<'_>) -> bool {
     for_each_expr_without_closures(expression, |e| {
         match e.kind {
-            ExprKind::Ret(..) | ExprKind::Break(..) | ExprKind::Continue(..) => {
-                ControlFlow::Break(())
-            }
+            ExprKind::Ret(..) | ExprKind::Break(..) | ExprKind::Continue(..) => ControlFlow::Break(()),
             // Something special could be done here to handle while or for loop
             // desugaring, as this will detect a break if there's a while loop
             // or a for loop inside the expression.
@@ -202,11 +194,7 @@ pub fn contains_return_break_continue_macro(expression: &Expr<'_>) -> bool {
     .is_some()
 }
 
-pub fn local_used_in<'tcx>(
-    cx: &LateContext<'tcx>,
-    local_id: HirId,
-    v: impl Visitable<'tcx>,
-) -> bool {
+pub fn local_used_in<'tcx>(cx: &LateContext<'tcx>, local_id: HirId, v: impl Visitable<'tcx>) -> bool {
     for_each_expr(cx.tcx, v, |e| {
         if e.res_local_id() == Some(local_id) {
             ControlFlow::Break(())

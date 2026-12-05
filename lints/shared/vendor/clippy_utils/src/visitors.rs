@@ -8,9 +8,8 @@ use rustc_ast::visit::{VisitorResult, try_visit};
 use rustc_hir::def::{CtorKind, DefKind, Res};
 use rustc_hir::intravisit::{self, Visitor, walk_block, walk_expr, walk_qpath};
 use rustc_hir::{
-    self as hir, AmbigArg, AnonConst, Arm, Block, BlockCheckMode, Body, BodyId, CRATE_HIR_ID,
-    ConstBlock, Expr, ExprKind, HirId, ItemId, ItemKind, LetExpr, Pat, QPath, Stmt, StructTailExpr,
-    UnOp, UnsafeSource,
+    self as hir, AmbigArg, AnonConst, Arm, Block, BlockCheckMode, Body, BodyId, CRATE_HIR_ID, ConstBlock, Expr,
+    ExprKind, HirId, ItemId, ItemKind, LetExpr, Pat, QPath, Stmt, StructTailExpr, UnOp, UnsafeSource,
 };
 use rustc_lint::LateContext;
 use rustc_middle::hir::nested_filter;
@@ -154,9 +153,7 @@ pub fn for_each_expr<'tcx, B, C: Continue>(
         tcx: TyCtxt<'tcx>,
         f: F,
     }
-    impl<'tcx, B, C: Continue, F: FnMut(&'tcx Expr<'tcx>) -> ControlFlow<B, C>> Visitor<'tcx>
-        for V<'tcx, F>
-    {
+    impl<'tcx, B, C: Continue, F: FnMut(&'tcx Expr<'tcx>) -> ControlFlow<B, C>> Visitor<'tcx> for V<'tcx, F> {
         type NestedFilter = nested_filter::OnlyBodies;
         type Result = ControlFlow<B>;
 
@@ -198,10 +195,7 @@ pub fn for_each_expr<'tcx, B, C: Continue>(
 /// returns `true` if expr contains match expr desugared from try
 fn contains_try(expr: &Expr<'_>) -> bool {
     for_each_expr_without_closures(expr, |e| {
-        if matches!(
-            e.kind,
-            ExprKind::Match(_, _, hir::MatchSource::TryDesugar(_))
-        ) {
+        if matches!(e.kind, ExprKind::Match(_, _, hir::MatchSource::TryDesugar(_))) {
             ControlFlow::Break(())
         } else {
             ControlFlow::Continue(())
@@ -210,11 +204,7 @@ fn contains_try(expr: &Expr<'_>) -> bool {
     .is_some()
 }
 
-pub fn find_all_ret_expressions<'hir, F>(
-    _cx: &LateContext<'_>,
-    expr: &'hir Expr<'hir>,
-    callback: F,
-) -> bool
+pub fn find_all_ret_expressions<'hir, F>(_cx: &LateContext<'_>, expr: &'hir Expr<'hir>, callback: F) -> bool
 where
     F: FnMut(&'hir Expr<'hir>) -> bool,
 {
@@ -281,13 +271,13 @@ where
                         if let Some(el) = else_opt {
                             self.visit_expr(el);
                         }
-                    }
+                    },
                     ExprKind::Match(cond, arms, _) => {
                         self.inside_stmt(true).visit_expr(cond);
                         for arm in arms {
                             self.visit_expr(arm.body);
                         }
-                    }
+                    },
                     ExprKind::Block(..) => walk_expr(self, expr),
                     ExprKind::Ret(Some(expr)) => self.visit_expr(expr),
                     _ => self.failed |= !(self.cb)(expr),
@@ -321,11 +311,7 @@ pub fn is_res_used(cx: &LateContext<'_>, res: Res, body: BodyId) -> bool {
 }
 
 /// Checks if the given local is used.
-pub fn is_local_used<'tcx>(
-    cx: &LateContext<'tcx>,
-    visitable: impl Visitable<'tcx>,
-    id: HirId,
-) -> bool {
+pub fn is_local_used<'tcx>(cx: &LateContext<'tcx>, visitable: impl Visitable<'tcx>, id: HirId) -> bool {
     for_each_expr(cx.tcx, visitable, |e| {
         if e.res_local_id() == Some(id) {
             ControlFlow::Break(())
@@ -338,11 +324,7 @@ pub fn is_local_used<'tcx>(
 
 /// Returns whether the given expression can be evaluated as a constant assuming that all its sub
 /// expressions can be evaluated as constants.
-fn is_const_evaluatable_helper<'tcx>(
-    tcx: TyCtxt<'tcx>,
-    typeck: &'tcx TypeckResults<'tcx>,
-    e: &'tcx Expr<'_>,
-) -> bool {
+fn is_const_evaluatable_helper<'tcx>(tcx: TyCtxt<'tcx>, typeck: &'tcx TypeckResults<'tcx>, e: &'tcx Expr<'_>) -> bool {
     match e.kind {
         ExprKind::Call(
             &Expr {
@@ -357,30 +339,27 @@ fn is_const_evaluatable_helper<'tcx>(
             .is_some_and(|id| is_stable_const_fn_at(tcx, CRATE_HIR_ID, id, Msrv::default())) =>
         {
             true
-        }
+        },
         ExprKind::MethodCall(..)
-            if typeck.type_dependent_def_id(e.hir_id).is_some_and(|id| {
-                is_stable_const_fn_at(tcx, CRATE_HIR_ID, id, Msrv::default())
-            }) =>
+            if typeck
+                .type_dependent_def_id(e.hir_id)
+                .is_some_and(|id| is_stable_const_fn_at(tcx, CRATE_HIR_ID, id, Msrv::default())) =>
         {
             true
-        }
+        },
         ExprKind::Binary(_, lhs, rhs)
             if typeck.expr_ty(lhs).peel_refs().is_primitive_ty()
                 && typeck.expr_ty(rhs).peel_refs().is_primitive_ty() =>
         {
             true
-        }
+        },
         ExprKind::Unary(UnOp::Deref, e) if typeck.expr_ty(e).is_raw_ptr() => true,
         ExprKind::Unary(_, e) if typeck.expr_ty(e).peel_refs().is_primitive_ty() => true,
         ExprKind::Index(base, _, _)
-            if matches!(
-                typeck.expr_ty(base).peel_refs().kind(),
-                ty::Slice(_) | ty::Array(..)
-            ) =>
+            if matches!(typeck.expr_ty(base).peel_refs().kind(), ty::Slice(_) | ty::Array(..)) =>
         {
             true
-        }
+        },
         ExprKind::Path(ref p)
             if matches!(
                 typeck.qpath_res(p, e.hir_id),
@@ -397,7 +376,7 @@ fn is_const_evaluatable_helper<'tcx>(
             ) =>
         {
             true
-        }
+        },
 
         ExprKind::AddrOf(..)
         | ExprKind::Array(_)
@@ -421,11 +400,7 @@ fn is_const_evaluatable_helper<'tcx>(
 }
 
 /// Checks if the given expression can be evaluated as a constant at the specified node
-pub fn is_const_evaluatable<'tcx>(
-    tcx: TyCtxt<'tcx>,
-    typeck: &'tcx TypeckResults<'tcx>,
-    e: &'tcx Expr<'_>,
-) -> bool {
+pub fn is_const_evaluatable<'tcx>(tcx: TyCtxt<'tcx>, typeck: &'tcx TypeckResults<'tcx>, e: &'tcx Expr<'_>) -> bool {
     for_each_expr(tcx, e, move |e| {
         if !is_const_evaluatable_helper(tcx, typeck, e) {
             ControlFlow::Break(())
@@ -469,16 +444,8 @@ pub fn is_const_param_evaluatable<'tcx>(
         fn visit_anon_const(&mut self, c: &'tcx AnonConst) -> Self::Result {
             V2(self.tcx).visit_anon_const(c)
         }
-        fn visit_qpath(
-            &mut self,
-            qpath: &'tcx QPath<'tcx>,
-            id: HirId,
-            _span: Span,
-        ) -> Self::Result {
-            if matches!(
-                qpath.basic_res(),
-                Res::Def(DefKind::ConstParam | DefKind::TyParam, _)
-            ) {
+        fn visit_qpath(&mut self, qpath: &'tcx QPath<'tcx>, id: HirId, _span: Span) -> Self::Result {
+            if matches!(qpath.basic_res(), Res::Def(DefKind::ConstParam | DefKind::TyParam, _)) {
                 return ControlFlow::Break(());
             }
             walk_qpath(self, qpath, id)
@@ -492,16 +459,8 @@ pub fn is_const_param_evaluatable<'tcx>(
         fn maybe_tcx(&mut self) -> Self::MaybeTyCtxt {
             self.0
         }
-        fn visit_qpath(
-            &mut self,
-            qpath: &'tcx QPath<'tcx>,
-            id: HirId,
-            _span: Span,
-        ) -> Self::Result {
-            if matches!(
-                qpath.basic_res(),
-                Res::Def(DefKind::ConstParam | DefKind::TyParam, _)
-            ) {
+        fn visit_qpath(&mut self, qpath: &'tcx QPath<'tcx>, id: HirId, _span: Span) -> Self::Result {
+            if matches!(qpath.basic_res(), Res::Def(DefKind::ConstParam | DefKind::TyParam, _)) {
                 return ControlFlow::Break(());
             }
             walk_qpath(self, qpath, id)
@@ -536,33 +495,25 @@ pub fn is_expr_unsafe<'tcx>(cx: &LateContext<'tcx>, e: &'tcx Expr<'_>) -> bool {
         }
         fn visit_expr(&mut self, e: &'tcx Expr<'_>) -> Self::Result {
             match e.kind {
-                ExprKind::Unary(UnOp::Deref, e)
-                    if self.cx.typeck_results().expr_ty(e).is_raw_ptr() =>
-                {
+                ExprKind::Unary(UnOp::Deref, e) if self.cx.typeck_results().expr_ty(e).is_raw_ptr() => {
                     ControlFlow::Break(())
-                }
+                },
                 ExprKind::MethodCall(..)
                     if self
                         .cx
                         .typeck_results()
                         .type_dependent_def_id(e.hir_id)
-                        .is_some_and(|id| {
-                            self.cx.tcx.fn_sig(id).skip_binder().safety().is_unsafe()
-                        }) =>
+                        .is_some_and(|id| self.cx.tcx.fn_sig(id).skip_binder().safety().is_unsafe()) =>
                 {
                     ControlFlow::Break(())
-                }
-                ExprKind::Call(func, _) => {
-                    match *self.cx.typeck_results().expr_ty(func).peel_refs().kind() {
-                        ty::FnDef(id, _)
-                            if self.cx.tcx.fn_sig(id).skip_binder().safety().is_unsafe() =>
-                        {
-                            ControlFlow::Break(())
-                        }
-                        ty::FnPtr(_, hdr) if hdr.safety().is_unsafe() => ControlFlow::Break(()),
-                        _ => walk_expr(self, e),
-                    }
-                }
+                },
+                ExprKind::Call(func, _) => match *self.cx.typeck_results().expr_ty(func).peel_refs().kind() {
+                    ty::FnDef(id, _) if self.cx.tcx.fn_sig(id).skip_binder().safety().is_unsafe() => {
+                        ControlFlow::Break(())
+                    },
+                    ty::FnPtr(_, hdr) if hdr.safety().is_unsafe() => ControlFlow::Break(()),
+                    _ => walk_expr(self, e),
+                },
                 ExprKind::Path(ref p)
                     if self
                         .cx
@@ -571,7 +522,7 @@ pub fn is_expr_unsafe<'tcx>(cx: &LateContext<'tcx>, e: &'tcx Expr<'_>) -> bool {
                         .is_some_and(|id| self.cx.tcx.is_mutable_static(id)) =>
                 {
                     ControlFlow::Break(())
-                }
+                },
                 _ => walk_expr(self, e),
             }
         }
@@ -644,11 +595,11 @@ pub fn for_each_value_source<'tcx, B>(
                 for_each_value_source(arm.body, f)?;
             }
             ControlFlow::Continue(())
-        }
+        },
         ExprKind::If(_, if_expr, Some(else_expr)) => {
             for_each_value_source(if_expr, f)?;
             for_each_value_source(else_expr, f)
-        }
+        },
         ExprKind::DropTemps(e) => for_each_value_source(e, f),
         _ => f(e),
     }
@@ -739,7 +690,7 @@ pub fn for_each_unconsumed_temporary<'tcx, B>(
                     if matches!(p.res, Res::Def(DefKind::Ctor(_, CtorKind::Const), _)) =>
                 {
                     f(typeck.expr_ty(e))?;
-                }
+                },
                 ExprKind::Path(_)
                 | ExprKind::Unary(UnOp::Deref, _)
                 | ExprKind::Index(..)
@@ -755,42 +706,40 @@ pub fn for_each_unconsumed_temporary<'tcx, B>(
             | ExprKind::Match(e, ..)
             | ExprKind::Let(&LetExpr { init: e, .. }) => {
                 helper(typeck, false, e, f)?;
-            }
-            ExprKind::Block(&Block { expr: Some(e), .. }, _)
-            | ExprKind::Cast(e, _)
-            | ExprKind::Unary(_, e) => {
+            },
+            ExprKind::Block(&Block { expr: Some(e), .. }, _) | ExprKind::Cast(e, _) | ExprKind::Unary(_, e) => {
                 helper(typeck, true, e, f)?;
-            }
+            },
             ExprKind::Call(callee, args) => {
                 helper(typeck, true, callee, f)?;
                 for arg in args {
                     helper(typeck, true, arg, f)?;
                 }
-            }
+            },
             ExprKind::MethodCall(_, receiver, args, _) => {
                 helper(typeck, true, receiver, f)?;
                 for arg in args {
                     helper(typeck, true, arg, f)?;
                 }
-            }
+            },
             ExprKind::Tup(args) | ExprKind::Array(args) => {
                 for arg in args {
                     helper(typeck, true, arg, f)?;
                 }
-            }
+            },
             ExprKind::Use(expr, _) => {
                 helper(typeck, true, expr, f)?;
-            }
+            },
             ExprKind::Index(borrowed, consumed, _)
             | ExprKind::Assign(borrowed, consumed, _)
             | ExprKind::AssignOp(_, borrowed, consumed) => {
                 helper(typeck, false, borrowed, f)?;
                 helper(typeck, true, consumed, f)?;
-            }
+            },
             ExprKind::Binary(_, lhs, rhs) => {
                 helper(typeck, true, lhs, f)?;
                 helper(typeck, true, rhs, f)?;
-            }
+            },
             ExprKind::Struct(_, fields, default) => {
                 for field in fields {
                     helper(typeck, true, field.expr, f)?;
@@ -798,17 +747,17 @@ pub fn for_each_unconsumed_temporary<'tcx, B>(
                 if let StructTailExpr::Base(default) = default {
                     helper(typeck, false, default, f)?;
                 }
-            }
+            },
             ExprKind::If(cond, then, else_expr) => {
                 helper(typeck, true, cond, f)?;
                 helper(typeck, true, then, f)?;
                 if let Some(else_expr) = else_expr {
                     helper(typeck, true, else_expr, f)?;
                 }
-            }
+            },
             ExprKind::Type(e, _) | ExprKind::UnsafeBinderCast(_, e, _) => {
                 helper(typeck, consume, e, f)?;
-            }
+            },
 
             // Either drops temporaries, jumps out of the current expression, or has no sub expression.
             ExprKind::DropTemps(_)
@@ -833,10 +782,7 @@ pub fn for_each_unconsumed_temporary<'tcx, B>(
     helper(cx.typeck_results(), true, e, &mut f)
 }
 
-pub fn any_temporaries_need_ordered_drop<'tcx>(
-    cx: &LateContext<'tcx>,
-    e: &'tcx Expr<'tcx>,
-) -> bool {
+pub fn any_temporaries_need_ordered_drop<'tcx>(cx: &LateContext<'tcx>, e: &'tcx Expr<'tcx>) -> bool {
     for_each_unconsumed_temporary(cx, e, |ty| {
         if needs_ordered_drop(cx, ty) {
             ControlFlow::Break(())

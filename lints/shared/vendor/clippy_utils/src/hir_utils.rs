@@ -10,14 +10,12 @@ use rustc_hir::MatchSource::TryDesugar;
 use rustc_hir::def::{DefKind, Res};
 use rustc_hir::def_id::DefId;
 use rustc_hir::{
-    AssocItemConstraint, BinOpKind, BindingMode, Block, BodyId, ByRef, Closure, ConstArg,
-    ConstArgKind, ConstItemRhs, Expr, ExprField, ExprKind, FnDecl, FnRetTy, FnSig, GenericArg,
-    GenericArgs, GenericBound, GenericBounds, GenericParam, GenericParamKind, GenericParamSource,
-    Generics, HirId, HirIdMap, InlineAsmOperand, ItemId, ItemKind, LetExpr, Lifetime, LifetimeKind,
-    LifetimeParamKind, Node, ParamName, Pat, PatExpr, PatExprKind, PatField, PatKind, Path,
-    PathSegment, PreciseCapturingArgKind, PrimTy, QPath, Stmt, StmtKind, StructTailExpr,
-    TraitBoundModifiers, Ty, TyFieldPath, TyKind, TyPat, TyPatKind, UseKind, WherePredicate,
-    WherePredicateKind,
+    AssocItemConstraint, BinOpKind, BindingMode, Block, BodyId, ByRef, Closure, ConstArg, ConstArgKind, ConstItemRhs,
+    Expr, ExprField, ExprKind, FnDecl, FnRetTy, FnSig, GenericArg, GenericArgs, GenericBound, GenericBounds,
+    GenericParam, GenericParamKind, GenericParamSource, Generics, HirId, HirIdMap, InlineAsmOperand, ItemId, ItemKind,
+    LetExpr, Lifetime, LifetimeKind, LifetimeParamKind, Node, ParamName, Pat, PatExpr, PatExprKind, PatField, PatKind,
+    Path, PathSegment, PreciseCapturingArgKind, PrimTy, QPath, Stmt, StmtKind, StructTailExpr, TraitBoundModifiers, Ty,
+    TyFieldPath, TyKind, TyPat, TyPatKind, UseKind, WherePredicate, WherePredicateKind,
 };
 use rustc_lexer::{FrontmatterAllowed, TokenKind, tokenize};
 use rustc_lint::LateContext;
@@ -100,13 +98,7 @@ impl<'a, 'tcx> SpanlessEq<'a, 'tcx> {
     #[must_use]
     pub fn expr_fallback(
         self,
-        expr_fallback: impl FnMut(
-            &TypeckResults<'tcx>,
-            &Expr<'_>,
-            &TypeckResults<'tcx>,
-            &Expr<'_>,
-        ) -> bool
-        + 'a,
+        expr_fallback: impl FnMut(&TypeckResults<'tcx>, &Expr<'_>, &TypeckResults<'tcx>, &Expr<'_>) -> bool + 'a,
     ) -> Self {
         Self {
             expr_fallback: Some(Box::new(expr_fallback)),
@@ -139,12 +131,7 @@ impl<'a, 'tcx> SpanlessEq<'a, 'tcx> {
         self.inter_expr(ctxt).eq_path(left, right)
     }
 
-    pub fn eq_path_segment(
-        &mut self,
-        ctxt: SyntaxContext,
-        left: &PathSegment<'_>,
-        right: &PathSegment<'_>,
-    ) -> bool {
+    pub fn eq_path_segment(&mut self, ctxt: SyntaxContext, left: &PathSegment<'_>, right: &PathSegment<'_>) -> bool {
         self.inter_expr(ctxt).eq_path_segment(left, right)
     }
 
@@ -210,10 +197,8 @@ impl HirEqInterExpr<'_, '_, '_> {
                     && both(l.ty.as_ref(), r.ty.as_ref(), |l, r| self.eq_ty(l, r))
                     && both(l.els.as_ref(), r.els.as_ref(), |l, r| self.eq_block(l, r))
                     && self.eq_pat(l.pat, r.pat)
-            }
-            (StmtKind::Expr(l), StmtKind::Expr(r)) | (StmtKind::Semi(l), StmtKind::Semi(r)) => {
-                self.eq_expr(l, r)
-            }
+            },
+            (StmtKind::Expr(l), StmtKind::Expr(r)) | (StmtKind::Semi(l), StmtKind::Semi(r)) => self.eq_expr(l, r),
             (StmtKind::Item(l), StmtKind::Item(r)) => self.eq_item(*l, *r),
             _ => false,
         }
@@ -231,16 +216,10 @@ impl HirEqInterExpr<'_, '_, '_> {
                     && self.eq_generics(l_generics, r_generics)
                     && self.eq_ty(l_ty, r_ty)
                     && self.eq_body(l_body, r_body)
-            }
-            (
-                ItemKind::Static(l_mut, l_ident, l_ty, l_body),
-                ItemKind::Static(r_mut, r_ident, r_ty, r_body),
-            ) => {
-                l_mut == r_mut
-                    && l_ident.name == r_ident.name
-                    && self.eq_ty(l_ty, r_ty)
-                    && self.eq_body(l_body, r_body)
-            }
+            },
+            (ItemKind::Static(l_mut, l_ident, l_ty, l_body), ItemKind::Static(r_mut, r_ident, r_ty, r_body)) => {
+                l_mut == r_mut && l_ident.name == r_ident.name && self.eq_ty(l_ty, r_ty) && self.eq_body(l_body, r_body)
+            },
             (
                 ItemKind::Fn {
                     sig: l_sig,
@@ -262,36 +241,25 @@ impl HirEqInterExpr<'_, '_, '_> {
                     && self.eq_fn_sig(&l_sig, &r_sig)
                     && self.eq_generics(l_generics, r_generics)
                     && self.eq_body(l_body, r_body)
-            }
-            (
-                ItemKind::TyAlias(l_ident, l_generics, l_ty),
-                ItemKind::TyAlias(r_ident, r_generics, r_ty),
-            ) => {
-                l_ident.name == r_ident.name
-                    && self.eq_generics(l_generics, r_generics)
-                    && self.eq_ty(l_ty, r_ty)
-            }
+            },
+            (ItemKind::TyAlias(l_ident, l_generics, l_ty), ItemKind::TyAlias(r_ident, r_generics, r_ty)) => {
+                l_ident.name == r_ident.name && self.eq_generics(l_generics, r_generics) && self.eq_ty(l_ty, r_ty)
+            },
             (ItemKind::Use(l_path, l_kind), ItemKind::Use(r_path, r_kind)) => {
                 self.eq_path_segments(l_path.segments, r_path.segments)
                     && match (l_kind, r_kind) {
-                        (UseKind::Single(l_ident), UseKind::Single(r_ident)) => {
-                            l_ident.name == r_ident.name
-                        }
-                        (UseKind::Glob, UseKind::Glob) | (UseKind::ListStem, UseKind::ListStem) => {
-                            true
-                        }
+                        (UseKind::Single(l_ident), UseKind::Single(r_ident)) => l_ident.name == r_ident.name,
+                        (UseKind::Glob, UseKind::Glob) | (UseKind::ListStem, UseKind::ListStem) => true,
                         _ => false,
                     }
-            }
+            },
             (ItemKind::Mod(l_ident, l_mod), ItemKind::Mod(r_ident, r_mod)) => {
-                l_ident.name == r_ident.name
-                    && over(l_mod.item_ids, r_mod.item_ids, |l, r| self.eq_item(*l, *r))
-            }
+                l_ident.name == r_ident.name && over(l_mod.item_ids, r_mod.item_ids, |l, r| self.eq_item(*l, *r))
+            },
             _ => false,
         };
         if eq {
-            self.local_items
-                .insert(l.owner_id.to_def_id(), r.owner_id.to_def_id());
+            self.local_items.insert(l.owner_id.to_def_id(), r.owner_id.to_def_id());
         }
         eq
     }
@@ -321,31 +289,18 @@ impl HirEqInterExpr<'_, '_, '_> {
             && self.eq_generics_predicate(left.predicates, right.predicates)
     }
 
-    fn eq_generics_predicate(
-        &mut self,
-        left: &[WherePredicate<'_>],
-        right: &[WherePredicate<'_>],
-    ) -> bool {
+    fn eq_generics_predicate(&mut self, left: &[WherePredicate<'_>], right: &[WherePredicate<'_>]) -> bool {
         over(left, right, |l, r| match (l.kind, r.kind) {
-            (
-                WherePredicateKind::BoundPredicate(l_bound),
-                WherePredicateKind::BoundPredicate(r_bound),
-            ) => {
+            (WherePredicateKind::BoundPredicate(l_bound), WherePredicateKind::BoundPredicate(r_bound)) => {
                 l_bound.origin == r_bound.origin
                     && self.eq_ty(l_bound.bounded_ty, r_bound.bounded_ty)
-                    && self.eq_generics_param(
-                        l_bound.bound_generic_params,
-                        r_bound.bound_generic_params,
-                    )
+                    && self.eq_generics_param(l_bound.bound_generic_params, r_bound.bound_generic_params)
                     && self.eq_generics_bound(l_bound.bounds, r_bound.bounds)
-            }
-            (
-                WherePredicateKind::RegionPredicate(l_region),
-                WherePredicateKind::RegionPredicate(r_region),
-            ) => {
+            },
+            (WherePredicateKind::RegionPredicate(l_region), WherePredicateKind::RegionPredicate(r_region)) => {
                 Self::eq_lifetime(l_region.lifetime, r_region.lifetime)
                     && self.eq_generics_bound(l_region.bounds, r_region.bounds)
-            }
+            },
             _ => false,
         })
     }
@@ -355,27 +310,22 @@ impl HirEqInterExpr<'_, '_, '_> {
             (GenericBound::Trait(l_trait), GenericBound::Trait(r_trait)) => {
                 l_trait.modifiers == r_trait.modifiers
                     && self.eq_path(l_trait.trait_ref.path, r_trait.trait_ref.path)
-                    && self.eq_generics_param(
-                        l_trait.bound_generic_params,
-                        r_trait.bound_generic_params,
-                    )
-            }
+                    && self.eq_generics_param(l_trait.bound_generic_params, r_trait.bound_generic_params)
+            },
             (GenericBound::Outlives(l_lifetime), GenericBound::Outlives(r_lifetime)) => {
                 Self::eq_lifetime(l_lifetime, r_lifetime)
-            }
+            },
             (GenericBound::Use(l_capture, _), GenericBound::Use(r_capture, _)) => {
                 over(l_capture, r_capture, |l, r| match (l, r) {
-                    (
-                        PreciseCapturingArgKind::Lifetime(l_lifetime),
-                        PreciseCapturingArgKind::Lifetime(r_lifetime),
-                    ) => Self::eq_lifetime(l_lifetime, r_lifetime),
-                    (
-                        PreciseCapturingArgKind::Param(l_param),
-                        PreciseCapturingArgKind::Param(r_param),
-                    ) => l_param.ident == r_param.ident && l_param.res == r_param.res,
+                    (PreciseCapturingArgKind::Lifetime(l_lifetime), PreciseCapturingArgKind::Lifetime(r_lifetime)) => {
+                        Self::eq_lifetime(l_lifetime, r_lifetime)
+                    },
+                    (PreciseCapturingArgKind::Param(l_param), PreciseCapturingArgKind::Param(r_param)) => {
+                        l_param.ident == r_param.ident && l_param.res == r_param.res
+                    },
                     _ => false,
                 })
-            }
+            },
             _ => false,
         })
     }
@@ -384,9 +334,7 @@ impl HirEqInterExpr<'_, '_, '_> {
         over(left, right, |l, r| {
             (match (l.name, r.name) {
                 (ParamName::Plain(l_ident), ParamName::Plain(r_ident))
-                | (ParamName::Error(l_ident), ParamName::Error(r_ident)) => {
-                    l_ident.name == r_ident.name
-                }
+                | (ParamName::Error(l_ident), ParamName::Error(r_ident)) => l_ident.name == r_ident.name,
                 (ParamName::Fresh, ParamName::Fresh) => true,
                 _ => false,
             }) && l.pure_wrt_drop == r.pure_wrt_drop
@@ -399,23 +347,17 @@ impl HirEqInterExpr<'_, '_, '_> {
         })
     }
 
-    fn eq_generics_param_kind(
-        &mut self,
-        left: &GenericParamKind<'_>,
-        right: &GenericParamKind<'_>,
-    ) -> bool {
+    fn eq_generics_param_kind(&mut self, left: &GenericParamKind<'_>, right: &GenericParamKind<'_>) -> bool {
         match (left, right) {
-            (
-                GenericParamKind::Lifetime { kind: l_kind },
-                GenericParamKind::Lifetime { kind: r_kind },
-            ) => match (l_kind, r_kind) {
-                (LifetimeParamKind::Explicit, LifetimeParamKind::Explicit)
-                | (LifetimeParamKind::Error, LifetimeParamKind::Error) => true,
-                (
-                    LifetimeParamKind::Elided(l_lifetime_kind),
-                    LifetimeParamKind::Elided(r_lifetime_kind),
-                ) => l_lifetime_kind == r_lifetime_kind,
-                _ => false,
+            (GenericParamKind::Lifetime { kind: l_kind }, GenericParamKind::Lifetime { kind: r_kind }) => {
+                match (l_kind, r_kind) {
+                    (LifetimeParamKind::Explicit, LifetimeParamKind::Explicit)
+                    | (LifetimeParamKind::Error, LifetimeParamKind::Error) => true,
+                    (LifetimeParamKind::Elided(l_lifetime_kind), LifetimeParamKind::Elided(r_lifetime_kind)) => {
+                        l_lifetime_kind == r_lifetime_kind
+                    },
+                    _ => false,
+                }
             },
             (
                 GenericParamKind::Type {
@@ -426,9 +368,7 @@ impl HirEqInterExpr<'_, '_, '_> {
                     default: r_default,
                     synthetic: r_synthetic,
                 },
-            ) => {
-                both(*l_default, *r_default, |l, r| self.eq_ty(l, r)) && l_synthetic == r_synthetic
-            }
+            ) => both(*l_default, *r_default, |l, r| self.eq_ty(l, r)) && l_synthetic == r_synthetic,
             (
                 GenericParamKind::Const {
                     ty: l_ty,
@@ -438,10 +378,7 @@ impl HirEqInterExpr<'_, '_, '_> {
                     ty: r_ty,
                     default: r_default,
                 },
-            ) => {
-                self.eq_ty(l_ty, r_ty)
-                    && both(*l_default, *r_default, |l, r| self.eq_const_arg(l, r))
-            }
+            ) => self.eq_ty(l_ty, r_ty) && both(*l_default, *r_default, |l, r| self.eq_const_arg(l, r)),
             _ => false,
         }
     }
@@ -456,15 +393,14 @@ impl HirEqInterExpr<'_, '_, '_> {
         let rspan = right.span.data();
         match self.check_ctxt(lspan.ctxt, rspan.ctxt) {
             Some(false) => return false,
-            None if self.eval_ctxt.is_root() => {}
+            None if self.eval_ctxt.is_root() => {},
             _ => {
                 // Don't try to check in between statements inside macros.
-                return over(left.stmts, right.stmts, |left, right| {
-                    self.eq_stmt(left, right)
-                }) && both(left.expr.as_ref(), right.expr.as_ref(), |left, right| {
-                    self.eq_expr(left, right)
-                });
-            }
+                return over(left.stmts, right.stmts, |left, right| self.eq_stmt(left, right))
+                    && both(left.expr.as_ref(), right.expr.as_ref(), |left, right| {
+                        self.eq_expr(left, right)
+                    });
+            },
         }
 
         let mut lstart = lspan.lo;
@@ -494,12 +430,9 @@ impl HirEqInterExpr<'_, '_, '_> {
                 // Only one of the blocks had a weird macro.
                 return false;
             }
-            if !eq_span_tokens(
-                self.inner.cx,
-                lstart..lstmt_span.lo,
-                rstart..rstmt_span.lo,
-                |t| !matches!(t, Whitespace | Semi),
-            ) {
+            if !eq_span_tokens(self.inner.cx, lstart..lstmt_span.lo, rstart..rstmt_span.lo, |t| {
+                !matches!(t, Whitespace | Semi)
+            }) {
                 return false;
             }
 
@@ -519,7 +452,7 @@ impl HirEqInterExpr<'_, '_, '_> {
                     return false;
                 };
                 (lexpr_span.lo(), rexpr_span.lo())
-            }
+            },
             (None, None) => (lspan.hi, rspan.hi),
             (Some(_), None) | (None, Some(_)) => return false,
         };
@@ -567,26 +500,18 @@ impl HirEqInterExpr<'_, '_, '_> {
                 if let Some((typeck_lhs, typeck_rhs)) = self.inner.maybe_typeck_results
                     && typeck_lhs.expr_ty(left) == typeck_rhs.expr_ty(right)
                     && let (Some(l), Some(r)) = (
-                        ConstEvalCtxt::with_env(
-                            self.inner.cx.tcx,
-                            self.inner.cx.typing_env(),
-                            typeck_lhs,
-                        )
-                        .eval_local(left, self.eval_ctxt),
-                        ConstEvalCtxt::with_env(
-                            self.inner.cx.tcx,
-                            self.inner.cx.typing_env(),
-                            typeck_rhs,
-                        )
-                        .eval_local(right, self.eval_ctxt),
+                        ConstEvalCtxt::with_env(self.inner.cx.tcx, self.inner.cx.typing_env(), typeck_lhs)
+                            .eval_local(left, self.eval_ctxt),
+                        ConstEvalCtxt::with_env(self.inner.cx.tcx, self.inner.cx.typing_env(), typeck_rhs)
+                            .eval_local(right, self.eval_ctxt),
                     )
                     && l == r
                 {
                     return true;
                 }
-            }
+            },
             Some(false) => return false,
-            Some(true) => {}
+            Some(true) => {},
         }
 
         let is_eq = match (
@@ -745,14 +670,15 @@ impl HirEqInterExpr<'_, '_, '_> {
             ) => false,
         };
         (is_eq && (!self.should_ignore(left) || !self.should_ignore(right)))
-            || self.inner.maybe_typeck_results.is_some_and(
-                |(left_typeck_results, right_typeck_results)| {
+            || self
+                .inner
+                .maybe_typeck_results
+                .is_some_and(|(left_typeck_results, right_typeck_results)| {
                     self.inner
                         .expr_fallback
                         .as_mut()
                         .is_some_and(|f| f(left_typeck_results, left, right_typeck_results, right))
-                },
-            )
+                })
     }
 
     fn eq_exprs(&mut self, left: &[Expr<'_>], right: &[Expr<'_>]) -> bool {
@@ -765,18 +691,10 @@ impl HirEqInterExpr<'_, '_, '_> {
 
     fn eq_generic_arg(&mut self, left: &GenericArg<'_>, right: &GenericArg<'_>) -> bool {
         match (left, right) {
-            (GenericArg::Const(l), GenericArg::Const(r)) => {
-                self.eq_const_arg(l.as_unambig_ct(), r.as_unambig_ct())
-            }
-            (GenericArg::Lifetime(l_lt), GenericArg::Lifetime(r_lt)) => {
-                Self::eq_lifetime(l_lt, r_lt)
-            }
-            (GenericArg::Type(l_ty), GenericArg::Type(r_ty)) => {
-                self.eq_ty(l_ty.as_unambig_ty(), r_ty.as_unambig_ty())
-            }
-            (GenericArg::Infer(l_inf), GenericArg::Infer(r_inf)) => {
-                self.eq_ty(&l_inf.to_ty(), &r_inf.to_ty())
-            }
+            (GenericArg::Const(l), GenericArg::Const(r)) => self.eq_const_arg(l.as_unambig_ct(), r.as_unambig_ct()),
+            (GenericArg::Lifetime(l_lt), GenericArg::Lifetime(r_lt)) => Self::eq_lifetime(l_lt, r_lt),
+            (GenericArg::Type(l_ty), GenericArg::Type(r_ty)) => self.eq_ty(l_ty.as_unambig_ty(), r_ty.as_unambig_ty()),
+            (GenericArg::Infer(l_inf), GenericArg::Infer(r_inf)) => self.eq_ty(&l_inf.to_ty(), &r_inf.to_ty()),
             _ => false,
         }
     }
@@ -788,16 +706,10 @@ impl HirEqInterExpr<'_, '_, '_> {
 
         match (&left.kind, &right.kind) {
             (ConstArgKind::Tup(l_t), ConstArgKind::Tup(r_t)) => {
-                l_t.len() == r_t.len()
-                    && l_t
-                        .iter()
-                        .zip(*r_t)
-                        .all(|(l_c, r_c)| self.eq_const_arg(l_c, r_c))
-            }
+                l_t.len() == r_t.len() && l_t.iter().zip(*r_t).all(|(l_c, r_c)| self.eq_const_arg(l_c, r_c))
+            },
             (ConstArgKind::Path(l_p), ConstArgKind::Path(r_p)) => self.eq_qpath(l_p, r_p),
-            (ConstArgKind::Anon(l_an), ConstArgKind::Anon(r_an)) => {
-                self.eq_body(l_an.body, r_an.body)
-            }
+            (ConstArgKind::Anon(l_an), ConstArgKind::Anon(r_an)) => self.eq_body(l_an.body, r_an.body),
             (ConstArgKind::Infer(..), ConstArgKind::Infer(..)) => true,
             (ConstArgKind::Struct(path_a, inits_a), ConstArgKind::Struct(path_b, inits_b)) => {
                 self.eq_qpath(path_a, path_b)
@@ -805,14 +717,14 @@ impl HirEqInterExpr<'_, '_, '_> {
                         .iter()
                         .zip(*inits_b)
                         .all(|(init_a, init_b)| self.eq_const_arg(init_a.expr, init_b.expr))
-            }
+            },
             (ConstArgKind::TupleCall(path_a, args_a), ConstArgKind::TupleCall(path_b, args_b)) => {
                 self.eq_qpath(path_a, path_b)
                     && args_a
                         .iter()
                         .zip(*args_b)
                         .all(|(arg_a, arg_b)| self.eq_const_arg(arg_a, arg_b))
-            }
+            },
             (
                 ConstArgKind::Literal {
                     lit: kind_l,
@@ -830,7 +742,7 @@ impl HirEqInterExpr<'_, '_, '_> {
                         .iter()
                         .zip(r_arr.elems.iter())
                         .all(|(l_elem, r_elem)| self.eq_const_arg(l_elem, r_elem))
-            }
+            },
             // Use explicit match for now since ConstArg is undergoing flux.
             (
                 ConstArgKind::Path(..)
@@ -852,14 +764,7 @@ impl HirEqInterExpr<'_, '_, '_> {
     }
 
     fn eq_pat_field(&mut self, left: &PatField<'_>, right: &PatField<'_>) -> bool {
-        let (
-            PatField {
-                ident: li, pat: lp, ..
-            },
-            PatField {
-                ident: ri, pat: rp, ..
-            },
-        ) = (&left, &right);
+        let (PatField { ident: li, pat: lp, .. }, PatField { ident: ri, pat: rp, .. }) = (&left, &right);
         li.name == ri.name && self.eq_pat(lp, rp)
     }
 
@@ -886,34 +791,30 @@ impl HirEqInterExpr<'_, '_, '_> {
             (PatKind::Box(l), PatKind::Box(r)) => self.eq_pat(l, r),
             (PatKind::Struct(lp, la, ..), PatKind::Struct(rp, ra, ..)) => {
                 self.eq_qpath(lp, rp) && over(la, ra, |l, r| self.eq_pat_field(l, r))
-            }
+            },
             (PatKind::TupleStruct(lp, la, ls), PatKind::TupleStruct(rp, ra, rs)) => {
                 self.eq_qpath(lp, rp) && over(la, ra, |l, r| self.eq_pat(l, r)) && ls == rs
-            }
+            },
             (PatKind::Binding(lb, li, _, lp), PatKind::Binding(rb, ri, _, rp)) => {
                 let eq = lb == rb && both(lp.as_ref(), rp.as_ref(), |l, r| self.eq_pat(l, r));
                 if eq {
                     self.locals.insert(*li, *ri);
                 }
                 eq
-            }
+            },
             (PatKind::Expr(l), PatKind::Expr(r)) => self.eq_pat_expr(l, r),
-            (PatKind::Tuple(l, ls), PatKind::Tuple(r, rs)) => {
-                ls == rs && over(l, r, |l, r| self.eq_pat(l, r))
-            }
+            (PatKind::Tuple(l, ls), PatKind::Tuple(r, rs)) => ls == rs && over(l, r, |l, r| self.eq_pat(l, r)),
             (PatKind::Range(ls, le, li), PatKind::Range(rs, re, ri)) => {
                 both(ls.as_ref(), rs.as_ref(), |a, b| self.eq_pat_expr(a, b))
                     && both(le.as_ref(), re.as_ref(), |a, b| self.eq_pat_expr(a, b))
                     && (li == ri)
-            }
-            (PatKind::Ref(le, lp, lm), PatKind::Ref(re, rp, rm)) => {
-                lp == rp && lm == rm && self.eq_pat(le, re)
-            }
+            },
+            (PatKind::Ref(le, lp, lm), PatKind::Ref(re, rp, rm)) => lp == rp && lm == rm && self.eq_pat(le, re),
             (PatKind::Slice(ls, li, le), PatKind::Slice(rs, ri, re)) => {
                 over(ls, rs, |l, r| self.eq_pat(l, r))
                     && over(le, re, |l, r| self.eq_pat(l, r))
                     && both(li.as_ref(), ri.as_ref(), |l, r| self.eq_pat(l, r))
-            }
+            },
             (PatKind::Wild, PatKind::Wild) => true,
             _ => false,
         }
@@ -922,12 +823,11 @@ impl HirEqInterExpr<'_, '_, '_> {
     fn eq_qpath(&mut self, left: &QPath<'_>, right: &QPath<'_>) -> bool {
         match (left, right) {
             (QPath::Resolved(lty, lpath), QPath::Resolved(rty, rpath)) => {
-                both(lty.as_ref(), rty.as_ref(), |l, r| self.eq_ty(l, r))
-                    && self.eq_path(lpath, rpath)
-            }
+                both(lty.as_ref(), rty.as_ref(), |l, r| self.eq_ty(l, r)) && self.eq_path(lpath, rpath)
+            },
             (QPath::TypeRelative(lty, lseg), QPath::TypeRelative(rty, rseg)) => {
                 self.eq_ty(lty, rty) && self.eq_path_segment(lseg, rseg)
-            }
+            },
             _ => false,
         }
     }
@@ -945,9 +845,8 @@ impl HirEqInterExpr<'_, '_, '_> {
                     | DefKind::Use
                     | DefKind::Mod = l_kind =>
             {
-                (l == r || self.local_items.get(&l) == Some(&r))
-                    && self.eq_path_segments(left.segments, right.segments)
-            }
+                (l == r || self.local_items.get(&l) == Some(&r)) && self.eq_path_segments(left.segments, right.segments)
+            },
             _ => self.eq_path_segments(left.segments, right.segments),
         }
     }
@@ -999,15 +898,11 @@ impl HirEqInterExpr<'_, '_, '_> {
     pub fn eq_ty(&mut self, left: &Ty<'_>, right: &Ty<'_>) -> bool {
         match (&left.kind, &right.kind) {
             (TyKind::Slice(l_vec), TyKind::Slice(r_vec)) => self.eq_ty(l_vec, r_vec),
-            (TyKind::Array(lt, ll), TyKind::Array(rt, rl)) => {
-                self.eq_ty(lt, rt) && self.eq_const_arg(ll, rl)
-            }
-            (TyKind::Ptr(l_mut), TyKind::Ptr(r_mut)) => {
-                l_mut.mutbl == r_mut.mutbl && self.eq_ty(l_mut.ty, r_mut.ty)
-            }
+            (TyKind::Array(lt, ll), TyKind::Array(rt, rl)) => self.eq_ty(lt, rt) && self.eq_const_arg(ll, rl),
+            (TyKind::Ptr(l_mut), TyKind::Ptr(r_mut)) => l_mut.mutbl == r_mut.mutbl && self.eq_ty(l_mut.ty, r_mut.ty),
             (TyKind::Ref(_, l_rmut), TyKind::Ref(_, r_rmut)) => {
                 l_rmut.mutbl == r_rmut.mutbl && self.eq_ty(l_rmut.ty, r_rmut.ty)
-            }
+            },
             (TyKind::Path(l), TyKind::Path(r)) => self.eq_qpath(l, r),
             (TyKind::Tup(l), TyKind::Tup(r)) => over(l, r, |l, r| self.eq_ty(l, r)),
             (TyKind::Infer(()), TyKind::Infer(())) => true,
@@ -1017,11 +912,7 @@ impl HirEqInterExpr<'_, '_, '_> {
 
     /// Checks whether two constraints designate the same equality constraint (same name, and same
     /// type or const).
-    fn eq_assoc_eq_constraint(
-        &mut self,
-        left: &AssocItemConstraint<'_>,
-        right: &AssocItemConstraint<'_>,
-    ) -> bool {
+    fn eq_assoc_eq_constraint(&mut self, left: &AssocItemConstraint<'_>, right: &AssocItemConstraint<'_>) -> bool {
         // TODO: this could be extended to check for identical associated item bound constraints
         left.ident.name == right.ident.name
             && (both_some_and(left.ty(), right.ty(), |l, r| self.eq_ty(l, r))
@@ -1058,9 +949,7 @@ impl HirEqInterExpr<'_, '_, '_> {
             let mut right_data = right.outer_expn_data();
             loop {
                 use TokenKind::{BlockComment, LineComment, Whitespace};
-                if left_data.macro_def_id != right_data.macro_def_id
-                    || left_data.kind != right_data.kind
-                {
+                if left_data.macro_def_id != right_data.macro_def_id || left_data.kind != right_data.kind {
                     return Some(false);
                 }
                 let left = left_data.call_site.ctxt();
@@ -1113,9 +1002,7 @@ impl HirEqInterExpr<'_, '_, '_> {
             BinOpKind::Ge => Some((BinOpKind::Le, rhs, lhs)),
             BinOpKind::Gt => Some((BinOpKind::Lt, rhs, lhs)),
             // Non-commutative operators
-            BinOpKind::Shl | BinOpKind::Shr | BinOpKind::Rem | BinOpKind::Sub | BinOpKind::Div => {
-                None
-            }
+            BinOpKind::Shl | BinOpKind::Shr | BinOpKind::Rem | BinOpKind::Sub | BinOpKind::Div => None,
             // We know that those operators are commutative for primitive types,
             // and we don't assume anything for other types
             BinOpKind::Mul
@@ -1160,13 +1047,11 @@ fn reduce_exprkind<'hir>(
                                         | TokenKind::Whitespace
                                 )
                             })
-                            .eq([TokenKind::OpenBrace, TokenKind::CloseBrace]
-                                .iter()
-                                .copied())
+                            .eq([TokenKind::OpenBrace, TokenKind::CloseBrace].iter().copied())
                     }) =>
             {
                 &ExprKind::Tup(&[])
-            }
+            },
             ([], Some(expr)) => match expr.kind {
                 // `{ return .. }` => `return ..`
                 ExprKind::Ret(..) => &expr.kind,
@@ -1219,29 +1104,20 @@ pub fn count_eq<X: Sized>(
 /// two arguments in `f(m!(1), m!(2))` the context of the call expression should be used. This is
 /// needed to handle the case where two macros expand to the same thing, but the arguments are
 /// different.
-pub fn eq_expr_value(
-    cx: &LateContext<'_>,
-    ctxt: SyntaxContext,
-    left: &Expr<'_>,
-    right: &Expr<'_>,
-) -> bool {
-    SpanlessEq::new(cx)
-        .deny_side_effects()
-        .eq_expr(ctxt, left, right)
+pub fn eq_expr_value(cx: &LateContext<'_>, ctxt: SyntaxContext, left: &Expr<'_>, right: &Expr<'_>) -> bool {
+    SpanlessEq::new(cx).deny_side_effects().eq_expr(ctxt, left, right)
 }
 
 /// Returns the segments of a path that might have generic parameters.
 /// Usually just the last segment for free items, except for when the path resolves to an associated
 /// item, in which case it is the last two
-fn generic_path_segments<'tcx>(
-    segments: &'tcx [PathSegment<'tcx>],
-) -> Option<&'tcx [PathSegment<'tcx>]> {
+fn generic_path_segments<'tcx>(segments: &'tcx [PathSegment<'tcx>]) -> Option<&'tcx [PathSegment<'tcx>]> {
     match segments.last()?.res {
         Res::Def(DefKind::AssocConst { .. } | DefKind::AssocFn | DefKind::AssocTy, _) => {
             // <Ty as module::Trait<T>>::assoc::<U>
             //        ^^^^^^^^^^^^^^^^   ^^^^^^^^^^ segments: [module, Trait<T>, assoc<U>]
             Some(&segments[segments.len().checked_sub(2)?..])
-        }
+        },
         Res::Err => None,
         _ => Some(slice::from_ref(segments.last()?)),
     }
@@ -1299,8 +1175,7 @@ impl<'a, 'tcx> SpanlessHash<'a, 'tcx> {
     #[expect(clippy::too_many_lines)]
     pub fn hash_expr(&mut self, e: &Expr<'_>) {
         let simple_const = self.maybe_typeck_results.and_then(|typeck_results| {
-            ConstEvalCtxt::with_env(self.cx.tcx, self.cx.typing_env(), typeck_results)
-                .eval_local(e, e.span.ctxt())
+            ConstEvalCtxt::with_env(self.cx.tcx, self.cx.typing_env(), typeck_results).eval_local(e, e.span.ctxt())
         });
 
         // const hashing may result in the same hash as some unrelated node, so add a sort of
@@ -1317,35 +1192,35 @@ impl<'a, 'tcx> SpanlessHash<'a, 'tcx> {
                 mem::discriminant(kind).hash(&mut self.s);
                 m.hash(&mut self.s);
                 self.hash_expr(e);
-            }
+            },
             ExprKind::Continue(i) => {
                 if let Some(i) = i.label {
                     self.hash_name(i.ident.name);
                 }
-            }
+            },
             ExprKind::Array(v) => {
                 self.hash_exprs(v);
-            }
+            },
             ExprKind::Assign(l, r, _) => {
                 self.hash_expr(l);
                 self.hash_expr(r);
-            }
+            },
             ExprKind::AssignOp(o, l, r) => {
                 mem::discriminant(&o.node).hash(&mut self.s);
                 self.hash_expr(l);
                 self.hash_expr(r);
-            }
+            },
             ExprKind::Become(f) => {
                 self.hash_expr(f);
-            }
+            },
             ExprKind::Block(b, _) => {
                 self.hash_block(b);
-            }
+            },
             ExprKind::Binary(op, l, r) => {
                 mem::discriminant(&op.node).hash(&mut self.s);
                 self.hash_expr(l);
                 self.hash_expr(r);
-            }
+            },
             ExprKind::Break(i, j) => {
                 if let Some(i) = i.label {
                     self.hash_name(i.ident.name);
@@ -1353,38 +1228,36 @@ impl<'a, 'tcx> SpanlessHash<'a, 'tcx> {
                 if let Some(j) = j {
                     self.hash_expr(j);
                 }
-            }
+            },
             ExprKind::Call(fun, args) => {
                 self.hash_expr(fun);
                 self.hash_exprs(args);
-            }
+            },
             ExprKind::Cast(e, ty) | ExprKind::Type(e, ty) => {
                 self.hash_expr(e);
                 self.hash_ty(ty);
-            }
+            },
             ExprKind::Closure(Closure {
-                capture_clause,
-                body,
-                ..
+                capture_clause, body, ..
             }) => {
                 mem::discriminant(capture_clause).hash(&mut self.s);
                 // closures inherit TypeckResults
                 self.hash_expr(self.cx.tcx.hir_body(*body).value);
-            }
+            },
             ExprKind::ConstBlock(l_id) => {
                 self.hash_body(l_id.body);
-            }
+            },
             ExprKind::DropTemps(e) | ExprKind::Yield(e, _) => {
                 self.hash_expr(e);
-            }
+            },
             ExprKind::Field(e, f) => {
                 self.hash_expr(e);
                 self.hash_name(f.name);
-            }
+            },
             ExprKind::Index(a, i, _) => {
                 self.hash_expr(a);
                 self.hash_expr(i);
-            }
+            },
             ExprKind::InlineAsm(asm) => {
                 for piece in asm.template {
                     match piece {
@@ -1396,7 +1269,7 @@ impl<'a, 'tcx> SpanlessHash<'a, 'tcx> {
                         } => {
                             operand_idx.hash(&mut self.s);
                             modifier.hash(&mut self.s);
-                        }
+                        },
                     }
                 }
                 asm.options.hash(&mut self.s);
@@ -1405,19 +1278,19 @@ impl<'a, 'tcx> SpanlessHash<'a, 'tcx> {
                         InlineAsmOperand::In { reg, expr } => {
                             reg.hash(&mut self.s);
                             self.hash_expr(expr);
-                        }
+                        },
                         InlineAsmOperand::Out { reg, late, expr } => {
                             reg.hash(&mut self.s);
                             late.hash(&mut self.s);
                             if let Some(expr) = expr {
                                 self.hash_expr(expr);
                             }
-                        }
+                        },
                         InlineAsmOperand::InOut { reg, late, expr } => {
                             reg.hash(&mut self.s);
                             late.hash(&mut self.s);
                             self.hash_expr(expr);
-                        }
+                        },
                         InlineAsmOperand::SplitInOut {
                             reg,
                             late,
@@ -1430,41 +1303,41 @@ impl<'a, 'tcx> SpanlessHash<'a, 'tcx> {
                             if let Some(out_expr) = out_expr {
                                 self.hash_expr(out_expr);
                             }
-                        }
+                        },
                         InlineAsmOperand::SymFn { expr } => {
                             self.hash_expr(expr);
-                        }
+                        },
                         InlineAsmOperand::Const { anon_const } => {
                             self.hash_body(anon_const.body);
-                        }
+                        },
                         InlineAsmOperand::SymStatic { path, def_id: _ } => self.hash_qpath(path),
                         InlineAsmOperand::Label { block } => self.hash_block(block),
                     }
                 }
-            }
+            },
             ExprKind::Let(LetExpr { pat, init, ty, .. }) => {
                 self.hash_expr(init);
                 if let Some(ty) = ty {
                     self.hash_ty(ty);
                 }
                 self.hash_pat(pat);
-            }
+            },
             ExprKind::Lit(l) => {
                 l.node.hash(&mut self.s);
-            }
+            },
             ExprKind::Loop(b, i, ..) => {
                 self.hash_block(b);
                 if let Some(i) = i {
                     self.hash_name(i.ident.name);
                 }
-            }
+            },
             ExprKind::If(cond, then, else_opt) => {
                 self.hash_expr(cond);
                 self.hash_expr(then);
                 if let Some(e) = else_opt {
                     self.hash_expr(e);
                 }
-            }
+            },
             ExprKind::Match(scrutinee, arms, _) => {
                 self.hash_expr(scrutinee);
 
@@ -1475,30 +1348,30 @@ impl<'a, 'tcx> SpanlessHash<'a, 'tcx> {
                     }
                     self.hash_expr(arm.body);
                 }
-            }
+            },
             ExprKind::MethodCall(path, receiver, args, _fn_span) => {
                 self.hash_name(path.ident.name);
                 self.hash_expr(receiver);
                 self.hash_exprs(args);
-            }
+            },
             ExprKind::OffsetOf(container, fields) => {
                 self.hash_ty(container);
                 for field in *fields {
                     self.hash_name(field.name);
                 }
-            }
+            },
             ExprKind::Path(qpath) => {
                 self.hash_qpath(qpath);
-            }
+            },
             ExprKind::Repeat(e, len) => {
                 self.hash_expr(e);
                 self.hash_const_arg(len);
-            }
+            },
             ExprKind::Ret(e) => {
                 if let Some(e) = e {
                     self.hash_expr(e);
                 }
-            }
+            },
             ExprKind::Struct(path, fields, expr) => {
                 self.hash_qpath(path);
 
@@ -1510,25 +1383,25 @@ impl<'a, 'tcx> SpanlessHash<'a, 'tcx> {
                 if let StructTailExpr::Base(e) = expr {
                     self.hash_expr(e);
                 }
-            }
+            },
             ExprKind::Tup(tup) => {
                 self.hash_exprs(tup);
-            }
+            },
             ExprKind::Use(expr, _) => {
                 self.hash_expr(expr);
-            }
+            },
             ExprKind::Unary(l_op, le) => {
                 mem::discriminant(l_op).hash(&mut self.s);
                 self.hash_expr(le);
-            }
+            },
             ExprKind::UnsafeBinderCast(kind, expr, ty) => {
                 mem::discriminant(kind).hash(&mut self.s);
                 self.hash_expr(expr);
                 if let Some(ty) = ty {
                     self.hash_ty(ty);
                 }
-            }
-            ExprKind::Err(_) => {}
+            },
+            ExprKind::Err(_) => {},
         }
     }
 
@@ -1546,10 +1419,10 @@ impl<'a, 'tcx> SpanlessHash<'a, 'tcx> {
         match p {
             QPath::Resolved(_, path) => {
                 self.hash_path(path);
-            }
+            },
             QPath::TypeRelative(_, path) => {
                 self.hash_name(path.ident.name);
-            }
+            },
         }
         // self.maybe_typeck_results.unwrap().qpath_res(p, id).hash(&mut self.s);
     }
@@ -1560,7 +1433,7 @@ impl<'a, 'tcx> SpanlessHash<'a, 'tcx> {
             PatExprKind::Lit { lit, negated } => {
                 lit.node.hash(&mut self.s);
                 negated.hash(&mut self.s);
-            }
+            },
             PatExprKind::Path(qpath) => self.hash_qpath(qpath),
         }
     }
@@ -1571,13 +1444,13 @@ impl<'a, 'tcx> SpanlessHash<'a, 'tcx> {
             TyPatKind::Range(s, e) => {
                 self.hash_const_arg(s);
                 self.hash_const_arg(e);
-            }
+            },
             TyPatKind::Or(variants) => {
                 for variant in variants {
                     self.hash_ty_pat(variant);
                 }
-            }
-            TyPatKind::NotNull | TyPatKind::Err(_) => {}
+            },
+            TyPatKind::NotNull | TyPatKind::Err(_) => {},
         }
     }
 
@@ -1595,14 +1468,14 @@ impl<'a, 'tcx> SpanlessHash<'a, 'tcx> {
                 if let Some(pat) = pat {
                     self.hash_pat(pat);
                 }
-            }
+            },
             PatKind::Box(pat) | PatKind::Deref(pat) => self.hash_pat(pat),
             PatKind::Expr(expr) => self.hash_pat_expr(expr),
             PatKind::Or(pats) => {
                 for pat in *pats {
                     self.hash_pat(pat);
                 }
-            }
+            },
             PatKind::Range(s, e, i) => {
                 if let Some(s) = s {
                     self.hash_pat_expr(s);
@@ -1611,16 +1484,16 @@ impl<'a, 'tcx> SpanlessHash<'a, 'tcx> {
                     self.hash_pat_expr(e);
                 }
                 mem::discriminant(i).hash(&mut self.s);
-            }
+            },
             PatKind::Ref(pat, pi, mu) => {
                 self.hash_pat(pat);
                 mem::discriminant(pi).hash(&mut self.s);
                 mem::discriminant(mu).hash(&mut self.s);
-            }
+            },
             PatKind::Guard(pat, guard) => {
                 self.hash_pat(pat);
                 self.hash_expr(guard);
-            }
+            },
             PatKind::Slice(l, m, r) => {
                 for pat in *l {
                     self.hash_pat(pat);
@@ -1631,7 +1504,7 @@ impl<'a, 'tcx> SpanlessHash<'a, 'tcx> {
                 for pat in *r {
                     self.hash_pat(pat);
                 }
-            }
+            },
             PatKind::Struct(qpath, fields, e) => {
                 self.hash_qpath(qpath);
                 for f in *fields {
@@ -1639,21 +1512,21 @@ impl<'a, 'tcx> SpanlessHash<'a, 'tcx> {
                     self.hash_pat(f.pat);
                 }
                 e.hash(&mut self.s);
-            }
+            },
             PatKind::Tuple(pats, e) => {
                 for pat in *pats {
                     self.hash_pat(pat);
                 }
                 e.hash(&mut self.s);
-            }
+            },
             PatKind::TupleStruct(qpath, pats, e) => {
                 self.hash_qpath(qpath);
                 for pat in *pats {
                     self.hash_pat(pat);
                 }
                 e.hash(&mut self.s);
-            }
-            PatKind::Never | PatKind::Wild | PatKind::Err(_) => {}
+            },
+            PatKind::Never | PatKind::Wild | PatKind::Err(_) => {},
         }
     }
 
@@ -1678,15 +1551,12 @@ impl<'a, 'tcx> SpanlessHash<'a, 'tcx> {
                         self.hash_generic_args(seg.args().args);
                     }
                 }
-            }
+            },
         }
     }
 
     pub fn hash_modifiers(&mut self, modifiers: TraitBoundModifiers) {
-        let TraitBoundModifiers {
-            constness,
-            polarity,
-        } = modifiers;
+        let TraitBoundModifiers { constness, polarity } = modifiers;
         mem::discriminant(&polarity).hash(&mut self.s);
         mem::discriminant(&constness).hash(&mut self.s);
     }
@@ -1703,11 +1573,11 @@ impl<'a, 'tcx> SpanlessHash<'a, 'tcx> {
                 if let Some(els) = local.els {
                     self.hash_block(els);
                 }
-            }
-            StmtKind::Item(..) => {}
+            },
+            StmtKind::Item(..) => {},
             StmtKind::Expr(expr) | StmtKind::Semi(expr) => {
                 self.hash_expr(expr);
-            }
+            },
         }
     }
 
@@ -1728,31 +1598,31 @@ impl<'a, 'tcx> SpanlessHash<'a, 'tcx> {
         match ty {
             TyKind::Slice(ty) => {
                 self.hash_ty(ty);
-            }
+            },
             TyKind::Array(ty, len) => {
                 self.hash_ty(ty);
                 self.hash_const_arg(len);
-            }
+            },
             TyKind::Pat(ty, pat) => {
                 self.hash_ty(ty);
                 self.hash_ty_pat(pat);
-            }
+            },
             TyKind::FieldOf(base, TyFieldPath { variant, field }) => {
                 self.hash_ty(base);
                 if let Some(variant) = variant {
                     self.hash_name(variant.name);
                 }
                 self.hash_name(field.name);
-            }
+            },
             TyKind::Ptr(mut_ty) => {
                 self.hash_ty(mut_ty.ty);
                 mut_ty.mutbl.hash(&mut self.s);
-            }
+            },
             TyKind::Ref(lifetime, mut_ty) => {
                 self.hash_lifetime(lifetime);
                 self.hash_ty(mut_ty.ty);
                 mut_ty.mutbl.hash(&mut self.s);
-            }
+            },
             TyKind::FnPtr(fn_ptr) => {
                 fn_ptr.safety.hash(&mut self.s);
                 fn_ptr.abi.hash(&mut self.s);
@@ -1761,43 +1631,41 @@ impl<'a, 'tcx> SpanlessHash<'a, 'tcx> {
                 }
                 mem::discriminant(&fn_ptr.decl.output).hash(&mut self.s);
                 match fn_ptr.decl.output {
-                    FnRetTy::DefaultReturn(_) => {}
+                    FnRetTy::DefaultReturn(_) => {},
                     FnRetTy::Return(ty) => {
                         self.hash_ty(ty);
-                    }
+                    },
                 }
                 fn_ptr.decl.c_variadic().hash(&mut self.s);
-            }
+            },
             TyKind::Tup(ty_list) => {
                 for ty in *ty_list {
                     self.hash_ty(ty);
                 }
-            }
+            },
             TyKind::Path(qpath) => self.hash_qpath(qpath),
             TyKind::TraitObject(_, lifetime) => {
                 self.hash_lifetime(lifetime);
-            }
+            },
             TyKind::UnsafeBinder(binder) => {
                 self.hash_ty(binder.inner_ty);
-            }
+            },
             TyKind::View(ty, _) => {
                 self.hash_ty(ty);
                 // FIXME(scrabsha): probably hash the fields as well?
-            }
+            },
             TyKind::Err(_)
             | TyKind::Infer(())
             | TyKind::Never
             | TyKind::InferDelegation(..)
             | TyKind::OpaqueDef(_)
-            | TyKind::TraitAscription(_) => {}
+            | TyKind::TraitAscription(_) => {},
         }
     }
 
     pub fn hash_body(&mut self, body_id: BodyId) {
         // swap out TypeckResults when hashing a body
-        let old_maybe_typeck_results = self
-            .maybe_typeck_results
-            .replace(self.cx.tcx.typeck_body(body_id));
+        let old_maybe_typeck_results = self.maybe_typeck_results.replace(self.cx.tcx.typeck_body(body_id));
         self.hash_expr(self.cx.tcx.hir_body(body_id).value);
         self.maybe_typeck_results = old_maybe_typeck_results;
     }
@@ -1808,7 +1676,7 @@ impl<'a, 'tcx> SpanlessHash<'a, 'tcx> {
                 for arg in *tup {
                     self.hash_const_arg(arg);
                 }
-            }
+            },
             ConstArgKind::Path(path) => self.hash_qpath(path),
             ConstArgKind::Anon(anon) => self.hash_body(anon.body),
             ConstArgKind::Struct(path, inits) => {
@@ -1816,23 +1684,23 @@ impl<'a, 'tcx> SpanlessHash<'a, 'tcx> {
                 for init in *inits {
                     self.hash_const_arg(init.expr);
                 }
-            }
+            },
             ConstArgKind::TupleCall(path, args) => {
                 self.hash_qpath(path);
                 for arg in *args {
                     self.hash_const_arg(arg);
                 }
-            }
+            },
             ConstArgKind::Array(array_expr) => {
                 for elem in array_expr.elems {
                     self.hash_const_arg(elem);
                 }
-            }
-            ConstArgKind::Infer(..) | ConstArgKind::Error(..) => {}
+            },
+            ConstArgKind::Infer(..) | ConstArgKind::Error(..) => {},
             ConstArgKind::Literal { lit, negated } => {
                 lit.hash(&mut self.s);
                 negated.hash(&mut self.s);
-            }
+            },
         }
     }
 
@@ -1874,12 +1742,7 @@ fn eq_span_tokens(
     right: impl SpanRange,
     pred: impl Fn(TokenKind) -> bool,
 ) -> bool {
-    fn f(
-        cx: &LateContext<'_>,
-        left: Range<BytePos>,
-        right: Range<BytePos>,
-        pred: impl Fn(TokenKind) -> bool,
-    ) -> bool {
+    fn f(cx: &LateContext<'_>, left: Range<BytePos>, right: Range<BytePos>, pred: impl Fn(TokenKind) -> bool) -> bool {
         if let Some(lsrc) = left.get_source_range(cx)
             && let Some(lsrc) = lsrc.as_str()
             && let Some(rsrc) = right.get_source_range(cx)
@@ -1912,22 +1775,17 @@ pub fn has_ambiguous_literal_in_expr(cx: &LateContext<'_>, expr: &Expr<'_>) -> b
                 return has_ambiguous_literal_in_expr(cx, init);
             }
             false
-        }
+        },
         ExprKind::Lit(lit) => matches!(
             lit.node,
-            ast::LitKind::Float(_, ast::LitFloatType::Unsuffixed)
-                | ast::LitKind::Int(_, ast::LitIntType::Unsuffixed)
+            ast::LitKind::Float(_, ast::LitFloatType::Unsuffixed) | ast::LitKind::Int(_, ast::LitIntType::Unsuffixed)
         ),
 
-        ExprKind::Array(exprs) | ExprKind::Tup(exprs) => {
-            exprs.iter().any(|e| has_ambiguous_literal_in_expr(cx, e))
-        }
+        ExprKind::Array(exprs) | ExprKind::Tup(exprs) => exprs.iter().any(|e| has_ambiguous_literal_in_expr(cx, e)),
 
-        ExprKind::Assign(lhs, rhs, _)
-        | ExprKind::AssignOp(_, lhs, rhs)
-        | ExprKind::Binary(_, lhs, rhs) => {
+        ExprKind::Assign(lhs, rhs, _) | ExprKind::AssignOp(_, lhs, rhs) | ExprKind::Binary(_, lhs, rhs) => {
             has_ambiguous_literal_in_expr(cx, lhs) || has_ambiguous_literal_in_expr(cx, rhs)
-        }
+        },
 
         ExprKind::Unary(_, e)
         | ExprKind::Cast(e, _)
@@ -1939,43 +1797,33 @@ pub fn has_ambiguous_literal_in_expr(cx: &LateContext<'_>, expr: &Expr<'_>) -> b
         | ExprKind::Yield(e, _) => has_ambiguous_literal_in_expr(cx, e),
 
         ExprKind::MethodCall(_, receiver, args, _) | ExprKind::Call(receiver, args) => {
-            has_ambiguous_literal_in_expr(cx, receiver)
-                || args.iter().any(|e| has_ambiguous_literal_in_expr(cx, e))
-        }
+            has_ambiguous_literal_in_expr(cx, receiver) || args.iter().any(|e| has_ambiguous_literal_in_expr(cx, e))
+        },
 
         ExprKind::Closure(Closure { body, .. }) => {
             let body = cx.tcx.hir_body(*body);
             let closure_expr = crate::peel_blocks(body.value);
             has_ambiguous_literal_in_expr(cx, closure_expr)
-        }
+        },
 
-        ExprKind::Block(blk, _) => blk
-            .expr
-            .as_ref()
-            .is_some_and(|e| has_ambiguous_literal_in_expr(cx, e)),
+        ExprKind::Block(blk, _) => blk.expr.as_ref().is_some_and(|e| has_ambiguous_literal_in_expr(cx, e)),
 
         ExprKind::If(cond, then_expr, else_expr) => {
             has_ambiguous_literal_in_expr(cx, cond)
                 || has_ambiguous_literal_in_expr(cx, then_expr)
-                || else_expr
-                    .as_ref()
-                    .is_some_and(|e| has_ambiguous_literal_in_expr(cx, e))
-        }
+                || else_expr.as_ref().is_some_and(|e| has_ambiguous_literal_in_expr(cx, e))
+        },
 
         ExprKind::Match(scrutinee, arms, _) => {
             has_ambiguous_literal_in_expr(cx, scrutinee)
-                || arms
-                    .iter()
-                    .any(|arm| has_ambiguous_literal_in_expr(cx, arm.body))
-        }
+                || arms.iter().any(|arm| has_ambiguous_literal_in_expr(cx, arm.body))
+        },
 
-        ExprKind::Loop(body, ..) => body
-            .expr
-            .is_some_and(|e| has_ambiguous_literal_in_expr(cx, e)),
+        ExprKind::Loop(body, ..) => body.expr.is_some_and(|e| has_ambiguous_literal_in_expr(cx, e)),
 
-        ExprKind::Ret(opt_expr) | ExprKind::Break(_, opt_expr) => opt_expr
-            .as_ref()
-            .is_some_and(|e| has_ambiguous_literal_in_expr(cx, e)),
+        ExprKind::Ret(opt_expr) | ExprKind::Break(_, opt_expr) => {
+            opt_expr.as_ref().is_some_and(|e| has_ambiguous_literal_in_expr(cx, e))
+        },
 
         _ => false,
     }

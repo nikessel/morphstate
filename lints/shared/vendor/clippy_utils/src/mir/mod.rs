@@ -5,8 +5,7 @@ use rustc_hir::{Expr, HirId};
 use rustc_index::bit_set::DenseBitSet;
 use rustc_middle::mir::visit::{MutatingUseContext, NonMutatingUseContext, PlaceContext, Visitor};
 use rustc_middle::mir::{
-    BasicBlock, Body, InlineAsmOperand, Local, Location, Place, START_BLOCK, StatementKind,
-    TerminatorKind, traversal,
+    BasicBlock, Body, InlineAsmOperand, Local, Location, Place, START_BLOCK, StatementKind, TerminatorKind, traversal,
 };
 use rustc_middle::ty::TyCtxt;
 
@@ -67,8 +66,7 @@ struct V<'a, const N: usize> {
 
 impl<'tcx, const N: usize> Visitor<'tcx> for V<'_, N> {
     fn visit_place(&mut self, place: &Place<'tcx>, ctx: PlaceContext, loc: Location) {
-        if loc.block == self.location.block && loc.statement_index <= self.location.statement_index
-        {
+        if loc.block == self.location.block && loc.statement_index <= self.location.statement_index {
             return;
         }
 
@@ -84,9 +82,8 @@ impl<'tcx, const N: usize> Visitor<'tcx> for V<'_, N> {
                 }
                 if matches!(
                     ctx,
-                    PlaceContext::NonMutatingUse(
-                        NonMutatingUseContext::Move | NonMutatingUseContext::Inspect
-                    ) | PlaceContext::MutatingUse(MutatingUseContext::Borrow)
+                    PlaceContext::NonMutatingUse(NonMutatingUseContext::Move | NonMutatingUseContext::Inspect)
+                        | PlaceContext::MutatingUse(MutatingUseContext::Borrow)
                 ) {
                     result.local_consume_or_mutate_locs.push(loc);
                 }
@@ -146,10 +143,7 @@ pub fn used_exactly_once(mir: &Body<'_>, local: Local) -> Option<bool> {
 #[expect(clippy::module_name_repetitions)]
 pub fn enclosing_mir(tcx: TyCtxt<'_>, hir_id: HirId) -> Option<&Body<'_>> {
     let body_owner_local_def_id = tcx.hir_enclosing_body_owner(hir_id);
-    if tcx
-        .hir_body_owner_kind(body_owner_local_def_id)
-        .is_fn_or_closure()
-    {
+    if tcx.hir_body_owner_kind(body_owner_local_def_id).is_fn_or_closure() {
         Some(tcx.optimized_mir(body_owner_local_def_id.to_def_id()))
     } else {
         None
@@ -160,15 +154,13 @@ pub fn enclosing_mir(tcx: TyCtxt<'_>, hir_id: HirId) -> Option<&Body<'_>> {
 /// This function is expensive and should be used sparingly.
 pub fn expr_local(tcx: TyCtxt<'_>, expr: &Expr<'_>) -> Option<Local> {
     enclosing_mir(tcx, expr.hir_id).and_then(|mir| {
-        mir.local_decls
-            .iter_enumerated()
-            .find_map(|(local, local_decl)| {
-                if local_decl.source_info.span == expr.span {
-                    Some(local)
-                } else {
-                    None
-                }
-            })
+        mir.local_decls.iter_enumerated().find_map(|(local, local_decl)| {
+            if local_decl.source_info.span == expr.span {
+                Some(local)
+            } else {
+                None
+            }
+        })
     })
 }
 
@@ -177,10 +169,7 @@ pub fn local_assignments(mir: &Body<'_>, local: Local) -> Vec<Location> {
     let mut locations = Vec::new();
     for (block, data) in mir.basic_blocks.iter_enumerated() {
         for statement_index in 0..=data.statements.len() {
-            let location = Location {
-                block,
-                statement_index,
-            };
+            let location = Location { block, statement_index };
             if is_local_assignment(mir, local, location) {
                 locations.push(location);
             }
@@ -199,14 +188,11 @@ fn is_local_assignment(mir: &Body<'_>, local: Local, location: Location) -> bool
             } else {
                 false
             }
-        }
+        },
         Either::Right(terminator) => match &terminator.kind {
             TerminatorKind::Call { destination, .. } => destination.as_local() == Some(local),
             TerminatorKind::InlineAsm { operands, .. } => operands.iter().any(|operand| {
-                if let InlineAsmOperand::Out {
-                    place: Some(place), ..
-                } = operand
-                {
+                if let InlineAsmOperand::Out { place: Some(place), .. } = operand {
                     place.as_local() == Some(local)
                 } else {
                     false

@@ -172,8 +172,8 @@ impl Msrv {
                 sess.dcx().warn(format!(
                     "the MSRV in `clippy.toml` and `Cargo.toml` differ; using `{clippy_msrv}` from `clippy.toml`"
                 ));
-            }
-            _ => {}
+            },
+            _ => {},
         }
     }
 
@@ -234,9 +234,7 @@ impl MsrvStack {
 }
 
 fn parse_attrs(sess: &Session, attrs: &[impl AttributeExt]) -> Option<RustcVersion> {
-    let mut msrv_attrs = attrs
-        .iter()
-        .filter(|attr| attr.path_matches(&[sym::clippy, sym::msrv]));
+    let mut msrv_attrs = attrs.iter().filter(|attr| attr.path_matches(&[sym::clippy, sym::msrv]));
 
     let msrv_attr = msrv_attrs.next()?;
 
@@ -248,16 +246,13 @@ fn parse_attrs(sess: &Session, attrs: &[impl AttributeExt]) -> Option<RustcVersi
     }
 
     let Some(msrv) = msrv_attr.value_str() else {
-        sess.dcx()
-            .span_err(msrv_attr.span(), "bad clippy attribute");
+        sess.dcx().span_err(msrv_attr.span(), "bad clippy attribute");
         return None;
     };
 
     let Some(version) = parse_version(msrv) else {
-        sess.dcx().span_err(
-            msrv_attr.span(),
-            format!("`{msrv}` is not a valid Rust version"),
-        );
+        sess.dcx()
+            .span_err(msrv_attr.span(), format!("`{msrv}` is not a valid Rust version"));
         return None;
     };
 

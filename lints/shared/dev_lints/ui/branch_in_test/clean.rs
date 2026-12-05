@@ -32,9 +32,7 @@ fn let_else_panics() {
 
 #[test]
 fn let_else_unreachable() {
-    let Some(n) = parse("1").ok() else {
-        unreachable!()
-    };
+    let Some(n) = parse("1").ok() else { unreachable!() };
     assert_eq!(n, 1);
 }
 

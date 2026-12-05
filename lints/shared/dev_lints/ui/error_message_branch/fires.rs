@@ -43,8 +43,7 @@ pub fn ends_with_message(e: &MyError) -> bool {
 
 pub fn via_local(e: &MyError) -> u32 {
     let msg = e.to_string();
-    if msg.contains("busy") {
-        // FIRE
+    if msg.contains("busy") { // FIRE
         1
     } else {
         0
@@ -73,8 +72,7 @@ pub fn dyn_ref(e: &(dyn Error + 'static)) -> bool {
 }
 
 pub fn match_on_message(e: &MyError) -> u32 {
-    match e.to_string().as_str() {
-        // FIRE
+    match e.to_string().as_str() { // FIRE
         "not found" => 1,
         _ => 0,
     }

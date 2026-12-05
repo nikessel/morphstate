@@ -43,9 +43,7 @@ fn duration_arithmetic() {
 
 #[test]
 fn fake_clock() {
-    let mut clock = FakeClock {
-        now: Duration::ZERO,
-    };
+    let mut clock = FakeClock { now: Duration::ZERO };
     clock.advance(Duration::from_secs(1));
     assert_eq!(clock.now(), Duration::from_secs(1));
 }

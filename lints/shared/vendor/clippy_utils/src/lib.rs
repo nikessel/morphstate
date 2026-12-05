@@ -3,11 +3,7 @@
 #![feature(rustc_private)]
 #![feature(unwrap_infallible)]
 #![recursion_limit = "512"]
-#![allow(
-    clippy::missing_errors_doc,
-    clippy::missing_panics_doc,
-    clippy::must_use_candidate
-)]
+#![allow(clippy::missing_errors_doc, clippy::missing_panics_doc, clippy::must_use_candidate)]
 #![warn(
     trivial_casts,
     trivial_numeric_casts,
@@ -71,8 +67,8 @@ pub mod visitors;
 pub use self::attrs::*;
 pub use self::check_proc_macro::{is_from_proc_macro, is_span_if, is_span_match};
 pub use self::hir_utils::{
-    HirEqInterExpr, SpanlessEq, SpanlessHash, both, count_eq, eq_expr_value,
-    has_ambiguous_literal_in_expr, hash_expr, hash_stmt, is_bool, over,
+    HirEqInterExpr, SpanlessEq, SpanlessHash, both, count_eq, eq_expr_value, has_ambiguous_literal_in_expr, hash_expr,
+    hash_stmt, is_bool, over,
 };
 
 use core::mem;
@@ -97,28 +93,23 @@ use rustc_hir::definitions::{DefPath, DefPathData};
 use rustc_hir::hir_id::{HirIdMap, HirIdSet};
 use rustc_hir::intravisit::{Visitor, walk_expr};
 use rustc_hir::{
-    self as hir, AnonConst, Arm, BindingMode, Block, BlockCheckMode, Body, ByRef, CRATE_HIR_ID,
-    Closure, ConstArg, ConstArgKind, CoroutineDesugaring, CoroutineKind, CoroutineSource,
-    Destination, Expr, ExprField, ExprKind, FieldDef, FnDecl, FnRetTy, GenericArg, GenericArgs,
-    HirId, Impl, ImplItem, ImplItemKind, Item, ItemKind, LangItem, LetStmt, MatchSource,
-    Mutability, Node, OwnerId, OwnerNode, Param, Pat, PatExpr, PatExprKind, PatKind, Path,
-    PathSegment, QPath, Stmt, StmtKind, TraitFn, TraitItem, TraitItemKind, TraitRef, TyKind, UnOp,
-    Variant, def, find_attr,
+    self as hir, AnonConst, Arm, BindingMode, Block, BlockCheckMode, Body, ByRef, CRATE_HIR_ID, Closure, ConstArg,
+    ConstArgKind, CoroutineDesugaring, CoroutineKind, CoroutineSource, Destination, Expr, ExprField, ExprKind,
+    FieldDef, FnDecl, FnRetTy, GenericArg, GenericArgs, HirId, Impl, ImplItem, ImplItemKind, Item, ItemKind, LangItem,
+    LetStmt, MatchSource, Mutability, Node, OwnerId, OwnerNode, Param, Pat, PatExpr, PatExprKind, PatKind, Path,
+    PathSegment, QPath, Stmt, StmtKind, TraitFn, TraitItem, TraitItemKind, TraitRef, TyKind, UnOp, Variant, def,
+    find_attr,
 };
 use rustc_lexer::{FrontmatterAllowed, TokenKind, tokenize};
 use rustc_lint::{LateContext, Level, Lint, LintContext};
 use rustc_middle::hir::nested_filter;
 use rustc_middle::hir::place::PlaceBase;
-use rustc_middle::mir::{
-    AggregateKind, Operand, RETURN_PLACE, Rvalue, StatementKind, TerminatorKind,
-};
-use rustc_middle::ty::adjustment::{
-    Adjust, Adjustment, AutoBorrow, DerefAdjustKind, PointerCoercion,
-};
+use rustc_middle::mir::{AggregateKind, Operand, RETURN_PLACE, Rvalue, StatementKind, TerminatorKind};
+use rustc_middle::ty::adjustment::{Adjust, Adjustment, AutoBorrow, DerefAdjustKind, PointerCoercion};
 use rustc_middle::ty::layout::IntegerExt;
 use rustc_middle::ty::{
-    self as rustc_ty, Binder, BorrowKind, ClosureKind, EarlyBinder, GenericArgKind, GenericArgsRef,
-    IntTy, Ty, TyCtxt, TypeFlags, TypeVisitableExt, TypeckResults, UintTy, UpvarCapture,
+    self as rustc_ty, Binder, BorrowKind, ClosureKind, EarlyBinder, GenericArgKind, GenericArgsRef, IntTy, Ty, TyCtxt,
+    TypeFlags, TypeVisitableExt, TypeckResults, UintTy, UpvarCapture,
 };
 use rustc_span::hygiene::{ExpnKind, MacroKind};
 use rustc_span::source_map::SourceMap;
@@ -132,9 +123,7 @@ use crate::higher::Range;
 use crate::msrvs::Msrv;
 use crate::res::{MaybeDef, MaybeQPath, MaybeResPath};
 use crate::source::HasSourceMap;
-use crate::ty::{
-    adt_and_variant_of_res, can_partially_move_ty, expr_sig, is_copy, is_recursively_primitive_type,
-};
+use crate::ty::{adt_and_variant_of_res, can_partially_move_ty, expr_sig, is_copy, is_recursively_primitive_type};
 use crate::visitors::for_each_expr_without_closures;
 
 /// Methods on `Vec` that also exists on slices.
@@ -143,20 +132,12 @@ pub const VEC_METHODS_SHADOWING_SLICE_METHODS: [Symbol; 3] = [sym::as_ptr, sym::
 #[macro_export]
 macro_rules! extract_msrv_attr {
     () => {
-        fn check_attributes(
-            &mut self,
-            cx: &rustc_lint::EarlyContext<'_>,
-            attrs: &[rustc_ast::ast::Attribute],
-        ) {
+        fn check_attributes(&mut self, cx: &rustc_lint::EarlyContext<'_>, attrs: &[rustc_ast::ast::Attribute]) {
             let sess = rustc_lint::LintContext::sess(cx);
             self.msrv.check_attributes(sess, attrs);
         }
 
-        fn check_attributes_post(
-            &mut self,
-            cx: &rustc_lint::EarlyContext<'_>,
-            attrs: &[rustc_ast::ast::Attribute],
-        ) {
+        fn check_attributes_post(&mut self, cx: &rustc_lint::EarlyContext<'_>, attrs: &[rustc_ast::ast::Attribute]) {
             let sess = rustc_lint::LintContext::sess(cx);
             self.msrv.check_attributes_post(sess, attrs);
         }
@@ -185,10 +166,7 @@ macro_rules! extract_msrv_attr {
 /// dbg!(def);
 /// //   ^^^ input
 /// ```
-pub fn expr_or_init<'a, 'b, 'tcx: 'b>(
-    cx: &LateContext<'tcx>,
-    mut expr: &'a Expr<'b>,
-) -> &'a Expr<'b> {
+pub fn expr_or_init<'a, 'b, 'tcx: 'b>(cx: &LateContext<'tcx>, mut expr: &'a Expr<'b>) -> &'a Expr<'b> {
     while let Some(init) = expr
         .res_local_id()
         .and_then(|id| find_binding_init(cx, id))
@@ -223,7 +201,7 @@ pub fn find_binding_init<'tcx>(cx: &LateContext<'tcx>, hir_id: HirId) -> Option<
 pub fn local_is_initialized(cx: &LateContext<'_>, local: HirId) -> bool {
     for (_, node) in cx.tcx.hir_parent_iter(local) {
         match node {
-            Node::Pat(..) | Node::PatField(..) => {}
+            Node::Pat(..) | Node::PatField(..) => {},
             Node::LetStmt(let_stmt) => return let_stmt.init.is_some(),
             _ => return true,
         }
@@ -243,10 +221,7 @@ pub fn local_is_initialized(cx: &LateContext<'_>, local: HirId) -> bool {
 /// `check_pat` and a few other entry points will always have an enclosing body. Some entry points
 /// like `check_path` or `check_ty` may or may not have one.
 pub fn is_in_const_context(cx: &LateContext<'_>) -> bool {
-    debug_assert!(
-        cx.enclosing_body.is_some(),
-        "`LateContext` has no enclosing body"
-    );
+    debug_assert!(cx.enclosing_body.is_some(), "`LateContext` has no enclosing body");
     cx.enclosing_body.is_some_and(|id| {
         cx.tcx
             .hir_body_const_context(cx.tcx.hir_body_owner_def_id(id))
@@ -328,10 +303,7 @@ pub fn is_none_expr(cx: &LateContext<'_>, expr: &Expr<'_>) -> bool {
 }
 
 /// If `expr` is `Some(inner)`, returns `inner`
-pub fn as_some_expr<'tcx>(
-    cx: &LateContext<'_>,
-    expr: &'tcx Expr<'tcx>,
-) -> Option<&'tcx Expr<'tcx>> {
+pub fn as_some_expr<'tcx>(cx: &LateContext<'_>, expr: &'tcx Expr<'tcx>) -> Option<&'tcx Expr<'tcx>> {
     if let ExprKind::Call(e, [arg]) = expr.kind
         && e.res(cx).ctor_parent(cx).is_lang_item(cx, OptionSome)
     {
@@ -382,10 +354,7 @@ pub fn is_wild(pat: &Pat<'_>) -> bool {
 ///      `Some(inner, ..)` or `Some(.., inner)`
 /// - `Some`, returns `[]`
 /// - otherwise, returns `None`
-pub fn as_some_pattern<'a, 'hir>(
-    cx: &LateContext<'_>,
-    pat: &'a Pat<'hir>,
-) -> Option<&'a [Pat<'hir>]> {
+pub fn as_some_pattern<'a, 'hir>(cx: &LateContext<'_>, pat: &'a Pat<'hir>) -> Option<&'a [Pat<'hir>]> {
     if let PatKind::TupleStruct(ref qpath, inner, _) = pat.kind
         && cx
             .qpath_res(qpath, pat.hir_id)
@@ -418,9 +387,7 @@ pub fn is_none_arm(cx: &LateContext<'_>, arm: &Arm<'_>) -> bool {
 /// Checks if the given `QPath` belongs to a type alias.
 pub fn is_ty_alias(qpath: &QPath<'_>) -> bool {
     match *qpath {
-        QPath::Resolved(_, path) => {
-            matches!(path.res, Res::Def(DefKind::TyAlias | DefKind::AssocTy, ..))
-        }
+        QPath::Resolved(_, path) => matches!(path.res, Res::Def(DefKind::TyAlias | DefKind::AssocTy, ..)),
         QPath::TypeRelative(ty, _) if let TyKind::Path(qpath) = ty.kind => is_ty_alias(&qpath),
         QPath::TypeRelative(..) => false,
     }
@@ -428,9 +395,7 @@ pub fn is_ty_alias(qpath: &QPath<'_>) -> bool {
 
 /// Checks if the `def_id` belongs to a function that is part of a trait impl.
 pub fn is_def_id_trait_method(cx: &LateContext<'_>, def_id: LocalDefId) -> bool {
-    if let Node::Item(item) = cx
-        .tcx
-        .parent_hir_node(cx.tcx.local_def_id_to_hir_id(def_id))
+    if let Node::Item(item) = cx.tcx.parent_hir_node(cx.tcx.local_def_id_to_hir_id(def_id))
         && let ItemKind::Impl(imp) = item.kind
     {
         imp.of_trait.is_some()
@@ -441,10 +406,7 @@ pub fn is_def_id_trait_method(cx: &LateContext<'_>, def_id: LocalDefId) -> bool 
 
 pub fn last_path_segment<'tcx>(path: &QPath<'tcx>) -> &'tcx PathSegment<'tcx> {
     match *path {
-        QPath::Resolved(_, path) => path
-            .segments
-            .last()
-            .expect("A path must have at least one segment"),
+        QPath::Resolved(_, path) => path.segments.last().expect("A path must have at least one segment"),
         QPath::TypeRelative(_, seg) => seg,
     }
 }
@@ -466,14 +428,11 @@ pub fn qpath_generic_tys<'tcx>(qpath: &QPath<'tcx>) -> impl Iterator<Item = &'tc
 /// For example, `x.field[0].field2` would return the `HirId` of `x`.
 pub fn path_to_local_with_projections(expr: &Expr<'_>) -> Option<HirId> {
     match expr.kind {
-        ExprKind::Field(recv, _) | ExprKind::Index(recv, _, _) => {
-            path_to_local_with_projections(recv)
-        }
+        ExprKind::Field(recv, _) | ExprKind::Index(recv, _, _) => path_to_local_with_projections(recv),
         ExprKind::Path(QPath::Resolved(
             _,
             Path {
-                res: Res::Local(local),
-                ..
+                res: Res::Local(local), ..
             },
         )) => Some(*local),
         _ => None,
@@ -495,10 +454,7 @@ pub fn path_to_local_with_projections(expr: &Expr<'_>) -> Option<HirId> {
 ///     }
 /// }
 /// ```
-pub fn trait_ref_of_method<'tcx>(
-    cx: &LateContext<'tcx>,
-    owner: OwnerId,
-) -> Option<&'tcx TraitRef<'tcx>> {
+pub fn trait_ref_of_method<'tcx>(cx: &LateContext<'tcx>, owner: OwnerId) -> Option<&'tcx TraitRef<'tcx>> {
     if let Node::Item(item) = cx.tcx.hir_node(cx.tcx.hir_owner_parent(owner))
         && let ItemKind::Impl(impl_) = &item.kind
         && let Some(of_trait) = impl_.of_trait
@@ -525,7 +481,7 @@ fn projection_stack<'a, 'hir>(
             ExprKind::Index(ep, _, _) | ExprKind::Field(ep, _) if e.span.ctxt() == ctxt => {
                 result.push(e);
                 e = ep;
-            }
+            },
             ExprKind::Index(..) | ExprKind::Field(..) => return None,
             _ => break e,
         }
@@ -549,12 +505,7 @@ pub fn expr_custom_deref_adjustment(cx: &LateContext<'_>, e: &Expr<'_>) -> Optio
 
 /// Checks if two expressions can be mutably borrowed simultaneously
 /// and they aren't dependent on borrowing same thing twice
-pub fn can_mut_borrow_both(
-    cx: &LateContext<'_>,
-    ctxt: SyntaxContext,
-    e1: &Expr<'_>,
-    e2: &Expr<'_>,
-) -> bool {
+pub fn can_mut_borrow_both(cx: &LateContext<'_>, ctxt: SyntaxContext, e1: &Expr<'_>, e2: &Expr<'_>) -> bool {
     let Some((s1, r1)) = projection_stack(e1, ctxt) else {
         return false;
     };
@@ -564,16 +515,12 @@ pub fn can_mut_borrow_both(
     if !eq_expr_value(cx, ctxt, r1, r2) {
         return true;
     }
-    if expr_custom_deref_adjustment(cx, r1).is_some()
-        || expr_custom_deref_adjustment(cx, r2).is_some()
-    {
+    if expr_custom_deref_adjustment(cx, r1).is_some() || expr_custom_deref_adjustment(cx, r2).is_some() {
         return false;
     }
 
     for (x1, x2) in zip(&s1, &s2) {
-        if expr_custom_deref_adjustment(cx, x1).is_some()
-            || expr_custom_deref_adjustment(cx, x2).is_some()
-        {
+        if expr_custom_deref_adjustment(cx, x1).is_some() || expr_custom_deref_adjustment(cx, x2).is_some() {
             return false;
         }
 
@@ -582,7 +529,7 @@ pub fn can_mut_borrow_both(
                 if i1 != i2 {
                     return true;
                 }
-            }
+            },
             _ => return false,
         }
     }
@@ -614,8 +561,7 @@ fn is_default_equivalent_ctor(cx: &LateContext<'_>, def_id: DefId, path: &QPath<
             .ty_adt_def()
     {
         return Some(adt.did()) == cx.tcx.lang_items().string()
-            || (cx.tcx.get_diagnostic_name(adt.did()))
-                .is_some_and(|adt_name| std_types_symbols.contains(&adt_name));
+            || (cx.tcx.get_diagnostic_name(adt.did())).is_some_and(|adt_name| std_types_symbols.contains(&adt_name));
     }
     false
 }
@@ -636,9 +582,7 @@ pub fn is_default_equivalent_call(
 
     // Get the type of the whole method call expression, find the exact method definition, look at
     // its body and check if it is similar to the corresponding `Default::default()` body.
-    let Some(e) = whole_call_expr else {
-        return false;
-    };
+    let Some(e) = whole_call_expr else { return false };
     let Some(default_fn_def_id) = cx.tcx.get_diagnostic_item(sym::default_fn) else {
         return false;
     };
@@ -654,12 +598,9 @@ pub fn is_default_equivalent_call(
             param.to_error(cx.tcx)
         }
     });
-    let instance =
-        rustc_ty::Instance::try_resolve(cx.tcx, cx.typing_env(), default_fn_def_id, args);
+    let instance = rustc_ty::Instance::try_resolve(cx.tcx, cx.typing_env(), default_fn_def_id, args);
 
-    let Ok(Some(instance)) = instance else {
-        return false;
-    };
+    let Ok(Some(instance)) = instance else { return false };
     if let rustc_ty::InstanceKind::Item(def) = instance.def
         && !cx.tcx.is_mir_available(def)
     {
@@ -702,7 +643,7 @@ pub fn is_default_equivalent_call(
                     && *did == repl_def_id =>
                 {
                     return true;
-                }
+                },
                 TerminatorKind::TailCall {
                     func: Operand::Constant(c),
                     ..
@@ -710,8 +651,8 @@ pub fn is_default_equivalent_call(
                     && *did == repl_def_id =>
                 {
                     return true;
-                }
-                _ => {}
+                },
+                _ => {},
             }
         }
     }
@@ -728,9 +669,7 @@ pub fn is_default_equivalent(cx: &LateContext<'_>, e: &Expr<'_>) -> bool {
             LitKind::Str(s, _) => s.is_empty(),
             _ => false,
         },
-        ExprKind::Tup(items) | ExprKind::Array(items) => {
-            items.iter().all(|x| is_default_equivalent(cx, x))
-        }
+        ExprKind::Tup(items) | ExprKind::Array(items) => items.iter().all(|x| is_default_equivalent(cx, x)),
         ExprKind::Repeat(x, len) => {
             if let ConstArgKind::Anon(anon_const) = len.kind
                 && let ExprKind::Lit(const_lit) = cx.tcx.hir_body(anon_const.body).value.kind
@@ -742,22 +681,15 @@ pub fn is_default_equivalent(cx: &LateContext<'_>, e: &Expr<'_>) -> bool {
             } else {
                 false
             }
-        }
+        },
         ExprKind::Call(repl_func, []) => is_default_equivalent_call(cx, repl_func, Some(e)),
         ExprKind::Call(from_func, [arg]) => is_default_equivalent_from(cx, from_func, arg),
         ExprKind::Path(qpath) => cx
             .qpath_res(qpath, e.hir_id)
             .ctor_parent(cx)
             .is_lang_item(cx, OptionNone),
-        ExprKind::AddrOf(rustc_hir::BorrowKind::Ref, _, expr) => {
-            matches!(expr.kind, ExprKind::Array([]))
-        }
-        ExprKind::Block(
-            Block {
-                stmts: [], expr, ..
-            },
-            _,
-        ) => expr.is_some_and(|e| is_default_equivalent(cx, e)),
+        ExprKind::AddrOf(rustc_hir::BorrowKind::Ref, _, expr) => matches!(expr.kind, ExprKind::Array([])),
+        ExprKind::Block(Block { stmts: [], expr, .. }, _) => expr.is_some_and(|e| is_default_equivalent(cx, e)),
         _ => false,
     }
 }
@@ -779,7 +711,7 @@ fn is_default_equivalent_from(cx: &LateContext<'_>, from_func: &Expr<'_>, arg: &
                 {
                     return v == 0 && ty.basic_res().is_diag_item(cx, sym::Vec);
                 }
-            }
+            },
             _ => (),
         }
     }
@@ -824,15 +756,12 @@ pub fn can_move_expr_to_closure_no_visit<'tcx>(
     ignore_locals: &HirIdSet,
 ) -> bool {
     match expr.kind {
-        ExprKind::Break(
-            Destination {
-                target_id: Ok(id), ..
-            },
-            _,
-        )
-        | ExprKind::Continue(Destination {
-            target_id: Ok(id), ..
-        }) if loop_ids.contains(&id) => true,
+        ExprKind::Break(Destination { target_id: Ok(id), .. }, _)
+        | ExprKind::Continue(Destination { target_id: Ok(id), .. })
+            if loop_ids.contains(&id) =>
+        {
+            true
+        },
         ExprKind::Break(..)
         | ExprKind::Continue(_)
         | ExprKind::Ret(_)
@@ -854,12 +783,10 @@ pub fn can_move_expr_to_closure_no_visit<'tcx>(
                 ..
             },
             _,
-        ) if !ignore_locals.contains(local_id)
-            && can_partially_move_ty(cx, cx.typeck_results().node_type(hir_id)) =>
-        {
+        ) if !ignore_locals.contains(local_id) && can_partially_move_ty(cx, cx.typeck_results().node_type(hir_id)) => {
             // TODO: check if the local has been partially moved. Assume it has for now.
             false
-        }
+        },
         _ => true,
     }
 }
@@ -883,12 +810,8 @@ impl std::ops::BitOr for CaptureKind {
             (CaptureKind::Value, _) | (_, CaptureKind::Value) => CaptureKind::Value,
             (CaptureKind::Use, _) | (_, CaptureKind::Use) => CaptureKind::Use,
             (CaptureKind::Ref(Mutability::Mut), CaptureKind::Ref(_))
-            | (CaptureKind::Ref(_), CaptureKind::Ref(Mutability::Mut)) => {
-                CaptureKind::Ref(Mutability::Mut)
-            }
-            (CaptureKind::Ref(Mutability::Not), CaptureKind::Ref(Mutability::Not)) => {
-                CaptureKind::Ref(Mutability::Not)
-            }
+            | (CaptureKind::Ref(_), CaptureKind::Ref(Mutability::Mut)) => CaptureKind::Ref(Mutability::Mut),
+            (CaptureKind::Ref(Mutability::Not), CaptureKind::Ref(Mutability::Not)) => CaptureKind::Ref(Mutability::Not),
         }
     }
 }
@@ -913,10 +836,10 @@ pub fn capture_local_usage(cx: &LateContext<'_>, e: &Expr<'_>) -> CaptureKind {
         {
             ByRef::No if !is_copy(cx, cx.typeck_results().node_type(id)) => {
                 capture = CaptureKind::Value;
-            }
+            },
             ByRef::Yes(_, Mutability::Mut) if capture != CaptureKind::Value => {
                 capture = CaptureKind::Ref(Mutability::Mut);
-            }
+            },
             _ => (),
         });
         capture
@@ -924,13 +847,7 @@ pub fn capture_local_usage(cx: &LateContext<'_>, e: &Expr<'_>) -> CaptureKind {
 
     debug_assert!(matches!(
         e.kind,
-        ExprKind::Path(QPath::Resolved(
-            None,
-            Path {
-                res: Res::Local(_),
-                ..
-            }
-        ))
+        ExprKind::Path(QPath::Resolved(None, Path { res: Res::Local(_), .. }))
     ));
 
     let mut capture = CaptureKind::Value;
@@ -957,26 +874,22 @@ pub fn capture_local_usage(cx: &LateContext<'_>, e: &Expr<'_>) -> CaptureKind {
         match parent {
             Node::Expr(e) => match e.kind {
                 ExprKind::AddrOf(_, mutability, _) => return CaptureKind::Ref(mutability),
-                ExprKind::Index(..) | ExprKind::Unary(UnOp::Deref, _) => {
-                    capture = CaptureKind::Ref(Mutability::Not)
-                }
-                ExprKind::Assign(lhs, ..) | ExprKind::AssignOp(_, lhs, _)
-                    if lhs.hir_id == child_id =>
-                {
+                ExprKind::Index(..) | ExprKind::Unary(UnOp::Deref, _) => capture = CaptureKind::Ref(Mutability::Not),
+                ExprKind::Assign(lhs, ..) | ExprKind::AssignOp(_, lhs, _) if lhs.hir_id == child_id => {
                     return CaptureKind::Ref(Mutability::Mut);
-                }
+                },
                 ExprKind::Field(..) => {
                     if capture == CaptureKind::Value {
                         capture_expr_ty = e;
                     }
-                }
+                },
                 ExprKind::Let(let_expr) => {
                     let mutability = match pat_capture_kind(cx, let_expr.pat) {
                         CaptureKind::Value | CaptureKind::Use => Mutability::Not,
                         CaptureKind::Ref(m) => m,
                     };
                     return CaptureKind::Ref(mutability);
-                }
+                },
                 ExprKind::Match(_, arms, _) => {
                     let mut mutability = Mutability::Not;
                     for capture in arms.iter().map(|arm| pat_capture_kind(cx, arm.pat)) {
@@ -987,7 +900,7 @@ pub fn capture_local_usage(cx: &LateContext<'_>, e: &Expr<'_>) -> CaptureKind {
                         }
                     }
                     return CaptureKind::Ref(mutability);
-                }
+                },
                 _ => break,
             },
             Node::LetStmt(l) => match pat_capture_kind(cx, l.pat) {
@@ -1008,10 +921,7 @@ pub fn capture_local_usage(cx: &LateContext<'_>, e: &Expr<'_>) -> CaptureKind {
 
 /// Checks if the expression can be moved into a closure as is. This will return a list of captures
 /// if so, otherwise, `None`.
-pub fn can_move_expr_to_closure<'tcx>(
-    cx: &LateContext<'tcx>,
-    expr: &'tcx Expr<'_>,
-) -> Option<HirIdMap<CaptureKind>> {
+pub fn can_move_expr_to_closure<'tcx>(cx: &LateContext<'tcx>, expr: &'tcx Expr<'_>) -> Option<HirIdMap<CaptureKind>> {
     struct V<'cx, 'tcx> {
         cx: &'cx LateContext<'tcx>,
         // Stack of potential break targets contained in the expression.
@@ -1031,26 +941,14 @@ pub fn can_move_expr_to_closure<'tcx>(
             }
 
             match e.kind {
-                ExprKind::Path(QPath::Resolved(
-                    None,
-                    &Path {
-                        res: Res::Local(l), ..
-                    },
-                )) => {
+                ExprKind::Path(QPath::Resolved(None, &Path { res: Res::Local(l), .. })) => {
                     if !self.locals.contains(&l) {
                         let cap = capture_local_usage(self.cx, e);
-                        self.captures
-                            .entry(l)
-                            .and_modify(|e| *e |= cap)
-                            .or_insert(cap);
+                        self.captures.entry(l).and_modify(|e| *e |= cap).or_insert(cap);
                     }
-                }
+                },
                 ExprKind::Closure(closure) => {
-                    for capture in self
-                        .cx
-                        .typeck_results()
-                        .closure_min_captures_flattened(closure.def_id)
-                    {
+                    for capture in self.cx.typeck_results().closure_min_captures_flattened(closure.def_id) {
                         let local_id = match capture.place.base {
                             PlaceBase::Local(id) => id,
                             PlaceBase::Upvar(var) => var.var_path.hir_id,
@@ -1064,7 +962,7 @@ pub fn can_move_expr_to_closure<'tcx>(
                                     BorrowKind::Immutable => CaptureKind::Ref(Mutability::Not),
                                     BorrowKind::UniqueImmutable | BorrowKind::Mutable => {
                                         CaptureKind::Ref(Mutability::Mut)
-                                    }
+                                    },
                                 },
                             };
                             self.captures
@@ -1073,17 +971,16 @@ pub fn can_move_expr_to_closure<'tcx>(
                                 .or_insert(capture);
                         }
                     }
-                }
+                },
                 ExprKind::Loop(b, ..) => {
                     self.loops.push(e.hir_id);
                     self.visit_block(b);
                     self.loops.pop();
-                }
+                },
                 _ => {
-                    self.allow_closure &=
-                        can_move_expr_to_closure_no_visit(self.cx, e, &self.loops, &self.locals);
+                    self.allow_closure &= can_move_expr_to_closure_no_visit(self.cx, e, &self.loops, &self.locals);
                     walk_expr(self, e);
-                }
+                },
             }
         }
 
@@ -1110,10 +1007,7 @@ pub type MethodArguments<'tcx> = Vec<(&'tcx Expr<'tcx>, &'tcx [Expr<'tcx>])>;
 
 /// Returns the method names and argument list of nested method call expressions that make up
 /// `expr`. method/span lists are sorted with the most recent call first.
-pub fn method_calls<'tcx>(
-    expr: &'tcx Expr<'tcx>,
-    max_depth: usize,
-) -> (Vec<Symbol>, MethodArguments<'tcx>, Vec<Span>) {
+pub fn method_calls<'tcx>(expr: &'tcx Expr<'tcx>, max_depth: usize) -> (Vec<Symbol>, MethodArguments<'tcx>, Vec<Span>) {
     let mut method_names = Vec::with_capacity(max_depth);
     let mut arg_lists = Vec::with_capacity(max_depth);
     let mut spans = Vec::with_capacity(max_depth);
@@ -1142,10 +1036,7 @@ pub fn method_calls<'tcx>(
 /// `method_chain_args(expr, &[sym::bar, sym::baz])` will return a `Vec`
 /// containing the `Expr`s for
 /// `.bar()` and `.baz()`
-pub fn method_chain_args<'a>(
-    expr: &'a Expr<'_>,
-    methods: &[Symbol],
-) -> Option<Vec<(&'a Expr<'a>, &'a [Expr<'a>])>> {
+pub fn method_chain_args<'a>(expr: &'a Expr<'_>, methods: &[Symbol]) -> Option<Vec<(&'a Expr<'a>, &'a [Expr<'a>])>> {
     let mut current = expr;
     let mut matched = Vec::with_capacity(methods.len());
     for method_name in methods.iter().rev() {
@@ -1187,9 +1078,7 @@ pub fn parent_item_name(cx: &LateContext<'_>, expr: &Expr<'_>) -> Option<Symbol>
     let parent_id = cx.tcx.hir_get_parent_item(expr.hir_id).def_id;
     match cx.tcx.hir_node_by_def_id(parent_id) {
         Node::Item(item) => item.kind.ident().map(|ident| ident.name),
-        Node::TraitItem(TraitItem { ident, .. }) | Node::ImplItem(ImplItem { ident, .. }) => {
-            Some(ident.name)
-        }
+        Node::TraitItem(TraitItem { ident, .. }) | Node::ImplItem(ImplItem { ident, .. }) => Some(ident.name),
         _ => None,
     }
 }
@@ -1241,10 +1130,7 @@ pub fn get_parent_expr<'tcx>(cx: &LateContext<'tcx>, e: &Expr<'_>) -> Option<&'t
 
 /// This retrieves the parent for the given `HirId` if it's an expression. This is useful for
 /// constraint lints
-pub fn get_parent_expr_for_hir<'tcx>(
-    cx: &LateContext<'tcx>,
-    hir_id: HirId,
-) -> Option<&'tcx Expr<'tcx>> {
+pub fn get_parent_expr_for_hir<'tcx>(cx: &LateContext<'tcx>, hir_id: HirId) -> Option<&'tcx Expr<'tcx>> {
     match cx.tcx.parent_hir_node(hir_id) {
         Node::Expr(parent) => Some(parent),
         _ => None,
@@ -1252,10 +1138,7 @@ pub fn get_parent_expr_for_hir<'tcx>(
 }
 
 /// Gets the enclosing block, if any.
-pub fn get_enclosing_block<'tcx>(
-    cx: &LateContext<'tcx>,
-    hir_id: HirId,
-) -> Option<&'tcx Block<'tcx>> {
+pub fn get_enclosing_block<'tcx>(cx: &LateContext<'tcx>, hir_id: HirId) -> Option<&'tcx Block<'tcx>> {
     let enclosing_node = cx
         .tcx
         .hir_get_enclosing_scope(hir_id)
@@ -1282,10 +1165,7 @@ pub fn get_enclosing_block<'tcx>(
 }
 
 /// Returns the [`Closure`] enclosing `hir_id`, if any.
-pub fn get_enclosing_closure<'tcx>(
-    cx: &LateContext<'tcx>,
-    hir_id: HirId,
-) -> Option<&'tcx Closure<'tcx>> {
+pub fn get_enclosing_closure<'tcx>(cx: &LateContext<'tcx>, hir_id: HirId) -> Option<&'tcx Closure<'tcx>> {
     cx.tcx.hir_parent_iter(hir_id).find_map(|(_, node)| {
         if let Node::Expr(expr) = node
             && let ExprKind::Closure(closure) = expr.kind
@@ -1315,17 +1195,13 @@ pub fn get_enclosing_loop_or_multi_call_closure<'tcx>(
             Node::Expr(e) => match e.kind {
                 ExprKind::Closure { .. }
                     if let rustc_ty::Closure(_, subs) = cx.typeck_results().expr_ty(e).kind()
-                        && subs.as_closure().kind() == ClosureKind::FnOnce => {}
+                        && subs.as_closure().kind() == ClosureKind::FnOnce => {},
 
                 // Note: A closure's kind is determined by how it's used, not it's captures.
                 ExprKind::Closure { .. } | ExprKind::Loop(..) => return Some(e),
                 _ => (),
             },
-            Node::Stmt(_)
-            | Node::Block(_)
-            | Node::LetStmt(_)
-            | Node::Arm(_)
-            | Node::ExprField(_) => (),
+            Node::Stmt(_) | Node::Block(_) | Node::LetStmt(_) | Node::Arm(_) | Node::ExprField(_) => (),
             _ => break,
         }
     }
@@ -1453,11 +1329,7 @@ pub fn is_else_clause_in_let_else(tcx: TyCtxt<'_>, expr: &Expr<'_>) -> bool {
 }
 
 /// Checks whether the given `Expr` is a range over the entire container.
-pub fn is_full_collection_range(
-    cx: &LateContext<'_>,
-    container: Option<HirId>,
-    expr: &Expr<'_>,
-) -> bool {
+pub fn is_full_collection_range(cx: &LateContext<'_>, container: Option<HirId>, expr: &Expr<'_>) -> bool {
     if let Some(Range { start, end, ty, .. }) = Range::hir(cx, expr) {
         start.is_none_or(|start| is_integer_literal(start, 0))
             && end.is_none_or(|end| {
@@ -1569,12 +1441,7 @@ pub fn is_direct_expn_of(span: Span, name: Symbol) -> Option<Span> {
 
 /// Convenience function to get the return type of a function.
 pub fn return_ty<'tcx>(cx: &LateContext<'tcx>, fn_def_id: OwnerId) -> Ty<'tcx> {
-    let ret_ty = cx
-        .tcx
-        .fn_sig(fn_def_id)
-        .instantiate_identity()
-        .skip_norm_wip()
-        .output();
+    let ret_ty = cx.tcx.fn_sig(fn_def_id).instantiate_identity().skip_norm_wip().output();
     cx.tcx.instantiate_bound_regions_with_erased(ret_ty)
 }
 
@@ -1631,35 +1498,28 @@ pub fn is_refutable(cx: &LateContext<'_>, pat: &Pat<'_>) -> bool {
         PatKind::Or(pats) => {
             // TODO: should be the honest check, that pats is exhaustive set
             are_refutable(cx, pats)
-        }
+        },
         PatKind::Tuple(pats, _) => are_refutable(cx, pats),
         PatKind::Struct(ref qpath, fields, _) => {
-            is_qpath_refutable(cx, qpath, pat.hir_id)
-                || are_refutable(cx, fields.iter().map(|field| field.pat))
-        }
+            is_qpath_refutable(cx, qpath, pat.hir_id) || are_refutable(cx, fields.iter().map(|field| field.pat))
+        },
         PatKind::TupleStruct(ref qpath, pats, _) => {
             is_qpath_refutable(cx, qpath, pat.hir_id) || are_refutable(cx, pats)
-        }
+        },
         PatKind::Slice(head, middle, tail) => {
             match &cx.typeck_results().node_type(pat.hir_id).kind() {
                 rustc_ty::Slice(..) => {
                     // [..] is the only irrefutable slice pattern.
                     !head.is_empty() || middle.is_none() || !tail.is_empty()
-                }
-                rustc_ty::Array(..) => {
-                    are_refutable(cx, head.iter().chain(middle).chain(tail.iter()))
-                }
+                },
+                rustc_ty::Array(..) => are_refutable(cx, head.iter().chain(middle).chain(tail.iter())),
                 _ => {
                     // unreachable!()
                     true
-                }
+                },
             }
-        }
-        PatKind::Expr(..)
-        | PatKind::Range(..)
-        | PatKind::Err(_)
-        | PatKind::Deref(_)
-        | PatKind::Guard(..) => true,
+        },
+        PatKind::Expr(..) | PatKind::Range(..) | PatKind::Err(_) | PatKind::Deref(_) | PatKind::Guard(..) => true,
     }
 }
 
@@ -1690,10 +1550,7 @@ pub fn is_self_ty(slf: &hir::Ty<'_>) -> bool {
     false
 }
 
-pub fn iter_input_pats<'tcx>(
-    decl: &FnDecl<'_>,
-    body: &'tcx Body<'_>,
-) -> impl Iterator<Item = &'tcx Param<'tcx>> {
+pub fn iter_input_pats<'tcx>(decl: &FnDecl<'_>, body: &'tcx Body<'_>) -> impl Iterator<Item = &'tcx Param<'tcx>> {
     (0..decl.inputs.len()).map(move |i| &body.params[i])
 }
 
@@ -1734,8 +1591,7 @@ pub fn is_try<'tcx>(cx: &LateContext<'_>, expr: &'tcx Expr<'tcx>) -> Option<&'tc
         if arms.len() == 2
             && arms[0].guard.is_none()
             && arms[1].guard.is_none()
-            && ((is_ok(cx, &arms[0]) && is_err(cx, &arms[1]))
-                || (is_ok(cx, &arms[1]) && is_err(cx, &arms[0])))
+            && ((is_ok(cx, &arms[0]) && is_err(cx, &arms[1])) || (is_ok(cx, &arms[1]) && is_err(cx, &arms[0])))
         {
             return Some(expr);
         }
@@ -1753,11 +1609,7 @@ pub fn is_try<'tcx>(cx: &LateContext<'_>, expr: &'tcx Expr<'tcx>) -> Option<&'tc
 /// To emit at a lint at a different context than the one current see
 /// [`span_lint_hir`](diagnostics::span_lint_hir) or
 /// [`span_lint_hir_and_then`](diagnostics::span_lint_hir_and_then)
-pub fn fulfill_or_allowed(
-    cx: &LateContext<'_>,
-    lint: &'static Lint,
-    ids: impl IntoIterator<Item = HirId>,
-) -> bool {
+pub fn fulfill_or_allowed(cx: &LateContext<'_>, lint: &'static Lint, ids: impl IntoIterator<Item = HirId>) -> bool {
     let mut suppress_lint = false;
 
     for id in ids {
@@ -1768,7 +1620,7 @@ pub fn fulfill_or_allowed(
 
         match level_spec.level() {
             Level::Allow | Level::Expect => suppress_lint = true,
-            Level::Warn | Level::ForceWarn | Level::Deny | Level::Forbid => {}
+            Level::Warn | Level::ForceWarn | Level::Deny | Level::Forbid => {},
         }
     }
 
@@ -1859,9 +1711,7 @@ pub fn match_libc_symbol(cx: &LateContext<'_>, did: DefId, name: Symbol) -> bool
 /// sequence of `if/else`.
 /// E.g., this returns `([a, b], [c, d, e])` for the expression
 /// `if a { c } else if b { d } else { e }`.
-pub fn if_sequence<'tcx>(
-    mut expr: &'tcx Expr<'tcx>,
-) -> (Vec<&'tcx Expr<'tcx>>, Vec<&'tcx Block<'tcx>>) {
+pub fn if_sequence<'tcx>(mut expr: &'tcx Expr<'tcx>) -> (Vec<&'tcx Expr<'tcx>>, Vec<&'tcx Block<'tcx>>) {
     let mut conds = Vec::new();
     let mut blocks: Vec<&Block<'_>> = Vec::new();
 
@@ -1891,10 +1741,7 @@ pub fn if_sequence<'tcx>(
 }
 
 /// Peels away all the compiler generated code surrounding the body of an async closure.
-pub fn get_async_closure_expr<'tcx>(
-    tcx: TyCtxt<'tcx>,
-    expr: &Expr<'_>,
-) -> Option<&'tcx Expr<'tcx>> {
+pub fn get_async_closure_expr<'tcx>(tcx: TyCtxt<'tcx>, expr: &Expr<'_>) -> Option<&'tcx Expr<'tcx>> {
     if let ExprKind::Closure(&Closure {
         body,
         kind: hir::ClosureKind::Coroutine(CoroutineKind::Desugared(CoroutineDesugaring::Async, _)),
@@ -1934,7 +1781,7 @@ pub fn is_must_use_func_call(cx: &LateContext<'_>, expr: &Expr<'_>) -> bool {
             } else {
                 None
             }
-        }
+        },
         ExprKind::MethodCall(..) => cx.typeck_results().type_dependent_def_id(expr.hir_id),
         _ => None,
     };
@@ -2010,12 +1857,10 @@ fn is_body_identity_function<'hir>(cx: &LateContext<'_>, func: &Body<'hir>) -> b
                 } else {
                     return false;
                 }
-            }
+            },
             ExprKind::Block(
                 &Block {
-                    stmts,
-                    expr: Some(e),
-                    ..
+                    stmts, expr: Some(e), ..
                 },
                 _,
             ) => {
@@ -2024,13 +1869,8 @@ fn is_body_identity_function<'hir>(cx: &LateContext<'_>, func: &Body<'hir>) -> b
                 }
 
                 expr = e;
-            }
-            ExprKind::Block(
-                &Block {
-                    stmts, expr: None, ..
-                },
-                _,
-            ) => {
+            },
+            ExprKind::Block(&Block { stmts, expr: None, .. }, _) => {
                 if let Some((last_stmt, stmts)) = stmts.split_last()
                     && advance_param_pat_over_stmts(stmts)
                     && let StmtKind::Semi(e) | StmtKind::Expr(e) = last_stmt.kind
@@ -2040,7 +1880,7 @@ fn is_body_identity_function<'hir>(cx: &LateContext<'_>, func: &Body<'hir>) -> b
                 } else {
                     return false;
                 }
-            }
+            },
             _ => return is_expr_identity_of_pat(cx, param_pat, expr, true),
         }
     }
@@ -2055,12 +1895,7 @@ fn is_body_identity_function<'hir>(cx: &LateContext<'_>, func: &Body<'hir>) -> b
 ///
 /// Note that `by_hir` is used to determine bindings are checked by their `HirId` or by their name.
 /// This can be useful when checking patterns in `let` bindings or `match` arms.
-pub fn is_expr_identity_of_pat(
-    cx: &LateContext<'_>,
-    pat: &Pat<'_>,
-    expr: &Expr<'_>,
-    by_hir: bool,
-) -> bool {
+pub fn is_expr_identity_of_pat(cx: &LateContext<'_>, pat: &Pat<'_>, expr: &Expr<'_>, by_hir: bool) -> bool {
     if cx
         .typeck_results()
         .pat_binding_modes()
@@ -2079,23 +1914,18 @@ pub fn is_expr_identity_of_pat(
     match (pat.kind, expr.kind) {
         (PatKind::Binding(_, id, _, _), _) if by_hir => {
             expr.res_local_id() == Some(id) && cx.typeck_results().expr_adjustments(expr).is_empty()
-        }
+        },
         (PatKind::Binding(_, _, ident, _), ExprKind::Path(QPath::Resolved(_, path))) => {
             matches!(path.segments, [ segment] if segment.ident.name == ident.name)
-        }
+        },
         (PatKind::Tuple(pats, dotdot), ExprKind::Tup(tup))
             if dotdot.as_opt_usize().is_none() && pats.len() == tup.len() =>
         {
-            over(pats, tup, |pat, expr| {
-                is_expr_identity_of_pat(cx, pat, expr, by_hir)
-            })
-        }
-        (PatKind::Slice(before, None, after), ExprKind::Array(arr))
-            if before.len() + after.len() == arr.len() =>
-        {
-            zip(before.iter().chain(after), arr)
-                .all(|(pat, expr)| is_expr_identity_of_pat(cx, pat, expr, by_hir))
-        }
+            over(pats, tup, |pat, expr| is_expr_identity_of_pat(cx, pat, expr, by_hir))
+        },
+        (PatKind::Slice(before, None, after), ExprKind::Array(arr)) if before.len() + after.len() == arr.len() => {
+            zip(before.iter().chain(after), arr).all(|(pat, expr)| is_expr_identity_of_pat(cx, pat, expr, by_hir))
+        },
         (PatKind::TupleStruct(pat_ident, field_pats, dotdot), ExprKind::Call(ident, fields))
             if dotdot.as_opt_usize().is_none() && field_pats.len() == fields.len() =>
         {
@@ -2109,18 +1939,17 @@ pub fn is_expr_identity_of_pat(
             } else {
                 false
             }
-        }
-        (
-            PatKind::Struct(pat_ident, field_pats, None),
-            ExprKind::Struct(ident, fields, hir::StructTailExpr::None),
-        ) if field_pats.len() == fields.len() => {
+        },
+        (PatKind::Struct(pat_ident, field_pats, None), ExprKind::Struct(ident, fields, hir::StructTailExpr::None))
+            if field_pats.len() == fields.len() =>
+        {
             // check ident
             qpath_res(&pat_ident, pat.hir_id) == qpath_res(ident, expr.hir_id)
                 // check fields
                 && unordered_over(field_pats, fields, |field_pat, field| {
                     field_pat.ident == field.ident && is_expr_identity_of_pat(cx, field_pat.pat, field.expr, by_hir)
                 })
-        }
+        },
         _ => false,
     }
 }
@@ -2132,19 +1961,16 @@ pub fn is_expr_identity_of_pat(
 pub fn is_expr_untyped_identity_function(cx: &LateContext<'_>, expr: &Expr<'_>) -> bool {
     match expr.kind {
         ExprKind::Closure(&Closure { body, fn_decl, .. })
-            if fn_decl
-                .inputs
-                .iter()
-                .all(|ty| matches!(ty.kind, TyKind::Infer(()))) =>
+            if fn_decl.inputs.iter().all(|ty| matches!(ty.kind, TyKind::Infer(()))) =>
         {
             is_body_identity_function(cx, cx.tcx.hir_body(body))
-        }
+        },
         ExprKind::Path(QPath::Resolved(_, path))
             if path.segments.iter().all(|seg| seg.infer_args)
                 && let Some(did) = path.res.opt_def_id() =>
         {
             cx.tcx.is_diagnostic_item(sym::convert_identity, did)
-        }
+        },
         _ => false,
     }
 }
@@ -2159,26 +1985,21 @@ pub fn is_expr_untyped_identity_function(cx: &LateContext<'_>, expr: &Expr<'_>) 
 /// errors.
 pub fn is_expr_identity_function(cx: &LateContext<'_>, expr: &Expr<'_>) -> bool {
     match expr.kind {
-        ExprKind::Closure(&Closure { body, .. }) => {
-            is_body_identity_function(cx, cx.tcx.hir_body(body))
-        }
+        ExprKind::Closure(&Closure { body, .. }) => is_body_identity_function(cx, cx.tcx.hir_body(body)),
         _ => expr.basic_res().is_diag_item(cx, sym::convert_identity),
     }
 }
 
 /// Gets the node where an expression is either used, or it's type is unified with another branch.
 /// Returns both the node and the `HirId` of the closest child node.
-pub fn get_expr_use_or_unification_node<'tcx>(
-    tcx: TyCtxt<'tcx>,
-    expr: &Expr<'_>,
-) -> Option<(Node<'tcx>, HirId)> {
+pub fn get_expr_use_or_unification_node<'tcx>(tcx: TyCtxt<'tcx>, expr: &Expr<'_>) -> Option<(Node<'tcx>, HirId)> {
     for (node, child_id) in hir_parent_with_src_iter(tcx, expr.hir_id) {
         match node {
-            Node::Block(_) => {}
-            Node::Arm(arm) if arm.body.hir_id == child_id => {}
+            Node::Block(_) => {},
+            Node::Arm(arm) if arm.body.hir_id == child_id => {},
             Node::Expr(expr) => match expr.kind {
-                ExprKind::Block(..) | ExprKind::DropTemps(_) => {}
-                ExprKind::Match(_, [arm], _) if arm.hir_id == child_id => {}
+                ExprKind::Block(..) | ExprKind::DropTemps(_) => {},
+                ExprKind::Match(_, [arm], _) if arm.hir_id == child_id => {},
                 ExprKind::If(_, then_expr, None) if then_expr.hir_id == child_id => return None,
                 _ => return Some((Node::Expr(expr), child_id)),
             },
@@ -2256,13 +2077,7 @@ pub fn is_no_core_crate(cx: &LateContext<'_>) -> bool {
 /// ```
 pub fn is_trait_impl_item(cx: &LateContext<'_>, hir_id: HirId) -> bool {
     if let Node::Item(item) = cx.tcx.parent_hir_node(hir_id) {
-        matches!(
-            item.kind,
-            ItemKind::Impl(Impl {
-                of_trait: Some(_),
-                ..
-            })
-        )
+        matches!(item.kind, ItemKind::Impl(Impl { of_trait: Some(_), .. }))
     } else {
         false
     }
@@ -2285,10 +2100,7 @@ pub fn fn_has_unsatisfiable_preds(cx: &LateContext<'_>, did: DefId) -> bool {
         .predicates
         .iter()
         .filter_map(|(p, _)| if p.is_global() { Some(*p) } else { None });
-    traits::impossible_predicates(
-        cx.tcx,
-        traits::elaborate(cx.tcx, predicates).collect::<Vec<_>>(),
-    )
+    traits::impossible_predicates(cx.tcx, traits::elaborate(cx.tcx, predicates).collect::<Vec<_>>())
 }
 
 /// Returns the `DefId` of the callee if the given expression is a function or method call.
@@ -2325,7 +2137,7 @@ pub fn fn_def_id_with_node_args<'tcx>(
             } else {
                 None
             }
-        }
+        },
         _ => None,
     }
 }
@@ -2345,21 +2157,14 @@ pub fn is_slice_of_primitives(cx: &LateContext<'_>, expr: &Expr<'_>) -> Option<S
             } else {
                 unreachable!()
             }
-        }
+        },
         _ => false,
     };
 
     if is_primitive {
         // if we have wrappers like Array, Slice or Tuple, print these
         // and get the type enclosed in the slice ref
-        match expr_type
-            .peel_refs()
-            .walk()
-            .nth(1)
-            .unwrap()
-            .expect_ty()
-            .kind()
-        {
+        match expr_type.peel_refs().walk().nth(1).unwrap().expect_ty().kind() {
             rustc_ty::Slice(..) => return Some("slice".into()),
             rustc_ty::Array(..) => return Some("array".into()),
             rustc_ty::Tuple(..) => return Some("tuple".into()),
@@ -2368,7 +2173,7 @@ pub fn is_slice_of_primitives(cx: &LateContext<'_>, expr: &Expr<'_>) -> Option<S
                 // of the rest and we can rely on the type that is found
                 let refs_peeled = expr_type.peel_refs();
                 return Some(refs_peeled.walk().last().unwrap().to_string());
-            }
+            },
         }
     }
     None
@@ -2389,7 +2194,7 @@ where
     match exprs {
         [a, b] if eq(a, b) => return vec![vec![a, b]],
         _ if exprs.len() <= 2 => return vec![],
-        _ => {}
+        _ => {},
     }
 
     let mut buckets: UnindexMap<u64, Vec<Vec<&T>>> = UnindexMap::default();
@@ -2402,10 +2207,10 @@ where
                     Some(group) => group.push(expr),
                     None => bucket.push(vec![expr]),
                 }
-            }
+            },
             indexmap::map::Entry::Vacant(v) => {
                 v.insert(vec![vec![expr]]);
-            }
+            },
         }
     }
 
@@ -2448,7 +2253,7 @@ pub fn peel_n_hir_expr_refs<'a>(expr: &'a Expr<'a>, count: usize) -> (&'a Expr<'
         ExprKind::AddrOf(ast::BorrowKind::Ref, _, e) if remaining != 0 => {
             remaining -= 1;
             Some(e)
-        }
+        },
         _ => None,
     });
     (e, count - remaining)
@@ -2474,7 +2279,7 @@ pub fn peel_hir_expr_refs<'a>(expr: &'a Expr<'a>) -> (&'a Expr<'a>, usize) {
         ExprKind::AddrOf(ast::BorrowKind::Ref, _, e) => {
             count += 1;
             Some(e)
-        }
+        },
         _ => None,
     });
     (e, count)
@@ -2489,7 +2294,7 @@ pub fn peel_hir_ty_refs<'a>(mut ty: &'a hir::Ty<'a>) -> (&'a hir::Ty<'a>, usize)
             TyKind::Ref(_, ref_ty) => {
                 ty = ref_ty.ty;
                 count += 1;
-            }
+            },
             _ => break (ty, count),
         }
     }
@@ -2505,10 +2310,7 @@ pub fn peel_hir_ty_refs_and_ptrs<'tcx>(ty: &'tcx hir::Ty<'tcx>) -> &'tcx hir::Ty
 
 /// Removes `AddrOf` operators (`&`) or deref operators (`*`), but only if a reference type is
 /// dereferenced. An overloaded deref such as `Vec` to slice would not be removed.
-pub fn peel_ref_operators<'hir>(
-    cx: &LateContext<'_>,
-    mut expr: &'hir Expr<'hir>,
-) -> &'hir Expr<'hir> {
+pub fn peel_ref_operators<'hir>(cx: &LateContext<'_>, mut expr: &'hir Expr<'hir>) -> &'hir Expr<'hir> {
     loop {
         match expr.kind {
             ExprKind::AddrOf(_, _, e) => expr = e,
@@ -2521,20 +2323,17 @@ pub fn peel_ref_operators<'hir>(
 
 /// Returns a `Vec` of `Expr`s containing `AddrOf` operators (`&`) or deref operators (`*`) of a
 /// given expression.
-pub fn get_ref_operators<'hir>(
-    cx: &LateContext<'_>,
-    expr: &'hir Expr<'hir>,
-) -> Vec<&'hir Expr<'hir>> {
+pub fn get_ref_operators<'hir>(cx: &LateContext<'_>, expr: &'hir Expr<'hir>) -> Vec<&'hir Expr<'hir>> {
     let mut operators = Vec::new();
     peel_hir_expr_while(expr, |expr| match expr.kind {
         ExprKind::AddrOf(_, _, e) => {
             operators.push(expr);
             Some(e)
-        }
+        },
         ExprKind::Unary(UnOp::Deref, e) if cx.typeck_results().expr_ty(e).is_ref() => {
             operators.push(expr);
             Some(e)
-        }
+        },
         _ => None,
     });
     operators
@@ -2549,8 +2348,7 @@ pub fn is_hir_ty_cfg_dependant(cx: &LateContext<'_>, ty: &hir::Ty<'_>) -> bool {
     false
 }
 
-static TEST_ITEM_NAMES_CACHE: OnceLock<Mutex<FxHashMap<LocalModDefId, Vec<Symbol>>>> =
-    OnceLock::new();
+static TEST_ITEM_NAMES_CACHE: OnceLock<Mutex<FxHashMap<LocalModDefId, Vec<Symbol>>>> = OnceLock::new();
 
 /// Returns the names of the test items in the given module.
 /// The names are sorted using the default `Symbol` ordering.
@@ -2575,7 +2373,7 @@ fn test_item_names(tcx: TyCtxt<'_>, module: LocalModDefId) -> Vec<Symbol> {
             }
             names.sort_unstable();
             entry.insert(names).clone()
-        }
+        },
     }
 }
 
@@ -2629,15 +2427,9 @@ pub fn is_test_function(tcx: TyCtxt<'_>, fn_def_id: LocalDefId) -> bool {
 /// use [`is_in_cfg_test`]
 pub fn is_cfg_test(tcx: TyCtxt<'_>, id: HirId) -> bool {
     if let Some(cfgs) = find_attr!(tcx, id, CfgTrace(cfgs) => cfgs)
-        && cfgs.iter().any(|(cfg, _)| {
-            matches!(
-                cfg,
-                CfgEntry::NameValue {
-                    name: sym::test,
-                    ..
-                }
-            )
-        })
+        && cfgs
+            .iter()
+            .any(|(cfg, _)| matches!(cfg, CfgEntry::NameValue { name: sym::test, .. }))
     {
         true
     } else {
@@ -2647,8 +2439,7 @@ pub fn is_cfg_test(tcx: TyCtxt<'_>, id: HirId) -> bool {
 
 /// Checks if any parent node of `HirId` has `#[cfg(test)]` attribute applied
 pub fn is_in_cfg_test(tcx: TyCtxt<'_>, id: HirId) -> bool {
-    tcx.hir_parent_id_iter(id)
-        .any(|parent_id| is_cfg_test(tcx, parent_id))
+    tcx.hir_parent_id_iter(id).any(|parent_id| is_cfg_test(tcx, parent_id))
 }
 
 /// Checks if the node is in a `#[test]` function or has any parent node marked `#[cfg(test)]`
@@ -2742,15 +2533,11 @@ impl<'tcx> ExprUseSite<'tcx> {
                     def_id: cx.tcx.hir_body_owner_def_id(cx.enclosing_body.unwrap()),
                 }),
 
-                ExprKind::Closure(closure) => ExprUseNode::Return(OwnerId {
-                    def_id: closure.def_id,
-                }),
-                ExprKind::Call(func, args) => {
-                    match args.iter().position(|arg| arg.hir_id == self.child_id) {
-                        Some(i) => ExprUseNode::FnArg(func, i),
-                        None => ExprUseNode::Callee,
-                    }
-                }
+                ExprKind::Closure(closure) => ExprUseNode::Return(OwnerId { def_id: closure.def_id }),
+                ExprKind::Call(func, args) => match args.iter().position(|arg| arg.hir_id == self.child_id) {
+                    Some(i) => ExprUseNode::FnArg(func, i),
+                    None => ExprUseNode::Callee,
+                },
                 ExprKind::MethodCall(name, _, args, _) => ExprUseNode::MethodArg(
                     use_expr.hir_id,
                     name.args,
@@ -2819,18 +2606,13 @@ impl<'tcx> ExprUseNode<'tcx> {
                         FnRetTy::Return(ty) => Some(DefinedTy::Hir(ty)),
                     }
                 } else {
-                    let ty = cx
-                        .tcx
-                        .fn_sig(id)
-                        .instantiate_identity()
-                        .skip_norm_wip()
-                        .output();
+                    let ty = cx.tcx.fn_sig(id).instantiate_identity().skip_norm_wip().output();
                     Some(DefinedTy::Mir {
                         def_site_def_id: Some(id.def_id.to_def_id()),
                         ty,
                     })
                 }
-            }
+            },
             Self::Field(field) => match get_parent_expr_for_hir(cx, field.hir_id) {
                 Some(Expr {
                     hir_id,
@@ -2846,12 +2628,7 @@ impl<'tcx> ExprUseNode<'tcx> {
                     })
                     .map(|(adt, field_def)| DefinedTy::Mir {
                         def_site_def_id: Some(adt.did()),
-                        ty: Binder::dummy(
-                            cx.tcx
-                                .type_of(field_def.did)
-                                .instantiate_identity()
-                                .skip_norm_wip(),
-                        ),
+                        ty: Binder::dummy(cx.tcx.type_of(field_def.did).instantiate_identity().skip_norm_wip()),
                     }),
                 _ => None,
             },
@@ -2865,7 +2642,7 @@ impl<'tcx> ExprUseNode<'tcx> {
                         ty,
                     },
                 })
-            }
+            },
             Self::MethodArg(id, _, i) => {
                 let id = cx.typeck_results().type_dependent_def_id(id)?;
                 let sig = cx.tcx.fn_sig(id).skip_binder();
@@ -2873,12 +2650,8 @@ impl<'tcx> ExprUseNode<'tcx> {
                     def_site_def_id: Some(id),
                     ty: sig.input(i),
                 })
-            }
-            Self::LetStmt(_)
-            | Self::FieldAccess(..)
-            | Self::Callee
-            | Self::Other
-            | Self::AddrOf(..) => None,
+            },
+            Self::LetStmt(_) | Self::FieldAccess(..) | Self::Callee | Self::Other | Self::AddrOf(..) => None,
         }
     }
 }
@@ -2931,7 +2704,7 @@ pub fn expr_use_sites<'tcx>(
                                 adjustments = parent_adjustments;
                             }
                             return None;
-                        }
+                        },
                         ExprKind::If(cond, _, else_) if cond.hir_id != child_id => {
                             is_ty_unified |= else_.is_some();
                             moved_before_use = true;
@@ -2939,13 +2712,8 @@ pub fn expr_use_sites<'tcx>(
                                 adjustments = parent_adjustments;
                             }
                             return None;
-                        }
-                        ExprKind::Break(
-                            Destination {
-                                target_id: Ok(id), ..
-                            },
-                            _,
-                        ) => {
+                        },
+                        ExprKind::Break(Destination { target_id: Ok(id), .. }, _) => {
                             is_ty_unified = true;
                             moved_before_use = true;
                             *iter = hir_parent_with_src_iter(tcx, id);
@@ -2953,7 +2721,7 @@ pub fn expr_use_sites<'tcx>(
                                 adjustments = parent_adjustments;
                             }
                             return None;
-                        }
+                        },
                         ExprKind::Block(b, _) => {
                             is_ty_unified |= b.targeted_by_break;
                             moved_before_use = true;
@@ -2961,32 +2729,32 @@ pub fn expr_use_sites<'tcx>(
                                 adjustments = parent_adjustments;
                             }
                             return None;
-                        }
+                        },
                         ExprKind::DropTemps(_) | ExprKind::Type(..) => {
                             if adjustments.is_empty() {
                                 adjustments = parent_adjustments;
                             }
                             return None;
-                        }
-                        _ => {}
+                        },
+                        _ => {},
                     }
-                }
+                },
                 Node::Arm(arm) => {
                     parent_ctxt = arm.span.ctxt();
                     same_ctxt &= parent_ctxt == ctxt;
                     if arm.body.hir_id == child_id {
                         return None;
                     }
-                }
+                },
                 Node::Block(b) => {
                     same_ctxt &= b.span.ctxt() == ctxt;
                     return None;
-                }
+                },
                 Node::ConstBlock(_) => parent_ctxt = ctxt,
                 Node::ExprField(&ExprField { span, .. }) => {
                     parent_ctxt = span.ctxt();
                     same_ctxt &= parent_ctxt == ctxt;
-                }
+                },
                 Node::AnonConst(&AnonConst { span, .. })
                 | Node::ConstArg(&ConstArg { span, .. })
                 | Node::Field(&FieldDef { span, .. })
@@ -2999,7 +2767,7 @@ pub fn expr_use_sites<'tcx>(
                     parent_ctxt = span.ctxt();
                     same_ctxt &= parent_ctxt == ctxt;
                     *iter = hir_parent_with_src_iter(tcx, CRATE_HIR_ID);
-                }
+                },
                 Node::AssocItemConstraint(_)
                 | Node::ConstArgExprField(_)
                 | Node::Crate(_)
@@ -3025,7 +2793,7 @@ pub fn expr_use_sites<'tcx>(
                     // been moved to the end before we hit any of these nodes.
                     debug_assert!(false, "found {parent:?} which is after the final use node");
                     return None;
-                }
+                },
             }
 
             ctxt = parent_ctxt;
@@ -3049,19 +2817,17 @@ pub fn get_expr_use_site<'tcx>(
 ) -> ExprUseSite<'tcx> {
     // The value in `unwrap_or` doesn't actually matter; an expression always
     // has a use site.
-    expr_use_sites(tcx, typeck, ctxt, e)
-        .next()
-        .unwrap_or_else(|| {
-            debug_assert!(false, "failed to find a use site for expr {e:?}");
-            ExprUseSite {
-                node: Node::Synthetic, // The crate root would also work.
-                child_id: CRATE_HIR_ID,
-                adjustments: &[],
-                is_ty_unified: false,
-                moved_before_use: false,
-                same_ctxt: false,
-            }
-        })
+    expr_use_sites(tcx, typeck, ctxt, e).next().unwrap_or_else(|| {
+        debug_assert!(false, "failed to find a use site for expr {e:?}");
+        ExprUseSite {
+            node: Node::Synthetic, // The crate root would also work.
+            child_id: CRATE_HIR_ID,
+            adjustments: &[],
+            is_ty_unified: false,
+            moved_before_use: false,
+            same_ctxt: false,
+        }
+    })
 }
 
 /// Tokenizes the input while keeping the text associated with each token.
@@ -3093,11 +2859,7 @@ pub fn span_contains_comment<'sm>(sm: impl HasSourceMap<'sm>, span: Span) -> boo
 /// token, including comments unless `skip_comments` is set.
 /// This is useful to determine if there are any actual code tokens in the span that are omitted in
 /// the late pass, such as platform-specific code.
-pub fn span_contains_non_whitespace<'sm>(
-    sm: impl HasSourceMap<'sm>,
-    span: Span,
-    skip_comments: bool,
-) -> bool {
+pub fn span_contains_non_whitespace<'sm>(sm: impl HasSourceMap<'sm>, span: Span, skip_comments: bool) -> bool {
     span.check_text(sm, |snippet| {
         tokenize_with_text(snippet).any(|(token, _, _)| match token {
             TokenKind::Whitespace => false,
@@ -3120,12 +2882,7 @@ pub fn span_extract_comment<'sm>(sm: impl HasSourceMap<'sm>, span: Span) -> Stri
 pub fn span_extract_comments<'sm>(sm: impl HasSourceMap<'sm>, span: Span) -> Vec<String> {
     span.with_source_text(sm, |snippet| {
         tokenize_with_text(snippet)
-            .filter(|(t, ..)| {
-                matches!(
-                    t,
-                    TokenKind::BlockComment { .. } | TokenKind::LineComment { .. }
-                )
-            })
+            .filter(|(t, ..)| matches!(t, TokenKind::BlockComment { .. } | TokenKind::LineComment { .. }))
             .map(|(_, s, _)| s.to_string())
             .collect::<Vec<_>>()
     })
@@ -3214,16 +2971,12 @@ op_utils! {
 
 /// Returns `true` if the pattern is a `PatWild`, or is an ident prefixed with `_`
 /// that is not locally used.
-pub fn pat_is_wild<'tcx>(
-    cx: &LateContext<'tcx>,
-    pat: &'tcx PatKind<'_>,
-    body: impl Visitable<'tcx>,
-) -> bool {
+pub fn pat_is_wild<'tcx>(cx: &LateContext<'tcx>, pat: &'tcx PatKind<'_>, body: impl Visitable<'tcx>) -> bool {
     match *pat {
         PatKind::Wild => true,
         PatKind::Binding(_, id, ident, None) if ident.as_str().starts_with('_') => {
             !visitors::is_local_used(cx, body, id)
-        }
+        },
         _ => false,
     }
 }
@@ -3291,18 +3044,18 @@ pub fn is_never_expr<'tcx>(cx: &LateContext<'tcx>, e: &'tcx Expr<'_>) -> Option<
                         ExprKind::If(_, then, Some(else_)) => {
                             self.visit_expr(then);
                             self.visit_expr(else_);
-                        }
+                        },
                         ExprKind::Match(_, arms, _) => {
                             for arm in arms {
                                 self.visit_expr(arm.body);
                             }
-                        }
+                        },
                         ExprKind::Loop(b, ..) => {
                             self.push_break_target(e.hir_id);
                             self.in_final_expr = false;
                             self.visit_block(b);
                             self.break_targets.pop();
-                        }
+                        },
                         ExprKind::Block(b, _) => {
                             if b.targeted_by_break {
                                 self.push_break_target(b.hir_id);
@@ -3311,10 +3064,10 @@ pub fn is_never_expr<'tcx>(cx: &LateContext<'tcx>, e: &'tcx Expr<'_>) -> Option<
                             } else {
                                 self.visit_block(b);
                             }
-                        }
+                        },
                         _ => {
                             self.requires_semi = !self.cx.typeck_results().expr_ty(e).is_never();
-                        }
+                        },
                     }
                 }
                 return;
@@ -3326,7 +3079,7 @@ pub fn is_never_expr<'tcx>(cx: &LateContext<'tcx>, e: &'tcx Expr<'_>) -> Option<
                     self.in_final_expr = false;
                     self.visit_expr(e);
                     self.is_never = true;
-                }
+                },
                 ExprKind::Break(dest, e) => {
                     if let Some(e) = e {
                         self.in_final_expr = false;
@@ -3345,7 +3098,7 @@ pub fn is_never_expr<'tcx>(cx: &LateContext<'tcx>, e: &'tcx Expr<'_>) -> Option<
                         }
                     }
                     self.is_never = true;
-                }
+                },
                 ExprKind::If(cond, then, else_) => {
                     let in_final_expr = mem::replace(&mut self.in_final_expr, false);
                     self.visit_expr(cond);
@@ -3364,7 +3117,7 @@ pub fn is_never_expr<'tcx>(cx: &LateContext<'tcx>, e: &'tcx Expr<'_>) -> Option<
                             self.is_never &= is_never;
                         }
                     }
-                }
+                },
                 ExprKind::Match(scrutinee, arms, _) => {
                     let in_final_expr = mem::replace(&mut self.in_final_expr, false);
                     self.visit_expr(scrutinee);
@@ -3390,13 +3143,13 @@ pub fn is_never_expr<'tcx>(cx: &LateContext<'tcx>, e: &'tcx Expr<'_>) -> Option<
                         }
                         self.is_never = is_never;
                     }
-                }
+                },
                 ExprKind::Loop(b, _, _, _) => {
                     self.push_break_target(e.hir_id);
                     self.in_final_expr = false;
                     self.visit_block(b);
                     self.is_never = self.break_targets.pop().unwrap().unused;
-                }
+                },
                 ExprKind::Block(b, _) => {
                     if b.targeted_by_break {
                         self.push_break_target(b.hir_id);
@@ -3405,12 +3158,12 @@ pub fn is_never_expr<'tcx>(cx: &LateContext<'tcx>, e: &'tcx Expr<'_>) -> Option<
                     } else {
                         self.visit_block(b);
                     }
-                }
+                },
                 _ => {
                     self.in_final_expr = false;
                     walk_expr(self, e);
                     self.is_never |= self.cx.typeck_results().expr_ty(e).is_never();
-                }
+                },
             }
         }
 
@@ -3464,13 +3217,12 @@ pub fn is_never_expr<'tcx>(cx: &LateContext<'tcx>, e: &'tcx Expr<'_>) -> Option<
             is_never: false,
         };
         v.visit_expr(e);
-        v.is_never.then_some(
-            if v.requires_semi && matches!(e.kind, ExprKind::Block(..)) {
+        v.is_never
+            .then_some(if v.requires_semi && matches!(e.kind, ExprKind::Block(..)) {
                 RequiresSemi::Yes
             } else {
                 RequiresSemi::No
-            },
-        )
+            })
     }
 }
 
@@ -3492,16 +3244,11 @@ pub fn get_path_from_caller_to_method_type<'tcx>(
         rustc_ty::AssocContainer::InherentImpl | rustc_ty::AssocContainer::TraitImpl(_) => {
             let ty = tcx.type_of(def_id).instantiate_identity().skip_norm_wip();
             get_path_to_ty(tcx, from, ty, args)
-        }
+        },
     }
 }
 
-fn get_path_to_ty<'tcx>(
-    tcx: TyCtxt<'tcx>,
-    from: LocalDefId,
-    ty: Ty<'tcx>,
-    args: GenericArgsRef<'tcx>,
-) -> String {
+fn get_path_to_ty<'tcx>(tcx: TyCtxt<'tcx>, from: LocalDefId, ty: Ty<'tcx>, args: GenericArgsRef<'tcx>) -> String {
     match ty.kind() {
         rustc_ty::Adt(adt, _) => get_path_to_callee(tcx, from, adt.did()),
         // TODO these types need to be recursively resolved as well
@@ -3513,9 +3260,7 @@ fn get_path_to_ty<'tcx>(
         | rustc_ty::Slice(_)
         | rustc_ty::Tuple(_) => format!(
             "<{}>",
-            EarlyBinder::bind(tcx, ty)
-                .instantiate(tcx, args)
-                .skip_norm_wip()
+            EarlyBinder::bind(tcx, ty).instantiate(tcx, args).skip_norm_wip()
         ),
         _ => ty.to_string(),
     }
@@ -3581,7 +3326,7 @@ fn maybe_get_relative_path(from: &DefPath, to: &DefPath, max_super: usize) -> St
                 if let DefPathData::TypeNs(_) = r {
                     go_up_by += 1;
                 }
-            }
+            },
             // consider:
             // a::b::sym:: ::    refers to
             // c::d::e  ::f::sym
@@ -3592,7 +3337,7 @@ fn maybe_get_relative_path(from: &DefPath, to: &DefPath, max_super: usize) -> St
             // e::f::sym:: ::
             // when looking at `d`
             Right(DefPathData::TypeNs(_)) => go_up_by += 1,
-            _ => {}
+            _ => {},
         }
     }
 
@@ -3626,11 +3371,7 @@ pub fn is_parent_stmt(cx: &LateContext<'_>, id: HirId) -> bool {
 pub fn is_block_like(expr: &Expr<'_>) -> bool {
     matches!(
         expr.kind,
-        ExprKind::Block(..)
-            | ExprKind::ConstBlock(..)
-            | ExprKind::If(..)
-            | ExprKind::Loop(..)
-            | ExprKind::Match(..)
+        ExprKind::Block(..) | ExprKind::ConstBlock(..) | ExprKind::If(..) | ExprKind::Loop(..) | ExprKind::Match(..)
     )
 }
 
@@ -3660,10 +3401,7 @@ pub fn is_receiver_of_method_call(cx: &LateContext<'_>, expr: &Expr<'_>) -> bool
 
 /// Returns true if `expr` creates any temporary whose type references a non-static lifetime and has
 /// a significant drop and does not consume it.
-pub fn leaks_droppable_temporary_with_limited_lifetime<'tcx>(
-    cx: &LateContext<'tcx>,
-    expr: &'tcx Expr<'tcx>,
-) -> bool {
+pub fn leaks_droppable_temporary_with_limited_lifetime<'tcx>(cx: &LateContext<'tcx>, expr: &'tcx Expr<'tcx>) -> bool {
     for_each_unconsumed_temporary(cx, expr, |temporary_ty| {
         if temporary_ty.has_significant_drop(cx.tcx, cx.typing_env())
             && temporary_ty
@@ -3702,16 +3440,10 @@ pub fn expr_requires_coercion<'tcx>(cx: &LateContext<'tcx>, expr: &Expr<'tcx>) -
     // Identify coercion sites and recursively check if those sites
     // actually have type adjustments.
     match expr.kind {
-        ExprKind::Call(_, args) | ExprKind::MethodCall(_, _, args, _)
-            if let Some(def_id) = fn_def_id(cx, expr) =>
-        {
+        ExprKind::Call(_, args) | ExprKind::MethodCall(_, _, args, _) if let Some(def_id) = fn_def_id(cx, expr) => {
             let fn_sig = cx.tcx.fn_sig(def_id).instantiate_identity().skip_norm_wip();
 
-            if !fn_sig
-                .output()
-                .skip_binder()
-                .has_type_flags(TypeFlags::HAS_TY_PARAM)
-            {
+            if !fn_sig.output().skip_binder().has_type_flags(TypeFlags::HAS_TY_PARAM) {
                 return false;
             }
 
@@ -3732,47 +3464,40 @@ pub fn expr_requires_coercion<'tcx>(cx: &LateContext<'tcx>, expr: &Expr<'tcx>) -
                     })
             };
             args_with_ty_param.any(|arg| expr_requires_coercion(cx, arg))
-        }
+        },
         // Struct/union initialization.
         ExprKind::Struct(qpath, _, _) => {
             let res = cx.typeck_results().qpath_res(qpath, expr.hir_id);
             if let Some((_, v_def)) = adt_and_variant_of_res(cx, res) {
-                let rustc_ty::Adt(_, generic_args) =
-                    cx.typeck_results().expr_ty_adjusted(expr).kind()
-                else {
+                let rustc_ty::Adt(_, generic_args) = cx.typeck_results().expr_ty_adjusted(expr).kind() else {
                     // This should never happen, but when it does, not linting is the better option.
                     return true;
                 };
-                v_def.fields.iter().any(|field| {
-                    field
-                        .ty(cx.tcx, generic_args)
-                        .has_type_flags(TypeFlags::HAS_TY_PARAM)
-                })
+                v_def
+                    .fields
+                    .iter()
+                    .any(|field| field.ty(cx.tcx, generic_args).has_type_flags(TypeFlags::HAS_TY_PARAM))
             } else {
                 false
             }
-        }
+        },
         // Function results, including the final line of a block or a `return` expression.
         ExprKind::Block(
             &Block {
-                expr: Some(ret_expr),
-                ..
+                expr: Some(ret_expr), ..
             },
             _,
         )
         | ExprKind::Ret(Some(ret_expr)) => expr_requires_coercion(cx, ret_expr),
 
         // ===== Coercion-propagation expressions =====
-        ExprKind::Array(elems) | ExprKind::Tup(elems) => {
-            elems.iter().any(|elem| expr_requires_coercion(cx, elem))
-        }
+        ExprKind::Array(elems) | ExprKind::Tup(elems) => elems.iter().any(|elem| expr_requires_coercion(cx, elem)),
         // Array but with repeating syntax.
         ExprKind::Repeat(rep_elem, _) => expr_requires_coercion(cx, rep_elem),
         // Others that may contain coercion sites.
         ExprKind::If(_, then, maybe_else) => {
-            expr_requires_coercion(cx, then)
-                || maybe_else.is_some_and(|e| expr_requires_coercion(cx, e))
-        }
+            expr_requires_coercion(cx, then) || maybe_else.is_some_and(|e| expr_requires_coercion(cx, e))
+        },
         ExprKind::Match(_, arms, _) => arms
             .iter()
             .map(|arm| arm.body)
@@ -3804,10 +3529,7 @@ pub fn is_mutable(cx: &LateContext<'_>, expr: &Expr<'_>) -> bool {
 
 /// Peel `Option<…>` from `hir_ty` as long as the HIR name is `Option` and it corresponds to the
 /// `core::Option<_>` type.
-pub fn peel_hir_ty_options<'tcx>(
-    cx: &LateContext<'tcx>,
-    mut hir_ty: &'tcx hir::Ty<'tcx>,
-) -> &'tcx hir::Ty<'tcx> {
+pub fn peel_hir_ty_options<'tcx>(cx: &LateContext<'tcx>, mut hir_ty: &'tcx hir::Ty<'tcx>) -> &'tcx hir::Ty<'tcx> {
     let Some(option_def_id) = cx.tcx.get_diagnostic_item(sym::Option) else {
         return hir_ty;
     };
@@ -3830,8 +3552,7 @@ pub fn desugar_await<'tcx>(expr: &'tcx Expr<'_>) -> Option<&'tcx Expr<'tcx>> {
         && let ExprKind::Call(_, [into_future_arg]) = match_value.kind
         && let ctxt = expr.span.ctxt()
         && for_each_expr_without_closures(into_future_arg, |e| {
-            walk_span_to_context(e.span, ctxt)
-                .map_or(ControlFlow::Break(()), |_| ControlFlow::Continue(()))
+            walk_span_to_context(e.span, ctxt).map_or(ControlFlow::Break(()), |_| ControlFlow::Continue(()))
         })
         .is_none()
     {
@@ -3887,15 +3608,14 @@ pub fn potential_return_of_enclosing_body(cx: &LateContext<'_>, expr: &Expr<'_>)
             continue;
         }
         match node {
-            Node::Block(Block { expr, .. }) if expr.is_some_and(|expr| expr.hir_id == prev_id) => {}
-            Node::Arm(arm) if arm.body.hir_id == prev_id => {}
+            Node::Block(Block { expr, .. }) if expr.is_some_and(|expr| expr.hir_id == prev_id) => {},
+            Node::Arm(arm) if arm.body.hir_id == prev_id => {},
             Node::Expr(expr) => match expr.kind {
                 ExprKind::Ret(_) => return true,
                 ExprKind::If(_, then, opt_else)
-                    if then.hir_id == prev_id
-                        || opt_else.is_some_and(|els| els.hir_id == prev_id) => {}
-                ExprKind::Match(_, arms, _) if arms.iter().any(|arm| arm.hir_id == prev_id) => {}
-                ExprKind::Block(block, _) if block.hir_id == prev_id => {}
+                    if then.hir_id == prev_id || opt_else.is_some_and(|els| els.hir_id == prev_id) => {},
+                ExprKind::Match(_, arms, _) if arms.iter().any(|arm| arm.hir_id == prev_id) => {},
+                ExprKind::Block(block, _) if block.hir_id == prev_id => {},
                 ExprKind::Break(
                     Destination {
                         target_id: Ok(target_id),
@@ -3918,17 +3638,14 @@ pub fn potential_return_of_enclosing_body(cx: &LateContext<'_>, expr: &Expr<'_>)
 /// Checks if the expression has adjustments that require coercion, for example: dereferencing with
 /// overloaded deref, coercing pointers and `dyn` objects.
 pub fn expr_adjustment_requires_coercion(cx: &LateContext<'_>, expr: &Expr<'_>) -> bool {
-    cx.typeck_results()
-        .expr_adjustments(expr)
-        .iter()
-        .any(|adj| {
-            matches!(
-                adj.kind,
-                Adjust::Deref(DerefAdjustKind::Overloaded(_))
-                    | Adjust::Pointer(PointerCoercion::Unsize)
-                    | Adjust::NeverToAny
-            )
-        })
+    cx.typeck_results().expr_adjustments(expr).iter().any(|adj| {
+        matches!(
+            adj.kind,
+            Adjust::Deref(DerefAdjustKind::Overloaded(_))
+                | Adjust::Pointer(PointerCoercion::Unsize)
+                | Adjust::NeverToAny
+        )
+    })
 }
 
 /// Checks if the expression is an async block (i.e., `async { ... }`).
@@ -3953,10 +3670,7 @@ pub fn can_use_if_let_chains(cx: &LateContext<'_>, msrv: Msrv) -> bool {
 /// Returns an iterator over successive parent nodes paired with the ID of the node which
 /// immediatly preceeded them.
 #[inline]
-pub fn hir_parent_with_src_iter(
-    tcx: TyCtxt<'_>,
-    mut id: HirId,
-) -> impl Iterator<Item = (Node<'_>, HirId)> {
+pub fn hir_parent_with_src_iter(tcx: TyCtxt<'_>, mut id: HirId) -> impl Iterator<Item = (Node<'_>, HirId)> {
     tcx.hir_parent_id_iter(id)
         .map(move |parent| (tcx.hir_node(parent), mem::replace(&mut id, parent)))
 }

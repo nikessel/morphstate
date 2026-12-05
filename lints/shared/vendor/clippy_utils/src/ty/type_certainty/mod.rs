@@ -16,10 +16,7 @@ use rustc_ast::{LitFloatType, LitIntType, LitKind};
 use rustc_hir::def::{DefKind, Res};
 use rustc_hir::def_id::DefId;
 use rustc_hir::intravisit::{InferKind, Visitor, VisitorExt, walk_qpath, walk_ty};
-use rustc_hir::{
-    self as hir, AmbigArg, Expr, ExprKind, GenericArgs, HirId, Node, Param, PathSegment, QPath,
-    TyKind,
-};
+use rustc_hir::{self as hir, AmbigArg, Expr, ExprKind, GenericArgs, HirId, Node, Param, PathSegment, QPath, TyKind};
 use rustc_lint::LateContext;
 use rustc_middle::ty::{self, AdtDef, GenericArgKind, Ty};
 use rustc_span::Span;
@@ -40,11 +37,7 @@ fn expr_type_certainty(cx: &LateContext<'_>, expr: &Expr<'_>, in_arg: bool) -> C
         | ExprKind::Index(expr, _, _)
         | ExprKind::AddrOf(_, _, expr) => expr_type_certainty(cx, expr, in_arg),
 
-        ExprKind::Array(exprs) => join(
-            exprs
-                .iter()
-                .map(|expr| expr_type_certainty(cx, expr, in_arg)),
-        ),
+        ExprKind::Array(exprs) => join(exprs.iter().map(|expr| expr_type_certainty(cx, expr, in_arg))),
 
         ExprKind::Call(callee, args) => {
             let lhs = expr_type_certainty(cx, callee, false);
@@ -54,7 +47,7 @@ fn expr_type_certainty(cx: &LateContext<'_>, expr: &Expr<'_>, in_arg: bool) -> C
                 Certainty::Uncertain
             };
             lhs.join_clearing_def_ids(rhs)
-        }
+        },
 
         ExprKind::MethodCall(method, receiver, args, _) => {
             let mut receiver_type_certainty = expr_type_certainty(cx, receiver, false);
@@ -76,13 +69,9 @@ fn expr_type_certainty(cx: &LateContext<'_>, expr: &Expr<'_>, in_arg: bool) -> C
                 Certainty::Uncertain
             };
             lhs.join(rhs)
-        }
+        },
 
-        ExprKind::Tup(exprs) => meet(
-            exprs
-                .iter()
-                .map(|expr| expr_type_certainty(cx, expr, in_arg)),
-        ),
+        ExprKind::Tup(exprs) => meet(exprs.iter().map(|expr| expr_type_certainty(cx, expr, in_arg))),
 
         ExprKind::Binary(_, lhs, rhs) => {
             // If one of the side of the expression is uncertain, the certainty will come from the other side,
@@ -91,30 +80,31 @@ fn expr_type_certainty(cx: &LateContext<'_>, expr: &Expr<'_>, in_arg: bool) -> C
                 expr_type_certainty(cx, lhs, in_arg),
                 expr_type_certainty(cx, rhs, in_arg),
             ) {
-                (Certainty::Uncertain, Certainty::Certain(_))
-                | (Certainty::Certain(_), Certainty::Uncertain) => Certainty::Certain(None),
+                (Certainty::Uncertain, Certainty::Certain(_)) | (Certainty::Certain(_), Certainty::Uncertain) => {
+                    Certainty::Certain(None)
+                },
                 (l, r) => l.meet(r),
             }
-        }
+        },
 
         ExprKind::Lit(lit) => {
             if !in_arg
                 && matches!(
                     lit.node,
-                    LitKind::Int(_, LitIntType::Unsuffixed)
-                        | LitKind::Float(_, LitFloatType::Unsuffixed)
+                    LitKind::Int(_, LitIntType::Unsuffixed) | LitKind::Float(_, LitFloatType::Unsuffixed)
                 )
             {
                 Certainty::Uncertain
             } else {
                 Certainty::Certain(None)
             }
-        }
+        },
 
         ExprKind::Cast(_, ty) => type_certainty(cx, ty),
 
-        ExprKind::If(_, if_expr, Some(else_expr)) => expr_type_certainty(cx, if_expr, in_arg)
-            .join(expr_type_certainty(cx, else_expr, in_arg)),
+        ExprKind::If(_, if_expr, Some(else_expr)) => {
+            expr_type_certainty(cx, if_expr, in_arg).join(expr_type_certainty(cx, else_expr, in_arg))
+        },
 
         ExprKind::Path(qpath) => qpath_certainty(cx, qpath, false),
 
@@ -159,12 +149,7 @@ impl<'cx> Visitor<'cx> for CertaintyVisitor<'cx, '_> {
         }
     }
 
-    fn visit_infer(
-        &mut self,
-        _inf_id: HirId,
-        _inf_span: Span,
-        _kind: InferKind<'cx>,
-    ) -> Self::Result {
+    fn visit_infer(&mut self, _inf_id: HirId, _inf_span: Span, _kind: InferKind<'cx>) -> Self::Result {
         self.certainty = Certainty::Uncertain;
     }
 }
@@ -204,19 +189,14 @@ fn qpath_certainty(cx: &LateContext<'_>, qpath: &QPath<'_>, resolves_to_type: bo
             path.segments.iter().enumerate().fold(
                 ty.map_or(Certainty::Uncertain, |ty| type_certainty(cx, ty)),
                 |parent_certainty, (i, path_segment)| {
-                    path_segment_certainty(
-                        cx,
-                        parent_certainty,
-                        path_segment,
-                        i != len - 1 || resolves_to_type,
-                    )
+                    path_segment_certainty(cx, parent_certainty, path_segment, i != len - 1 || resolves_to_type)
                 },
             )
-        }
+        },
 
         QPath::TypeRelative(ty, path_segment) => {
             path_segment_certainty(cx, type_certainty(cx, ty), path_segment, resolves_to_type)
-        }
+        },
     };
     debug_assert!(resolves_to_type || certainty.to_def_id().is_none());
     certainty
@@ -226,19 +206,14 @@ fn qpath_certainty(cx: &LateContext<'_>, qpath: &QPath<'_>, resolves_to_type: bo
 /// present. The certainty `DefId` is cleared before returning.
 fn param_certainty(cx: &LateContext<'_>, param: &Param<'_>) -> Certainty {
     let owner_did = cx.tcx.hir_enclosing_body_owner(param.hir_id);
-    let Some(fn_decl) = cx
-        .tcx
-        .hir_fn_decl_by_hir_id(cx.tcx.local_def_id_to_hir_id(owner_did))
-    else {
+    let Some(fn_decl) = cx.tcx.hir_fn_decl_by_hir_id(cx.tcx.local_def_id_to_hir_id(owner_did)) else {
         return Certainty::Uncertain;
     };
     let inputs = fn_decl.inputs;
     let body_params = cx.tcx.hir_body_owned_by(owner_did).params;
     std::iter::zip(body_params, inputs)
         .find(|(p, _)| p.hir_id == param.hir_id)
-        .map_or(Certainty::Uncertain, |(_, ty)| {
-            type_certainty(cx, ty).clear_def_id()
-        })
+        .map_or(Certainty::Uncertain, |(_, ty)| type_certainty(cx, ty).clear_def_id())
 }
 
 fn path_segment_certainty(
@@ -247,9 +222,7 @@ fn path_segment_certainty(
     path_segment: &PathSegment<'_>,
     resolves_to_type: bool,
 ) -> Certainty {
-    let certainty = match update_res(cx, parent_certainty, path_segment, resolves_to_type)
-        .unwrap_or(path_segment.res)
-    {
+    let certainty = match update_res(cx, parent_certainty, path_segment, resolves_to_type).unwrap_or(path_segment.res) {
         // A definition's type is certain if it refers to something without generics (e.g., a crate or module, or
         // an unparameterized type), or the generics are instantiated with arguments that are certain.
         //
@@ -264,27 +237,20 @@ fn path_segment_certainty(
                 let generics = cx.tcx.generics_of(def_id);
 
                 let own_count = generics.own_params.len();
-                let lhs = if (parent_certainty.is_certain() || generics.parent_count == 0)
-                    && own_count == 0
-                {
+                let lhs = if (parent_certainty.is_certain() || generics.parent_count == 0) && own_count == 0 {
                     Certainty::Certain(None)
                 } else {
                     Certainty::Uncertain
                 };
-                let rhs = path_segment.args.map_or(Certainty::Uncertain, |args| {
-                    generic_args_certainty(cx, args)
-                });
+                let rhs = path_segment
+                    .args
+                    .map_or(Certainty::Uncertain, |args| generic_args_certainty(cx, args));
                 // See the comment preceding `qpath_certainty`. `def_id` could refer to a type or a value.
                 let certainty = lhs.join_clearing_def_ids(rhs);
                 if resolves_to_type {
                     if let DefKind::TyAlias = cx.tcx.def_kind(def_id) {
-                        adt_def_id(
-                            cx.tcx
-                                .type_of(def_id)
-                                .instantiate_identity()
-                                .skip_norm_wip(),
-                        )
-                        .map_or(certainty, |def_id| certainty.with_def_id(def_id))
+                        adt_def_id(cx.tcx.type_of(def_id).instantiate_identity().skip_norm_wip())
+                            .map_or(certainty, |def_id| certainty.with_def_id(def_id))
                     } else {
                         certainty.with_def_id(def_id)
                     }
@@ -294,11 +260,11 @@ fn path_segment_certainty(
             } else {
                 Certainty::Certain(None)
             }
-        }
+        },
 
         Res::PrimTy(_) | Res::SelfTyParam { .. } | Res::SelfTyAlias { .. } | Res::SelfCtor(_) => {
             Certainty::Certain(None)
-        }
+        },
 
         // `get_parent` because `hir_id` refers to a `Pat`, and we're interested in the node containing the `Pat`.
         Res::Local(hir_id) => match cx.tcx.parent_hir_node(hir_id) {
@@ -308,19 +274,17 @@ fn path_segment_certainty(
             // A local's type is certain if its type annotation is certain or it has an initializer whose
             // type is certain.
             Node::LetStmt(local) => {
-                let lhs = local
-                    .ty
-                    .map_or(Certainty::Uncertain, |ty| type_certainty(cx, ty));
-                let rhs = local.init.map_or(Certainty::Uncertain, |init| {
-                    expr_type_certainty(cx, init, false)
-                });
+                let lhs = local.ty.map_or(Certainty::Uncertain, |ty| type_certainty(cx, ty));
+                let rhs = local
+                    .init
+                    .map_or(Certainty::Uncertain, |init| expr_type_certainty(cx, init, false));
                 let certainty = lhs.join(rhs);
                 if resolves_to_type {
                     certainty
                 } else {
                     certainty.clear_def_id()
                 }
-            }
+            },
             _ => Certainty::Uncertain,
         },
 
@@ -343,11 +307,7 @@ fn update_res(
     {
         let mut def_path = cx.get_def_path(def_id);
         def_path.push(path_segment.ident.name);
-        let ns = if resolves_to_type {
-            PathNS::Type
-        } else {
-            PathNS::Value
-        };
+        let ns = if resolves_to_type { PathNS::Type } else { PathNS::Value };
         if let &[id] = lookup_path(cx.tcx, ns, &def_path).as_slice() {
             return Some(Res::Def(cx.tcx.def_kind(id), id));
         }
@@ -366,7 +326,7 @@ fn type_is_inferable_from_arguments(cx: &LateContext<'_>, expr: &Expr<'_>) -> bo
             } else {
                 None
             }
-        }
+        },
         ExprKind::MethodCall(_, _, _, _) => cx.typeck_results().type_dependent_def_id(expr.hir_id),
         _ => None,
     }) else {
@@ -386,11 +346,7 @@ fn type_is_inferable_from_arguments(cx: &LateContext<'_>, expr: &Expr<'_>) -> bo
 }
 
 fn self_ty<'tcx>(cx: &LateContext<'tcx>, method_def_id: DefId) -> Ty<'tcx> {
-    cx.tcx
-        .fn_sig(method_def_id)
-        .skip_binder()
-        .inputs()
-        .skip_binder()[0]
+    cx.tcx.fn_sig(method_def_id).skip_binder().inputs().skip_binder()[0]
 }
 
 fn adt_def_id(ty: Ty<'_>) -> Option<DefId> {

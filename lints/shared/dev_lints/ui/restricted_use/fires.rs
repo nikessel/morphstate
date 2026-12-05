@@ -16,8 +16,7 @@ pub mod watchdog {
     }
 }
 
-pub mod runtime {
-    // FIRE
+pub mod runtime { // FIRE
     pub fn start() {}
 }
 
@@ -32,8 +31,7 @@ pub mod handler {
         SystemTime::now() // FIRE
     }
 
-    pub fn elapsed(t: Instant) -> u128 {
-        // FIRE
+    pub fn elapsed(t: Instant) -> u128 { // FIRE
         t.elapsed().as_nanos() // FIRE
     }
 
@@ -42,13 +40,11 @@ pub mod handler {
         let _ = f();
     }
 
-    pub fn connect(stream: &TcpStream) -> bool {
-        // FIRE
+    pub fn connect(stream: &TcpStream) -> bool { // FIRE
         stream.peer_addr().is_ok() // FIRE
     }
 
-    pub fn localhost() -> std::net::Ipv4Addr {
-        // FIRE
+    pub fn localhost() -> std::net::Ipv4Addr { // FIRE
         std::net::Ipv4Addr::new(127, 0, 0, 1) // FIRE
     }
 

@@ -48,12 +48,7 @@ impl ops::BitOrAssign for EagernessSuggestion {
 }
 
 /// Determine the eagerness of the given function call.
-fn fn_eagerness(
-    tcx: TyCtxt<'_>,
-    fn_id: DefId,
-    name: Symbol,
-    have_one_arg: bool,
-) -> EagernessSuggestion {
+fn fn_eagerness(tcx: TyCtxt<'_>, fn_id: DefId, name: Symbol, have_one_arg: bool) -> EagernessSuggestion {
     use EagernessSuggestion::{Eager, Lazy, NoChange};
 
     let ty = match tcx.impl_of_assoc(fn_id) {
@@ -61,9 +56,7 @@ fn fn_eagerness(
         None => return Lazy,
     };
 
-    if (matches!(name, sym::is_empty | sym::len) || name.as_str().starts_with("as_"))
-        && have_one_arg
-    {
+    if (matches!(name, sym::is_empty | sym::len) || name.as_str().starts_with("as_")) && have_one_arg {
         if matches!(
             tcx.crate_name(fn_id.krate),
             sym::std | sym::core | sym::alloc | sym::proc_macro
@@ -76,27 +69,19 @@ fn fn_eagerness(
         // Types where the only fields are generic types (or references to) with no trait bounds other
         // than marker traits.
         // Due to the limited operations on these types functions should be fairly cheap.
-        if def
-            .variants()
-            .iter()
-            .flat_map(|v| v.fields.iter())
-            .any(|x| {
-                matches!(
-                    tcx.type_of(x.did)
-                        .instantiate_identity()
-                        .skip_norm_wip()
-                        .peel_refs()
-                        .kind(),
-                    ty::Param(_)
-                )
-            })
-            && all_predicates_of(tcx, fn_id).all(|(pred, _)| match pred.kind().skip_binder() {
-                ty::ClauseKind::Trait(pred) => tcx.trait_def(pred.trait_ref.def_id).is_marker,
-                _ => true,
-            })
-            && subs
-                .types()
-                .all(|x| matches!(x.peel_refs().kind(), ty::Param(_)))
+        if def.variants().iter().flat_map(|v| v.fields.iter()).any(|x| {
+            matches!(
+                tcx.type_of(x.did)
+                    .instantiate_identity()
+                    .skip_norm_wip()
+                    .peel_refs()
+                    .kind(),
+                ty::Param(_)
+            )
+        }) && all_predicates_of(tcx, fn_id).all(|(pred, _)| match pred.kind().skip_binder() {
+            ty::ClauseKind::Trait(pred) => tcx.trait_def(pred.trait_ref.def_id).is_marker,
+            _ => true,
+        }) && subs.types().all(|x| matches!(x.peel_refs().kind(), ty::Param(_)))
         {
             // Limit the function to either `(self) -> bool` or `(&self) -> bool`
             match &**tcx
@@ -106,9 +91,7 @@ fn fn_eagerness(
                 .skip_binder()
                 .inputs_and_output
             {
-                [arg, res] if !arg.is_mutable_ptr() && arg.peel_refs() == ty && res.is_bool() => {
-                    NoChange
-                }
+                [arg, res] if !arg.is_mutable_ptr() && arg.peel_refs() == ty && res.is_bool() => NoChange,
                 _ => Lazy,
             }
         } else {
@@ -124,9 +107,7 @@ fn res_has_significant_drop(res: Res, ecx: &ConstEvalCtxt<'_>, e: &Expr<'_>) -> 
     | Res::SelfCtor(_)
     | Res::SelfTyAlias { .. } = res
     {
-        ecx.typeck
-            .expr_ty(e)
-            .has_significant_drop(ecx.tcx, ecx.typing_env)
+        ecx.typeck.expr_ty(e).has_significant_drop(ecx.tcx, ecx.typing_env)
     } else {
         false
     }
@@ -168,19 +149,18 @@ fn expr_eagerness<'tcx>(cx: &LateContext<'tcx>, e: &'tcx Expr<'_>) -> EagernessS
                     },
                     args,
                 ) => match self.ecx.typeck.qpath_res(path, hir_id) {
-                    res
-                    @ (Res::Def(DefKind::Ctor(..) | DefKind::Variant, _) | Res::SelfCtor(_)) => {
+                    res @ (Res::Def(DefKind::Ctor(..) | DefKind::Variant, _) | Res::SelfCtor(_)) => {
                         if res_has_significant_drop(res, &self.ecx, e) {
                             self.eagerness = ForceNoChange;
                             return;
                         }
-                    }
+                    },
                     Res::Def(_, id) if self.ecx.tcx.is_promotable_const_fn(id) => (),
                     // No need to walk the arguments here, `is_const_evaluatable` already did
                     Res::Def(..) if is_const_evaluatable(self.ecx.tcx, self.ecx.typeck, e) => {
                         self.eagerness |= NoChange;
                         return;
-                    }
+                    },
                     Res::Def(_, id) => match path {
                         QPath::Resolved(_, p) => {
                             self.eagerness |= fn_eagerness(
@@ -189,85 +169,61 @@ fn expr_eagerness<'tcx>(cx: &LateContext<'tcx>, e: &'tcx Expr<'_>) -> EagernessS
                                 p.segments.last().unwrap().ident.name,
                                 !args.is_empty(),
                             );
-                        }
+                        },
                         QPath::TypeRelative(_, name) => {
-                            self.eagerness |=
-                                fn_eagerness(self.ecx.tcx, id, name.ident.name, !args.is_empty());
-                        }
+                            self.eagerness |= fn_eagerness(self.ecx.tcx, id, name.ident.name, !args.is_empty());
+                        },
                     },
                     _ => self.eagerness = Lazy,
                 },
                 // No need to walk the arguments here, `is_const_evaluatable` already did
-                ExprKind::MethodCall(..)
-                    if is_const_evaluatable(self.ecx.tcx, self.ecx.typeck, e) =>
-                {
+                ExprKind::MethodCall(..) if is_const_evaluatable(self.ecx.tcx, self.ecx.typeck, e) => {
                     self.eagerness |= NoChange;
                     return;
-                }
-                #[expect(clippy::match_same_arms)]
-                // arm pattern can't be merged due to `ref`, see rust#105778
+                },
+                #[expect(clippy::match_same_arms)] // arm pattern can't be merged due to `ref`, see rust#105778
                 ExprKind::Struct(path, ..) => {
-                    if res_has_significant_drop(
-                        self.ecx.typeck.qpath_res(path, e.hir_id),
-                        &self.ecx,
-                        e,
-                    ) {
+                    if res_has_significant_drop(self.ecx.typeck.qpath_res(path, e.hir_id), &self.ecx, e) {
                         self.eagerness = ForceNoChange;
                         return;
                     }
-                }
+                },
                 ExprKind::Path(ref path) => {
-                    if res_has_significant_drop(
-                        self.ecx.typeck.qpath_res(path, e.hir_id),
-                        &self.ecx,
-                        e,
-                    ) {
+                    if res_has_significant_drop(self.ecx.typeck.qpath_res(path, e.hir_id), &self.ecx, e) {
                         self.eagerness = ForceNoChange;
                         return;
                     }
-                }
+                },
                 ExprKind::MethodCall(name, ..) => {
                     self.eagerness |= self
                         .ecx
                         .typeck
                         .type_dependent_def_id(e.hir_id)
-                        .map_or(Lazy, |id| {
-                            fn_eagerness(self.ecx.tcx, id, name.ident.name, true)
-                        });
-                }
+                        .map_or(Lazy, |id| fn_eagerness(self.ecx.tcx, id, name.ident.name, true));
+                },
                 ExprKind::Index(_, e, _) => {
                     let ty = self.ecx.typeck.expr_ty_adjusted(e);
-                    if self
-                        .ecx
-                        .tcx
-                        .type_is_copy_modulo_regions(self.ecx.typing_env, ty)
-                        && !ty.is_ref()
-                    {
+                    if self.ecx.tcx.type_is_copy_modulo_regions(self.ecx.typing_env, ty) && !ty.is_ref() {
                         self.eagerness |= NoChange;
                     } else {
                         self.eagerness = Lazy;
                     }
-                }
+                },
 
                 // `-i32::MIN` panics with overflow checks
                 ExprKind::Unary(UnOp::Neg, right) if self.ecx.eval(right).is_none() => {
                     self.eagerness |= NoChange;
-                }
+                },
 
                 // Custom `Deref` impl might have side effects
-                ExprKind::Unary(UnOp::Deref, e)
-                    if self.ecx.typeck.expr_ty(e).builtin_deref(true).is_none() =>
-                {
+                ExprKind::Unary(UnOp::Deref, e) if self.ecx.typeck.expr_ty(e).builtin_deref(true).is_none() => {
                     self.eagerness |= NoChange;
-                }
+                },
                 // Dereferences should be cheap, but dereferencing a raw pointer earlier may not be safe.
                 ExprKind::Unary(UnOp::Deref, e) if !self.ecx.typeck.expr_ty(e).is_raw_ptr() => (),
                 ExprKind::Unary(UnOp::Deref, _) => self.eagerness |= NoChange,
                 ExprKind::Unary(_, e)
-                    if matches!(
-                        self.ecx.typeck.expr_ty(e).kind(),
-                        ty::Bool | ty::Int(_) | ty::Uint(_),
-                    ) => {}
+                    if matches!(self.ecx.typeck.expr_ty(e).kind(), ty::Bool | ty::Int(_) | ty::Uint(_),) => {},
 
                 // `>>` and `<<` panic when the right-hand side is greater than or equal to the number of bits in the
                 // type of the left-hand side, or is negative.
@@ -275,20 +231,16 @@ fn expr_eagerness<'tcx>(cx: &LateContext<'tcx>, e: &'tcx Expr<'_>) -> EagernessS
                 // overflow with constants, the compiler emits an error for it and the programmer will have to fix it.
                 // Thus, we would realistically only delay the lint.
                 ExprKind::Binary(op, _, right)
-                    if matches!(op.node, BinOpKind::Shl | BinOpKind::Shr)
-                        && self.ecx.eval(right).is_none() =>
+                    if matches!(op.node, BinOpKind::Shl | BinOpKind::Shr) && self.ecx.eval(right).is_none() =>
                 {
                     self.eagerness |= NoChange;
-                }
+                },
 
                 ExprKind::Binary(op, left, right)
                     if matches!(op.node, BinOpKind::Div | BinOpKind::Rem)
                         && let right_ty = self.ecx.typeck.expr_ty(right)
                         && let left = self.ecx.eval(left)
-                        && let right = self
-                            .ecx
-                            .eval(right)
-                            .and_then(|c| c.int_value(self.ecx.tcx, right_ty))
+                        && let right = self.ecx.eval(right).and_then(|c| c.int_value(self.ecx.tcx, right_ty))
                         && matches!(
                             (left, right),
                             // `1 / x`: x might be zero
@@ -298,7 +250,7 @@ fn expr_eagerness<'tcx>(cx: &LateContext<'tcx>, e: &'tcx Expr<'_>) -> EagernessS
                         ) =>
                 {
                     self.eagerness |= NoChange;
-                }
+                },
 
                 // Similar to `>>` and `<<`, we only want to avoid linting entirely if either side is unknown and the
                 // compiler can't emit an error for an overflowing expression.
@@ -310,11 +262,10 @@ fn expr_eagerness<'tcx>(cx: &LateContext<'tcx>, e: &'tcx Expr<'_>) -> EagernessS
                         && (self.ecx.eval(left).is_none() || self.ecx.eval(right).is_none()) =>
                 {
                     self.eagerness |= NoChange;
-                }
+                },
 
                 ExprKind::Binary(_, lhs, rhs)
-                    if self.ecx.typeck.expr_ty(lhs).is_primitive()
-                        && self.ecx.typeck.expr_ty(rhs).is_primitive() => {}
+                    if self.ecx.typeck.expr_ty(lhs).is_primitive() && self.ecx.typeck.expr_ty(rhs).is_primitive() => {},
 
                 // Can't be moved into a closure
                 ExprKind::Break(..)
@@ -326,15 +277,12 @@ fn expr_eagerness<'tcx>(cx: &LateContext<'tcx>, e: &'tcx Expr<'_>) -> EagernessS
                 | ExprKind::Err(_) => {
                     self.eagerness = ForceNoChange;
                     return;
-                }
+                },
 
                 // Memory allocation, custom operator, loop, or call to an unknown function
-                ExprKind::Unary(..)
-                | ExprKind::Binary(..)
-                | ExprKind::Loop(..)
-                | ExprKind::Call(..) => {
+                ExprKind::Unary(..) | ExprKind::Binary(..) | ExprKind::Loop(..) | ExprKind::Call(..) => {
                     self.eagerness = Lazy;
-                }
+                },
 
                 ExprKind::ConstBlock(_)
                 | ExprKind::Array(_)
@@ -358,9 +306,7 @@ fn expr_eagerness<'tcx>(cx: &LateContext<'tcx>, e: &'tcx Expr<'_>) -> EagernessS
                 // Assignment might be to a local defined earlier, so don't eagerly evaluate.
                 // Blocks with multiple statements might be expensive, so don't eagerly evaluate.
                 // TODO: Actually check if either of these are true here.
-                ExprKind::Assign(..) | ExprKind::AssignOp(..) | ExprKind::Block(..) => {
-                    self.eagerness |= NoChange
-                }
+                ExprKind::Assign(..) | ExprKind::AssignOp(..) | ExprKind::Block(..) => self.eagerness |= NoChange,
             }
             walk_expr(self, e);
         }

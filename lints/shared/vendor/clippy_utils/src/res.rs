@@ -1,8 +1,7 @@
 use rustc_hir::def::{DefKind, Res};
 use rustc_hir::def_id::DefId;
 use rustc_hir::{
-    self as hir, Expr, ExprKind, HirId, LangItem, Pat, PatExpr, PatExprKind, PatKind, Path,
-    PathSegment, QPath, TyKind,
+    self as hir, Expr, ExprKind, HirId, LangItem, Pat, PatExpr, PatExprKind, PatKind, Path, PathSegment, QPath, TyKind,
 };
 use rustc_lint::LateContext;
 use rustc_middle::ty::layout::HasTyCtxt;
@@ -66,8 +65,7 @@ pub trait MaybeTypeckRes<'tcx> {
                 None
             }
         }
-        self.typeck_res()
-            .and_then(|typeck| f(typeck, node.hir_id()))
+        self.typeck_res().and_then(|typeck| f(typeck, node.hir_id()))
     }
 }
 impl<'tcx> MaybeTypeckRes<'tcx> for LateContext<'tcx> {
@@ -80,10 +78,7 @@ impl<'tcx> MaybeTypeckRes<'tcx> for LateContext<'tcx> {
             // It's possible to get the `TypeckResults` for any other body, but
             // attempting to lookup the type of something across bodies like this
             // is a good indication of a bug.
-            debug_assert!(
-                false,
-                "attempted type-dependent lookup in a non-body context"
-            );
+            debug_assert!(false, "attempted type-dependent lookup in a non-body context");
             None
         }
     }
@@ -112,9 +107,7 @@ pub trait MaybeQPath<'a>: Copy {
         fn f(qpath: &QPath<'_>, id: HirId, typeck: &TypeckResults<'_>) -> Res {
             match *qpath {
                 QPath::Resolved(_, p) => p.res,
-                QPath::TypeRelative(..) if let Some((kind, id)) = typeck.ty_based_def(id) => {
-                    Res::Def(kind, id)
-                }
+                QPath::TypeRelative(..) if let Some((kind, id)) = typeck.ty_based_def(id) => Res::Def(kind, id),
                 QPath::TypeRelative(..) => Res::Err,
             }
         }
@@ -137,20 +130,18 @@ pub trait MaybeQPath<'a>: Copy {
                         && seg.ident.name == name =>
                 {
                     p.res
-                }
+                },
                 QPath::TypeRelative(_, seg)
                     if seg.ident.name == name
                         && let Some((kind, id)) = typeck.ty_based_def(id) =>
                 {
                     Res::Def(kind, id)
-                }
+                },
                 QPath::Resolved(..) | QPath::TypeRelative(..) => Res::Err,
             }
         }
         match self.opt_qpath() {
-            Some((qpath, id)) if let Some(typeck) = typeck.typeck_res() => {
-                f(qpath, id, typeck, name)
-            }
+            Some((qpath, id)) if let Some(typeck) = typeck.typeck_res() => f(qpath, id, typeck, name),
             _ => Res::Err,
         }
     }
@@ -158,21 +149,14 @@ pub trait MaybeQPath<'a>: Copy {
     /// If this is a path gets both its resolution and final segment.
     #[inline]
     #[cfg_attr(debug_assertions, track_caller)]
-    fn res_with_seg<'tcx>(
-        self,
-        typeck: &impl MaybeTypeckRes<'tcx>,
-    ) -> (Res, Option<&'a PathSegment<'a>>) {
+    fn res_with_seg<'tcx>(self, typeck: &impl MaybeTypeckRes<'tcx>) -> (Res, Option<&'a PathSegment<'a>>) {
         #[cfg_attr(debug_assertions, track_caller)]
-        fn f<'a>(
-            qpath: &QPath<'a>,
-            id: HirId,
-            typeck: &TypeckResults<'_>,
-        ) -> (Res, Option<&'a PathSegment<'a>>) {
+        fn f<'a>(qpath: &QPath<'a>, id: HirId, typeck: &TypeckResults<'_>) -> (Res, Option<&'a PathSegment<'a>>) {
             match *qpath {
                 QPath::Resolved(_, p) if let [.., seg] = p.segments => (p.res, Some(seg)),
                 QPath::TypeRelative(_, seg) if let Some((kind, id)) = typeck.ty_based_def(id) => {
                     (Res::Def(kind, id), Some(seg))
-                }
+                },
                 QPath::Resolved(..) | QPath::TypeRelative(..) => (Res::Err, None),
             }
         }
@@ -237,7 +221,7 @@ pub trait MaybeQPath<'a>: Copy {
                     && seg.ident.name == name =>
                 {
                     p.res
-                }
+                },
                 QPath::TypeRelative(
                     &hir::Ty {
                         kind: TyKind::Infer(()),
@@ -248,14 +232,12 @@ pub trait MaybeQPath<'a>: Copy {
                     && let Some((kind, id)) = typeck.ty_based_def(id) =>
                 {
                     Res::Def(kind, id)
-                }
+                },
                 QPath::Resolved(..) | QPath::TypeRelative(..) => Res::Err,
             }
         }
         match self.opt_qpath() {
-            Some((qpath, id)) if let Some(typeck) = typeck.typeck_res() => {
-                f(qpath, id, typeck, name)
-            }
+            Some((qpath, id)) if let Some(typeck) = typeck.typeck_res() => f(qpath, id, typeck, name),
             _ => Res::Err,
         }
     }
@@ -278,15 +260,9 @@ pub trait MaybeQPath<'a>: Copy {
     /// Only inherent associated items require a type-relative path.
     #[inline]
     #[cfg_attr(debug_assertions, track_caller)]
-    fn ty_rel_def_if_named<'tcx>(
-        self,
-        typeck: &impl MaybeTypeckRes<'tcx>,
-        name: Symbol,
-    ) -> Option<DefRes> {
+    fn ty_rel_def_if_named<'tcx>(self, typeck: &impl MaybeTypeckRes<'tcx>, name: Symbol) -> Option<DefRes> {
         match self.opt_qpath() {
-            Some((&QPath::TypeRelative(_, seg), id)) if seg.ident.name == name => {
-                typeck.ty_based_def(id)
-            }
+            Some((&QPath::TypeRelative(_, seg), id)) if seg.ident.name == name => typeck.ty_based_def(id),
             _ => None,
         }
     }
@@ -297,14 +273,9 @@ pub trait MaybeQPath<'a>: Copy {
     /// Only inherent associated items require a type-relative path.
     #[inline]
     #[cfg_attr(debug_assertions, track_caller)]
-    fn ty_rel_def_with_seg<'tcx>(
-        self,
-        typeck: &impl MaybeTypeckRes<'tcx>,
-    ) -> Option<(DefRes, &'a PathSegment<'a>)> {
+    fn ty_rel_def_with_seg<'tcx>(self, typeck: &impl MaybeTypeckRes<'tcx>) -> Option<(DefRes, &'a PathSegment<'a>)> {
         match self.opt_qpath() {
-            Some((QPath::TypeRelative(_, seg), id)) if let Some(def) = typeck.ty_based_def(id) => {
-                Some((def, seg))
-            }
+            Some((QPath::TypeRelative(_, seg), id)) if let Some(def) = typeck.ty_based_def(id) => Some((def, seg)),
             _ => None,
         }
     }
@@ -496,8 +467,7 @@ pub trait MaybeDef: Copy {
     /// Gets the diagnostic name of this definition if it has one.
     #[inline]
     fn opt_diag_name<'tcx>(self, tcx: &impl HasTyCtxt<'tcx>) -> Option<Symbol> {
-        self.opt_def_id()
-            .and_then(|id| tcx.tcx().get_diagnostic_name(id))
+        self.opt_def_id().and_then(|id| tcx.tcx().get_diagnostic_name(id))
     }
 
     /// Checks if this definition has the specified diagnostic name.
@@ -549,9 +519,7 @@ pub trait MaybeDef: Copy {
     #[inline]
     fn assoc_parent<'tcx>(self, tcx: &impl HasTyCtxt<'tcx>) -> Option<DefId> {
         match self.opt_def(tcx) {
-            Some((DefKind::AssocConst { .. } | DefKind::AssocFn | DefKind::AssocTy, id)) => {
-                tcx.tcx().opt_parent(id)
-            }
+            Some((DefKind::AssocConst { .. } | DefKind::AssocFn | DefKind::AssocTy, id)) => tcx.tcx().opt_parent(id),
             _ => None,
         }
     }

@@ -8,9 +8,7 @@ use crate::{is_expn_of, sym};
 
 use rustc_ast::ast;
 use rustc_hir as hir;
-use rustc_hir::{
-    Arm, Block, Expr, ExprKind, HirId, LoopSource, MatchSource, Node, Pat, QPath, StructTailExpr,
-};
+use rustc_hir::{Arm, Block, Expr, ExprKind, HirId, LoopSource, MatchSource, Node, Pat, QPath, StructTailExpr};
 use rustc_lint::LateContext;
 use rustc_span::{Span, symbol};
 
@@ -221,59 +219,46 @@ impl<'a> Range<'a> {
         let (ty, start, end) = match expr.kind {
             ExprKind::Call(path, [arg1, arg2])
                 if let ExprKind::Path(qpath) = path.kind
-                    && cx
-                        .tcx
-                        .qpath_is_lang_item(qpath, hir::LangItem::RangeInclusiveNew) =>
+                    && cx.tcx.qpath_is_lang_item(qpath, hir::LangItem::RangeInclusiveNew) =>
             {
                 (RangeTy::OpsInclusive, Some(arg1), Some(arg2))
-            }
-            ExprKind::Struct(&qpath, fields, StructTailExpr::None) => {
-                match (cx.tcx.qpath_lang_item(qpath)?, fields) {
-                    (hir::LangItem::RangeFull, []) => (RangeTy::OpsFull, None, None),
-                    (hir::LangItem::RangeFrom, [start]) if start.ident.name == sym::start => {
-                        (RangeTy::OpsFrom, Some(start.expr), None)
-                    }
-                    (hir::LangItem::RangeFromCopy, [start]) if start.ident.name == sym::start => {
-                        (RangeTy::RangeFrom, Some(start.expr), None)
-                    }
-                    (hir::LangItem::Range, [start, end] | [end, start])
-                        if start.ident.name == sym::start && end.ident.name == sym::end =>
-                    {
-                        (RangeTy::OpsRange, Some(start.expr), Some(end.expr))
-                    }
-                    (hir::LangItem::RangeCopy, [start, end] | [end, start])
-                        if start.ident.name == sym::start && end.ident.name == sym::end =>
-                    {
-                        (RangeTy::RangeRange, Some(start.expr), Some(end.expr))
-                    }
-                    (hir::LangItem::RangeInclusiveCopy, [start, last] | [last, start])
-                        if start.ident.name == sym::start && last.ident.name == sym::last =>
-                    {
-                        (RangeTy::RangeInclusive, Some(start.expr), Some(last.expr))
-                    }
-                    (hir::LangItem::RangeToInclusive, [end]) if end.ident.name == sym::end => {
-                        (RangeTy::OpsToInclusive, None, Some(end.expr))
-                    }
-                    (hir::LangItem::RangeToInclusiveCopy, [last])
-                        if last.ident.name == sym::last =>
-                    {
-                        (RangeTy::RangeToInclusive, None, Some(last.expr))
-                    }
-                    (hir::LangItem::RangeTo, [end]) if end.ident.name == sym::end => {
-                        (RangeTy::OpsTo, None, Some(end.expr))
-                    }
-                    _ => return None,
-                }
-            }
+            },
+            ExprKind::Struct(&qpath, fields, StructTailExpr::None) => match (cx.tcx.qpath_lang_item(qpath)?, fields) {
+                (hir::LangItem::RangeFull, []) => (RangeTy::OpsFull, None, None),
+                (hir::LangItem::RangeFrom, [start]) if start.ident.name == sym::start => {
+                    (RangeTy::OpsFrom, Some(start.expr), None)
+                },
+                (hir::LangItem::RangeFromCopy, [start]) if start.ident.name == sym::start => {
+                    (RangeTy::RangeFrom, Some(start.expr), None)
+                },
+                (hir::LangItem::Range, [start, end] | [end, start])
+                    if start.ident.name == sym::start && end.ident.name == sym::end =>
+                {
+                    (RangeTy::OpsRange, Some(start.expr), Some(end.expr))
+                },
+                (hir::LangItem::RangeCopy, [start, end] | [end, start])
+                    if start.ident.name == sym::start && end.ident.name == sym::end =>
+                {
+                    (RangeTy::RangeRange, Some(start.expr), Some(end.expr))
+                },
+                (hir::LangItem::RangeInclusiveCopy, [start, last] | [last, start])
+                    if start.ident.name == sym::start && last.ident.name == sym::last =>
+                {
+                    (RangeTy::RangeInclusive, Some(start.expr), Some(last.expr))
+                },
+                (hir::LangItem::RangeToInclusive, [end]) if end.ident.name == sym::end => {
+                    (RangeTy::OpsToInclusive, None, Some(end.expr))
+                },
+                (hir::LangItem::RangeToInclusiveCopy, [last]) if last.ident.name == sym::last => {
+                    (RangeTy::RangeToInclusive, None, Some(last.expr))
+                },
+                (hir::LangItem::RangeTo, [end]) if end.ident.name == sym::end => (RangeTy::OpsTo, None, Some(end.expr)),
+                _ => return None,
+            },
             _ => return None,
         };
 
-        Some(Range {
-            ty,
-            start,
-            end,
-            span,
-        })
+        Some(Range { ty, start, end, span })
     }
 }
 
@@ -390,14 +375,14 @@ impl<'a> VecArgs<'a> {
                 (sym::vec_from_elem, [elem, size]) => {
                     // `vec![elem; size]` case
                     Some(VecArgs::Repeat(elem, size))
-                }
+                },
                 (sym::box_assume_init_into_vec_unsafe, [write_box_via_move])
                     if let ExprKind::Call(_, [_box, elems]) = write_box_via_move.kind
                         && let ExprKind::Array(elems) = elems.kind =>
                 {
                     // `vec![a, b, c]` case
                     Some(VecArgs::Vec(elems))
-                }
+                },
                 (sym::vec_new, []) => Some(VecArgs::Vec(&[])),
                 _ => None,
             };
@@ -545,17 +530,11 @@ pub enum VecInitKind {
 }
 
 /// Checks if the given expression is an initialization of `Vec` and returns its kind.
-pub fn get_vec_init_kind<'tcx>(
-    cx: &LateContext<'tcx>,
-    expr: &'tcx Expr<'tcx>,
-) -> Option<VecInitKind> {
+pub fn get_vec_init_kind<'tcx>(cx: &LateContext<'tcx>, expr: &'tcx Expr<'tcx>) -> Option<VecInitKind> {
     if let ExprKind::Call(func, args) = expr.kind {
         match func.kind {
             ExprKind::Path(QPath::TypeRelative(ty, name))
-                if cx
-                    .typeck_results()
-                    .node_type(ty.hir_id)
-                    .is_diag_item(cx, sym::Vec) =>
+                if cx.typeck_results().node_type(ty.hir_id).is_diag_item(cx, sym::Vec) =>
             {
                 if name.ident.name == sym::new {
                     return Some(VecInitKind::New);
@@ -568,15 +547,13 @@ pub fn get_vec_init_kind<'tcx>(
                         _ => Some(VecInitKind::WithExprCapacity(arg.hir_id)),
                     };
                 }
-            }
+            },
             ExprKind::Path(QPath::Resolved(_, path))
-                if cx
-                    .tcx
-                    .is_diagnostic_item(sym::default_fn, path.res.opt_def_id()?)
+                if cx.tcx.is_diagnostic_item(sym::default_fn, path.res.opt_def_id()?)
                     && cx.typeck_results().expr_ty(expr).is_diag_item(cx, sym::Vec) =>
             {
                 return Some(VecInitKind::Default);
-            }
+            },
             _ => (),
         }
     }

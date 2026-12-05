@@ -79,8 +79,7 @@ impl PathLookup {
 
     /// Returns the list of [`DefId`]s that the path resolves to
     pub fn get<'tcx>(&self, tcx: &impl HasTyCtxt<'tcx>) -> &[DefId] {
-        self.once
-            .get_or_init(|| lookup_path(tcx.tcx(), self.ns, self.path))
+        self.once.get_or_init(|| lookup_path(tcx.tcx(), self.ns, self.path))
     }
 
     /// Returns the single [`DefId`] that the path resolves to, this can only be used for paths into
@@ -100,11 +99,7 @@ impl PathLookup {
     }
 
     /// Resolves `maybe_path` to a [`DefId`] and checks if the [`PathLookup`] matches it
-    pub fn matches_path<'tcx>(
-        &self,
-        cx: &LateContext<'_>,
-        maybe_path: impl MaybeQPath<'tcx>,
-    ) -> bool {
+    pub fn matches_path<'tcx>(&self, cx: &LateContext<'_>, maybe_path: impl MaybeQPath<'tcx>) -> bool {
         maybe_path
             .res(cx)
             .opt_def_id()
@@ -113,8 +108,7 @@ impl PathLookup {
 
     /// Checks if the path resolves to `ty`'s definition, must be an `Adt`
     pub fn matches_ty<'tcx>(&self, tcx: &impl HasTyCtxt<'tcx>, ty: Ty<'_>) -> bool {
-        ty.ty_adt_def()
-            .is_some_and(|adt| self.matches(&tcx.tcx(), adt.did()))
+        ty.ty_adt_def().is_some_and(|adt| self.matches(&tcx.tcx(), adt.did()))
     }
 }
 
@@ -196,10 +190,7 @@ pub fn lookup_path(tcx: TyCtxt<'_>, ns: PathNS, path: &[Symbol]) -> Vec<DefId> {
     };
 
     let mut out = Vec::new();
-    for &base in find_crates(tcx, root)
-        .iter()
-        .chain(find_primitive_impls(tcx, root))
-    {
+    for &base in find_crates(tcx, root).iter().chain(find_primitive_impls(tcx, root)) {
         lookup_with_base(tcx, base, ns, rest, &mut out);
     }
     out
@@ -212,9 +203,7 @@ pub fn find_crates(tcx: TyCtxt<'_>, name: Symbol) -> &'static [DefId] {
         let mut map = FxHashMap::default();
         map.insert(tcx.crate_name(LOCAL_CRATE), vec![LOCAL_CRATE.as_def_id()]);
         for &num in tcx.crates(()) {
-            map.entry(tcx.crate_name(num))
-                .or_default()
-                .push(num.as_def_id());
+            map.entry(tcx.crate_name(num)).or_default().push(num.as_def_id());
         }
         map
     });
@@ -257,13 +246,7 @@ fn find_primitive_impls(tcx: TyCtxt<'_>, name: Symbol) -> &[DefId] {
 }
 
 /// Resolves a def path like `vec::Vec` with the base `std`.
-fn lookup_with_base(
-    tcx: TyCtxt<'_>,
-    mut base: DefId,
-    ns: PathNS,
-    mut path: &[Symbol],
-    out: &mut Vec<DefId>,
-) {
+fn lookup_with_base(tcx: TyCtxt<'_>, mut base: DefId, ns: PathNS, mut path: &[Symbol], out: &mut Vec<DefId>) {
     loop {
         match *path {
             [segment] => {
@@ -278,14 +261,14 @@ fn lookup_with_base(
                 out.extend(inherent_impl_children);
 
                 return;
-            }
+            },
             [segment, ref rest @ ..] => {
                 path = rest;
                 let Some(child) = item_child_by_name(tcx, base, PathNS::Type, segment) else {
                     return;
                 };
                 base = child;
-            }
+            },
             [] => unreachable!(),
         }
     }
@@ -299,18 +282,13 @@ fn item_child_by_name(tcx: TyCtxt<'_>, def_id: DefId, ns: PathNS, name: Symbol) 
     }
 }
 
-fn local_item_child_by_name(
-    tcx: TyCtxt<'_>,
-    local_id: LocalDefId,
-    ns: PathNS,
-    name: Symbol,
-) -> Option<DefId> {
+fn local_item_child_by_name(tcx: TyCtxt<'_>, local_id: LocalDefId, ns: PathNS, name: Symbol) -> Option<DefId> {
     let root_mod;
     let item_kind = match tcx.hir_node_by_def_id(local_id) {
         Node::Crate(r#mod) => {
             root_mod = ItemKind::Mod(Ident::dummy(), r#mod);
             &root_mod
-        }
+        },
         Node::Item(item) => &item.kind,
         Node::Variant(variant) if ns == PathNS::Field => {
             return if let rustc_hir::VariantData::Struct { fields, .. } = variant.data
@@ -325,7 +303,7 @@ fn local_item_child_by_name(
             } else {
                 None
             };
-        }
+        },
         _ => return None,
     };
 
@@ -359,9 +337,7 @@ fn local_item_child_by_name(
             .filter_by_name_unhygienic(name)
             .find(|assoc_item| ns.matches(Some(assoc_item.namespace())))
             .map(|assoc_item| assoc_item.def_id),
-        ItemKind::Struct(_, _, rustc_hir::VariantData::Struct { fields, .. })
-            if ns == PathNS::Field =>
-        {
+        ItemKind::Struct(_, _, rustc_hir::VariantData::Struct { fields, .. }) if ns == PathNS::Field => {
             fields.iter().find_map(|field| {
                 if field.ident.name == name {
                     Some(field.def_id.to_def_id())
@@ -369,7 +345,7 @@ fn local_item_child_by_name(
                     None
                 }
             })
-        }
+        },
         ItemKind::Enum(_, _, rustc_hir::EnumDef { variants }) if ns == PathNS::Type => {
             variants.iter().find_map(|variant| {
                 if variant.ident.name == name {
@@ -378,36 +354,25 @@ fn local_item_child_by_name(
                     None
                 }
             })
-        }
+        },
         _ => None,
     }
 }
 
-fn non_local_item_child_by_name(
-    tcx: TyCtxt<'_>,
-    def_id: DefId,
-    ns: PathNS,
-    name: Symbol,
-) -> Option<DefId> {
+fn non_local_item_child_by_name(tcx: TyCtxt<'_>, def_id: DefId, ns: PathNS, name: Symbol) -> Option<DefId> {
     match tcx.def_kind(def_id) {
-        DefKind::Mod | DefKind::Enum | DefKind::Trait => {
-            tcx.module_children(def_id).iter().find_map(|child| {
-                if child.ident.name == name && ns.matches(child.res.ns()) {
-                    child.res.opt_def_id()
-                } else {
-                    None
-                }
-            })
-        }
-        DefKind::Impl { .. } => {
-            tcx.associated_item_def_ids(def_id)
-                .iter()
-                .copied()
-                .find(|&assoc_def_id| {
-                    tcx.item_name(assoc_def_id) == name
-                        && ns.matches(tcx.def_kind(assoc_def_id).ns())
-                })
-        }
+        DefKind::Mod | DefKind::Enum | DefKind::Trait => tcx.module_children(def_id).iter().find_map(|child| {
+            if child.ident.name == name && ns.matches(child.res.ns()) {
+                child.res.opt_def_id()
+            } else {
+                None
+            }
+        }),
+        DefKind::Impl { .. } => tcx
+            .associated_item_def_ids(def_id)
+            .iter()
+            .copied()
+            .find(|&assoc_def_id| tcx.item_name(assoc_def_id) == name && ns.matches(tcx.def_kind(assoc_def_id).ns())),
         DefKind::Struct => tcx
             .associated_item_def_ids(def_id)
             .iter()

@@ -12,8 +12,8 @@ use rustc_infer::infer::TyCtxtInferExt;
 use rustc_infer::traits::Obligation;
 use rustc_lint::LateContext;
 use rustc_middle::mir::{
-    Body, CastKind, NonDivergingIntrinsic, Operand, Place, ProjectionElem, Rvalue, Statement,
-    StatementKind, Terminator, TerminatorKind, UnOp,
+    Body, CastKind, NonDivergingIntrinsic, Operand, Place, ProjectionElem, Rvalue, Statement, StatementKind,
+    Terminator, TerminatorKind, UnOp,
 };
 use rustc_middle::traits::{BuiltinImplSource, ImplSource, ObligationCause};
 use rustc_middle::ty::adjustment::PointerCoercion;
@@ -34,17 +34,12 @@ pub fn is_min_const_fn<'tcx>(cx: &LateContext<'tcx>, body: &Body<'tcx>, msrv: Ms
     if !msrv.meets(cx, msrvs::CONST_FN_TRAIT_BOUND)
         && let Some(sized_did) = cx.tcx.lang_items().sized_trait()
         && let Some(meta_sized_did) = cx.tcx.lang_items().meta_sized_trait()
-        && cx
-            .tcx
-            .param_env(def_id)
-            .caller_bounds()
-            .iter()
-            .any(|bound| {
-                bound.as_trait_clause().is_some_and(|clause| {
-                    let did = clause.def_id();
-                    did != sized_did && did != meta_sized_did
-                })
+        && cx.tcx.param_env(def_id).caller_bounds().iter().any(|bound| {
+            bound.as_trait_clause().is_some_and(|clause| {
+                let did = clause.def_id();
+                did != sized_did && did != meta_sized_did
             })
+        })
     {
         return Err((
             body.span,
@@ -90,7 +85,7 @@ fn check_ty<'tcx>(cx: &LateContext<'tcx>, ty: Ty<'tcx>, span: Span, msrv: Msrv) 
         match ty.kind() {
             ty::Ref(_, _, hir::Mutability::Mut) if !msrv.meets(cx, msrvs::CONST_MUT_REFS) => {
                 return Err((span, "mutable references in const fn are unstable".into()));
-            }
+            },
             ty::Alias(
                 _,
                 ty::AliasTy {
@@ -100,19 +95,18 @@ fn check_ty<'tcx>(cx: &LateContext<'tcx>, ty: Ty<'tcx>, span: Span, msrv: Msrv) 
             ) => return Err((span, "`impl Trait` in const fn is unstable".into())),
             ty::FnPtr(..) => {
                 return Err((span, "function pointers in const fn are unstable".into()));
-            }
+            },
             ty::Dynamic(preds, _) => {
                 for pred in *preds {
                     match pred.skip_binder() {
-                        ty::ExistentialPredicate::AutoTrait(_)
-                        | ty::ExistentialPredicate::Projection(_) => {
+                        ty::ExistentialPredicate::AutoTrait(_) | ty::ExistentialPredicate::Projection(_) => {
                             return Err((
                                 span,
                                 "trait bounds other than `Sized` \
                                  on const fn parameters are unstable"
                                     .into(),
                             ));
-                        }
+                        },
                         ty::ExistentialPredicate::Trait(trait_ref) => {
                             if Some(trait_ref.def_id) != cx.tcx.lang_items().sized_trait() {
                                 return Err((
@@ -122,11 +116,11 @@ fn check_ty<'tcx>(cx: &LateContext<'tcx>, ty: Ty<'tcx>, span: Span, msrv: Msrv) 
                                         .into(),
                                 ));
                             }
-                        }
+                        },
                     }
                 }
-            }
-            _ => {}
+            },
+            _ => {},
         }
     }
     Ok(())
@@ -141,10 +135,7 @@ fn check_rvalue<'tcx>(
     msrv: Msrv,
 ) -> McfResult {
     match rvalue {
-        Rvalue::ThreadLocalRef(_) => Err((
-            span,
-            "cannot access thread local storage in const fn".into(),
-        )),
+        Rvalue::ThreadLocalRef(_) => Err((span, "cannot access thread local storage in const fn".into())),
         Rvalue::Discriminant(place)
         | Rvalue::Ref(_, _, place)
         | Rvalue::Reborrow(_, _, place)
@@ -162,10 +153,7 @@ fn check_rvalue<'tcx>(
             | CastKind::FloatToFloat
             | CastKind::FnPtrToPtr
             | CastKind::PtrToPtr
-            | CastKind::PointerCoercion(
-                PointerCoercion::MutToConstPointer | PointerCoercion::ArrayToPointer,
-                _,
-            )
+            | CastKind::PointerCoercion(PointerCoercion::MutToConstPointer | PointerCoercion::ArrayToPointer, _)
             | CastKind::Subtype,
             operand,
             _,
@@ -179,17 +167,11 @@ fn check_rvalue<'tcx>(
             ),
             _,
             _,
-        ) => Err((
-            span,
-            "function pointer casts are not allowed in const fn".into(),
-        )),
+        ) => Err((span, "function pointer casts are not allowed in const fn".into())),
         Rvalue::Cast(CastKind::PointerCoercion(PointerCoercion::Unsize, _), op, cast_ty) => {
             let Some(pointee_ty) = cast_ty.builtin_deref(true) else {
                 // We cannot allow this for now.
-                return Err((
-                    span,
-                    "unsizing casts are only allowed for references right now".into(),
-                ));
+                return Err((span, "unsizing casts are only allowed for references right now".into()));
             };
             let unsized_ty = cx
                 .tcx
@@ -202,15 +184,13 @@ fn check_rvalue<'tcx>(
                 // We just can't allow trait objects until we have figured out trait method calls.
                 Err((span, "unsizing casts are not allowed in const fn".into()))
             }
-        }
-        Rvalue::Cast(CastKind::PointerExposeProvenance, _, _) => Err((
-            span,
-            "casting pointers to ints is unstable in const fn".into(),
-        )),
+        },
+        Rvalue::Cast(CastKind::PointerExposeProvenance, _, _) => {
+            Err((span, "casting pointers to ints is unstable in const fn".into()))
+        },
         Rvalue::Cast(CastKind::Transmute, _, _) => Err((
             span,
-            "transmute can attempt to turn pointers into integers, so is unstable in const fn"
-                .into(),
+            "transmute can attempt to turn pointers into integers, so is unstable in const fn".into(),
         )),
         // binops are fine on integers
         Rvalue::BinaryOp(_, box (lhs, rhs)) => {
@@ -225,7 +205,7 @@ fn check_rvalue<'tcx>(
                     "only int, `bool` and `char` operations are stable in const fn".into(),
                 ))
             }
-        }
+        },
         Rvalue::UnaryOp(_, operand) => {
             let ty = operand.ty(body, cx.tcx);
             if ty.is_integral() | ty.is_bool() {
@@ -233,17 +213,16 @@ fn check_rvalue<'tcx>(
             } else {
                 Err((
                     span,
-                    "only int, `bool`, and pointer metadata operations are stable in const fn"
-                        .into(),
+                    "only int, `bool`, and pointer metadata operations are stable in const fn".into(),
                 ))
             }
-        }
+        },
         Rvalue::Aggregate(_, operands) => {
             for operand in operands {
                 check_operand(cx, operand, span, body, msrv)?;
             }
             Ok(())
-        }
+        },
     }
 }
 
@@ -259,15 +238,13 @@ fn check_statement<'tcx>(
         StatementKind::Assign(box (place, rval)) => {
             check_place(cx, *place, span, body, msrv)?;
             check_rvalue(cx, body, def_id, rval, span, msrv)
-        }
+        },
 
         StatementKind::FakeRead(box (_, place)) => check_place(cx, *place, span, body, msrv),
         // just an assignment
         StatementKind::SetDiscriminant { place, .. } => check_place(cx, **place, span, body, msrv),
 
-        StatementKind::Intrinsic(box NonDivergingIntrinsic::Assume(op)) => {
-            check_operand(cx, op, span, body, msrv)
-        }
+        StatementKind::Intrinsic(box NonDivergingIntrinsic::Assume(op)) => check_operand(cx, op, span, body, msrv),
 
         StatementKind::Intrinsic(box NonDivergingIntrinsic::CopyNonOverlapping(
             rustc_middle::mir::CopyNonOverlapping { dst, src, count },
@@ -275,7 +252,7 @@ fn check_statement<'tcx>(
             check_operand(cx, dst, span, body, msrv)?;
             check_operand(cx, src, span, body, msrv)?;
             check_operand(cx, count, span, body, msrv)
-        }
+        },
         // These are all NOPs
         StatementKind::StorageLive(_)
         | StatementKind::StorageDead(_)
@@ -307,7 +284,7 @@ fn check_operand<'tcx>(
             }
 
             check_place(cx, *place, span, body, msrv)
-        }
+        },
         Operand::Copy(place) => check_place(cx, *place, span, body, msrv),
         Operand::Constant(c) => match c.check_static_ptr(cx.tcx) {
             Some(_) => Err((span, "cannot access `static` items in const fn".into())),
@@ -330,22 +307,14 @@ fn check_place<'tcx>(
                 if base.ty(body, cx.tcx).ty.is_union() && !msrv.meets(cx, msrvs::CONST_FN_UNION) {
                     return Err((span, "accessing union fields is unstable".into()));
                 }
-            }
+            },
             ProjectionElem::Deref => match base.ty(body, cx.tcx).ty.kind() {
                 ty::RawPtr(_, hir::Mutability::Mut) => {
-                    return Err((
-                        span,
-                        "dereferencing raw mut pointer in const fn is unstable".into(),
-                    ));
-                }
-                ty::RawPtr(_, hir::Mutability::Not)
-                    if !msrv.meets(cx, msrvs::CONST_RAW_PTR_DEREF) =>
-                {
-                    return Err((
-                        span,
-                        "dereferencing raw const pointer in const fn is unstable".into(),
-                    ));
-                }
+                    return Err((span, "dereferencing raw mut pointer in const fn is unstable".into()));
+                },
+                ty::RawPtr(_, hir::Mutability::Not) if !msrv.meets(cx, msrvs::CONST_RAW_PTR_DEREF) => {
+                    return Err((span, "dereferencing raw const pointer in const fn is unstable".into()));
+                },
                 _ => (),
             },
             ProjectionElem::ConstantIndex { .. }
@@ -353,7 +322,7 @@ fn check_place<'tcx>(
             | ProjectionElem::Downcast(..)
             | ProjectionElem::Subslice { .. }
             | ProjectionElem::Index(_)
-            | ProjectionElem::UnwrapUnsafeBinder(_) => {}
+            | ProjectionElem::UnwrapUnsafeBinder(_) => {},
         }
     }
 
@@ -383,13 +352,11 @@ fn check_terminator<'tcx>(
                 ));
             }
             Ok(())
-        }
-        TerminatorKind::SwitchInt { discr, targets: _ } => {
-            check_operand(cx, discr, span, body, msrv)
-        }
+        },
+        TerminatorKind::SwitchInt { discr, targets: _ } => check_operand(cx, discr, span, body, msrv),
         TerminatorKind::CoroutineDrop | TerminatorKind::Yield { .. } => {
             Err((span, "const fn coroutines are unstable".into()))
-        }
+        },
         TerminatorKind::Call {
             func,
             args,
@@ -399,32 +366,17 @@ fn check_terminator<'tcx>(
             unwind: _,
             fn_span: _,
         }
-        | TerminatorKind::TailCall {
-            func,
-            args,
-            fn_span: _,
-        } => {
+        | TerminatorKind::TailCall { func, args, fn_span: _ } => {
             let fn_ty = func.ty(body, cx.tcx);
             if let ty::FnDef(fn_def_id, fn_substs) = fn_ty.kind() {
                 // FIXME: when analyzing a function with generic parameters, we may not have enough information to
                 // resolve to an instance. However, we could check if a host effect predicate can guarantee that
                 // this can be made a `const` call.
-                let fn_def_id =
-                    match Instance::try_resolve(cx.tcx, cx.typing_env(), *fn_def_id, fn_substs) {
-                        Ok(Some(fn_inst)) => fn_inst.def_id(),
-                        Ok(None) => {
-                            return Err((
-                                span,
-                                format!("cannot resolve instance for {func:?}").into(),
-                            ));
-                        }
-                        Err(_) => {
-                            return Err((
-                                span,
-                                format!("error during instance resolution of {func:?}").into(),
-                            ));
-                        }
-                    };
+                let fn_def_id = match Instance::try_resolve(cx.tcx, cx.typing_env(), *fn_def_id, fn_substs) {
+                    Ok(Some(fn_inst)) => fn_inst.def_id(),
+                    Ok(None) => return Err((span, format!("cannot resolve instance for {func:?}").into())),
+                    Err(_) => return Err((span, format!("error during instance resolution of {func:?}").into())),
+                };
                 if !is_stable_const_fn(cx, fn_def_id, msrv) {
                     return Err((
                         span,
@@ -456,7 +408,7 @@ fn check_terminator<'tcx>(
             } else {
                 Err((span, "can only call other const fns within const fn".into()))
             }
-        }
+        },
         TerminatorKind::Assert {
             cond,
             expected: _,
@@ -464,9 +416,7 @@ fn check_terminator<'tcx>(
             target: _,
             unwind: _,
         } => check_operand(cx, cond, span, body, msrv),
-        TerminatorKind::InlineAsm { .. } => {
-            Err((span, "cannot use inline assembly in const fn".into()))
-        }
+        TerminatorKind::InlineAsm { .. } => Err((span, "cannot use inline assembly in const fn".into())),
     }
 }
 
@@ -507,11 +457,7 @@ pub fn is_stable_const_fn_at(tcx: TyCtxt<'_>, node: HirId, def_id: DefId, msrv: 
 fn is_ty_const_destruct<'tcx>(tcx: TyCtxt<'tcx>, ty: Ty<'tcx>, body: &Body<'tcx>) -> bool {
     // FIXME(const_trait_impl, fee1-dead) revert to const destruct once it works again
     #[expect(unused)]
-    fn is_ty_const_destruct_unused<'tcx>(
-        tcx: TyCtxt<'tcx>,
-        ty: Ty<'tcx>,
-        body: &Body<'tcx>,
-    ) -> bool {
+    fn is_ty_const_destruct_unused<'tcx>(tcx: TyCtxt<'tcx>, ty: Ty<'tcx>, body: &Body<'tcx>) -> bool {
         // If this doesn't need drop at all, then don't select `[const] Destruct`.
         if !ty.needs_drop(tcx, body.typing_env(tcx)) {
             return false;
@@ -523,11 +469,7 @@ fn is_ty_const_destruct<'tcx>(tcx: TyCtxt<'tcx>, ty: Ty<'tcx>, body: &Body<'tcx>
             tcx,
             ObligationCause::dummy_with_span(body.span),
             param_env,
-            TraitRef::new(
-                tcx,
-                tcx.require_lang_item(LangItem::Destruct, body.span),
-                [ty],
-            ),
+            TraitRef::new(tcx, tcx.require_lang_item(LangItem::Destruct, body.span), [ty]),
         );
 
         let mut selcx = SelectionContext::new(&infcx);

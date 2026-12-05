@@ -9,8 +9,7 @@ fn parse(s: &str) -> Result<u32, std::num::ParseIntError> {
 
 #[test]
 fn if_let_on_result() {
-    if let Ok(n) = parse("1") {
-        // FIRE
+    if let Ok(n) = parse("1") { // FIRE
         assert_eq!(n, 1);
     }
 }
@@ -18,8 +17,7 @@ fn if_let_on_result() {
 #[test]
 fn if_on_value() {
     let n = parse("1").unwrap();
-    if n > 0 {
-        // FIRE
+    if n > 0 { // FIRE
         assert_eq!(n, 1);
     } else {
         assert_eq!(n, 0);
@@ -29,8 +27,7 @@ fn if_on_value() {
 #[test]
 fn else_if_chain_flagged_once() {
     let n = parse("1").unwrap();
-    if n == 0 {
-        // FIRE
+    if n == 0 { // FIRE
         assert!(true);
     } else if n == 1 {
         assert!(true);
@@ -41,8 +38,7 @@ fn else_if_chain_flagged_once() {
 
 #[test]
 fn match_on_result() {
-    match parse("1") {
-        // FIRE
+    match parse("1") { // FIRE
         Ok(n) => assert_eq!(n, 1),
         Err(_) => {}
     }
@@ -50,8 +46,7 @@ fn match_on_result() {
 
 #[test]
 fn match_with_two_open_arms() {
-    match parse("1") {
-        // FIRE
+    match parse("1") { // FIRE
         Ok(1) => assert!(true),
         Ok(_) => assert!(false),
         Err(e) => panic!("{e}"),
@@ -67,8 +62,7 @@ fn let_else_returning() {
 #[test]
 fn nested_block() {
     {
-        if parse("1").is_ok() {
-            // FIRE
+        if parse("1").is_ok() { // FIRE
             assert!(true);
         }
     }
@@ -77,8 +71,7 @@ fn nested_block() {
 #[test]
 fn inside_loop() {
     for s in ["1", "2"] {
-        if let Ok(n) = parse(s) {
-            // FIRE
+        if let Ok(n) = parse(s) { // FIRE
             assert!(n > 0);
         }
     }
@@ -86,8 +79,7 @@ fn inside_loop() {
 
 #[tokio::test]
 async fn async_test() {
-    if parse("1").is_err() {
-        // FIRE
+    if parse("1").is_err() { // FIRE
         return;
     }
     assert!(true);
@@ -95,8 +87,7 @@ async fn async_test() {
 
 #[test_case("1")]
 fn case(input: &str) {
-    match parse(input) {
-        // FIRE
+    match parse(input) { // FIRE
         Ok(n) => assert_eq!(n, 1),
         Err(_) => assert!(input.is_empty()),
     }
@@ -107,8 +98,7 @@ mod tests {
     #[test]
     fn in_test_module() {
         let v: Option<u32> = None;
-        if v.is_none() {
-            // FIRE
+        if v.is_none() { // FIRE
             return;
         }
         assert!(v.is_some());

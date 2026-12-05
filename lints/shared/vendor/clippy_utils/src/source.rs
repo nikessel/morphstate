@@ -13,8 +13,8 @@ use rustc_middle::ty::TyCtxt;
 use rustc_session::Session;
 use rustc_span::source_map::{SourceMap, original_sp};
 use rustc_span::{
-    BytePos, DUMMY_SP, DesugaringKind, Pos, RelativeBytePos, SourceFile, SourceFileAndLine, Span,
-    SpanData, SyntaxContext, hygiene,
+    BytePos, DUMMY_SP, DesugaringKind, Pos, RelativeBytePos, SourceFile, SourceFileAndLine, Span, SpanData,
+    SyntaxContext, hygiene,
 };
 use std::borrow::Cow;
 use std::fmt;
@@ -121,21 +121,13 @@ pub trait SpanExt: SpanRange {
 
     /// Calls the given function with the source text referenced and returns the value. Returns
     /// `None` if the source text cannot be retrieved.
-    fn with_source_text<'sm, T>(
-        self,
-        sm: impl HasSourceMap<'sm>,
-        f: impl for<'a> FnOnce(&'a str) -> T,
-    ) -> Option<T> {
+    fn with_source_text<'sm, T>(self, sm: impl HasSourceMap<'sm>, f: impl for<'a> FnOnce(&'a str) -> T) -> Option<T> {
         with_source_text(sm.source_map(), self.into_range(), f)
     }
 
     /// Checks if the referenced source text satisfies the given predicate. Returns `false` if the
     /// source text cannot be retrieved.
-    fn check_text<'sm>(
-        self,
-        sm: impl HasSourceMap<'sm>,
-        pred: impl for<'a> FnOnce(&'a str) -> bool,
-    ) -> bool {
+    fn check_text<'sm>(self, sm: impl HasSourceMap<'sm>, pred: impl for<'a> FnOnce(&'a str) -> bool) -> bool {
         self.with_source_text(sm, pred).unwrap_or(false)
     }
 
@@ -247,17 +239,10 @@ fn get_source_range(sm: &SourceMap, sp: Range<BytePos>) -> Option<SourceFileRang
     }
     sm.ensure_source_file_source_present(&start.sf);
     let range = start.pos.to_usize()..end.pos.to_usize();
-    Some(SourceFileRange {
-        sf: start.sf,
-        range,
-    })
+    Some(SourceFileRange { sf: start.sf, range })
 }
 
-fn with_source_text<T>(
-    sm: &SourceMap,
-    sp: Range<BytePos>,
-    f: impl for<'a> FnOnce(&'a str) -> T,
-) -> Option<T> {
+fn with_source_text<T>(sm: &SourceMap, sp: Range<BytePos>, f: impl for<'a> FnOnce(&'a str) -> T) -> Option<T> {
     if let Some(src) = get_source_range(sm, sp)
         && let Some(src) = src.as_str()
     {
@@ -297,10 +282,7 @@ fn map_range(
             src.sf.name.prefer_local_unconditionally(),
             text.len(),
         );
-        debug_assert!(
-            range.start <= range.end,
-            "Range `{range:?}` has overlapping bounds"
-        );
+        debug_assert!(range.start <= range.end, "Range `{range:?}` has overlapping bounds");
         let dstart = (range.start as u32).wrapping_sub(src.range.start as u32);
         let dend = (range.end as u32).wrapping_sub(src.range.start as u32);
         Some(BytePos(sp.start.0.wrapping_add(dstart))..BytePos(sp.start.0.wrapping_add(dend)))
@@ -317,10 +299,7 @@ fn ends_with_line_comment_or_broken(text: &str) -> bool {
         // Will give the wrong result on text like `" // "` where the first quote ends a string
         // started earlier. The only workaround is to lex the whole file which we don't really want
         // to do.
-        TokenKind::LineComment { .. }
-        | TokenKind::BlockComment {
-            terminated: false, ..
-        } => true,
+        TokenKind::LineComment { .. } | TokenKind::BlockComment { terminated: false, .. } => true,
         TokenKind::Literal { kind, .. } => matches!(
             kind,
             LiteralKind::Byte { terminated: false }
@@ -335,11 +314,7 @@ fn ends_with_line_comment_or_broken(text: &str) -> bool {
     }
 }
 
-fn with_leading_whitespace_inner(
-    lines: &[RelativeBytePos],
-    src: &str,
-    range: Range<usize>,
-) -> Option<usize> {
+fn with_leading_whitespace_inner(lines: &[RelativeBytePos], src: &str, range: Range<usize>) -> Option<usize> {
     debug_assert!(lines.is_empty() || lines[0].to_u32() == 0);
 
     let start = src.get(..range.start)?.trim_end();
@@ -397,8 +372,7 @@ pub fn expr_block<'sm>(
     indent_relative_to: Option<Span>,
     app: &mut Applicability,
 ) -> String {
-    let (code, from_macro) =
-        snippet_block_with_context(sm, expr.span, outer, default, indent_relative_to, app);
+    let (code, from_macro) = snippet_block_with_context(sm, expr.span, outer, default, indent_relative_to, app);
     if !from_macro
         && let ExprKind::Block(block, None) = expr.kind
         && block.rules != BlockCheckMode::UnsafeBlock(UnsafeSource::UserProvided)
@@ -522,12 +496,7 @@ pub fn reindent_multiline(s: &str, ignore_first: bool, indent: Option<usize>) ->
     reindent_multiline_inner(&s_tab, ignore_first, indent, ' ')
 }
 
-fn reindent_multiline_inner(
-    s: &str,
-    ignore_first: bool,
-    indent: Option<usize>,
-    ch: char,
-) -> String {
+fn reindent_multiline_inner(s: &str, ignore_first: bool, indent: Option<usize>, ch: char) -> String {
     let x = s
         .lines()
         .skip(usize::from(ignore_first))
@@ -536,12 +505,7 @@ fn reindent_multiline_inner(
                 None
             } else {
                 // ignore empty lines
-                Some(
-                    l.char_indices()
-                        .find(|&(_, x)| x != ch)
-                        .unwrap_or((l.len(), ch))
-                        .0,
-                )
+                Some(l.char_indices().find(|&(_, x)| x != ch).unwrap_or((l.len(), ch)).0)
             }
         })
         .min()
@@ -728,13 +692,8 @@ fn snippet_with_context_sm<'a>(
     applicability: &mut Applicability,
 ) -> (Cow<'a, str>, bool) {
     // If it is just range desugaring, use the desugaring span since it may include parenthesis.
-    if span.desugaring_kind() == Some(DesugaringKind::RangeExpr)
-        && span.parent_callsite().unwrap().ctxt() == outer
-    {
-        return (
-            snippet_with_applicability_sm(sm, span, default, applicability),
-            false,
-        );
+    if span.desugaring_kind() == Some(DesugaringKind::RangeExpr) && span.parent_callsite().unwrap().ctxt() == outer {
+        return (snippet_with_applicability_sm(sm, span, default, applicability), false);
     }
 
     let (span, is_macro_call) = walk_span_to_context(span, outer).map_or_else(
@@ -794,9 +753,7 @@ pub fn trim_span(sm: &SourceMap, span: Span) -> Span {
     let Some(src) = sf.src.as_deref() else {
         return span;
     };
-    let Some(snip) =
-        &src.get((data.lo - sf.start_pos).to_usize()..(data.hi - sf.start_pos).to_usize())
-    else {
+    let Some(snip) = &src.get((data.lo - sf.start_pos).to_usize()..(data.hi - sf.start_pos).to_usize()) else {
         return span;
     };
     let trim_start = snip.len() - snip.trim_start().len();

@@ -8,9 +8,7 @@
 //! Thank you!
 //! ~The `INTERNAL_METADATA_COLLECTOR` lint
 
-use rustc_errors::{
-    Applicability, Diag, DiagCtxtHandle, DiagMessage, Diagnostic, Level, MultiSpan,
-};
+use rustc_errors::{Applicability, Diag, DiagCtxtHandle, DiagMessage, Diagnostic, Level, MultiSpan};
 #[cfg(debug_assertions)]
 use rustc_errors::{EmissionGuarantee, SubstitutionPart, Suggestions};
 use rustc_hir::HirId;
@@ -105,12 +103,7 @@ fn validate_diag(diag: &Diag<'_, impl EmissionGuarantee>) {
 ///    |     ^^^^^^^^^^^^^^^^^^^^^^^
 /// ```
 #[track_caller]
-pub fn span_lint<T: LintContext>(
-    cx: &T,
-    lint: &'static Lint,
-    sp: impl Into<MultiSpan>,
-    msg: impl Into<DiagMessage>,
-) {
+pub fn span_lint<T: LintContext>(cx: &T, lint: &'static Lint, sp: impl Into<MultiSpan>, msg: impl Into<DiagMessage>) {
     span_lint_and_then(cx, lint, sp, msg, |_| {});
 }
 
@@ -299,13 +292,7 @@ where
 /// the compiler check lint level attributes at the place of the expression and
 /// the `#[allow]` will work.
 #[track_caller]
-pub fn span_lint_hir(
-    cx: &LateContext<'_>,
-    lint: &'static Lint,
-    hir_id: HirId,
-    sp: Span,
-    msg: impl Into<DiagMessage>,
-) {
+pub fn span_lint_hir(cx: &LateContext<'_>, lint: &'static Lint, hir_id: HirId, sp: Span, msg: impl Into<DiagMessage>) {
     span_lint_hir_and_then(cx, lint, hir_id, sp, msg, |_| {});
 }
 

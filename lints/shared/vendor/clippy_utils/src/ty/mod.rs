@@ -19,10 +19,10 @@ use rustc_middle::traits::EvaluationResult;
 use rustc_middle::ty::adjustment::{Adjust, Adjustment, DerefAdjustKind};
 use rustc_middle::ty::layout::{LayoutError, LayoutOf, TyAndLayout};
 use rustc_middle::ty::{
-    self, AdtDef, AliasTy, AssocItem, AssocTag, Binder, BoundRegion, BoundVarIndexKind, FnSig,
-    GenericArg, GenericArgKind, GenericArgsRef, IntTy, ProjectionAliasTy, Region, RegionKind,
-    TraitRef, Ty, TyCtxt, TypeSuperVisitable, TypeVisitable, TypeVisitableExt, TypeVisitor, UintTy,
-    Unnormalized, Upcast, VariantDef, VariantDiscr,
+    self, AdtDef, AliasTy, AssocItem, AssocTag, Binder, BoundRegion, BoundVarIndexKind, FnSig, GenericArg,
+    GenericArgKind, GenericArgsRef, IntTy, ProjectionAliasTy, Region, RegionKind, TraitRef, Ty, TyCtxt,
+    TypeSuperVisitable, TypeVisitable, TypeVisitableExt, TypeVisitor, UintTy, Unnormalized, Upcast, VariantDef,
+    VariantDiscr,
 };
 use rustc_span::symbol::Ident;
 use rustc_span::{DUMMY_SP, Span, Symbol};
@@ -87,11 +87,7 @@ pub fn contains_adt_constructor<'tcx>(ty: Ty<'tcx>, adt: AdtDef<'tcx>) -> bool {
 ///
 /// This method also recurses into opaque type predicates, so call it with `impl Trait<U>` and `U`
 /// will also return `true`.
-pub fn contains_ty_adt_constructor_opaque<'tcx>(
-    cx: &LateContext<'tcx>,
-    ty: Ty<'tcx>,
-    needle: Ty<'tcx>,
-) -> bool {
+pub fn contains_ty_adt_constructor_opaque<'tcx>(cx: &LateContext<'tcx>, ty: Ty<'tcx>, needle: Ty<'tcx>) -> bool {
     fn contains_ty_adt_constructor_opaque_inner<'tcx>(
         cx: &LateContext<'tcx>,
         ty: Ty<'tcx>,
@@ -135,32 +131,26 @@ pub fn contains_ty_adt_constructor_opaque<'tcx>(
                                     .args
                                     .types()
                                     .skip(1) // Skip the implicit `Self` generic parameter
-                                    .any(|ty| {
-                                        contains_ty_adt_constructor_opaque_inner(
-                                            cx, ty, needle, seen,
-                                        )
-                                    }) =>
+                                    .any(|ty| contains_ty_adt_constructor_opaque_inner(cx, ty, needle, seen)) =>
                             {
                                 return true;
-                            }
+                            },
                             // For `impl Trait<Assoc=U>`, it will register a predicate of `<T as Trait>::Assoc = U`,
                             // so we check the term for `U`.
                             ty::ClauseKind::Projection(projection_predicate) => {
                                 if let ty::TermKind::Ty(ty) = projection_predicate.term.kind()
-                                    && contains_ty_adt_constructor_opaque_inner(
-                                        cx, ty, needle, seen,
-                                    )
+                                    && contains_ty_adt_constructor_opaque_inner(cx, ty, needle, seen)
                                 {
                                     return true;
                                 }
-                            }
+                            },
                             _ => (),
                         }
                     }
                 }
 
                 false
-            }
+            },
             GenericArgKind::Lifetime(_) | GenericArgKind::Const(_) => false,
         })
     }
@@ -267,14 +257,7 @@ pub fn implements_trait_with_env<'tcx>(
     callee_id: Option<DefId>,
     args: &[GenericArg<'tcx>],
 ) -> bool {
-    implements_trait_with_env_from_iter(
-        tcx,
-        typing_env,
-        ty,
-        trait_id,
-        callee_id,
-        args.iter().map(|&x| Some(x)),
-    )
+    implements_trait_with_env_from_iter(tcx, typing_env, ty, trait_id, callee_id, args.iter().map(|&x| Some(x)))
 }
 
 /// Same as `implements_trait_from_env` but takes the arguments as an iterator.
@@ -304,17 +287,10 @@ pub fn implements_trait_with_env_from_iter<'tcx>(
     let (infcx, param_env) = tcx.infer_ctxt().build_with_typing_env(typing_env);
     let args = args
         .into_iter()
-        .map(|arg| {
-            arg.into()
-                .unwrap_or_else(|| infcx.next_ty_var(DUMMY_SP).into())
-        })
+        .map(|arg| arg.into().unwrap_or_else(|| infcx.next_ty_var(DUMMY_SP).into()))
         .collect::<Vec<_>>();
 
-    let trait_ref = TraitRef::new(
-        tcx,
-        trait_id,
-        [GenericArg::from(ty)].into_iter().chain(args),
-    );
+    let trait_ref = TraitRef::new(tcx, trait_id, [GenericArg::from(ty)].into_iter().chain(args));
 
     debug_assert_matches!(
         tcx.def_kind(trait_id),
@@ -349,20 +325,12 @@ pub fn has_drop<'tcx>(cx: &LateContext<'tcx>, ty: Ty<'tcx>) -> bool {
 pub fn is_must_use_ty<'tcx>(cx: &LateContext<'tcx>, ty: Ty<'tcx>) -> bool {
     match ty.kind() {
         ty::Adt(adt, args) => match cx.tcx.get_diagnostic_name(adt.did()) {
-            Some(sym::Result)
-                if args
-                    .type_at(1)
-                    .is_privately_uninhabited(cx.tcx, cx.typing_env()) =>
-            {
+            Some(sym::Result) if args.type_at(1).is_privately_uninhabited(cx.tcx, cx.typing_env()) => {
                 is_must_use_ty(cx, args.type_at(0))
-            }
-            Some(sym::ControlFlow)
-                if args
-                    .type_at(0)
-                    .is_privately_uninhabited(cx.tcx, cx.typing_env()) =>
-            {
+            },
+            Some(sym::ControlFlow) if args.type_at(0).is_privately_uninhabited(cx.tcx, cx.typing_env()) => {
                 is_must_use_ty(cx, args.type_at(1))
-            }
+            },
             _ => find_attr!(cx.tcx, adt.did(), MustUse { .. }),
         },
         ty::Foreign(did) => find_attr!(cx.tcx, *did, MustUse { .. }),
@@ -370,7 +338,7 @@ pub fn is_must_use_ty<'tcx>(cx: &LateContext<'tcx>, ty: Ty<'tcx>) -> bool {
             // for the Array case we don't need to care for the len == 0 case
             // because we don't want to lint functions returning empty arrays
             is_must_use_ty(cx, *ty)
-        }
+        },
         ty::Tuple(args) => args.iter().any(|ty| is_must_use_ty(cx, ty)),
         ty::Alias(
             _,
@@ -387,7 +355,7 @@ pub fn is_must_use_ty<'tcx>(cx: &LateContext<'tcx>, ty: Ty<'tcx>) -> bool {
                 }
             }
             false
-        }
+        },
         ty::Dynamic(binder, _) => {
             for predicate in *binder {
                 if let ty::ExistentialPredicate::Trait(ref trait_ref) = predicate.skip_binder()
@@ -397,7 +365,7 @@ pub fn is_must_use_ty<'tcx>(cx: &LateContext<'tcx>, ty: Ty<'tcx>) -> bool {
                 }
             }
             false
-        }
+        },
         _ => false,
     }
 }
@@ -408,10 +376,7 @@ pub fn is_must_use_ty<'tcx>(cx: &LateContext<'tcx>, ty: Ty<'tcx>) -> bool {
 /// For checking aggregation of primitive types (e.g. tuples and slices of primitive type) see
 /// `is_recursively_primitive_type`
 pub fn is_non_aggregate_primitive_type(ty: Ty<'_>) -> bool {
-    matches!(
-        ty.kind(),
-        ty::Bool | ty::Char | ty::Int(_) | ty::Uint(_) | ty::Float(_)
-    )
+    matches!(ty.kind(), ty::Bool | ty::Char | ty::Int(_) | ty::Uint(_) | ty::Float(_))
 }
 
 /// Returns `true` if the given type is a primitive (a `bool` or `char`, any integer or
@@ -420,9 +385,7 @@ pub fn is_recursively_primitive_type(ty: Ty<'_>) -> bool {
     match *ty.kind() {
         ty::Bool | ty::Char | ty::Int(_) | ty::Uint(_) | ty::Float(_) | ty::Str => true,
         ty::Ref(_, inner, _) if inner.is_str() => true,
-        ty::Array(inner_type, _) | ty::Slice(inner_type) => {
-            is_recursively_primitive_type(inner_type)
-        }
+        ty::Array(inner_type, _) | ty::Slice(inner_type) => is_recursively_primitive_type(inner_type),
         ty::Tuple(inner_types) => inner_types.iter().all(is_recursively_primitive_type),
         _ => false,
     }
@@ -438,11 +401,7 @@ pub fn is_isize_or_usize(typ: Ty<'_>) -> bool {
 /// Some std types implement drop solely to deallocate memory. For these types, and composites
 /// containing them, changing the drop order won't result in any observable side effects.
 pub fn needs_ordered_drop<'tcx>(cx: &LateContext<'tcx>, ty: Ty<'tcx>) -> bool {
-    fn needs_ordered_drop_inner<'tcx>(
-        cx: &LateContext<'tcx>,
-        ty: Ty<'tcx>,
-        seen: &mut FxHashSet<Ty<'tcx>>,
-    ) -> bool {
+    fn needs_ordered_drop_inner<'tcx>(cx: &LateContext<'tcx>, ty: Ty<'tcx>, seen: &mut FxHashSet<Ty<'tcx>>) -> bool {
         if !seen.insert(ty) {
             return false;
         }
@@ -453,20 +412,12 @@ pub fn needs_ordered_drop<'tcx>(cx: &LateContext<'tcx>, ty: Ty<'tcx>) -> bool {
         else if ty.is_lang_item(cx, LangItem::OwnedBox)
             || matches!(
                 ty.opt_diag_name(cx),
-                Some(
-                    sym::HashSet
-                        | sym::Rc
-                        | sym::Arc
-                        | sym::cstring_type
-                        | sym::RcWeak
-                        | sym::ArcWeak
-                )
+                Some(sym::HashSet | sym::Rc | sym::Arc | sym::cstring_type | sym::RcWeak | sym::ArcWeak)
             )
         {
             // Check all of the generic arguments.
             if let ty::Adt(_, subs) = ty.kind() {
-                subs.types()
-                    .any(|ty| needs_ordered_drop_inner(cx, ty, seen))
+                subs.types().any(|ty| needs_ordered_drop_inner(cx, ty, seen))
             } else {
                 true
             }
@@ -479,9 +430,7 @@ pub fn needs_ordered_drop<'tcx>(cx: &LateContext<'tcx>, ty: Ty<'tcx>) -> bool {
             // This type doesn't implement drop, so no side effects here.
             // Check if any component type has any.
             match ty.kind() {
-                ty::Tuple(fields) => fields
-                    .iter()
-                    .any(|ty| needs_ordered_drop_inner(cx, ty, seen)),
+                ty::Tuple(fields) => fields.iter().any(|ty| needs_ordered_drop_inner(cx, ty, seen)),
                 ty::Array(ty, _) => needs_ordered_drop_inner(cx, *ty, seen),
                 ty::Adt(adt, subs) => adt
                     .all_fields()
@@ -550,18 +499,14 @@ pub fn same_type_modulo_regions<'tcx>(a: Ty<'tcx>, b: Ty<'tcx>) -> bool {
             }
 
             iter::zip(*args_a, *args_b).all(|(arg_a, arg_b)| match (arg_a.kind(), arg_b.kind()) {
-                (GenericArgKind::Const(inner_a), GenericArgKind::Const(inner_b)) => {
-                    inner_a == inner_b
-                }
+                (GenericArgKind::Const(inner_a), GenericArgKind::Const(inner_b)) => inner_a == inner_b,
                 (GenericArgKind::Type(type_a), GenericArgKind::Type(type_b)) => {
                     same_type_modulo_regions(type_a, type_b)
-                }
+                },
                 _ => true,
             })
-        }
-        (ty::Ref(_, a, mut_a), ty::Ref(_, b, mut_b)) => {
-            mut_a == mut_b && same_type_modulo_regions(*a, *b)
-        }
+        },
+        (ty::Ref(_, a, mut_a), ty::Ref(_, b, mut_b)) => mut_a == mut_b && same_type_modulo_regions(*a, *b),
         (ty::Tuple(as_), ty::Tuple(bs)) => over(as_, bs, |a, b| same_type_modulo_regions(*a, *b)),
         (ty::Array(a, na), ty::Array(b, nb)) => na == nb && same_type_modulo_regions(*a, *b),
         _ => a == b,
@@ -573,17 +518,12 @@ pub fn is_uninit_value_valid_for_ty<'tcx>(cx: &LateContext<'tcx>, ty: Ty<'tcx>) 
     match cx.layout_of(ty) {
         Ok(layout) => is_uninit_value_valid_for_layout(cx, layout),
         // The type layout is either not concrete enough yet or too large, fall back to structural check instead
-        Err(LayoutError::TooGeneric(_) | LayoutError::SizeOverflow(_)) => {
-            is_uninit_value_valid_for_ty_fallback(cx, ty)
-        }
+        Err(LayoutError::TooGeneric(_) | LayoutError::SizeOverflow(_)) => is_uninit_value_valid_for_ty_fallback(cx, ty),
         Err(_) => false,
     }
 }
 
-fn is_uninit_value_valid_for_layout<'tcx>(
-    cx: &LateContext<'tcx>,
-    layout: TyAndLayout<'tcx>,
-) -> bool {
+fn is_uninit_value_valid_for_layout<'tcx>(cx: &LateContext<'tcx>, layout: TyAndLayout<'tcx>) -> bool {
     // ZSTs contribute no bytes to the vector buffer
     if layout.layout.is_zst() {
         return true;
@@ -598,12 +538,9 @@ fn is_uninit_value_valid_for_layout<'tcx>(
         BackendRepr::Memory { .. } => match &layout.layout.variants {
             Variants::Single { .. } => match &layout.layout.fields {
                 FieldsShape::Primitive => {
-                    debug_assert!(
-                        false,
-                        "Both Scalar primitives and ! should be handled above."
-                    );
+                    debug_assert!(false, "Both Scalar primitives and ! should be handled above.");
                     false
-                }
+                },
                 // Arrays are valid if empty, or if their elements are valid.
                 FieldsShape::Array { count, .. } => {
                     if *count == 0 {
@@ -611,13 +548,15 @@ fn is_uninit_value_valid_for_layout<'tcx>(
                     } else {
                         is_uninit_value_valid_for_layout(cx, layout.field(cx, 0))
                     }
-                }
+                },
                 // Structs like types are valid only if all fields are valid.
-                FieldsShape::Arbitrary { offsets, .. } => (0..offsets.len())
-                    .all(|i| is_uninit_value_valid_for_layout(cx, layout.field(cx, i))),
+                FieldsShape::Arbitrary { offsets, .. } => {
+                    (0..offsets.len()).all(|i| is_uninit_value_valid_for_layout(cx, layout.field(cx, i)))
+                },
                 // Unions are valid if at least one field is valid.
-                FieldsShape::Union(count) => (0..count.get())
-                    .any(|i| is_uninit_value_valid_for_layout(cx, layout.field(cx, i))),
+                FieldsShape::Union(count) => {
+                    (0..count.get()).any(|i| is_uninit_value_valid_for_layout(cx, layout.field(cx, i)))
+                },
             },
             // Types with no valid variants must be uninhabited
             Variants::Empty => true,
@@ -678,10 +617,7 @@ fn is_uninit_value_valid_for_ty_fallback<'tcx>(cx: &LateContext<'tcx>, ty: Ty<'t
 }
 
 /// Gets an iterator over all predicates which apply to the given item.
-pub fn all_predicates_of(
-    tcx: TyCtxt<'_>,
-    id: DefId,
-) -> impl Iterator<Item = &(ty::Clause<'_>, Span)> {
+pub fn all_predicates_of(tcx: TyCtxt<'_>, id: DefId) -> impl Iterator<Item = &(ty::Clause<'_>, Span)> {
     let mut next_id = Some(id);
     iter::from_fn(move || {
         next_id.take().map(|id| {
@@ -698,11 +634,7 @@ pub fn all_predicates_of(
 pub enum ExprFnSig<'tcx> {
     Sig(Binder<'tcx, FnSig<'tcx>>, Option<DefId>),
     Closure(Option<&'tcx FnDecl<'tcx>>, Binder<'tcx, FnSig<'tcx>>),
-    Trait(
-        Binder<'tcx, Ty<'tcx>>,
-        Option<Binder<'tcx, Ty<'tcx>>>,
-        Option<DefId>,
-    ),
+    Trait(Binder<'tcx, Ty<'tcx>>, Option<Binder<'tcx, Ty<'tcx>>>, Option<DefId>),
 }
 impl<'tcx> ExprFnSig<'tcx> {
     /// Gets the argument type at the given offset. This will return `None` when the index is out of
@@ -711,13 +643,11 @@ impl<'tcx> ExprFnSig<'tcx> {
         match self {
             Self::Sig(sig, _) => {
                 if sig.c_variadic() {
-                    sig.inputs()
-                        .map_bound(|inputs| inputs.get(i).copied())
-                        .transpose()
+                    sig.inputs().map_bound(|inputs| inputs.get(i).copied()).transpose()
                 } else {
                     Some(sig.input(i))
                 }
-            }
+            },
             Self::Closure(_, sig) => Some(sig.input(0).map_bound(|ty| ty.tuple_fields()[i])),
             Self::Trait(inputs, _, _) => Some(inputs.map_bound(|ty| ty.tuple_fields()[i])),
         }
@@ -726,10 +656,7 @@ impl<'tcx> ExprFnSig<'tcx> {
     /// Gets the argument type at the given offset. For closures this will also get the type as
     /// written. This will return `None` when the index is out of bounds only for variadic
     /// functions, otherwise this will panic.
-    pub fn input_with_hir(
-        self,
-        i: usize,
-    ) -> Option<(Option<&'tcx hir::Ty<'tcx>>, Binder<'tcx, Ty<'tcx>>)> {
+    pub fn input_with_hir(self, i: usize) -> Option<(Option<&'tcx hir::Ty<'tcx>>, Binder<'tcx, Ty<'tcx>>)> {
         match self {
             Self::Sig(sig, _) => {
                 if sig.c_variadic() {
@@ -740,7 +667,7 @@ impl<'tcx> ExprFnSig<'tcx> {
                 } else {
                     Some((None, sig.input(i)))
                 }
-            }
+            },
             Self::Closure(decl, sig) => Some((
                 decl.and_then(|decl| decl.inputs.get(i)),
                 sig.input(0).map_bound(|ty| ty.tuple_fields()[i]),
@@ -769,9 +696,7 @@ impl<'tcx> ExprFnSig<'tcx> {
 
 /// If the expression is function like, get the signature for it.
 pub fn expr_sig<'tcx>(cx: &LateContext<'tcx>, expr: &Expr<'_>) -> Option<ExprFnSig<'tcx>> {
-    if let Res::Def(DefKind::Fn | DefKind::Ctor(_, CtorKind::Fn) | DefKind::AssocFn, id) =
-        expr.res(cx)
-    {
+    if let Res::Def(DefKind::Fn | DefKind::Ctor(_, CtorKind::Fn) | DefKind::AssocFn, id) = expr.res(cx) {
         Some(ExprFnSig::Sig(
             cx.tcx.fn_sig(id).instantiate_identity().skip_norm_wip(),
             Some(id),
@@ -788,12 +713,11 @@ pub fn ty_sig<'tcx>(cx: &LateContext<'tcx>, ty: Ty<'tcx>) -> Option<ExprFnSig<'t
     }
     match *ty.kind() {
         ty::Closure(id, subs) => {
-            let decl = id.as_local().and_then(|id| {
-                cx.tcx
-                    .hir_fn_decl_by_hir_id(cx.tcx.local_def_id_to_hir_id(id))
-            });
+            let decl = id
+                .as_local()
+                .and_then(|id| cx.tcx.hir_fn_decl_by_hir_id(cx.tcx.local_def_id_to_hir_id(id)));
             Some(ExprFnSig::Closure(decl, subs.as_closure().sig()))
-        }
+        },
         ty::FnDef(id, subs) => Some(ExprFnSig::Sig(
             cx.tcx.fn_sig(id).instantiate(cx.tcx, subs).skip_norm_wip(),
             Some(id),
@@ -825,28 +749,19 @@ pub fn ty_sig<'tcx>(cx: &LateContext<'tcx>, ty: Ty<'tcx>) -> Option<ExprFnSig<'t
                 {
                     let output = bounds
                         .projection_bounds()
-                        .find(|p| {
-                            lang_items
-                                .fn_once_output()
-                                .is_some_and(|id| id == p.item_def_id())
-                        })
+                        .find(|p| lang_items.fn_once_output().is_some_and(|id| id == p.item_def_id()))
                         .map(|p| p.map_bound(|p| p.term.expect_type()));
-                    Some(ExprFnSig::Trait(
-                        bound.map_bound(|b| b.args.type_at(0)),
-                        output,
-                        None,
-                    ))
-                }
+                    Some(ExprFnSig::Trait(bound.map_bound(|b| b.args.type_at(0)), output, None))
+                },
                 _ => None,
             }
-        }
+        },
         ty::Alias(_, alias) if let Some(proj) = alias.try_to_projection() => match cx
             .tcx
             .try_normalize_erasing_regions(cx.typing_env(), Unnormalized::new_wip(ty))
         {
             Ok(normalized_ty) if normalized_ty != ty => ty_sig(cx, normalized_ty),
-            _ => sig_for_projection(cx, proj)
-                .or_else(|| sig_from_bounds(cx, ty, cx.param_env.caller_bounds(), None)),
+            _ => sig_for_projection(cx, proj).or_else(|| sig_from_bounds(cx, ty, cx.param_env.caller_bounds(), None)),
         },
         ty::Param(_) => sig_from_bounds(cx, ty, cx.param_env.caller_bounds(), None),
         _ => None,
@@ -877,10 +792,9 @@ fn sig_from_bounds<'tcx>(
                     return None;
                 }
                 inputs = Some(i);
-            }
+            },
             ty::ClauseKind::Projection(p)
-                if Some(p.projection_term.expect_projection_def_id())
-                    == lang_items.fn_once_output()
+                if Some(p.projection_term.expect_projection_def_id()) == lang_items.fn_once_output()
                     && p.projection_term.self_ty() == ty =>
             {
                 if output.is_some() {
@@ -888,7 +802,7 @@ fn sig_from_bounds<'tcx>(
                     return None;
                 }
                 output = Some(clause.kind().rebind(p.term.expect_type()));
-            }
+            },
             _ => (),
         }
     }
@@ -896,10 +810,7 @@ fn sig_from_bounds<'tcx>(
     inputs.map(|ty| ExprFnSig::Trait(ty, output, predicates_id))
 }
 
-fn sig_for_projection<'tcx>(
-    cx: &LateContext<'tcx>,
-    ty: ProjectionAliasTy<'tcx>,
-) -> Option<ExprFnSig<'tcx>> {
+fn sig_for_projection<'tcx>(cx: &LateContext<'tcx>, ty: ProjectionAliasTy<'tcx>) -> Option<ExprFnSig<'tcx>> {
     let mut inputs = None;
     let mut output = None;
     let lang_items = cx.tcx.lang_items();
@@ -923,17 +834,16 @@ fn sig_for_projection<'tcx>(
                     return None;
                 }
                 inputs = Some(i);
-            }
+            },
             ty::ClauseKind::Projection(p)
-                if Some(p.projection_term.expect_projection_def_id())
-                    == lang_items.fn_once_output() =>
+                if Some(p.projection_term.expect_projection_def_id()) == lang_items.fn_once_output() =>
             {
                 if output.is_some() {
                     // Multiple different fn trait impls. Is this even allowed?
                     return None;
                 }
                 output = pred.kind().rebind(p.term.as_type()).transpose();
-            }
+            },
             _ => (),
         }
     }
@@ -959,12 +869,7 @@ impl core::ops::Add<u32> for EnumValue {
 /// Attempts to read the given constant as though it were an enum value.
 pub fn read_explicit_enum_value(tcx: TyCtxt<'_>, id: DefId) -> Option<EnumValue> {
     if let Ok(ConstValue::Scalar(Scalar::Int(value))) = tcx.const_eval_poly(id) {
-        match tcx
-            .type_of(id)
-            .instantiate_identity()
-            .skip_norm_wip()
-            .kind()
-        {
+        match tcx.type_of(id).instantiate_identity().skip_norm_wip().kind() {
             ty::Int(_) => Some(EnumValue::Signed(value.to_int(value.size()))),
             ty::Uint(_) => Some(EnumValue::Unsigned(value.to_uint(value.size()))),
             _ => None,
@@ -1019,10 +924,7 @@ pub fn for_each_top_level_late_bound_region<'cx, B>(
                 ControlFlow::Continue(())
             }
         }
-        fn visit_binder<T: TypeVisitable<TyCtxt<'tcx>>>(
-            &mut self,
-            t: &Binder<'tcx, T>,
-        ) -> Self::Result {
+        fn visit_binder<T: TypeVisitable<TyCtxt<'tcx>>>(&mut self, t: &Binder<'tcx, T>) -> Self::Result {
             self.index += 1;
             let res = t.super_visit_with(self);
             self.index -= 1;
@@ -1042,11 +944,7 @@ pub struct AdtVariantInfo {
 
 impl AdtVariantInfo {
     /// Returns ADT variants ordered by size
-    pub fn new<'tcx>(
-        cx: &LateContext<'tcx>,
-        adt: AdtDef<'tcx>,
-        subst: GenericArgsRef<'tcx>,
-    ) -> Vec<Self> {
+    pub fn new<'tcx>(cx: &LateContext<'tcx>, adt: AdtDef<'tcx>, subst: GenericArgsRef<'tcx>) -> Vec<Self> {
         let mut variants_size = adt
             .variants()
             .iter()
@@ -1073,28 +971,25 @@ impl AdtVariantInfo {
 }
 
 /// Gets the struct or enum variant from the given `Res`
-pub fn adt_and_variant_of_res<'tcx>(
-    cx: &LateContext<'tcx>,
-    res: Res,
-) -> Option<(AdtDef<'tcx>, &'tcx VariantDef)> {
+pub fn adt_and_variant_of_res<'tcx>(cx: &LateContext<'tcx>, res: Res) -> Option<(AdtDef<'tcx>, &'tcx VariantDef)> {
     match res {
         Res::Def(DefKind::Struct, id) => {
             let adt = cx.tcx.adt_def(id);
             Some((adt, adt.non_enum_variant()))
-        }
+        },
         Res::Def(DefKind::Variant, id) => {
             let adt = cx.tcx.adt_def(cx.tcx.parent(id));
             Some((adt, adt.variant_with_id(id)))
-        }
+        },
         Res::Def(DefKind::Ctor(CtorOf::Struct, _), id) => {
             let adt = cx.tcx.adt_def(cx.tcx.parent(id));
             Some((adt, adt.non_enum_variant()))
-        }
+        },
         Res::Def(DefKind::Ctor(CtorOf::Variant, _), id) => {
             let var_id = cx.tcx.parent(id);
             let adt = cx.tcx.adt_def(cx.tcx.parent(var_id));
             Some((adt, adt.variant_with_id(var_id)))
-        }
+        },
         Res::SelfCtor(id) => {
             let adt = cx
                 .tcx
@@ -1104,7 +999,7 @@ pub fn adt_and_variant_of_res<'tcx>(
                 .ty_adt_def()
                 .unwrap();
             Some((adt, adt.non_enum_variant()))
-        }
+        },
         _ => None,
     }
 }
@@ -1113,15 +1008,10 @@ pub fn adt_and_variant_of_res<'tcx>(
 /// account the layout of type parameters.
 pub fn approx_ty_size<'tcx>(cx: &LateContext<'tcx>, ty: Ty<'tcx>) -> u64 {
     use rustc_middle::ty::layout::LayoutOf;
-    match (
-        cx.layout_of(ty).map(|layout| layout.size.bytes()),
-        ty.kind(),
-    ) {
+    match (cx.layout_of(ty).map(|layout| layout.size.bytes()), ty.kind()) {
         (Ok(size), _) => size,
         (Err(_), ty::Tuple(list)) => list.iter().map(|t| approx_ty_size(cx, t)).sum(),
-        (Err(_), ty::Array(t, n)) => {
-            n.try_to_target_usize(cx.tcx).unwrap_or_default() * approx_ty_size(cx, *t)
-        }
+        (Err(_), ty::Array(t, n)) => n.try_to_target_usize(cx.tcx).unwrap_or_default() * approx_ty_size(cx, *t),
         (Err(_), ty::Adt(def, subst)) if def.is_struct() => def
             .variants()
             .iter()
@@ -1178,37 +1068,32 @@ fn assert_generic_args_match<'tcx>(tcx: TyCtxt<'tcx>, did: DefId, args: &[Generi
             note: the expected arguments are: `[{}]`\n\
             the given arguments are: `{args:#?}`",
         args.len(),
-        params
-            .clone()
-            .map(ty::GenericParamDefKind::descr)
-            .format(", "),
+        params.clone().map(ty::GenericParamDefKind::descr).format(", "),
     );
 
-    if let Some((idx, (param, arg))) = params
-        .clone()
-        .zip(args.iter().map(|&x| x.kind()))
-        .enumerate()
-        .find(|(_, (param, arg))| match (param, arg) {
-            (ty::GenericParamDefKind::Lifetime, GenericArgKind::Lifetime(_))
-            | (ty::GenericParamDefKind::Type { .. }, GenericArgKind::Type(_))
-            | (ty::GenericParamDefKind::Const { .. }, GenericArgKind::Const(_)) => false,
-            (
-                ty::GenericParamDefKind::Lifetime
-                | ty::GenericParamDefKind::Type { .. }
-                | ty::GenericParamDefKind::Const { .. },
-                _,
-            ) => true,
-        })
+    if let Some((idx, (param, arg))) =
+        params
+            .clone()
+            .zip(args.iter().map(|&x| x.kind()))
+            .enumerate()
+            .find(|(_, (param, arg))| match (param, arg) {
+                (ty::GenericParamDefKind::Lifetime, GenericArgKind::Lifetime(_))
+                | (ty::GenericParamDefKind::Type { .. }, GenericArgKind::Type(_))
+                | (ty::GenericParamDefKind::Const { .. }, GenericArgKind::Const(_)) => false,
+                (
+                    ty::GenericParamDefKind::Lifetime
+                    | ty::GenericParamDefKind::Type { .. }
+                    | ty::GenericParamDefKind::Const { .. },
+                    _,
+                ) => true,
+            })
     {
         panic!(
             "incorrect argument for `{did:?}` at index `{idx}`: expected a {}, found `{arg:?}`\n\
                 note: the expected arguments are `[{}]`\n\
                 the given arguments are `{args:#?}`",
             param.descr(),
-            params
-                .clone()
-                .map(ty::GenericParamDefKind::descr)
-                .format(", "),
+            params.clone().map(ty::GenericParamDefKind::descr).format(", "),
         );
     }
 }
@@ -1249,9 +1134,7 @@ pub fn make_projection<'tcx>(
         #[cfg(debug_assertions)]
         assert_generic_args_match(tcx, assoc_item.def_id, args);
 
-        let kind = if let DefKind::Impl { of_trait: false } =
-            tcx.def_kind(tcx.parent(assoc_item.def_id))
-        {
+        let kind = if let DefKind::Impl { of_trait: false } = tcx.def_kind(tcx.parent(assoc_item.def_id)) {
             ty::AliasTyKind::Inherent {
                 def_id: assoc_item.def_id,
             }
@@ -1284,11 +1167,7 @@ pub fn make_normalized_projection<'tcx>(
     assoc_ty: Symbol,
     args: impl IntoIterator<Item = impl Into<GenericArg<'tcx>>>,
 ) -> Option<Ty<'tcx>> {
-    fn helper<'tcx>(
-        tcx: TyCtxt<'tcx>,
-        typing_env: ty::TypingEnv<'tcx>,
-        ty: AliasTy<'tcx>,
-    ) -> Option<Ty<'tcx>> {
+    fn helper<'tcx>(tcx: TyCtxt<'tcx>, typing_env: ty::TypingEnv<'tcx>, ty: AliasTy<'tcx>) -> Option<Ty<'tcx>> {
         #[cfg(debug_assertions)]
         if let Some((i, arg)) = ty
             .args
@@ -1312,14 +1191,10 @@ pub fn make_normalized_projection<'tcx>(
             Err(e) => {
                 debug_assert!(false, "failed to normalize type `{ty}`: {e:#?}");
                 None
-            }
+            },
         }
     }
-    helper(
-        tcx,
-        typing_env,
-        make_projection(tcx, container_id, assoc_ty, args)?,
-    )
+    helper(tcx, typing_env, make_projection(tcx, container_id, assoc_ty, args)?)
 }
 
 /// Helper to check if given type has inner mutability such as [`std::cell::Cell`] or
@@ -1355,11 +1230,7 @@ impl<'tcx> InteriorMut<'tcx> {
     /// [`std::cell::RefCell`] etc. and if it does, returns a chain of types that causes
     /// this type to be interior mutable.  False negatives may be expected for infinitely recursive
     /// types, and `None` will be returned there.
-    pub fn interior_mut_ty_chain(
-        &mut self,
-        cx: &LateContext<'tcx>,
-        ty: Ty<'tcx>,
-    ) -> Option<&'tcx ty::List<Ty<'tcx>>> {
+    pub fn interior_mut_ty_chain(&mut self, cx: &LateContext<'tcx>, ty: Ty<'tcx>) -> Option<&'tcx ty::List<Ty<'tcx>>> {
         self.interior_mut_ty_chain_inner(cx, ty, 0)
     }
 
@@ -1381,15 +1252,11 @@ impl<'tcx> InteriorMut<'tcx> {
         let depth = depth + 1;
 
         let chain = match *ty.kind() {
-            ty::RawPtr(inner_ty, _) if !self.ignore_pointers => {
-                self.interior_mut_ty_chain_inner(cx, inner_ty, depth)
-            }
-            ty::Ref(_, inner_ty, _) | ty::Slice(inner_ty) => {
-                self.interior_mut_ty_chain_inner(cx, inner_ty, depth)
-            }
+            ty::RawPtr(inner_ty, _) if !self.ignore_pointers => self.interior_mut_ty_chain_inner(cx, inner_ty, depth),
+            ty::Ref(_, inner_ty, _) | ty::Slice(inner_ty) => self.interior_mut_ty_chain_inner(cx, inner_ty, depth),
             ty::Array(inner_ty, size) if size.try_to_target_usize(cx.tcx) != Some(0) => {
                 self.interior_mut_ty_chain_inner(cx, inner_ty, depth)
-            }
+            },
             ty::Tuple(fields) => fields
                 .iter()
                 .find_map(|ty| self.interior_mut_ty_chain_inner(cx, ty, depth)),
@@ -1417,15 +1284,10 @@ impl<'tcx> InteriorMut<'tcx> {
                 } else if self.ignored_def_ids.contains(&def.did()) || def.is_phantom_data() {
                     None
                 } else {
-                    def.all_fields().find_map(|f| {
-                        self.interior_mut_ty_chain_inner(
-                            cx,
-                            f.ty(cx.tcx, args).skip_norm_wip(),
-                            depth,
-                        )
-                    })
+                    def.all_fields()
+                        .find_map(|f| self.interior_mut_ty_chain_inner(cx, f.ty(cx.tcx, args).skip_norm_wip(), depth))
                 }
-            }
+            },
             ty::Alias(
                 _,
                 AliasTy {
@@ -1436,9 +1298,7 @@ impl<'tcx> InteriorMut<'tcx> {
                 .tcx
                 .try_normalize_erasing_regions(cx.typing_env(), Unnormalized::new_wip(ty))
             {
-                Ok(normalized_ty) if ty != normalized_ty => {
-                    self.interior_mut_ty_chain_inner(cx, normalized_ty, depth)
-                }
+                Ok(normalized_ty) if ty != normalized_ty => self.interior_mut_ty_chain_inner(cx, normalized_ty, depth),
                 _ => None,
             },
             _ => None,
@@ -1465,11 +1325,7 @@ pub fn make_normalized_projection_with_regions<'tcx>(
     assoc_ty: Symbol,
     args: impl IntoIterator<Item = impl Into<GenericArg<'tcx>>>,
 ) -> Option<Ty<'tcx>> {
-    fn helper<'tcx>(
-        tcx: TyCtxt<'tcx>,
-        typing_env: ty::TypingEnv<'tcx>,
-        ty: AliasTy<'tcx>,
-    ) -> Option<Ty<'tcx>> {
+    fn helper<'tcx>(tcx: TyCtxt<'tcx>, typing_env: ty::TypingEnv<'tcx>, ty: AliasTy<'tcx>) -> Option<Ty<'tcx>> {
         #[cfg(debug_assertions)]
         if let Some((i, arg)) = ty
             .args
@@ -1495,21 +1351,13 @@ pub fn make_normalized_projection_with_regions<'tcx>(
             Err(e) => {
                 debug_assert!(false, "failed to normalize type `{ty}`: {e:#?}");
                 None
-            }
+            },
         }
     }
-    helper(
-        tcx,
-        typing_env,
-        make_projection(tcx, container_id, assoc_ty, args)?,
-    )
+    helper(tcx, typing_env, make_projection(tcx, container_id, assoc_ty, args)?)
 }
 
-pub fn normalize_with_regions<'tcx>(
-    tcx: TyCtxt<'tcx>,
-    typing_env: ty::TypingEnv<'tcx>,
-    ty: Ty<'tcx>,
-) -> Ty<'tcx> {
+pub fn normalize_with_regions<'tcx>(tcx: TyCtxt<'tcx>, typing_env: ty::TypingEnv<'tcx>, ty: Ty<'tcx>) -> Ty<'tcx> {
     let cause = ObligationCause::dummy();
     let (infcx, param_env) = tcx.infer_ctxt().build_with_typing_env(typing_env);
     infcx
@@ -1524,10 +1372,7 @@ pub fn is_manually_drop(ty: Ty<'_>) -> bool {
 }
 
 /// Returns the deref chain of a type, starting with the type itself.
-pub fn deref_chain<'cx, 'tcx>(
-    cx: &'cx LateContext<'tcx>,
-    ty: Ty<'tcx>,
-) -> impl Iterator<Item = Ty<'tcx>> + 'cx {
+pub fn deref_chain<'cx, 'tcx>(cx: &'cx LateContext<'tcx>, ty: Ty<'tcx>) -> impl Iterator<Item = Ty<'tcx>> + 'cx {
     iter::successors(Some(ty), |&ty| {
         if let Some(deref_did) = cx.tcx.lang_items().deref_trait()
             && implements_trait(cx, ty, deref_did, &[])
@@ -1543,11 +1388,7 @@ pub fn deref_chain<'cx, 'tcx>(
 ///
 /// This does not look for impls in the type's `Deref::Target` type.
 /// If you need this, you should wrap this call in `clippy_utils::ty::deref_chain().any(...)`.
-pub fn get_adt_inherent_method<'a>(
-    cx: &'a LateContext<'_>,
-    ty: Ty<'_>,
-    method_name: Symbol,
-) -> Option<&'a AssocItem> {
+pub fn get_adt_inherent_method<'a>(cx: &'a LateContext<'_>, ty: Ty<'_>, method_name: Symbol) -> Option<&'a AssocItem> {
     let ty_did = ty.ty_adt_def().map(AdtDef::did)?;
     cx.tcx.inherent_impls(ty_did).iter().find_map(|&did| {
         cx.tcx
@@ -1567,26 +1408,16 @@ pub fn get_field_by_name<'tcx>(tcx: TyCtxt<'tcx>, ty: Ty<'tcx>, name: Symbol) ->
             .iter()
             .find(|f| f.name == name)
             .map(|f| f.ty(tcx, args).skip_norm_wip()),
-        ty::Tuple(args) => name
-            .as_str()
-            .parse::<usize>()
-            .ok()
-            .and_then(|i| args.get(i).copied()),
+        ty::Tuple(args) => name.as_str().parse::<usize>().ok().and_then(|i| args.get(i).copied()),
         _ => None,
     }
 }
 
 pub fn get_field_def_id_by_name(ty: Ty<'_>, name: Symbol) -> Option<DefId> {
-    let ty::Adt(adt_def, ..) = ty.kind() else {
-        return None;
-    };
-    adt_def.all_fields().find_map(|field| {
-        if field.name == name {
-            Some(field.did)
-        } else {
-            None
-        }
-    })
+    let ty::Adt(adt_def, ..) = ty.kind() else { return None };
+    adt_def
+        .all_fields()
+        .find_map(|field| if field.name == name { Some(field.did) } else { None })
 }
 
 /// Check if `ty` is an `Option` and return its argument type if it is.
@@ -1598,7 +1429,7 @@ pub fn option_arg_ty<'tcx>(cx: &LateContext<'tcx>, ty: Ty<'tcx>) -> Option<Ty<'t
                 && adt.is_diag_item(cx, sym::Option) =>
         {
             Some(arg)
-        }
+        },
         _ => None,
     }
 }
@@ -1606,9 +1437,7 @@ pub fn option_arg_ty<'tcx>(cx: &LateContext<'tcx>, ty: Ty<'tcx>) -> Option<Ty<'t
 /// Check if `ty` is an `Option<T>` or a `Result<T, E>` and return its argument type (`T`) if it is.
 pub fn option_or_result_arg_ty<'tcx>(cx: &LateContext<'tcx>, ty: Ty<'tcx>) -> Option<Ty<'tcx>> {
     match ty.kind() {
-        ty::Adt(adt, args) if matches!(adt.opt_diag_name(cx), Some(sym::Option | sym::Result)) => {
-            Some(args.type_at(0))
-        }
+        ty::Adt(adt, args) if matches!(adt.opt_diag_name(cx), Some(sym::Option | sym::Result)) => Some(args.type_at(0)),
         _ => None,
     }
 }
@@ -1639,24 +1468,18 @@ pub fn has_non_owning_mutable_access<'tcx>(cx: &LateContext<'tcx>, iter_ty: Ty<'
                     && args
                         .types()
                         .any(|arg_ty| has_non_owning_mutable_access_inner(cx, phantoms, arg_ty))
-            }
+            },
             ty::Adt(adt_def, args) => adt_def.all_fields().any(|field| {
-                has_non_owning_mutable_access_inner(
-                    cx,
-                    phantoms,
-                    normalize_ty(cx, field.ty(cx.tcx, args)),
-                )
+                has_non_owning_mutable_access_inner(cx, phantoms, normalize_ty(cx, field.ty(cx.tcx, args)))
             }),
-            ty::Array(elem_ty, _) | ty::Slice(elem_ty) => {
-                has_non_owning_mutable_access_inner(cx, phantoms, *elem_ty)
-            }
+            ty::Array(elem_ty, _) | ty::Slice(elem_ty) => has_non_owning_mutable_access_inner(cx, phantoms, *elem_ty),
             ty::RawPtr(pointee_ty, mutability) | ty::Ref(_, pointee_ty, mutability) => {
                 mutability.is_mut() || !pointee_ty.is_freeze(cx.tcx, cx.typing_env())
-            }
+            },
             ty::Closure(_, closure_args) => {
                 matches!(closure_args.types().next_back(),
                          Some(captures) if has_non_owning_mutable_access_inner(cx, phantoms, captures))
-            }
+            },
             ty::Tuple(tuple_args) => tuple_args
                 .iter()
                 .any(|arg_ty| has_non_owning_mutable_access_inner(cx, phantoms, arg_ty)),
@@ -1675,21 +1498,16 @@ pub fn is_slice_like<'tcx>(cx: &LateContext<'tcx>, ty: Ty<'tcx>) -> bool {
 
 pub fn get_field_idx_by_name(ty: Ty<'_>, name: Symbol) -> Option<usize> {
     match *ty.kind() {
-        ty::Adt(def, _) if def.is_union() || def.is_struct() => def
-            .non_enum_variant()
-            .fields
-            .iter()
-            .position(|f| f.name == name),
+        ty::Adt(def, _) if def.is_union() || def.is_struct() => {
+            def.non_enum_variant().fields.iter().position(|f| f.name == name)
+        },
         ty::Tuple(_) => name.as_str().parse::<usize>().ok(),
         _ => None,
     }
 }
 
 /// Checks if the adjustments contain a mutable dereference of a `ManuallyDrop<_>`.
-pub fn adjust_derefs_manually_drop<'tcx>(
-    adjustments: &'tcx [Adjustment<'tcx>],
-    mut ty: Ty<'tcx>,
-) -> bool {
+pub fn adjust_derefs_manually_drop<'tcx>(adjustments: &'tcx [Adjustment<'tcx>], mut ty: Ty<'tcx>) -> bool {
     adjustments.iter().any(|a| {
         let ty = mem::replace(&mut ty, a.target);
         matches!(a.kind, Adjust::Deref(DerefAdjustKind::Overloaded(op)) if op.mutbl == Mutability::Mut)

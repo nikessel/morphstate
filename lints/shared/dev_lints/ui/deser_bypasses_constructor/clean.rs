@@ -64,10 +64,7 @@ impl Point {
     }
 
     pub fn moved(self, dx: i32) -> Option<Self> {
-        Some(Self {
-            x: self.x.checked_add(dx)?,
-            y: self.y,
-        })
+        Some(Self { x: self.x.checked_add(dx)?, y: self.y })
     }
 
     pub fn origin() -> Result<Point, std::convert::Infallible> {

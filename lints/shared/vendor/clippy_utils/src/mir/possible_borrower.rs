@@ -47,9 +47,7 @@ impl<'a, 'b, 'tcx> PossibleBorrowerVisitor<'a, 'b, 'tcx> {
                 continue;
             }
 
-            let mut borrowers = self
-                .possible_borrower
-                .reachable_from(row, self.body.local_decls.len());
+            let mut borrowers = self.possible_borrower.reachable_from(row, self.body.local_decls.len());
             borrowers.remove(mir::Local::from_usize(0));
             if !borrowers.is_empty() {
                 map.insert(row, borrowers);
@@ -66,17 +64,12 @@ impl<'a, 'b, 'tcx> PossibleBorrowerVisitor<'a, 'b, 'tcx> {
 }
 
 impl<'tcx> mir::visit::Visitor<'tcx> for PossibleBorrowerVisitor<'_, '_, 'tcx> {
-    fn visit_assign(
-        &mut self,
-        place: &mir::Place<'tcx>,
-        rvalue: &mir::Rvalue<'_>,
-        _location: mir::Location,
-    ) {
+    fn visit_assign(&mut self, place: &mir::Place<'tcx>, rvalue: &mir::Rvalue<'_>, _location: mir::Location) {
         let lhs = place.local;
         match rvalue {
             mir::Rvalue::Ref(_, _, borrowed) | mir::Rvalue::CopyForDeref(borrowed) => {
                 self.possible_borrower.add(borrowed.local, lhs);
-            }
+            },
             other => {
                 if ContainsRegion
                     .visit_ty(place.ty(&self.body.local_decls, self.cx.tcx).ty)
@@ -89,7 +82,7 @@ impl<'tcx> mir::visit::Visitor<'tcx> for PossibleBorrowerVisitor<'_, '_, 'tcx> {
                         self.possible_borrower.add(rhs, lhs);
                     }
                 });
-            }
+            },
         }
     }
 
@@ -111,14 +104,12 @@ impl<'tcx> mir::visit::Visitor<'tcx> for PossibleBorrowerVisitor<'_, '_, 'tcx> {
             for op in args {
                 match &op.node {
                     mir::Operand::Copy(p) | mir::Operand::Move(p) => {
-                        if let ty::Ref(_, _, Mutability::Mut) =
-                            self.body.local_decls[p.local].ty.kind()
-                        {
+                        if let ty::Ref(_, _, Mutability::Mut) = self.body.local_decls[p.local].ty.kind() {
                             mutable_borrowers.push(p.local);
                         } else {
                             immutable_borrowers.push(p.local);
                         }
-                    }
+                    },
                     mir::Operand::Constant(..) | mir::Operand::RuntimeChecks(..) => (),
                 }
             }
@@ -129,10 +120,7 @@ impl<'tcx> mir::visit::Visitor<'tcx> for PossibleBorrowerVisitor<'_, '_, 'tcx> {
                 .flat_map(DenseBitSet::iter)
                 .collect();
 
-            if ContainsRegion
-                .visit_ty(self.body.local_decls[*dest].ty)
-                .is_break()
-            {
+            if ContainsRegion.visit_ty(self.body.local_decls[*dest].ty).is_break() {
                 mutable_variables.push(*dest);
             }
 
@@ -172,7 +160,7 @@ fn rvalue_locals(rvalue: &mir::Rvalue<'_>, mut visit: impl FnMut(mir::Local)) {
         BinaryOp(_, box (lhs, rhs)) => {
             visit_op(lhs);
             visit_op(rhs);
-        }
+        },
         _ => (),
     }
 }
@@ -203,12 +191,7 @@ impl<'b, 'tcx> PossibleBorrowerMap<'b, 'tcx> {
     }
 
     /// Returns true if the set of borrowers of `borrowed` living at `at` matches with `borrowers`.
-    pub fn only_borrowers(
-        &mut self,
-        borrowers: &[mir::Local],
-        borrowed: mir::Local,
-        at: mir::Location,
-    ) -> bool {
+    pub fn only_borrowers(&mut self, borrowers: &[mir::Local], borrowed: mir::Local, at: mir::Location) -> bool {
         self.bounded_borrowers(borrowers, borrowers, borrowed, at)
     }
 

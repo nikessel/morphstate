@@ -16,17 +16,15 @@ use rustc_abi::ExternAbi;
 use rustc_ast as ast;
 use rustc_ast::AttrStyle;
 use rustc_ast::ast::{
-    AttrKind, Attribute, GenericArgs, IntTy, LitIntType, LitKind, StrStyle, TraitObjectSyntax,
-    UintTy,
+    AttrKind, Attribute, GenericArgs, IntTy, LitIntType, LitKind, StrStyle, TraitObjectSyntax, UintTy,
 };
 use rustc_ast::token::CommentKind;
 use rustc_hir::intravisit::FnKind;
 use rustc_hir::{
-    Block, BlockCheckMode, Body, BoundConstness, BoundPolarity, Closure, Destination, Expr,
-    ExprKind, FieldDef, FnHeader, FnRetTy, HirId, Impl, ImplItem, ImplItemImplKind, ImplItemKind,
-    IsAuto, Item, ItemKind, Lit, LoopSource, MatchSource, MutTy, Node, Path, PolyTraitRef, QPath,
-    Safety, TraitBoundModifiers, TraitImplHeader, TraitItem, TraitItemKind, TraitRef, Ty, TyKind,
-    UnOp, UnsafeSource, Variant, VariantData, YieldSource,
+    Block, BlockCheckMode, Body, BoundConstness, BoundPolarity, Closure, Destination, Expr, ExprKind, FieldDef,
+    FnHeader, FnRetTy, HirId, Impl, ImplItem, ImplItemImplKind, ImplItemKind, IsAuto, Item, ItemKind, Lit, LoopSource,
+    MatchSource, MutTy, Node, Path, PolyTraitRef, QPath, Safety, TraitBoundModifiers, TraitImplHeader, TraitItem,
+    TraitItemKind, TraitRef, Ty, TyKind, UnOp, UnsafeSource, Variant, VariantData, YieldSource,
 };
 use rustc_lint::{EarlyContext, LateContext, LintContext};
 use rustc_middle::ty::TyCtxt;
@@ -59,33 +57,32 @@ fn span_matches_pat(sess: &Session, span: Span, start_pat: Pat, end_pat: Pat) ->
         return false;
     };
     let end = span.hi() - pos.sf.start_pos;
-    src.get(pos.pos.0 as usize..end.0 as usize)
-        .is_some_and(|s| {
-            // Spans can be wrapped in a mixture or parenthesis, whitespace, and trailing commas.
-            let start_str = s.trim_start_matches(|c: char| c.is_whitespace() || c == '(');
-            let end_str = s.trim_end_matches(|c: char| c.is_whitespace() || c == ')' || c == ',');
-            (match start_pat {
-                Pat::Str(text) => start_str.starts_with(text),
-                Pat::MultiStr(texts) => texts.iter().any(|s| start_str.starts_with(s)),
-                Pat::OwnedMultiStr(texts) => texts.iter().any(|s| start_str.starts_with(s)),
-                Pat::Sym(sym) => start_str.starts_with(sym.as_str()),
-                Pat::Num => start_str.as_bytes().first().is_some_and(u8::is_ascii_digit),
-                Pat::Attr(sym) => {
-                    let start_str = start_str
-                        .strip_prefix("#[")
-                        .or_else(|| start_str.strip_prefix("#!["))
-                        .unwrap_or(start_str);
-                    start_str.trim_start().starts_with(sym.as_str())
-                }
-            } && match end_pat {
-                Pat::Str(text) => end_str.ends_with(text),
-                Pat::MultiStr(texts) => texts.iter().any(|s| end_str.ends_with(s)),
-                Pat::OwnedMultiStr(texts) => texts.iter().any(|s| end_str.ends_with(s)),
-                Pat::Sym(sym) => end_str.ends_with(sym.as_str()),
-                Pat::Num => end_str.as_bytes().last().is_some_and(u8::is_ascii_hexdigit),
-                Pat::Attr(_) => false,
-            })
+    src.get(pos.pos.0 as usize..end.0 as usize).is_some_and(|s| {
+        // Spans can be wrapped in a mixture or parenthesis, whitespace, and trailing commas.
+        let start_str = s.trim_start_matches(|c: char| c.is_whitespace() || c == '(');
+        let end_str = s.trim_end_matches(|c: char| c.is_whitespace() || c == ')' || c == ',');
+        (match start_pat {
+            Pat::Str(text) => start_str.starts_with(text),
+            Pat::MultiStr(texts) => texts.iter().any(|s| start_str.starts_with(s)),
+            Pat::OwnedMultiStr(texts) => texts.iter().any(|s| start_str.starts_with(s)),
+            Pat::Sym(sym) => start_str.starts_with(sym.as_str()),
+            Pat::Num => start_str.as_bytes().first().is_some_and(u8::is_ascii_digit),
+            Pat::Attr(sym) => {
+                let start_str = start_str
+                    .strip_prefix("#[")
+                    .or_else(|| start_str.strip_prefix("#!["))
+                    .unwrap_or(start_str);
+                start_str.trim_start().starts_with(sym.as_str())
+            },
+        } && match end_pat {
+            Pat::Str(text) => end_str.ends_with(text),
+            Pat::MultiStr(texts) => texts.iter().any(|s| end_str.ends_with(s)),
+            Pat::OwnedMultiStr(texts) => texts.iter().any(|s| end_str.ends_with(s)),
+            Pat::Sym(sym) => end_str.ends_with(sym.as_str()),
+            Pat::Num => end_str.as_bytes().last().is_some_and(u8::is_ascii_hexdigit),
+            Pat::Attr(_) => false,
         })
+    })
 }
 
 /// Get the search patterns to use for the given literal
@@ -132,7 +129,7 @@ fn qpath_search_pat(path: &QPath<'_>) -> (Pat, Pat) {
                 }
             });
             (start, end)
-        }
+        },
         QPath::TypeRelative(_, name) => (Pat::Str(""), Pat::Sym(name.ident.name)),
     }
 }
@@ -172,20 +169,14 @@ fn expr_search_pat(tcx: TyCtxt<'_>, e: &Expr<'_>) -> (Pat, Pat) {
             // Parenthesis are trimmed from the text before the search patterns are matched.
             // See: `span_matches_pat`
             ExprKind::Tup([]) => (Pat::Str(")"), Pat::Str("(")),
-            ExprKind::Unary(UnOp::Deref, e) => {
-                (Pat::Str("*"), expr_search_pat_inner(tcx, e, outer_span).1)
-            }
-            ExprKind::Unary(UnOp::Not, e) => {
-                (Pat::Str("!"), expr_search_pat_inner(tcx, e, outer_span).1)
-            }
-            ExprKind::Unary(UnOp::Neg, e) => {
-                (Pat::Str("-"), expr_search_pat_inner(tcx, e, outer_span).1)
-            }
+            ExprKind::Unary(UnOp::Deref, e) => (Pat::Str("*"), expr_search_pat_inner(tcx, e, outer_span).1),
+            ExprKind::Unary(UnOp::Not, e) => (Pat::Str("!"), expr_search_pat_inner(tcx, e, outer_span).1),
+            ExprKind::Unary(UnOp::Neg, e) => (Pat::Str("-"), expr_search_pat_inner(tcx, e, outer_span).1),
             ExprKind::Lit(lit) => lit_search_pat(&lit.node),
             ExprKind::Array(_) | ExprKind::Repeat(..) => (Pat::Str("["), Pat::Str("]")),
             ExprKind::Call(e, []) | ExprKind::MethodCall(_, e, [], _) => {
                 (expr_search_pat_inner(tcx, e, outer_span).0, Pat::Str("("))
-            }
+            },
             ExprKind::Call(first, [.., last])
             | ExprKind::MethodCall(_, first, [.., last], _)
             | ExprKind::Binary(_, first, last)
@@ -195,35 +186,23 @@ fn expr_search_pat(tcx: TyCtxt<'_>, e: &Expr<'_>) -> (Pat, Pat) {
                 expr_search_pat_inner(tcx, first, outer_span).0,
                 expr_search_pat_inner(tcx, last, outer_span).1,
             ),
-            ExprKind::Tup([e]) | ExprKind::DropTemps(e) => {
-                expr_search_pat_inner(tcx, e, outer_span)
-            }
-            ExprKind::Cast(e, _) | ExprKind::Type(e, _) => {
-                (expr_search_pat_inner(tcx, e, outer_span).0, Pat::Str(""))
-            }
-            ExprKind::Let(let_expr) => (
-                Pat::Str("let"),
-                expr_search_pat_inner(tcx, let_expr.init, outer_span).1,
-            ),
+            ExprKind::Tup([e]) | ExprKind::DropTemps(e) => expr_search_pat_inner(tcx, e, outer_span),
+            ExprKind::Cast(e, _) | ExprKind::Type(e, _) => (expr_search_pat_inner(tcx, e, outer_span).0, Pat::Str("")),
+            ExprKind::Let(let_expr) => (Pat::Str("let"), expr_search_pat_inner(tcx, let_expr.init, outer_span).1),
             ExprKind::If(..) => (Pat::Str("if"), Pat::Str("}")),
-            ExprKind::Loop(_, Some(_), _, _) | ExprKind::Block(_, Some(_)) => {
-                (Pat::Str("'"), Pat::Str("}"))
-            }
+            ExprKind::Loop(_, Some(_), _, _) | ExprKind::Block(_, Some(_)) => (Pat::Str("'"), Pat::Str("}")),
             ExprKind::Loop(_, None, LoopSource::Loop, _) => (Pat::Str("loop"), Pat::Str("}")),
             ExprKind::Loop(_, None, LoopSource::While, _) => (Pat::Str("while"), Pat::Str("}")),
-            ExprKind::Loop(_, None, LoopSource::ForLoop, _)
-            | ExprKind::Match(_, _, MatchSource::ForLoopDesugar) => {
+            ExprKind::Loop(_, None, LoopSource::ForLoop, _) | ExprKind::Match(_, _, MatchSource::ForLoopDesugar) => {
                 (Pat::Str("for"), Pat::Str("}"))
-            }
+            },
             ExprKind::Match(_, _, MatchSource::Normal) => (Pat::Str("match"), Pat::Str("}")),
             ExprKind::Match(e, _, MatchSource::TryDesugar(_)) => {
                 (expr_search_pat_inner(tcx, e, outer_span).0, Pat::Str("?"))
-            }
-            ExprKind::Match(e, _, MatchSource::AwaitDesugar)
-            | ExprKind::Yield(e, YieldSource::Await { .. }) => (
-                expr_search_pat_inner(tcx, e, outer_span).0,
-                Pat::Str("await"),
-            ),
+            },
+            ExprKind::Match(e, _, MatchSource::AwaitDesugar) | ExprKind::Yield(e, YieldSource::Await { .. }) => {
+                (expr_search_pat_inner(tcx, e, outer_span).0, Pat::Str("await"))
+            },
             ExprKind::Closure(&Closure { body, .. }) => (
                 Pat::Str(""),
                 expr_search_pat_inner(tcx, tcx.hir_body(body).value, outer_span).1,
@@ -236,46 +215,23 @@ fn expr_search_pat(tcx: TyCtxt<'_>, e: &Expr<'_>) -> (Pat, Pat) {
                 None,
             ) => (Pat::Str("unsafe"), Pat::Str("}")),
             ExprKind::Block(_, None) => (Pat::Str("{"), Pat::Str("}")),
-            ExprKind::Field(e, name) => (
-                expr_search_pat_inner(tcx, e, outer_span).0,
-                Pat::Sym(name.name),
-            ),
-            ExprKind::Index(e, _, _) => {
-                (expr_search_pat_inner(tcx, e, outer_span).0, Pat::Str("]"))
-            }
+            ExprKind::Field(e, name) => (expr_search_pat_inner(tcx, e, outer_span).0, Pat::Sym(name.name)),
+            ExprKind::Index(e, _, _) => (expr_search_pat_inner(tcx, e, outer_span).0, Pat::Str("]")),
             ExprKind::Path(ref path) => qpath_search_pat(path),
-            ExprKind::AddrOf(_, _, e) => {
-                (Pat::Str("&"), expr_search_pat_inner(tcx, e, outer_span).1)
-            }
-            ExprKind::Break(Destination { label: None, .. }, None) => {
-                (Pat::Str("break"), Pat::Str("break"))
-            }
-            ExprKind::Break(
-                Destination {
-                    label: Some(name), ..
-                },
-                None,
-            ) => (Pat::Str("break"), Pat::Sym(name.ident.name)),
-            ExprKind::Break(_, Some(e)) => (
-                Pat::Str("break"),
-                expr_search_pat_inner(tcx, e, outer_span).1,
-            ),
-            ExprKind::Continue(Destination { label: None, .. }) => {
-                (Pat::Str("continue"), Pat::Str("continue"))
-            }
-            ExprKind::Continue(Destination {
-                label: Some(name), ..
-            }) => (Pat::Str("continue"), Pat::Sym(name.ident.name)),
+            ExprKind::AddrOf(_, _, e) => (Pat::Str("&"), expr_search_pat_inner(tcx, e, outer_span).1),
+            ExprKind::Break(Destination { label: None, .. }, None) => (Pat::Str("break"), Pat::Str("break")),
+            ExprKind::Break(Destination { label: Some(name), .. }, None) => {
+                (Pat::Str("break"), Pat::Sym(name.ident.name))
+            },
+            ExprKind::Break(_, Some(e)) => (Pat::Str("break"), expr_search_pat_inner(tcx, e, outer_span).1),
+            ExprKind::Continue(Destination { label: None, .. }) => (Pat::Str("continue"), Pat::Str("continue")),
+            ExprKind::Continue(Destination { label: Some(name), .. }) => {
+                (Pat::Str("continue"), Pat::Sym(name.ident.name))
+            },
             ExprKind::Ret(None) => (Pat::Str("return"), Pat::Str("return")),
-            ExprKind::Ret(Some(e)) => (
-                Pat::Str("return"),
-                expr_search_pat_inner(tcx, e, outer_span).1,
-            ),
+            ExprKind::Ret(Some(e)) => (Pat::Str("return"), expr_search_pat_inner(tcx, e, outer_span).1),
             ExprKind::Struct(path, _, _) => (qpath_search_pat(path).0, Pat::Str("}")),
-            ExprKind::Yield(e, YieldSource::Yield) => (
-                Pat::Str("yield"),
-                expr_search_pat_inner(tcx, e, outer_span).1,
-            ),
+            ExprKind::Yield(e, YieldSource::Yield) => (Pat::Str("yield"), expr_search_pat_inner(tcx, e, outer_span).1),
             _ => (Pat::Str(""), Pat::Str("")),
         }
     }
@@ -286,10 +242,7 @@ fn expr_search_pat(tcx: TyCtxt<'_>, e: &Expr<'_>) -> (Pat, Pat) {
 fn fn_header_search_pat(header: FnHeader) -> Pat {
     if header.is_async() {
         Pat::Str("async")
-    } else if matches!(
-        header.constness,
-        rustc_hir::Constness::Const { always: false }
-    ) {
+    } else if matches!(header.constness, rustc_hir::Constness::Const { always: false }) {
         Pat::Str("const")
     } else if header.is_unsafe() {
         Pat::Str("unsafe")
@@ -313,30 +266,22 @@ fn item_search_pat(item: &Item<'_>) -> (Pat, Pat) {
         ItemKind::Struct(..) => (Pat::Str("struct"), Pat::Str(";")),
         ItemKind::Union(..) => (Pat::Str("union"), Pat::Str("}")),
         ItemKind::Trait {
-            safety: Safety::Unsafe,
-            ..
+            safety: Safety::Unsafe, ..
         }
         | ItemKind::Impl(Impl {
-            of_trait:
-                Some(TraitImplHeader {
-                    safety: Safety::Unsafe,
-                    ..
-                }),
+            of_trait: Some(TraitImplHeader {
+                safety: Safety::Unsafe, ..
+            }),
             ..
         }) => (Pat::Str("unsafe"), Pat::Str("}")),
         ItemKind::Trait {
-            is_auto: IsAuto::Yes,
-            ..
+            is_auto: IsAuto::Yes, ..
         } => (Pat::Str("auto"), Pat::Str("}")),
         ItemKind::Trait { .. } => (Pat::Str("trait"), Pat::Str("}")),
         ItemKind::Impl(_) => (Pat::Str("impl"), Pat::Str("}")),
         ItemKind::Mod(..) => (Pat::Str("mod"), Pat::Str("")),
         ItemKind::Macro(_, def, _) => (
-            Pat::Str(if def.macro_rules {
-                "macro_rules"
-            } else {
-                "macro"
-            }),
+            Pat::Str(if def.macro_rules { "macro_rules" } else { "macro" }),
             Pat::Str(""),
         ),
         ItemKind::TraitAlias(..) => (Pat::Str("trait"), Pat::Str(";")),
@@ -407,8 +352,8 @@ fn fn_kind_pat(tcx: TyCtxt<'_>, kind: &FnKind<'_>, body: &Body<'_>, hir_id: HirI
             if !vis_span.is_empty() {
                 start_pat = Pat::Str("pub");
             }
-        }
-        Node::ImplItem(_) | Node::TraitItem(_) => {}
+        },
+        Node::ImplItem(_) | Node::TraitItem(_) => {},
         _ => start_pat = Pat::Str(""),
     }
     (start_pat, end_pat)
@@ -423,21 +368,21 @@ fn attr_search_pat(attr: &Attribute) -> (Pat, Pat) {
             } else {
                 (Pat::Str("#"), Pat::Str("]"))
             }
-        }
+        },
         AttrKind::DocComment(_kind @ CommentKind::Line, ..) => {
             if attr.style == AttrStyle::Outer {
                 (Pat::Str("///"), Pat::Str(""))
             } else {
                 (Pat::Str("//!"), Pat::Str(""))
             }
-        }
+        },
         AttrKind::DocComment(_kind @ CommentKind::Block, ..) => {
             if attr.style == AttrStyle::Outer {
                 (Pat::Str("/**"), Pat::Str("*/"))
             } else {
                 (Pat::Str("/*!"), Pat::Str("*/"))
             }
-        }
+        },
     }
 }
 
@@ -461,7 +406,7 @@ fn ty_search_pat(ty: &Ty<'_>) -> (Pat, Pat) {
                     } else {
                         Pat::Str("(")
                     }
-                }
+                },
                 FnRetTy::Return(ty) => ty_search_pat(ty).1,
             },
         ),
@@ -474,12 +419,10 @@ fn ty_search_pat(ty: &Ty<'_>) -> (Pat, Pat) {
         TyKind::OpaqueDef(..) => (Pat::Str("impl"), Pat::Str("")),
         TyKind::Path(qpath) => qpath_search_pat(&qpath),
         TyKind::Infer(()) => (Pat::Str("_"), Pat::Str("_")),
-        TyKind::UnsafeBinder(binder_ty) => {
-            (Pat::Str("unsafe"), ty_search_pat(binder_ty.inner_ty).1)
-        }
+        TyKind::UnsafeBinder(binder_ty) => (Pat::Str("unsafe"), ty_search_pat(binder_ty.inner_ty).1),
         TyKind::TraitObject(_, tagged_ptr) if let TraitObjectSyntax::Dyn = tagged_ptr.tag() => {
             (Pat::Str("dyn"), Pat::Str(""))
-        }
+        },
         // NOTE: `TraitObject` is incomplete. It will always return true then.
         _ => (Pat::Str(""), Pat::Str("")),
     }
@@ -616,10 +559,7 @@ fn poly_trait_ref_search_pat(poly_trait_ref: &PolyTraitRef<'_>) -> (Pat, Pat) {
     // `for<..>`, because if it's empty, we could have either `for<>` (nothing bound), or
     // no `for` at all
     let PolyTraitRef {
-        modifiers: TraitBoundModifiers {
-            constness,
-            polarity,
-        },
+        modifiers: TraitBoundModifiers { constness, polarity },
         trait_ref,
         ..
     } = poly_trait_ref;

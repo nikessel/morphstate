@@ -1,8 +1,5 @@
 #[repr(u8)]
-enum E {
-    A,
-    B,
-}
+enum E { A, B }
 
 pub fn f(x: u64, y: u8, e: E, s: &[u8; 2]) -> (u32, u64, i64, u16, &[u8]) {
     let narrowed = x as u32; // FIRE

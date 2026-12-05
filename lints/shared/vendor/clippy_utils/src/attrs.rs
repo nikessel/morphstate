@@ -32,26 +32,23 @@ pub fn check_clippy_attr<A: AttributeExt>(sess: &Session, attr: &A) {
                         Applicability::MachineApplicable,
                     )
                     .emit();
-            }
+            },
             sym::author
             | sym::version
             | sym::cognitive_complexity
             | sym::dump
             | sym::msrv
             | sym::has_significant_drop
-            | sym::format_args => {}
+            | sym::format_args => {},
             _ => {
                 sess.dcx().span_err(path_span, "usage of unknown attribute");
-            }
+            },
         }
     }
 }
 
 /// Given `attrs`, extract all the instances of a built-in Clippy attribute called `name`
-pub fn get_builtin_attr<'a, A: AttributeExt + 'a>(
-    attrs: &'a [A],
-    name: Symbol,
-) -> impl Iterator<Item = &'a A> {
+pub fn get_builtin_attr<'a, A: AttributeExt + 'a>(attrs: &'a [A], name: Symbol) -> impl Iterator<Item = &'a A> {
     attrs.iter().filter(move |attr| {
         if let [clippy, segment2] = &*attr.path()
             && *clippy == sym::clippy
@@ -68,11 +65,7 @@ pub fn get_builtin_attr<'a, A: AttributeExt + 'a>(
 
 /// If `attrs` contain exactly one instance of a built-in Clippy attribute called `name`,
 /// returns that attribute, and `None` otherwise
-pub fn get_unique_builtin_attr<'a, A: AttributeExt>(
-    sess: &'a Session,
-    attrs: &'a [A],
-    name: Symbol,
-) -> Option<&'a A> {
+pub fn get_unique_builtin_attr<'a, A: AttributeExt>(sess: &'a Session, attrs: &'a [A], name: Symbol) -> Option<&'a A> {
     let mut unique_attr: Option<&A> = None;
     for attr in get_builtin_attr(attrs, name) {
         if let Some(duplicate) = unique_attr {
@@ -103,8 +96,7 @@ pub fn has_non_exhaustive_attr(tcx: TyCtxt<'_>, adt: AdtDef<'_>) -> bool {
     adt.is_variant_list_non_exhaustive()
         || find_attr!(tcx, adt.did(), NonExhaustive(..))
         || adt.variants().iter().any(|variant_def| {
-            variant_def.is_field_list_non_exhaustive()
-                || find_attr!(tcx, variant_def.def_id, NonExhaustive(..))
+            variant_def.is_field_list_non_exhaustive() || find_attr!(tcx, variant_def.def_id, NonExhaustive(..))
         })
         || adt
             .all_fields()
@@ -126,9 +118,7 @@ pub fn span_contains_cfg(cx: &LateContext<'_>, s: Span) -> bool {
             let mut iter = iter.by_ref().skip_while(|(t, ..)| {
                 matches!(
                     t,
-                    TokenKind::Whitespace
-                        | TokenKind::LineComment { .. }
-                        | TokenKind::BlockComment { .. }
+                    TokenKind::Whitespace | TokenKind::LineComment { .. } | TokenKind::BlockComment { .. }
                 )
             });
             if matches!(iter.next(), Some((TokenKind::OpenBracket, ..)))

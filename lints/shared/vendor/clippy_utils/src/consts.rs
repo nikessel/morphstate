@@ -14,8 +14,8 @@ use rustc_apfloat::ieee::{Half, Quad};
 use rustc_ast::ast::{LitFloatType, LitKind};
 use rustc_hir::def::{DefKind, Res};
 use rustc_hir::{
-    BinOpKind, Block, ConstArgKind, ConstBlock, ConstItemRhs, Expr, ExprKind, HirId, PatExpr,
-    PatExprKind, QPath, TyKind, UnOp,
+    BinOpKind, Block, ConstArgKind, ConstBlock, ConstItemRhs, Expr, ExprKind, HirId, PatExpr, PatExprKind, QPath,
+    TyKind, UnOp,
 };
 use rustc_lexer::{FrontmatterAllowed, tokenize};
 use rustc_lint::LateContext;
@@ -134,15 +134,13 @@ impl PartialEq for Constant {
             (&Self::F64(l), &Self::F64(r)) => {
                 // `to_bits` is required to catch non-matching `0.0` and `-0.0`.
                 l.to_bits() == r.to_bits() && !l.is_nan()
-            }
+            },
             (&Self::F32(l), &Self::F32(r)) => {
                 // `to_bits` is required to catch non-matching `0.0` and `-0.0`.
                 l.to_bits() == r.to_bits() && !l.is_nan()
-            }
+            },
             (&Self::Bool(l), &Self::Bool(r)) => l == r,
-            (&Self::Vec(ref l), &Self::Vec(ref r)) | (&Self::Tuple(ref l), &Self::Tuple(ref r)) => {
-                l == r
-            }
+            (&Self::Vec(ref l), &Self::Vec(ref r)) | (&Self::Tuple(ref l), &Self::Tuple(ref r)) => l == r,
             (Self::Repeat(lv, ls), Self::Repeat(rv, rs)) => ls == rs && lv == rv,
             (Self::Ref(lb), Self::Ref(rb)) => *lb == *rb,
             // TODO: are there inter-type equalities?
@@ -160,60 +158,55 @@ impl Hash for Constant {
         match *self {
             Self::Adt(ref elem) => {
                 elem.hash(state);
-            }
+            },
             Self::Str(ref s) => {
                 s.hash(state);
-            }
+            },
             Self::Binary(ref b) => {
                 b.hash(state);
-            }
+            },
             Self::Char(c) => {
                 c.hash(state);
-            }
+            },
             Self::Int(i) => {
                 i.hash(state);
-            }
+            },
             Self::F16(f) => {
                 // FIXME(f16_f128): once conversions to/from `f128` are available on all platforms,
                 f.hash(state);
-            }
+            },
             Self::F32(f) => {
                 f64::from(f).to_bits().hash(state);
-            }
+            },
             Self::F64(f) => {
                 f.to_bits().hash(state);
-            }
+            },
             Self::F128(f) => {
                 f.hash(state);
-            }
+            },
             Self::Bool(b) => {
                 b.hash(state);
-            }
+            },
             Self::Vec(ref v) | Self::Tuple(ref v) => {
                 v.hash(state);
-            }
+            },
             Self::Repeat(ref c, l) => {
                 c.hash(state);
                 l.hash(state);
-            }
+            },
             Self::RawPtr(u) => {
                 u.hash(state);
-            }
+            },
             Self::Ref(ref r) => {
                 r.hash(state);
-            }
-            Self::Err => {}
+            },
+            Self::Err => {},
         }
     }
 }
 
 impl Constant {
-    pub fn partial_cmp(
-        tcx: TyCtxt<'_>,
-        cmp_type: Ty<'_>,
-        left: &Self,
-        right: &Self,
-    ) -> Option<Ordering> {
+    pub fn partial_cmp(tcx: TyCtxt<'_>, cmp_type: Ty<'_>, left: &Self, right: &Self) -> Option<Ordering> {
         match (left, right) {
             (Self::Str(ls), Self::Str(rs)) => Some(ls.cmp(rs)),
             (Self::Char(l), Self::Char(r)) => Some(l.cmp(r)),
@@ -241,7 +234,7 @@ impl Constant {
                     .map(|(li, ri)| Self::partial_cmp(tcx, cmp_type, li, ri))
                     .find(|r| r.is_none_or(|o| o != Ordering::Equal))
                     .unwrap_or_else(|| Some(l.len().cmp(&r.len())))
-            }
+            },
             (Self::Repeat(lv, ls), Self::Repeat(rv, rs)) => {
                 match Self::partial_cmp(
                     tcx,
@@ -255,7 +248,7 @@ impl Constant {
                     Some(Ordering::Equal) => Some(ls.cmp(rs)),
                     x => x,
                 }
-            }
+            },
             (Self::Ref(lb), Self::Ref(rb)) => Self::partial_cmp(
                 tcx,
                 match *cmp_type.kind() {
@@ -314,7 +307,7 @@ impl Constant {
                     IntTy::Isize => return None,
                 };
                 Some(Self::Int(val.cast_unsigned()))
-            }
+            },
             ty::Char => Some(Self::Char(char::MIN)),
             ty::Float(FloatTy::F32) => Some(Self::F32(f32::NEG_INFINITY)),
             ty::Float(FloatTy::F64) => Some(Self::F64(f64::NEG_INFINITY)),
@@ -324,16 +317,14 @@ impl Constant {
 
     pub fn new_numeric_max<'tcx>(tcx: TyCtxt<'tcx>, ty: Ty<'tcx>) -> Option<Self> {
         match *ty.kind() {
-            ty::Uint(ty) => Some(Self::Int(
-                match ty.normalize(tcx.sess.target.pointer_width) {
-                    UintTy::U8 => u128::from(u8::MAX),
-                    UintTy::U16 => u128::from(u16::MAX),
-                    UintTy::U32 => u128::from(u32::MAX),
-                    UintTy::U64 => u128::from(u64::MAX),
-                    UintTy::U128 => u128::MAX,
-                    UintTy::Usize => return None,
-                },
-            )),
+            ty::Uint(ty) => Some(Self::Int(match ty.normalize(tcx.sess.target.pointer_width) {
+                UintTy::U8 => u128::from(u8::MAX),
+                UintTy::U16 => u128::from(u16::MAX),
+                UintTy::U32 => u128::from(u32::MAX),
+                UintTy::U64 => u128::from(u64::MAX),
+                UintTy::U128 => u128::MAX,
+                UintTy::Usize => return None,
+            })),
             ty::Int(ty) => {
                 let val = match ty.normalize(tcx.sess.target.pointer_width) {
                     IntTy::I8 => i128::from(i8::MAX),
@@ -344,7 +335,7 @@ impl Constant {
                     IntTy::Isize => return None,
                 };
                 Some(Self::Int(val.cast_unsigned()))
-            }
+            },
             ty::Char => Some(Self::Char(char::MAX)),
             ty::Float(FloatTy::F32) => Some(Self::F32(f32::INFINITY)),
             ty::Float(FloatTy::F64) => Some(Self::F64(f64::INFINITY)),
@@ -365,7 +356,7 @@ impl Constant {
                     IntTy::Isize => return false,
                 };
                 x.cast_signed() == limit
-            }
+            },
             (&Self::Char(x), &ty::Char) => x == char::MIN,
             (&Self::F32(x), &ty::Float(FloatTy::F32)) => x == f32::NEG_INFINITY,
             (&Self::F64(x), &ty::Float(FloatTy::F64)) => x == f64::NEG_INFINITY,
@@ -385,7 +376,7 @@ impl Constant {
                     UintTy::Usize => return false,
                 };
                 x == limit
-            }
+            },
             (&Self::Int(x), &ty::Int(ty)) => {
                 let limit = match ty.normalize(tcx.sess.target.pointer_width) {
                     IntTy::I8 => i128::from(i8::MAX),
@@ -396,7 +387,7 @@ impl Constant {
                     IntTy::Isize => return false,
                 };
                 x.cast_signed() == limit
-            }
+            },
             (&Self::Char(x), &ty::Char) => x == char::MAX,
             (&Self::F32(x), &ty::Float(FloatTy::F32)) => x == f32::INFINITY,
             (&Self::F64(x), &ty::Float(FloatTy::F64)) => x == f64::INFINITY,
@@ -428,9 +419,7 @@ pub fn lit_to_mir_constant(lit: &LitKind, ty: Option<Ty<'_>>) -> Constant {
     match *lit {
         LitKind::Str(ref is, _) => Constant::Str(is.to_string()),
         LitKind::Byte(b) => Constant::Int(u128::from(b)),
-        LitKind::ByteStr(ref s, _) | LitKind::CStr(ref s, _) => {
-            Constant::Binary(s.as_byte_str().to_vec())
-        }
+        LitKind::ByteStr(ref s, _) | LitKind::CStr(ref s, _) => Constant::Binary(s.as_byte_str().to_vec()),
         LitKind::Char(c) => Constant::Char(c),
         LitKind::Int(n, _) => Constant::Int(n.get()),
         LitKind::Float(ref is, LitFloatType::Suffixed(fty)) => match fty {
@@ -440,15 +429,13 @@ pub fn lit_to_mir_constant(lit: &LitKind, ty: Option<Ty<'_>>) -> Constant {
             FloatTy::F64 => Constant::F64(is.as_str().parse().unwrap()),
             FloatTy::F128 => Constant::parse_f128(is.as_str()),
         },
-        LitKind::Float(ref is, LitFloatType::Unsuffixed) => {
-            match ty.expect("type of float is known").kind() {
-                ty::Float(FloatTy::F16) => Constant::parse_f16(is.as_str()),
-                ty::Float(FloatTy::F32) => Constant::F32(is.as_str().parse().unwrap()),
-                ty::Float(FloatTy::F64) => Constant::F64(is.as_str().parse().unwrap()),
-                ty::Float(FloatTy::F128) => Constant::parse_f128(is.as_str()),
-                _ => bug!(),
-            }
-        }
+        LitKind::Float(ref is, LitFloatType::Unsuffixed) => match ty.expect("type of float is known").kind() {
+            ty::Float(FloatTy::F16) => Constant::parse_f16(is.as_str()),
+            ty::Float(FloatTy::F32) => Constant::F32(is.as_str().parse().unwrap()),
+            ty::Float(FloatTy::F64) => Constant::F64(is.as_str().parse().unwrap()),
+            ty::Float(FloatTy::F128) => Constant::parse_f128(is.as_str()),
+            _ => bug!(),
+        },
         LitKind::Bool(b) => Constant::Bool(b),
         LitKind::Err(_) => Constant::Err,
     }
@@ -519,14 +506,12 @@ pub fn eval_int(cx: &LateContext<'_>, e: &Expr<'_>) -> Option<FullInt> {
                 && let LitKind::Int(val, _) = lit.node =>
         {
             Some(FullInt::S(val.0.cast_signed().wrapping_neg()))
-        }
+        },
         _ if let ty = cx.typeck_results().expr_ty(e)
             && let ty::Int(_) | ty::Uint(_) = *ty.kind() =>
         {
-            ConstEvalCtxt::new(cx)
-                .eval(e)
-                .and_then(|x| x.int_value(cx.tcx, ty))
-        }
+            ConstEvalCtxt::new(cx).eval(e).and_then(|x| x.int_value(cx.tcx, ty))
+        },
         _ => None,
     }
 }
@@ -558,11 +543,7 @@ impl<'tcx> ConstEvalCtxt<'tcx> {
     }
 
     /// Creates an evaluation context.
-    pub fn with_env(
-        tcx: TyCtxt<'tcx>,
-        typing_env: ty::TypingEnv<'tcx>,
-        typeck: &'tcx TypeckResults<'tcx>,
-    ) -> Self {
+    pub fn with_env(tcx: TyCtxt<'tcx>, typing_env: ty::TypingEnv<'tcx>, typeck: &'tcx TypeckResults<'tcx>) -> Self {
         Self {
             tcx,
             typing_env,
@@ -574,11 +555,7 @@ impl<'tcx> ConstEvalCtxt<'tcx> {
 
     /// Attempts to evaluate the expression and returns both the value and whether it's dependant on
     /// other items.
-    pub fn eval_with_source(
-        &self,
-        e: &Expr<'_>,
-        ctxt: SyntaxContext,
-    ) -> Option<(Constant, ConstantSource)> {
+    pub fn eval_with_source(&self, e: &Expr<'_>, ctxt: SyntaxContext) -> Option<(Constant, ConstantSource)> {
         self.source.set(ConstantSource::Local);
         self.ctxt.set(ctxt);
         self.expr(e).map(|c| (c, self.source.get()))
@@ -625,7 +602,7 @@ impl<'tcx> ConstEvalCtxt<'tcx> {
                 } else {
                     Some(val)
                 }
-            }
+            },
             PatExprKind::Path(qpath) => self.qpath(qpath, pat_expr.hir_id),
         }
     }
@@ -645,19 +622,17 @@ impl<'tcx> ConstEvalCtxt<'tcx> {
     fn expr(&self, e: &Expr<'_>) -> Option<Constant> {
         self.check_ctxt(e.span.ctxt());
         match e.kind {
-            ExprKind::ConstBlock(ConstBlock { body, .. }) => {
-                self.expr(self.tcx.hir_body(body).value)
-            }
+            ExprKind::ConstBlock(ConstBlock { body, .. }) => self.expr(self.tcx.hir_body(body).value),
             ExprKind::DropTemps(e) => self.expr(e),
             ExprKind::Path(ref qpath) => self.qpath(qpath, e.hir_id),
             ExprKind::Block(block, _) => {
                 self.check_ctxt(block.span.ctxt());
                 self.block(block)
-            }
+            },
             ExprKind::Lit(lit) => {
                 self.check_ctxt(lit.span.ctxt());
                 Some(lit_to_mir_constant(&lit.node, self.typeck.expr_ty_opt(e)))
-            }
+            },
             ExprKind::Array(vec) => self.multi(vec).map(Constant::Vec),
             ExprKind::Tup(tup) => self.multi(tup).map(Constant::Tuple),
             ExprKind::Repeat(value, _) => {
@@ -666,7 +641,7 @@ impl<'tcx> ConstEvalCtxt<'tcx> {
                     _ => span_bug!(e.span, "typeck error"),
                 };
                 self.expr(value).map(|v| Constant::Repeat(Box::new(v), n))
-            }
+            },
             ExprKind::Unary(op, operand) => self.expr(operand).and_then(|o| match op {
                 UnOp::Not => self.constant_not(&o, self.typeck.expr_ty(e)),
                 UnOp::Neg => self.constant_negate(&o, self.typeck.expr_ty(e)),
@@ -676,7 +651,7 @@ impl<'tcx> ConstEvalCtxt<'tcx> {
             ExprKind::Binary(op, left, right) => {
                 self.check_ctxt(e.span.ctxt());
                 self.binop(op.node, left, right)
-            }
+            },
             ExprKind::Call(callee, []) => {
                 // We only handle a few const functions for now.
                 if let ExprKind::Path(qpath) = &callee.kind
@@ -687,15 +662,13 @@ impl<'tcx> ConstEvalCtxt<'tcx> {
                         Some(sym::i16_legacy_fn_max_value) => Some(Constant::Int(i16::MAX as u128)),
                         Some(sym::i32_legacy_fn_max_value) => Some(Constant::Int(i32::MAX as u128)),
                         Some(sym::i64_legacy_fn_max_value) => Some(Constant::Int(i64::MAX as u128)),
-                        Some(sym::i128_legacy_fn_max_value) => {
-                            Some(Constant::Int(i128::MAX as u128))
-                        }
+                        Some(sym::i128_legacy_fn_max_value) => Some(Constant::Int(i128::MAX as u128)),
                         _ => None,
                     }
                 } else {
                     None
                 }
-            }
+            },
             ExprKind::Index(arr, index, _) => self.index(arr, index),
             ExprKind::AddrOf(_, _, inner) => self.expr(inner).map(|r| Constant::Ref(Box::new(r))),
             ExprKind::Field(base, ref field)
@@ -712,7 +685,7 @@ impl<'tcx> ConstEvalCtxt<'tcx> {
             {
                 self.check_ctxt(field.span.ctxt());
                 mir_to_const(self.tcx, desired_field, ty)
-            }
+            },
             _ => None,
         }
     }
@@ -722,9 +695,7 @@ impl<'tcx> ConstEvalCtxt<'tcx> {
     /// leaves the local crate.
     pub fn eval_is_empty(&self, e: &Expr<'_>) -> Option<bool> {
         match e.kind {
-            ExprKind::ConstBlock(ConstBlock { body, .. }) => {
-                self.eval_is_empty(self.tcx.hir_body(body).value)
-            }
+            ExprKind::ConstBlock(ConstBlock { body, .. }) => self.eval_is_empty(self.tcx.hir_body(body).value),
             ExprKind::DropTemps(e) => self.eval_is_empty(e),
             ExprKind::Lit(lit) => {
                 if is_direct_expn_of(e.span, sym::cfg).is_some() {
@@ -732,13 +703,11 @@ impl<'tcx> ConstEvalCtxt<'tcx> {
                 } else {
                     match &lit.node {
                         LitKind::Str(is, _) => Some(is.is_empty()),
-                        LitKind::ByteStr(s, _) | LitKind::CStr(s, _) => {
-                            Some(s.as_byte_str().is_empty())
-                        }
+                        LitKind::ByteStr(s, _) | LitKind::CStr(s, _) => Some(s.as_byte_str().is_empty()),
                         _ => None,
                     }
                 }
-            }
+            },
             ExprKind::Array(vec) => self.multi(vec).map(|v| v.is_empty()),
             ExprKind::Repeat(..) => {
                 if let ty::Array(_, n) = self.typeck.expr_ty(e).kind() {
@@ -746,7 +715,7 @@ impl<'tcx> ConstEvalCtxt<'tcx> {
                 } else {
                     span_bug!(e.span, "typeck error");
                 }
-            }
+            },
             _ => None,
         }
     }
@@ -763,7 +732,7 @@ impl<'tcx> ConstEvalCtxt<'tcx> {
                     ty::Uint(ity) => Some(Int(clip(self.tcx, value, ity))),
                     _ => None,
                 }
-            }
+            },
             _ => None,
         }
     }
@@ -772,9 +741,7 @@ impl<'tcx> ConstEvalCtxt<'tcx> {
         use self::Constant::{F32, F64, Int};
         match *o {
             Int(value) => {
-                let ty::Int(ity) = *ty.kind() else {
-                    return None;
-                };
+                let ty::Int(ity) = *ty.kind() else { return None };
                 let (min, _) = ity.min_max()?;
                 // sign extend
                 let value = sext(self.tcx, value, ity);
@@ -787,7 +754,7 @@ impl<'tcx> ConstEvalCtxt<'tcx> {
                 let value = value.checked_neg()?;
                 // clear unused bits
                 Some(Int(unsext(self.tcx, value, ity)))
-            }
+            },
             F32(f) => Some(F32(-f)),
             F64(f) => Some(F64(-f)),
             _ => None,
@@ -797,9 +764,7 @@ impl<'tcx> ConstEvalCtxt<'tcx> {
     /// Create `Some(Vec![..])` of all constants, unless there is any
     /// non-constant part.
     fn multi(&self, vec: &[Expr<'_>]) -> Option<Vec<Constant>> {
-        vec.iter()
-            .map(|elem| self.expr(elem))
-            .collect::<Option<_>>()
+        vec.iter().map(|elem| self.expr(elem)).collect::<Option<_>>()
     }
 
     /// Lookup a possibly constant expression from an `ExprKind::Path` and apply a function on it.
@@ -812,10 +777,7 @@ impl<'tcx> ConstEvalCtxt<'tcx> {
         let did = match *qpath {
             QPath::Resolved(None, path)
                 if path.span.ctxt() == self.ctxt.get()
-                    && path
-                        .segments
-                        .iter()
-                        .all(|s| self.ctxt.get() == s.ident.span.ctxt())
+                    && path.segments.iter().all(|s| self.ctxt.get() == s.ident.span.ctxt())
                     && let Res::Def(DefKind::Const { .. }, did) = path.res
                     && (matches!(
                         self.tcx.get_diagnostic_name(did),
@@ -874,16 +836,13 @@ impl<'tcx> ConstEvalCtxt<'tcx> {
                         matches!(
                             parent.opt_diag_name(&self.tcx),
                             Some(
-                                sym::f16_consts_mod
-                                    | sym::f32_consts_mod
-                                    | sym::f64_consts_mod
-                                    | sym::f128_consts_mod
+                                sym::f16_consts_mod | sym::f32_consts_mod | sym::f64_consts_mod | sym::f128_consts_mod
                             )
                         )
                     })) =>
             {
                 did
-            }
+            },
             QPath::TypeRelative(ty, const_name)
                 if let TyKind::Path(QPath::Resolved(None, ty_path)) = ty.kind
                     && let [.., ty_name] = ty_path.segments
@@ -902,34 +861,27 @@ impl<'tcx> ConstEvalCtxt<'tcx> {
                             | sym::f32
                             | sym::f64
                             | sym::char
-                    ) || (ty_name.ident.name == sym::usize
-                        && const_name.ident.name == sym::MIN))
+                    ) || (ty_name.ident.name == sym::usize && const_name.ident.name == sym::MIN))
                     && const_name.ident.span.ctxt() == self.ctxt.get()
                     && ty.span.ctxt() == self.ctxt.get()
                     && ty_name.ident.span.ctxt() == self.ctxt.get()
                     && matches!(ty_path.res, Res::PrimTy(_))
-                    && let Some((DefKind::AssocConst { .. }, did)) =
-                        self.typeck.type_dependent_def(id)
+                    && let Some((DefKind::AssocConst { .. }, did)) = self.typeck.type_dependent_def(id)
                     && self.tcx.inherent_impl_of_assoc(did).is_some() =>
             {
                 did
-            }
+            },
             // TODO: revisit when feature `min_generic_const_args` is stabilized. In the meantime,
             // `TyCtxt::const_eval_resolve()` will trigger an ICE when evaluating the body of the
             // `type const` definition.
             _ if let Res::Def(
-                DefKind::Const {
-                    is_type_const: false,
-                }
-                | DefKind::AssocConst {
-                    is_type_const: false,
-                },
+                DefKind::Const { is_type_const: false } | DefKind::AssocConst { is_type_const: false },
                 did,
             ) = self.typeck.qpath_res(qpath, id) =>
             {
                 self.source.set(ConstantSource::NonLocal);
                 did
-            }
+            },
             _ => return None,
         };
 
@@ -948,11 +900,7 @@ impl<'tcx> ConstEvalCtxt<'tcx> {
         }
 
         self.tcx
-            .const_eval_resolve(
-                self.typing_env,
-                mir::UnevaluatedConst::new(did, args),
-                qpath.span(),
-            )
+            .const_eval_resolve(self.typing_env, mir::UnevaluatedConst::new(did, args), qpath.span())
             .ok()
     }
 
@@ -961,8 +909,7 @@ impl<'tcx> ConstEvalCtxt<'tcx> {
         let index = self.expr(index);
 
         match (lhs, index) {
-            (Some(Constant::Vec(vec)), Some(Constant::Int(index))) => match vec.get(index as usize)
-            {
+            (Some(Constant::Vec(vec)), Some(Constant::Int(index))) => match vec.get(index as usize) {
                 Some(Constant::F16(x)) => Some(Constant::F16(*x)),
                 Some(Constant::F32(x)) => Some(Constant::F32(*x)),
                 Some(Constant::F64(x)) => Some(Constant::F64(*x)),
@@ -981,7 +928,7 @@ impl<'tcx> ConstEvalCtxt<'tcx> {
                 } else {
                     None
                 }
-            }
+            },
             _ => None,
         }
     }
@@ -1000,17 +947,10 @@ impl<'tcx> ConstEvalCtxt<'tcx> {
                     && let Some(src) = (span.lo..expr_lo).get_source_range(self.tcx)
                     && let Some(src) = src.as_str()
                 {
-                    use rustc_lexer::TokenKind::{
-                        BlockComment, LineComment, OpenBrace, Semi, Whitespace,
-                    };
+                    use rustc_lexer::TokenKind::{BlockComment, LineComment, OpenBrace, Semi, Whitespace};
                     if !tokenize(src, FrontmatterAllowed::No)
                         .map(|t| t.kind)
-                        .filter(|t| {
-                            !matches!(
-                                t,
-                                Whitespace | LineComment { .. } | BlockComment { .. } | Semi
-                            )
-                        })
+                        .filter(|t| !matches!(t, Whitespace | LineComment { .. } | BlockComment { .. } | Semi))
                         .eq([OpenBrace])
                     {
                         self.source.set(ConstantSource::NonLocal);
@@ -1027,12 +967,7 @@ impl<'tcx> ConstEvalCtxt<'tcx> {
         }
     }
 
-    fn ifthenelse(
-        &self,
-        cond: &Expr<'_>,
-        then: &Expr<'_>,
-        otherwise: Option<&Expr<'_>>,
-    ) -> Option<Constant> {
+    fn ifthenelse(&self, cond: &Expr<'_>, then: &Expr<'_>, otherwise: Option<&Expr<'_>>) -> Option<Constant> {
         if let Some(Constant::Bool(b)) = self.expr(cond) {
             if b {
                 self.expr(then)
@@ -1049,99 +984,78 @@ impl<'tcx> ConstEvalCtxt<'tcx> {
         let l = self.expr(left)?;
         let r = self.expr(right);
         match (l, r) {
-            (Constant::Int(l), Some(Constant::Int(r))) => {
-                match *self.typeck.expr_ty_opt(left)?.kind() {
-                    ty::Int(ity) => {
-                        let (ty_min_value, _) = ity.min_max()?;
-                        let bits = ity.bits();
-                        let l = sext(self.tcx, l, ity);
-                        let r = sext(self.tcx, r, ity);
+            (Constant::Int(l), Some(Constant::Int(r))) => match *self.typeck.expr_ty_opt(left)?.kind() {
+                ty::Int(ity) => {
+                    let (ty_min_value, _) = ity.min_max()?;
+                    let bits = ity.bits();
+                    let l = sext(self.tcx, l, ity);
+                    let r = sext(self.tcx, r, ity);
 
-                        // Using / or %, where the left-hand argument is the smallest integer of a signed integer type and
-                        // the right-hand argument is -1 always panics, even with overflow-checks disabled
-                        if let BinOpKind::Div | BinOpKind::Rem = op
-                            && l == ty_min_value
-                            && r == -1
-                        {
-                            return None;
-                        }
-
-                        let zext = |n: i128| Constant::Int(unsext(self.tcx, n, ity));
-                        match op {
-                            // When +, * or binary - create a value greater than the maximum value, or less than
-                            // the minimum value that can be stored, it panics.
-                            BinOpKind::Add => {
-                                l.checked_add(r).and_then(|n| ity.ensure_fits(n)).map(zext)
-                            }
-                            BinOpKind::Sub => {
-                                l.checked_sub(r).and_then(|n| ity.ensure_fits(n)).map(zext)
-                            }
-                            BinOpKind::Mul => {
-                                l.checked_mul(r).and_then(|n| ity.ensure_fits(n)).map(zext)
-                            }
-                            BinOpKind::Div if r != 0 => l.checked_div(r).map(zext),
-                            BinOpKind::Rem if r != 0 => l.checked_rem(r).map(zext),
-                            // Using << or >> where the right-hand argument is greater than or equal to the number of bits
-                            // in the type of the left-hand argument, or is negative panics.
-                            BinOpKind::Shr if r < bits && !r.is_negative() => {
-                                l.checked_shr(r.try_into().ok()?).map(zext)
-                            }
-                            BinOpKind::Shl if r < bits && !r.is_negative() => {
-                                l.checked_shl(r.try_into().ok()?).map(zext)
-                            }
-                            BinOpKind::BitXor => Some(zext(l ^ r)),
-                            BinOpKind::BitOr => Some(zext(l | r)),
-                            BinOpKind::BitAnd => Some(zext(l & r)),
-                            // FIXME: f32/f64 currently consider `0.0` and `-0.0` as different.
-                            BinOpKind::Eq => Some(Constant::Bool(l == r)),
-                            BinOpKind::Ne => Some(Constant::Bool(l != r)),
-                            BinOpKind::Lt => Some(Constant::Bool(l < r)),
-                            BinOpKind::Le => Some(Constant::Bool(l <= r)),
-                            BinOpKind::Ge => Some(Constant::Bool(l >= r)),
-                            BinOpKind::Gt => Some(Constant::Bool(l > r)),
-                            _ => None,
-                        }
+                    // Using / or %, where the left-hand argument is the smallest integer of a signed integer type and
+                    // the right-hand argument is -1 always panics, even with overflow-checks disabled
+                    if let BinOpKind::Div | BinOpKind::Rem = op
+                        && l == ty_min_value
+                        && r == -1
+                    {
+                        return None;
                     }
-                    ty::Uint(ity) => {
-                        let bits = ity.bits();
-                        let mask = !0u128 >> (128 - bits);
 
-                        match op {
-                            BinOpKind::Add => l
-                                .checked_add(r)
-                                .and_then(|n| ity.ensure_fits(n))
-                                .map(Constant::Int),
-                            BinOpKind::Sub => l
-                                .checked_sub(r)
-                                .and_then(|n| ity.ensure_fits(n))
-                                .map(Constant::Int),
-                            BinOpKind::Mul => l
-                                .checked_mul(r)
-                                .and_then(|n| ity.ensure_fits(n))
-                                .map(Constant::Int),
-                            BinOpKind::Div => l.checked_div(r).map(Constant::Int),
-                            BinOpKind::Rem => l.checked_rem(r).map(Constant::Int),
-                            BinOpKind::Shr if r < bits => l
-                                .checked_shr(r.try_into().ok()?)
-                                .map(|x| Constant::Int(x & mask)),
-                            BinOpKind::Shl if r < bits => l
-                                .checked_shl(r.try_into().ok()?)
-                                .map(|x| Constant::Int(x & mask)),
-                            BinOpKind::BitXor => Some(Constant::Int(l ^ r)),
-                            BinOpKind::BitOr => Some(Constant::Int(l | r)),
-                            BinOpKind::BitAnd => Some(Constant::Int(l & r)),
-                            BinOpKind::Eq => Some(Constant::Bool(l == r)),
-                            BinOpKind::Ne => Some(Constant::Bool(l != r)),
-                            BinOpKind::Lt => Some(Constant::Bool(l < r)),
-                            BinOpKind::Le => Some(Constant::Bool(l <= r)),
-                            BinOpKind::Ge => Some(Constant::Bool(l >= r)),
-                            BinOpKind::Gt => Some(Constant::Bool(l > r)),
-                            _ => None,
-                        }
+                    let zext = |n: i128| Constant::Int(unsext(self.tcx, n, ity));
+                    match op {
+                        // When +, * or binary - create a value greater than the maximum value, or less than
+                        // the minimum value that can be stored, it panics.
+                        BinOpKind::Add => l.checked_add(r).and_then(|n| ity.ensure_fits(n)).map(zext),
+                        BinOpKind::Sub => l.checked_sub(r).and_then(|n| ity.ensure_fits(n)).map(zext),
+                        BinOpKind::Mul => l.checked_mul(r).and_then(|n| ity.ensure_fits(n)).map(zext),
+                        BinOpKind::Div if r != 0 => l.checked_div(r).map(zext),
+                        BinOpKind::Rem if r != 0 => l.checked_rem(r).map(zext),
+                        // Using << or >> where the right-hand argument is greater than or equal to the number of bits
+                        // in the type of the left-hand argument, or is negative panics.
+                        BinOpKind::Shr if r < bits && !r.is_negative() => l.checked_shr(r.try_into().ok()?).map(zext),
+                        BinOpKind::Shl if r < bits && !r.is_negative() => l.checked_shl(r.try_into().ok()?).map(zext),
+                        BinOpKind::BitXor => Some(zext(l ^ r)),
+                        BinOpKind::BitOr => Some(zext(l | r)),
+                        BinOpKind::BitAnd => Some(zext(l & r)),
+                        // FIXME: f32/f64 currently consider `0.0` and `-0.0` as different.
+                        BinOpKind::Eq => Some(Constant::Bool(l == r)),
+                        BinOpKind::Ne => Some(Constant::Bool(l != r)),
+                        BinOpKind::Lt => Some(Constant::Bool(l < r)),
+                        BinOpKind::Le => Some(Constant::Bool(l <= r)),
+                        BinOpKind::Ge => Some(Constant::Bool(l >= r)),
+                        BinOpKind::Gt => Some(Constant::Bool(l > r)),
+                        _ => None,
                     }
-                    _ => None,
-                }
-            }
+                },
+                ty::Uint(ity) => {
+                    let bits = ity.bits();
+                    let mask = !0u128 >> (128 - bits);
+
+                    match op {
+                        BinOpKind::Add => l.checked_add(r).and_then(|n| ity.ensure_fits(n)).map(Constant::Int),
+                        BinOpKind::Sub => l.checked_sub(r).and_then(|n| ity.ensure_fits(n)).map(Constant::Int),
+                        BinOpKind::Mul => l.checked_mul(r).and_then(|n| ity.ensure_fits(n)).map(Constant::Int),
+                        BinOpKind::Div => l.checked_div(r).map(Constant::Int),
+                        BinOpKind::Rem => l.checked_rem(r).map(Constant::Int),
+                        BinOpKind::Shr if r < bits => {
+                            l.checked_shr(r.try_into().ok()?).map(|x| Constant::Int(x & mask))
+                        },
+                        BinOpKind::Shl if r < bits => {
+                            l.checked_shl(r.try_into().ok()?).map(|x| Constant::Int(x & mask))
+                        },
+                        BinOpKind::BitXor => Some(Constant::Int(l ^ r)),
+                        BinOpKind::BitOr => Some(Constant::Int(l | r)),
+                        BinOpKind::BitAnd => Some(Constant::Int(l & r)),
+                        BinOpKind::Eq => Some(Constant::Bool(l == r)),
+                        BinOpKind::Ne => Some(Constant::Bool(l != r)),
+                        BinOpKind::Lt => Some(Constant::Bool(l < r)),
+                        BinOpKind::Le => Some(Constant::Bool(l <= r)),
+                        BinOpKind::Ge => Some(Constant::Bool(l >= r)),
+                        BinOpKind::Gt => Some(Constant::Bool(l > r)),
+                        _ => None,
+                    }
+                },
+                _ => None,
+            },
             // FIXME(f16_f128): add these types when binary operations are available on all platforms
             (Constant::F32(l), Some(Constant::F32(r))) => match op {
                 BinOpKind::Add => Some(Constant::F32(l + r)),
@@ -1174,17 +1088,12 @@ impl<'tcx> ConstEvalCtxt<'tcx> {
             (l, r) => match (op, l, r) {
                 (BinOpKind::And, Constant::Bool(false), _) => Some(Constant::Bool(false)),
                 (BinOpKind::Or, Constant::Bool(true), _) => Some(Constant::Bool(true)),
-                (BinOpKind::And, Constant::Bool(true), Some(r))
-                | (BinOpKind::Or, Constant::Bool(false), Some(r)) => Some(r),
-                (BinOpKind::BitXor, Constant::Bool(l), Some(Constant::Bool(r))) => {
-                    Some(Constant::Bool(l ^ r))
-                }
-                (BinOpKind::BitAnd, Constant::Bool(l), Some(Constant::Bool(r))) => {
-                    Some(Constant::Bool(l & r))
-                }
-                (BinOpKind::BitOr, Constant::Bool(l), Some(Constant::Bool(r))) => {
-                    Some(Constant::Bool(l | r))
-                }
+                (BinOpKind::And, Constant::Bool(true), Some(r)) | (BinOpKind::Or, Constant::Bool(false), Some(r)) => {
+                    Some(r)
+                },
+                (BinOpKind::BitXor, Constant::Bool(l), Some(Constant::Bool(r))) => Some(Constant::Bool(l ^ r)),
+                (BinOpKind::BitAnd, Constant::Bool(l), Some(Constant::Bool(r))) => Some(Constant::Bool(l & r)),
+                (BinOpKind::BitOr, Constant::Bool(l), Some(Constant::Bool(r))) => Some(Constant::Bool(l | r)),
                 _ => None,
             },
         }
@@ -1207,7 +1116,7 @@ pub fn mir_to_const<'tcx>(tcx: TyCtxt<'tcx>, val: ConstValue, ty: Ty<'tcx>) -> O
         (_, ty::Ref(_, inner_ty, _)) if matches!(inner_ty.kind(), ty::Str) => {
             let data = val.try_get_slice_bytes_for_diagnostics(tcx)?;
             String::from_utf8(data.to_owned()).ok().map(Constant::Str)
-        }
+        },
         (ConstValue::Indirect { alloc_id, offset }, ty::Array(sub_type, len)) => {
             let alloc = tcx.global_alloc(alloc_id).unwrap_memory().inner();
             let len = len.try_to_target_usize(tcx)?;
@@ -1218,9 +1127,7 @@ pub fn mir_to_const<'tcx>(tcx: TyCtxt<'tcx>, val: ConstValue, ty: Ty<'tcx>) -> O
             let mut res = Vec::new();
             for idx in 0..len {
                 let range = alloc_range(offset + size * idx, size);
-                let val = alloc
-                    .read_scalar(&tcx, range, /* read_provenance */ false)
-                    .ok()?;
+                let val = alloc.read_scalar(&tcx, range, /* read_provenance */ false).ok()?;
                 res.push(match flt {
                     FloatTy::F16 => Constant::F16(val.to_u16().discard_err()?),
                     FloatTy::F32 => Constant::F32(f32::from_bits(val.to_u32().discard_err()?)),
@@ -1229,7 +1136,7 @@ pub fn mir_to_const<'tcx>(tcx: TyCtxt<'tcx>, val: ConstValue, ty: Ty<'tcx>) -> O
                 });
             }
             Some(Constant::Vec(res))
-        }
+        },
         _ => None,
     }
 }
@@ -1277,10 +1184,7 @@ pub fn is_zero_integer_const(cx: &LateContext<'_>, expr: &Expr<'_>, ctxt: Syntax
     integer_const(cx, expr, ctxt) == Some(0)
 }
 
-pub fn const_item_rhs_to_expr<'tcx>(
-    tcx: TyCtxt<'tcx>,
-    ct_rhs: ConstItemRhs<'tcx>,
-) -> Option<&'tcx Expr<'tcx>> {
+pub fn const_item_rhs_to_expr<'tcx>(tcx: TyCtxt<'tcx>, ct_rhs: ConstItemRhs<'tcx>) -> Option<&'tcx Expr<'tcx>> {
     match ct_rhs {
         ConstItemRhs::Body(body_id) => Some(tcx.hir_body(body_id).value),
         ConstItemRhs::TypeConst(const_arg) => match const_arg.kind {

@@ -48,9 +48,7 @@ impl Display for Sugg<'_> {
         match self {
             Sugg::NonParen(s) | Sugg::MaybeParen(s) => s.fmt(f),
             Sugg::BinOp(op, lhs, rhs) => binop_to_string(*op, lhs, rhs).fmt(f),
-            Sugg::UnOp(op, inner) => {
-                write!(f, "{}{}", op.as_str(), inner.clone().maybe_inner_paren())
-            }
+            Sugg::UnOp(op, inner) => write!(f, "{}{}", op.as_str(), inner.clone().maybe_inner_paren()),
         }
     }
 }
@@ -60,8 +58,7 @@ impl<'a> Sugg<'a> {
     /// Prepare a suggestion from an expression.
     pub fn hir_opt(cx: &LateContext<'_>, expr: &hir::Expr<'_>) -> Option<Self> {
         let ctxt = expr.span.ctxt();
-        let get_snippet =
-            |span| snippet_with_context(cx, span, ctxt, "", &mut Applicability::Unspecified).0;
+        let get_snippet = |span| snippet_with_context(cx, span, ctxt, "", &mut Applicability::Unspecified).0;
         snippet_opt(cx, expr.span).map(|_| Self::hir_from_snippet(cx, expr, get_snippet))
     }
 
@@ -115,13 +112,7 @@ impl<'a> Sugg<'a> {
             {
                 Sugg::UnOp(
                     op,
-                    Box::new(Self::hir_with_context(
-                        cx,
-                        inner,
-                        ctxt,
-                        default,
-                        applicability,
-                    )),
+                    Box::new(Self::hir_with_context(cx, inner, ctxt, default, applicability)),
                 )
             } else {
                 Self::hir_from_snippet(cx, expr, |span| {
@@ -303,11 +294,7 @@ impl<'a> Sugg<'a> {
 
     /// Convenience method to create the `<lhs> as <rhs>` suggestion.
     pub fn as_ty<R: Display>(self, rhs: R) -> Sugg<'static> {
-        make_assoc(
-            AssocOp::Cast,
-            &self,
-            &Sugg::NonParen(rhs.to_string().into()),
-        )
+        make_assoc(AssocOp::Cast, &self, &Sugg::NonParen(rhs.to_string().into()))
     }
 
     /// Convenience method to create the `&<expr>` suggestion.
@@ -381,14 +368,12 @@ impl<'a> Sugg<'a> {
                 } else {
                     Sugg::NonParen(format!("({sugg})").into())
                 }
-            }
+            },
             Sugg::BinOp(op, lhs, rhs) => {
                 let sugg = binop_to_string(op, &lhs, &rhs);
                 Sugg::NonParen(format!("({sugg})").into())
-            }
-            Sugg::UnOp(op, inner) => {
-                Sugg::NonParen(format!("({}{})", op.as_str(), inner.maybe_inner_paren()).into())
-            }
+            },
+            Sugg::UnOp(op, inner) => Sugg::NonParen(format!("({}{})", op.as_str(), inner.maybe_inner_paren()).into()),
         }
     }
 
@@ -475,7 +460,7 @@ fn strip_enclosing_paren(snippet: Cow<'_, str>) -> Cow<'_, str> {
                 s.pop();
                 s.remove(0);
                 Cow::Owned(s)
-            }
+            },
         }
     } else {
         snippet
@@ -557,7 +542,7 @@ impl<'a> Not for Sugg<'a> {
                     _ => return make_unop("!", Sugg::BinOp(op, lhs, rhs)),
                 };
                 Sugg::BinOp(to_op, lhs, rhs)
-            }
+            },
             Sugg::UnOp(UnOp::Not, expr) => *expr,
             _ => make_unop("!", self),
         }
@@ -607,10 +592,7 @@ pub fn make_unop(op: &str, expr: Sugg<'_>) -> Sugg<'static> {
 pub fn make_assoc(op: AssocOp, lhs: &Sugg<'_>, rhs: &Sugg<'_>) -> Sugg<'static> {
     /// Returns `true` if the operator is a shift operator `<<` or `>>`.
     fn is_shift(op: AssocOp) -> bool {
-        matches!(
-            op,
-            AssocOp::Binary(ast::BinOpKind::Shl | ast::BinOpKind::Shr)
-        )
+        matches!(op, AssocOp::Binary(ast::BinOpKind::Shl | ast::BinOpKind::Shr))
     }
 
     /// Returns `true` if the operator is an arithmetic operator
@@ -683,9 +665,7 @@ enum Associativity {
 /// associative.
 #[must_use]
 fn associativity(op: AssocOp) -> Associativity {
-    use ast::BinOpKind::{
-        Add, And, BitAnd, BitOr, BitXor, Div, Eq, Ge, Gt, Le, Lt, Mul, Ne, Or, Rem, Shl, Shr, Sub,
-    };
+    use ast::BinOpKind::{Add, And, BitAnd, BitOr, BitXor, Div, Eq, Ge, Gt, Le, Lt, Mul, Ne, Or, Rem, Shl, Shr, Sub};
     use rustc_ast::util::parser::AssocOp::{Assign, AssignOp, Binary, Cast, Range};
 
     match op {
@@ -748,14 +728,7 @@ pub trait DiagExt<T: LintContext> {
     ///     bar();
     /// }");
     /// ```
-    fn suggest_append_item(
-        &mut self,
-        cx: &T,
-        item: Span,
-        msg: &str,
-        new_item: &str,
-        applicability: Applicability,
-    );
+    fn suggest_append_item(&mut self, cx: &T, item: Span, msg: &str, new_item: &str, applicability: Applicability);
 
     /// Suggest to completely remove an item.
     ///
@@ -783,23 +756,11 @@ impl<T: LintContext> DiagExt<T> for rustc_errors::Diag<'_, ()> {
         if let Some(indent) = indentation(cx, item) {
             let span = item.with_hi(item.lo());
 
-            self.span_suggestion(
-                span,
-                msg.to_string(),
-                format!("{attr}\n{indent}"),
-                applicability,
-            );
+            self.span_suggestion(span, msg.to_string(), format!("{attr}\n{indent}"), applicability);
         }
     }
 
-    fn suggest_append_item(
-        &mut self,
-        cx: &T,
-        item: Span,
-        msg: &str,
-        new_item: &str,
-        applicability: Applicability,
-    ) {
+    fn suggest_append_item(&mut self, cx: &T, item: Span, msg: &str, new_item: &str, applicability: Applicability) {
         if let Some(indent) = indentation(cx, item) {
             let span = item.shrink_to_hi();
             let mut new_item_code = String::new();
@@ -820,14 +781,11 @@ impl<T: LintContext> DiagExt<T> for rustc_errors::Diag<'_, ()> {
         let fmpos = cx.sess().source_map().lookup_byte_offset(remove_span.hi());
 
         if let Some(ref src) = fmpos.sf.src {
-            let non_whitespace_offset =
-                src[fmpos.pos.to_usize()..].find(|c| c != ' ' && c != '\t' && c != '\n');
+            let non_whitespace_offset = src[fmpos.pos.to_usize()..].find(|c| c != ' ' && c != '\t' && c != '\n');
 
             if let Some(non_whitespace_offset) = non_whitespace_offset {
-                remove_span = remove_span.with_hi(
-                    remove_span.hi()
-                        + BytePos(non_whitespace_offset.try_into().expect("offset too large")),
-                );
+                remove_span = remove_span
+                    .with_hi(remove_span.hi() + BytePos(non_whitespace_offset.try_into().expect("offset too large")));
             }
         }
 
@@ -851,21 +809,18 @@ pub struct DerefClosure {
 /// note: This only works on immutable closures with exactly one input parameter.
 pub fn deref_closure_args(cx: &LateContext<'_>, closure: &hir::Expr<'_>) -> Option<DerefClosure> {
     if let ExprKind::Closure(&Closure {
-        fn_decl,
-        def_id,
-        body,
-        ..
+        fn_decl, def_id, body, ..
     }) = closure.kind
     {
         let closure_body = cx.tcx.hir_body(body);
         // is closure arg a type annotated double reference (i.e.: `|x: &&i32| ...`)
         // a type annotation is present if param `kind` is different from `TyKind::Infer`
-        let closure_arg_is_type_annotated_double_ref =
-            if let TyKind::Ref(_, MutTy { ty, .. }) = fn_decl.inputs[0].kind {
-                matches!(ty.kind, TyKind::Ref(_, MutTy { .. }))
-            } else {
-                false
-            };
+        let closure_arg_is_type_annotated_double_ref = if let TyKind::Ref(_, MutTy { ty, .. }) = fn_decl.inputs[0].kind
+        {
+            matches!(ty.kind, TyKind::Ref(_, MutTy { .. }))
+        } else {
+            false
+        };
 
         let mut visitor = DerefDelegate {
             cx,
@@ -920,12 +875,7 @@ impl<'tcx> DerefDelegate<'_, 'tcx> {
     /// - concatenate starting and ending parts
     /// - potentially remove needless borrowing
     pub fn finish(&mut self) -> String {
-        let end_span = Span::new(
-            self.next_pos,
-            self.closure_span.hi(),
-            self.closure_span.ctxt(),
-            None,
-        );
+        let end_span = Span::new(self.next_pos, self.closure_span.hi(), self.closure_span.ctxt(), None);
         let end_snip = snippet_with_applicability(self.cx, end_span, "..", &mut self.applicability);
         let sugg = format!("{}{end_snip}", self.suggestion_start);
         if self.closure_arg_is_type_annotated_double_ref {
@@ -936,11 +886,7 @@ impl<'tcx> DerefDelegate<'_, 'tcx> {
     }
 
     /// indicates whether the function from `parent_expr` takes its args by double reference
-    fn func_takes_arg_by_double_ref(
-        &self,
-        parent_expr: &'tcx hir::Expr<'_>,
-        cmt_hir_id: HirId,
-    ) -> bool {
+    fn func_takes_arg_by_double_ref(&self, parent_expr: &'tcx hir::Expr<'_>, cmt_hir_id: HirId) -> bool {
         let ty = match parent_expr.kind {
             ExprKind::MethodCall(_, receiver, call_args, _) => {
                 if let Some(sig) = self
@@ -963,7 +909,7 @@ impl<'tcx> DerefDelegate<'_, 'tcx> {
                 } else {
                     return false;
                 }
-            }
+            },
             ExprKind::Call(func, call_args) => {
                 if let Some(sig) = expr_sig(self.cx, func) {
                     call_args
@@ -974,7 +920,7 @@ impl<'tcx> DerefDelegate<'_, 'tcx> {
                 } else {
                     return false;
                 }
-            }
+            },
             _ => return false,
         };
 
@@ -997,8 +943,7 @@ impl<'tcx> Delegate<'tcx> for DerefDelegate<'_, 'tcx> {
             }
 
             let start_span = Span::new(self.next_pos, span.lo(), span.ctxt(), None);
-            let mut start_snip =
-                snippet_with_applicability(self.cx, start_span, "..", &mut self.applicability);
+            let mut start_snip = snippet_with_applicability(self.cx, start_span, "..", &mut self.applicability);
 
             // identifier referring to the variable currently triggered (i.e.: `fp`)
             let ident_str = self.cx.tcx.hir_name(id).to_string();
@@ -1027,14 +972,11 @@ impl<'tcx> Delegate<'tcx> for DerefDelegate<'_, 'tcx> {
                     match &parent_expr.kind {
                         // given expression is the self argument and will be handled completely by the compiler
                         // i.e.: `|x| x.is_something()`
-                        ExprKind::MethodCall(_, self_expr, ..)
-                            if self_expr.hir_id == cmt.hir_id =>
-                        {
-                            let _: fmt::Result =
-                                write!(self.suggestion_start, "{start_snip}{ident_str_with_proj}");
+                        ExprKind::MethodCall(_, self_expr, ..) if self_expr.hir_id == cmt.hir_id => {
+                            let _: fmt::Result = write!(self.suggestion_start, "{start_snip}{ident_str_with_proj}");
                             self.next_pos = span.hi();
                             return;
-                        }
+                        },
                         // item is used in a call
                         // i.e.: `Call`: `|x| please(x)` or `MethodCall`: `|x| [1, 2, 3].contains(x)`
                         ExprKind::Call(_, call_args) | ExprKind::MethodCall(_, _, call_args, _) => {
@@ -1050,18 +992,14 @@ impl<'tcx> Delegate<'tcx> for DerefDelegate<'_, 'tcx> {
                                 // to suggest ampersand, but full identifier that includes projection is required
                                 let has_field_or_index_projection =
                                     cmt.place.projections.iter().any(|proj| {
-                                        matches!(
-                                            proj.kind,
-                                            ProjectionKind::Field(..) | ProjectionKind::Index
-                                        )
+                                        matches!(proj.kind, ProjectionKind::Field(..) | ProjectionKind::Index)
                                     });
 
                                 // no need to bind again if the function doesn't take arg by double ref
                                 // and if the item is already a double ref
                                 let ident_sugg = if !call_args.is_empty()
                                     && !takes_arg_by_double_ref
-                                    && (self.closure_arg_is_type_annotated_double_ref
-                                        || has_field_or_index_projection)
+                                    && (self.closure_arg_is_type_annotated_double_ref || has_field_or_index_projection)
                                 {
                                     let ident = if has_field_or_index_projection {
                                         ident_str_with_proj
@@ -1078,7 +1016,7 @@ impl<'tcx> Delegate<'tcx> for DerefDelegate<'_, 'tcx> {
                             }
 
                             self.applicability = Applicability::Unspecified;
-                        }
+                        },
                         _ => (),
                     }
                 }
@@ -1169,10 +1107,7 @@ mod test {
 
     #[test]
     fn make_return_transform_sugg_into_a_return_call() {
-        assert_eq!(
-            "return function_call()",
-            SUGGESTION.make_return().to_string()
-        );
+        assert_eq!("return function_call()", SUGGESTION.make_return().to_string());
     }
 
     #[test]
@@ -1185,11 +1120,7 @@ mod test {
         let sugg = Sugg::BinOp(AssocOp::Binary(ast::BinOpKind::Add), "1".into(), "1".into());
         assert_eq!("(1 + 1)", sugg.maybe_paren().to_string());
 
-        let sugg = Sugg::BinOp(
-            AssocOp::Binary(ast::BinOpKind::Add),
-            "(1 + 1)".into(),
-            "(1 + 1)".into(),
-        );
+        let sugg = Sugg::BinOp(AssocOp::Binary(ast::BinOpKind::Add), "(1 + 1)".into(), "(1 + 1)".into());
         assert_eq!("((1 + 1) + (1 + 1))", sugg.maybe_paren().to_string());
     }
 

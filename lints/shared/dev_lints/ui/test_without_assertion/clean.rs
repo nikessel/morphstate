@@ -112,10 +112,7 @@ fn assertion_in_closure() {
 
 #[test]
 fn assertion_inside_another_macro() {
-    let v = vec![{
-        assert!(parse("1").is_ok());
-        1
-    }];
+    let v = vec![{ assert!(parse("1").is_ok()); 1 }];
     let _ = v;
 }
 

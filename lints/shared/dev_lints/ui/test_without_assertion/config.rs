@@ -14,8 +14,7 @@ fn configured_helper() {
 }
 
 #[test]
-fn default_helper_no_longer_counts() {
-    // FIRE
+fn default_helper_no_longer_counts() { // FIRE
     check_positive(1);
 }
 
