@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "Where the data that exists only in one state is kept in the value, and how code reads it. States that hold their own data are what nikessel found missing in other crates (EV-002), so this is the core of morphstate's API.",
-    "overview": "In session 1 nikessel said what they found lacking: states that hold the data existing only in that state, instead of optional fields on a shared struct (NEED-002). So each state type, such as `Placed { address }`, holds data, and the typestate type must hold a value of its current state somewhere.\n\nThe place can be a field the author declares, a field the macro adds, or methods the macro generates. The author's code reads that data in every method of that state, and it shows in the public API when the field is public. It touches TYPE-R003, TYPE-R004 and TRANS-R003. A state parameter used only through `PhantomData` holds no data in any state (TYPE-D003).",
+    "overview": "In session 1 nikessel said what they found lacking: states that hold the data existing only in that state, instead of optional fields on a shared struct (NEED-002). So each state type, such as `Placed { address }`, holds data, and the typestate type must hold a value of its current state somewhere.\n\nThe place can be a field the author declares, a field the macro adds, or methods the macro generates. The author's code reads that data in every method of that state, and it shows in the public API when the field is public. A state parameter used only through `PhantomData` holds no data in any state (TYPE-D003).",
     "detail": "```rust\npub struct Placed { pub address: String }\n\n#[typestate(S)]\npub struct Order<S> { pub id: u64, pub stage: S }   // a field the author declares\n\n// in state Placed:\nlet a = &order.stage.address;\n```\n\nA generated field (`statum`'s way) or accessors (`order.placed().address`) keep the struct as written free of the state, at the cost of a name the author did not choose. A field attribute (`#[state] stage: S`) marks the field explicitly. The hard case for every shape: two fields that both hold `S`, which no shape can rebuild without a rule for which gets the new data.",
     "record": "Session-2 question 2 of the briefing (EV-003), which was written to put to nikessel before any options were shown. On 2026-11-26 nikessel handed the open questions of the sessions to the agent, and this one was decided in the agent's batch of that day (commit 3ffc7ec).",
     "refs": [
@@ -92,6 +92,18 @@
     {
       "date": "2026-12-05",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

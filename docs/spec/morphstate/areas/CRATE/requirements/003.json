@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "The macros may pass on unsafe code the author wrote, but must add none of their own (NEED-010), so that safe input gives safe output.",
-    "overview": "It covers every expansion of the three macros: the count of `unsafe` tokens in the output is at most the count in the input. It does not judge the user's own unsafe code.\n\nrustc does not lint unsafe code that comes from another crate's macro (EV-005), so `#![forbid(unsafe_code)]` in a user crate cannot hold it; the test compares tokens instead. It holds only for the inputs the tests expand.",
+    "overview": "It covers every expansion of the three macros: every `unsafe` token in the output must start where an `unsafe` token of the input does, so each one is the author's own. It does not judge the user's own unsafe code.\n\nrustc does not lint unsafe code that comes from another crate's macro (EV-005), so `#![forbid(unsafe_code)]` in a user crate cannot hold it; the test compares tokens instead. It holds only for the inputs the tests expand.",
     "record": "Drafted on 2026-11-26 (commit 935cd3e) from NEED-010. An earlier draft of CRATE-D004 held it with a sample crate under `#![forbid(unsafe_code)]`; the spike of EV-005, run the same day after an independent review, showed that such a crate passes whatever the macros add, so the requirement was written with the token test.",
     "refs": [
       {
@@ -69,6 +69,18 @@
     {
       "date": "2026-12-05",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

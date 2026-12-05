@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "Where morphstate's own documentation shows a state diagram, so that a reader meets the feature. A first-time reader lands on the crate's main page and may never open a section further down.",
-    "overview": "morphstate is one crate (CRATE-D001), so its main page on docs.rs is the crate documentation in `src/lib.rs`, and its page on `crates.io` is the README. GitHub and `crates.io` draw a Mermaid block in a README themselves; docs.rs needs the script of DOC-D001.\n\nThe diagram can sit in a section on diagrams, right after the first example, or in the README as an image or a Mermaid block. Whatever it shows must match what the macros give, or it misleads. It touches DOC-R011 and DOC-R013, and replaces DOC-D003.",
+    "overview": "morphstate is one crate (CRATE-D001), so its main page on docs.rs is the crate documentation in `src/lib.rs`, and its page on `crates.io` is the README. GitHub and `crates.io` draw a Mermaid block in a README themselves; docs.rs needs the script of DOC-D001.\n\nThe diagram can sit in a section on diagrams, right after the first example, or in the README as an image or a Mermaid block. Whatever it shows must match what the macros give, or it misleads. It replaces DOC-D003.",
     "record": "DOC-D003 put the diagram in a section on diagrams of the crate documentation. On 2026-12-03 nikessel said, of that pull request, that the diagrams belong on the main page, where a reader lands on `crates.io` for the first time, and asked that the README be closer to the documentation.",
     "refs": [
       {
@@ -45,6 +45,18 @@
     {
       "date": "2026-12-05",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "nikessel's answers in session 1 (2026-11-23) on who morphstate is for, what it gives, its risk, footprint, non-goals and dimensions, and their review of the needs.",
-    "overview": "A summary of what nikessel said, written at `options:human_first`, before any options were shown; not a transcript. Every need, non-goal and the dimension rest on it, as do DIAG-D001, CRATE-D004, MACRO-D003 and MACRO-R003's use of stock Clippy before a dylint lint.",
+    "overview": "A summary of what nikessel said, written at `options:human_first`, before any options were shown; not a transcript. Every need, non-goal and the dimension rest on it, as do CRATE-D004, DIAG-D001, MACRO-D003, TYPE-D006, TYPE-D007 and MACRO-R003's use of stock Clippy before a dylint lint.",
     "as_of": {
       "revision": "e11b1b65c3d3"
     }
@@ -35,6 +35,18 @@
       "date": "2026-12-03",
       "act": "reviewed",
       "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",

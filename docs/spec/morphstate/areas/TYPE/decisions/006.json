@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "What kinds of type may be a state: unit structs, structs with data, enums, generic types, types with lifetimes, or only markers the macro generates. It decides how much data a state can hold and how states are written.",
-    "overview": "A state is the type a state parameter takes in a given value, such as `Cart` in `Order<Cart>`. Session 1 (EV-002) made states that hold their own data the point of morphstate, and WONT-006 excludes an enum only as the typestate type itself, not as a state.\n\nThe macro sees a state as tokens, so a generic state (`Tagged<u8>`) or one with a lifetime (`Borrowed<'a>`) is a token tree like any other; a lifetime in a state must be a lifetime parameter of the struct or the impl, which is plain Rust. Lifetimes and const parameters of the struct pass through (TYPE-D001). Comparable crates (EV-003): `state-shift` generates unit markers from a list of names, so its states hold no data; `statum` turns enum variants into structs. Narrowing what a state may be later breaks users. It touches TYPE-R012.",
+    "overview": "A state is the type a state parameter takes in a given value, such as `Cart` in `Order<Cart>`. Session 1 (EV-002) made states that hold their own data the point of morphstate, and WONT-006 excludes an enum only as the typestate type itself, not as a state.\n\nThe macro sees a state as tokens, so a generic state (`Tagged<u8>`) or one with a lifetime (`Borrowed<'a>`) is a token tree like any other; a lifetime in a state must be a lifetime parameter of the struct or the impl, which is plain Rust. Lifetimes and const parameters of the struct pass through (TYPE-D001). Comparable crates (EV-003): `state-shift` generates unit markers from a list of names, so its states hold no data; `statum` turns enum variants into structs. Narrowing what a state may be later breaks users.",
     "detail": "```rust\nstruct Cart;                         // unit\nstruct Placed { address: String }    // data\nstruct Paid(u64);                    // tuple\nenum Outcome { Won, Lost }           // enum\nstruct Tagged<T>(T);                 // generic\nstruct Borrowed<'a>(&'a str);        // lifetime\n\n#[typestate(S)] struct Order<'a, S> { stage: S, note: &'a str }\nimpl<'a> Order<'a, Borrowed<'a>> { .. }\n```",
     "record": "Session-2 question 6 of the briefing (EV-003), which was written to put to nikessel before any options were shown. On 2026-11-26 nikessel handed the open questions of the sessions to the agent, and this one was decided in the agent's batch of that day (commit 3ffc7ec).",
     "refs": [
@@ -92,6 +92,18 @@
     {
       "date": "2026-12-05",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

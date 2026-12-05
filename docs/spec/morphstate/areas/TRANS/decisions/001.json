@@ -9,7 +9,7 @@
     "summary": "How an author marks which methods are transitions and which change of state each makes: one state parameter, several at once, with an error state, or two state parameters in the same state.",
     "overview": "A transition is a method that takes the value in one state and returns it in another. The macro has to learn, for each such method, which state parameter changes, from which state and to which.\n\nThe old crate (EV-001) put `#[transitions]` on an inherent impl and `#[transition(A => B)]` on each method, with `A => B, X => Y` for two state parameters at once and `A => B else F` for an error state. It had no way to say which state parameter changes when two of them are in the same state, as in `impl Order<Cart, Cart>`; the session-2 briefing (EV-003, Dimensions) left that case open.\n\nHow an impl reaches its struct is MACRO-D001; how the changed parameter is found from the old state is TRANS-D006; what the body returns is TRANS-D003 and TRANS-D004.",
     "detail": "The cases a syntax must cover, written in the old crate's form where it had one:\n\n```rust\n#[transitions]\nimpl<P> Order<Placed, P> {\n    #[transition(Placed => Shipped)]\n    pub fn ship(self, tracking: String) -> _ { Shipped { address: self.stage.address, tracking } }\n}\n#[transitions]\nimpl Order<Cart, Unpaid> {\n    #[transition(Cart => Placed, Unpaid => Paid)]            // two state parameters\n    pub fn checkout(self) -> _ { (Placed, Paid) }\n    #[transition(Cart => Placed else Failed)]                // an error state\n    pub fn place(self) -> Result<_, _> { .. }\n}\n```\n\nThe hard case: `impl Order<Cart, Cart>` with `#[transition(Cart => Paid)]` names no parameter, and both are in `Cart`. A syntax either always names the parameter, names it only where needed (`P: Cart => Paid`), or leaves this case unsupported.\n\nThings a syntax must also say: what happens to `#[transition]` outside such an impl, on a trait impl, on a method that changes one parameter twice, and whether an error state can go with several changes, where the error could be the data of one error state only.",
-    "record": "Decided in the agent's batch of 2026-11-26 (commit 3ffc7ec), after nikessel handed the open questions of the sessions to the agent; no briefing question had been put to nikessel for transitions. The rule that an error state goes with one change was found while building; TRANS-D004 holds its history.",
+    "record": "Decided in the agent's batch of 2026-11-26 (commit 3ffc7ec), after nikessel handed the open questions of the sessions to the agent; no briefing question had been put to nikessel for transitions.",
     "refs": [
       {
         "item": "EV-001",
@@ -80,6 +80,18 @@
     {
       "date": "2026-12-05",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

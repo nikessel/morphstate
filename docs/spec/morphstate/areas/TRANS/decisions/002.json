@@ -7,8 +7,8 @@
   },
   "context": {
     "summary": "How the return type of a transition names the value in its new state: written out in full by the author, or with a placeholder that the macro fills in.",
-    "overview": "The type of the new value follows from the impl's type and the transition attribute: in `impl<P> Order<Placed, P>`, `#[transition(Placed => Shipped)]` gives `Order<Shipped, P>`. A return type can repeat that, or leave it to the macro.\n\nThe old crate (EV-001) used `_` in place of the new value, inside `Result` and `Option` too. `_` in a return type is not valid Rust (E0121), so only a macro can give it a meaning, and a method without the transition attribute cannot use it by accident.\n\nEither way the generated method has a full return type, which rustdoc shows. The kinds of return type are TRANS-D004; the type of the body is TRANS-D003.",
-    "detail": "For `impl<P> Order<Placed, P>` and `#[transition(Placed => Shipped)]`:\n\n| Written | Generated |\n|---|---|\n| `-> _` | `-> Order<Shipped, P>` |\n| `-> Result<_, E>` | `-> Result<Order<Shipped, P>, E>` |\n| `-> Option<_>` | `-> Option<Order<Shipped, P>>` |\n| `-> Order<Shipped, P>` | (the same, if written out) |\n\nThe hard cases for a full type: an impl that leaves a state parameter to its default (TRANS-D006) must still write it, and the macro must check that what is written agrees with the attribute, or the two can drift. The hard case for a placeholder: a reader of the source sees `_` and must look at the attribute or the docs for the type.",
+    "overview": "The type of the new value follows from the impl's type and the transition attribute: in `impl<P> Order<Placed, P>`, `#[transition(Placed => Shipped)]` gives `Order<Shipped, P>`. A return type can repeat that, or leave it to the macro.\n\nThe old crate (EV-001) used `_` in place of the new value, inside `Result` and `Option` too. `_` in a return type is not valid Rust on its own (E0121): a macro has to replace it before the compiler sees it.\n\nThe kinds of return type are TRANS-D004; the type of the body is TRANS-D003.",
+    "detail": "For `impl<P> Order<Placed, P>` and `#[transition(Placed => Shipped)]`:\n\n| Written | Generated |\n|---|---|\n| `-> _` | `-> Order<Shipped, P>` |\n| `-> Result<_, E>` | `-> Result<Order<Shipped, P>, E>` |\n| `-> Option<_>` | `-> Option<Order<Shipped, P>>` |\n| `-> Order<Shipped, P>` | (the same, if written out) |\n\nThe hard cases for a full type: an impl that leaves a state parameter to its default (TRANS-D006) must still write it, and the macro must check that what is written agrees with the attribute, or the two can drift. The hard cases for a placeholder: a reader of the source sees `_` and must look at the attribute or the docs for the type, and a tool that does not expand macros, such as an IDE without it, reports the `_` as an error.",
     "record": "Decided in the agent's batch of 2026-11-26 (commit 3ffc7ec), after nikessel handed the open questions of the sessions to the agent. The placeholder is the old crate's (EV-001).",
     "refs": [
       {
@@ -88,6 +88,18 @@
     {
       "date": "2026-12-05",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

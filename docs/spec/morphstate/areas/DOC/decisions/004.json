@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "What the `diagram` option of the typestate attribute does when the `diagrams` feature is off. It decides whether the option silently does nothing or tells the author the diagrams are off.",
-    "overview": "With the feature on (DOC-D002), `#[typestate(S, diagram = false)]` keeps the diagrams off for one struct. With the feature off there are no diagrams, so the option has nothing to do. It can be accepted and ignored, or be a compile error.\n\nThe macros learn whether the feature is on from Cargo at their own build, so the same source can be accepted in one build and rejected in another. It touches DOC-R012.",
+    "overview": "With the feature on (DOC-D002), `#[typestate(S, diagram = false)]` keeps the diagrams off for one struct. With the feature off there are no diagrams, so the option has nothing to do. It can be accepted and ignored, or be a compile error.\n\nThe macros learn whether the feature is on from Cargo at their own build, so the same source can be accepted in one build and rejected in another.",
     "record": "On 2026-12-03, reviewing the pull request of the feature, nikessel said that without the `diagrams` feature the `diagram` option should not exist at all. The first code of the feature accepted the option and ignored it.",
     "refs": [
       {
@@ -45,6 +45,18 @@
     {
       "date": "2026-12-05",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "Which items the typestate attribute accepts as a typestate type: structs with named fields, tuple structs, unit structs, or others. Session 1 settled part of it; the rest decides how the data field is found.",
-    "overview": "In session 1 (EV-002, Not for) nikessel ruled that tuple structs are to be supported and that an enum is not a typestate type (WONT-006). The old crate accepted structs with named fields only (EV-003, Shapes).\n\nIn a tuple struct the data field has no name, so it must be found by its type, and a transition rebuilds the struct by position. A unit struct has no field to name a state parameter, which rustc rejects as an unused parameter anyway. A union is a struct-like item whose fields can only be moved out with `unsafe`, which NEED-010 and CRATE-R003 rule out of generated code. It touches TYPE-R010 and TYPE-R011.",
+    "overview": "In session 1 (EV-002, Not for) nikessel ruled that tuple structs are to be supported and that an enum is not a typestate type (WONT-006). The old crate accepted structs with named fields only (EV-003, Shapes).\n\nIn a tuple struct the data field has no name, so it must be found by its type, and a transition rebuilds the struct by position. A unit struct has no field to name a state parameter, which rustc rejects as an unused parameter anyway. A union is a struct-like item whose fields can only be moved out with `unsafe`, which NEED-010 and CRATE-R003 rule out of generated code.",
     "detail": "```rust\n#[typestate(S)]\nstruct Order<S>(u64, S);          // the data field is .1, found by its type\n\n// in state Placed:\nlet a = &order.1.address;\n// a transition rebuilds by index:\nOrder(self.0, new_data)\n```",
     "record": "Session-2 question 7 of the briefing (EV-003), which was written to put to nikessel before any options were shown. On 2026-11-26 nikessel handed the open questions of the sessions to the agent, and this one was decided in the agent's batch of that day (commit 3ffc7ec).",
     "refs": [
@@ -88,6 +88,18 @@
     {
       "date": "2026-12-05",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

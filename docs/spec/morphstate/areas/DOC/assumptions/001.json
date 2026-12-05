@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "The diagrams of DOC-D001 assume that docs.rs runs the inline script a typestate type's docs hold, and that Mermaid, loaded by it, draws there.",
-    "overview": "Half is checked: docs.rs sent no Content-Security-Policy on 2026-11-26, so an inline script runs (EV-004). Whether Mermaid then draws needs a published crate. If it does not, the diagrams show as text, as the signpost says. DOC-D001, DOC-D005 and DOC-R002 rest on it.",
+    "overview": "Half is checked: docs.rs sent no Content-Security-Policy on 2026-11-26, so an inline script runs (EV-004). Whether Mermaid then draws needs a published crate. If it does not, the diagrams show as text, as the signpost says. DOC-D001 rests on it; DOC-R002 and one option of DOC-D005 name it.",
     "refs": [
       {
         "item": "EV-004",
@@ -36,6 +36,18 @@
       "date": "2026-11-26",
       "act": "status",
       "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",

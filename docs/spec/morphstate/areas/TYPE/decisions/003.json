@@ -7,8 +7,8 @@
   },
   "context": {
     "summary": "Which fields of a typestate type may name a state parameter, and what happens to each when the state changes. A field the macro cannot rebuild for the new state would lose data or fail to compile in generated code.",
-    "overview": "A change of state builds a new value of the struct with another type in place of the state parameter, so every field that names that parameter must be rebuilt. Three kinds are clear: a data field whose whole type is the parameter (TYPE-D002), which gets the new state's data; a marker field, a `PhantomData<..>` that names the parameter, which can be made anew; and a plain field that names no state parameter, which moves unchanged.\n\nOther fields, such as `Option<S>`, `Vec<S>`, `Box<S>`, `&S` or `(S, u8)`, have no obvious meaning in the new state. The old crate rejected them (EV-003, How a field relates to a dimension, and point 1 of what went wrong). How `PhantomData` is recognised is MACRO-D002. It touches TYPE-R003, TYPE-R005, TRANS-R002 and TRANS-R004.",
-    "detail": "```rust\n#[typestate(S, P)]\nstruct Order<S, P> {\n    id: u64,                               // plain: moved\n    stage: S,                              // data: gets the new state\n    _pay: PhantomData<fn() -> P>,          // marker: made anew when P changes\n    history: Vec<S>,                       // ? no rule for Vec<Cart> -> Vec<Placed>\n}\n```\n\nA state that holds optional data can write `Option` inside the state type (`struct Placed { note: Option<String> }`). A state parameter with neither a data nor a marker field is rejected by rustc as unused (E0392). Allowing more shapes later is additive.",
+    "overview": "A change of state builds a new value of the struct with another type in place of the state parameter, so every field that names that parameter must be rebuilt. Three kinds of field each have a rule a macro could follow: a data field whose whole type is the parameter (TYPE-D002), which gets the new state's data; a marker field, a `PhantomData<..>` that names the parameter, which can be made anew; and a plain field that names no state parameter, which moves unchanged.\n\nOther fields, such as `Option<S>`, `Vec<S>`, `Box<S>`, `&S` or `(S, u8)`, need a rule of their own if they are accepted: an `Option<S>` could become `None`, a `Vec<S>` could be emptied, or the field could be refused. The old crate refused them (EV-003, How a field relates to a dimension, and point 1 of what went wrong). How `PhantomData` is recognised is MACRO-D002.",
+    "detail": "```rust\n#[typestate(S, P)]\nstruct Order<S, P> {\n    id: u64,                               // plain: moved\n    stage: S,                              // data: gets the new state\n    _pay: PhantomData<fn() -> P>,          // marker: made anew when P changes\n    history: Vec<S>,                       // ? no rule for Vec<Cart> -> Vec<Placed>\n}\n```\n\nA state that holds optional data can write `Option` inside the state type (`struct Placed { note: Option<String> }`). A state parameter with neither a data nor a marker field is rejected by rustc as unused (E0392).",
     "record": "Session-2 question 3 of the briefing (EV-003), which was written to put to nikessel before any options were shown. On 2026-11-26 nikessel handed the open questions of the sessions to the agent, and this one was decided in the agent's batch of that day (commit 3ffc7ec).",
     "refs": [
       {
@@ -92,6 +92,18 @@
     {
       "date": "2026-12-05",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

@@ -6,8 +6,8 @@
     }
   },
   "context": {
-    "summary": "Whether the first release generates an \"erased\" enum that can hold a value in any combination of its states. It lets a value whose state is known only at run time be stored and matched, which typestate types otherwise cannot.",
-    "overview": "A typestate value's state is part of its type, so `Order<Cart>` and `Order<Placed>` cannot share a `Vec` or a struct field. An erased enum has one variant per combination of listed states and converts to and from each, so code can store mixed values and match on them later.\n\nThe old crate generated one, capped at 64 variants (EV-001). It needs a closed state list for every state parameter (TYPE-D004). None of NEED-001 to NEED-010 asks for it. WONT-008 rules out a state machine at run time; an erased enum holds a value's state as its variant, which sits near that line. Its variants could need a trait at run time, which would touch CRATE-D001. Adding it later is a new option in the attribute.",
+    "summary": "Whether morphstate generates an \"erased\" enum that can hold a value in any combination of its states. It lets a value whose state is known only at run time be stored and matched, which typestate types otherwise cannot.",
+    "overview": "A typestate value's state is part of its type, so `Order<Cart>` and `Order<Placed>` cannot share a `Vec` or a struct field. An erased enum has one variant per combination of listed states and converts to and from each, so code can store mixed values and match on them later.\n\nThe old crate generated one, capped at 64 variants (EV-001). It needs a closed state list for every state parameter (TYPE-D004). An erased enum holds a value's state as its variant, at run time; WONT-008 rules out a state machine at run time. Its variants could need a trait at run time, which would touch CRATE-D001.",
     "detail": "```rust\n#[typestate(S: Stage in [Cart, Placed], erased)]\nstruct Order<S> { .. }\n// generates:\nenum OrderAny { Cart(Order<Cart>), Placed(Order<Placed>) }\nimpl From<Order<Cart>> for OrderAny { .. }\nimpl TryFrom<OrderAny> for Order<Cart> { .. }\n```\n\nThe number of variants is the product of the list lengths, so two parameters of eight states each give 64.",
     "record": "Not one of the session-2 questions: the briefing (EV-003) left the erased enum to a later session. It was decided in the agent's batch of 2026-11-26 (commit 3ffc7ec), after nikessel handed the open questions to the agent. nikessel built the feature in the old crate and said nothing on it in this spec before it was decided.",
     "refs": [
@@ -128,14 +128,38 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
-  "question": "Should the first release generate an enum that holds a value in any of its states?",
+  "question": "Should morphstate generate an enum that holds a value in any of its states?",
   "options": {
     "erased-enum": {
       "summary": "An enum with one variant for each combination of listed states, as the old crate generated.",
       "gain": "Values in different states can share a collection or a field and be matched later, which the old crate's users had.",
-      "cost": "A large generated API with a cap on variants, which needs closed lists and may need a trait at run time.",
+      "cost": "A large generated API with a cap on variants, which needs closed lists, may need a trait at run time, and comes close to the run-time state that WONT-008 rules out; no need names it.",
       "shapes": [
         {
           "level": "summary",

@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "How an author says which generic parameters of a struct are its states, and whether the struct may have generic parameters that are not. It is the first thing an author writes, so it shapes every typestate type.",
-    "overview": "A typestate type is a struct whose type parameters say which state a value is in, so that methods exist only in valid states (NEED-001). A state parameter is a type parameter that stands for a state; changing state means changing that parameter. NEED-004 asks for several independent state parameters on one struct.\n\nA struct may also need type parameters of its own (the type of an id), lifetimes and const parameters, which must pass through every change of state unchanged. The declaration has to tell these apart from state parameters, at the top of the struct where a reader looks first. The attribute's syntax is public, so a change later breaks users. It touches TYPE-R001, TYPE-R002 and TYPE-R013.",
+    "overview": "A typestate type is a struct whose type parameters say which state a value is in, so that methods exist only in valid states (NEED-001). A state parameter is a type parameter that stands for a state; changing state means changing that parameter. NEED-004 asks for several independent state parameters on one struct.\n\nA struct may also need type parameters of its own (the type of an id), lifetimes and const parameters, which must pass through every change of state unchanged. The declaration has to tell these apart from state parameters. The attribute's syntax is public, so a change later breaks users.",
     "detail": "The shapes, on one struct:\n\n```rust\n#[typestate(S, P)]                       // named in the attribute\nstruct Order<'a, T, S, P, const N: usize> { .. }\n\nstruct Order<#[state] S, #[state] P, T>  // marked on each parameter\n\n#[typestate]                             // every type parameter is a state\nstruct Order<S, P> { .. }\n```\n\nComparable crates (EV-003): `statum` takes the first generic parameter only; `state-shift` generates the state parameters itself; `typestate` allows one automaton per module. The old crate used the word \"dimension\" where this spec says state parameter.",
     "record": "Session-2 question 1 of the briefing (EV-003), which was written to put to nikessel before any options were shown. On 2026-11-26 nikessel handed the open questions of the sessions to the agent, and this one was decided in the agent's batch of that day (commit 3ffc7ec).",
     "refs": [
@@ -84,6 +84,18 @@
     {
       "date": "2026-12-05",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

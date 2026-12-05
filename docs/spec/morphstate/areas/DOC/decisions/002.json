@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "Whether every typestate type gets the state diagrams and their script, or only a build that asks for them. The diagrams add a script and a CDN load to each type's docs page.",
-    "overview": "A Cargo feature is a named switch in `Cargo.toml` that a dependent crate turns on. Cargo unites features across a build: if any crate of a build turns a feature on, every crate of that build gets it. So a feature of morphstate cannot be on for one user crate and off for another in the same build.\n\nThe diagrams of DOC-D001 put an inline script in the docs of each typestate type, which loads Mermaid from a CDN when the page opens. `#[typestate(S, diagram = false)]` keeps them off for one struct. Without a feature, the macros cannot tell whether a build wants the diagrams.\n\nIt touches DOC-R001, DOC-R002, DOC-R009 and DOC-R010, and how morphstate's own documentation shows a diagram (DOC-D005).",
+    "overview": "A Cargo feature is a named switch in `Cargo.toml` that a dependent crate turns on. Cargo unites features across a build: if any crate of a build turns a feature on, every crate of that build gets it. So a feature of morphstate cannot be on for one user crate and off for another in the same build.\n\nThe diagrams of DOC-D001 put an inline script in the docs of each typestate type, which loads Mermaid from a CDN when the page opens. `#[typestate(S, diagram = false)]` keeps them off for one struct. Without a feature, the macros cannot tell whether a build wants the diagrams.\n\nIt touches how morphstate's own documentation shows a diagram (DOC-D005).",
     "record": "On 2026-12-03, after the first spec and code pull requests merged, nikessel asked to check that the state diagrams are a feature, to leave it off by default, and to show the diagrams in morphstate's own documentation. The first code had no feature: every typestate type got the diagrams, and only `diagram = false` turned them off for one struct. nikessel did not name the feature.",
     "refs": [
       {
@@ -45,6 +45,18 @@
     {
       "date": "2026-12-05",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

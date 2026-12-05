@@ -7,9 +7,9 @@
   },
   "context": {
     "summary": "Which receivers a transition method may take: the value itself, a borrow, or a smart pointer such as `Box<Self>`.",
-    "overview": "A transition changes the type of the value: `Order<Cart>` becomes `Order<Placed>`. The receiver decides what the caller gives up and what it gets back.\n\nSession 1 (EV-002, Review of the needs) ruled that a transition moves the value by default, and that an author who needs the old value clones it before the call. The old crate (EV-001) took `self`.\n\nThe rule concerns methods with `#[transition]` only; other methods in a `#[transitions]` impl keep whatever receiver they have (TRANS-R023).",
-    "detail": "What each receiver would mean:\n\n- `self` / `mut self` (also written `self: Self`): the old value is consumed, the new one returned.\n- `&mut self`: the borrowed place has type `Order<Cart>` and cannot hold an `Order<Placed>`; the method could only return a new value built from clones.\n- `self: Box<Self>`: the method would return `Box<Order<Placed>>`, so the macro must rebuild the box around the new type, and the same for `Rc`, `Arc` and `Pin`.\n- No receiver: nothing to change.\n\nA rule that allows only `self` can admit `Box<Self>` later without breaking code.",
-    "record": "Decided in the agent's batch of 2026-11-26 (commit 3ffc7ec), after nikessel handed the open questions of the sessions to the agent, resting on nikessel's session-1 ruling (EV-002).",
+    "overview": "A transition changes the type of the value: `Order<Cart>` becomes `Order<Placed>`. The receiver decides what the caller gives up and what it gets back.\n\nSession 1 (EV-002, Review of the needs) ruled that a transition moves the value by default, and that an author who needs the old value clones it before the call. The old crate (EV-001) took `self`.\n\nThe rule concerns methods with `#[transition]` only; other methods in a `#[transitions]` impl keep whatever receiver they have.",
+    "detail": "What each receiver would mean:\n\n- `self` / `mut self` (also written `self: Self`): the old value is consumed, the new one returned.\n- `&mut self`: the borrowed place has type `Order<Cart>` and cannot hold an `Order<Placed>`; the method could only return a new value built from clones.\n- `self: Box<Self>`: the method would return `Box<Order<Placed>>`, so the macro must rebuild the box around the new type, and the same for `Rc`, `Arc` and `Pin`.\n- No receiver: nothing to change.",
+    "record": "Decided in the agent's batch of 2026-11-26 (commit 3ffc7ec), after nikessel handed the open questions of the sessions to the agent; nikessel's session-1 ruling (EV-002) bears on it.",
     "refs": [
       {
         "item": "EV-002",
@@ -84,6 +84,18 @@
     {
       "date": "2026-12-05",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

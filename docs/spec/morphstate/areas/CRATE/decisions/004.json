@@ -7,8 +7,8 @@
   },
   "context": {
     "summary": "Which kinds of test and lint hold morphstate's requirements. A proc macro's worst bug is wrong code that compiles, which no ordinary test shows, so the kinds chosen decide which faults can slip through.",
-    "overview": "nikessel named the risk in session 1 (EV-002): a bug in a proc macro shows at compile time, but code that compiles when it should not goes unseen, since nobody writes the invalid call.\n\nThe kinds of check weighed, and what each can show:\n- compile-fail tests (`trybuild`): a sample that must not compile, with its expected error checked in;\n- tests at run time: each transition kind moves the fields and places the data;\n- snapshots (`insta`): the expanded code of a sample, reviewed when it changes;\n- a sample crate with `#![no_std]` (NEED-006);\n- a token check on each expansion for `unsafe` (NEED-010), since rustc does not lint unsafe code from another crate's macro (EV-005);\n- input mutated or random, which must give `Ok` or `Err` and never a panic (DIAG-D001);\n- Clippy's `disallowed_*` lists, so the macros read nothing but their input and keep no state (MACRO-D003);\n- a build with the oldest supported release (CRATE-D003).\n\nEach requirement names the check that holds it as its enforcer.",
-    "detail": "Shapes of the less common checks:\n\n```rust\n// the token check for unsafe code\nlet out = expand_typestate(attr, item.clone());\nassert!(count_unsafe(&out) <= count_unsafe(&item));\n```\n\n```rust\n// a mutation corpus: every input with one token tree deleted\nfor input in corpus() {\n    for i in 0..input.len() {\n        let _ = expand_transitions(delete_tree(&input, i)); // must not panic\n    }\n}\n```\n\n```toml\n# clippy.toml\ndisallowed-methods = [{ path = \"std::fs::read\", reason = \"a macro reads only its input\" }]\ndisallowed-types   = [{ path = \"std::sync::Mutex\", reason = \"a macro keeps no state\" }]\n```\n\nA fuzzer on random token streams finds panics without a written corpus, but almost no random stream is close to a valid input, so it rarely gets past the first token the parser expects. A mutation corpus starts from valid inputs and reaches each branch of the parser, at the cost of being only as broad as the corpus.\n\nA snapshot shows the expanded code exactly and catches any change to it, but it shows what code is generated, not that a wrong call fails to compile.",
+    "overview": "nikessel named the risk in session 1 (EV-002): a bug in a proc macro shows at compile time, but code that compiles when it should not goes unseen, since nobody writes the invalid call.\n\nThe kinds of check available, and what each can show:\n- compile-fail tests (`trybuild`): a sample that must not compile, with its expected error checked in;\n- tests at run time: each transition kind moves the fields and places the data;\n- snapshots (`insta`): the expanded code of a sample, reviewed when it changes;\n- a sample crate with `#![no_std]` (NEED-006);\n- a token check on each expansion for `unsafe` (NEED-010), since rustc does not lint unsafe code from another crate's macro (EV-005);\n- input mutated from valid samples, or random input from a fuzzer, which must give `Ok` or `Err` and never a panic (DIAG-D001);\n- Clippy's `disallowed_*` lists, so the macros read nothing but their input and keep no state (MACRO-D003);\n- a build with the oldest supported release (CRATE-D003).\n\nWhich of these to keep, and whether one kind can carry the rest, is the question.",
+    "detail": "Shapes of the less common checks:\n\n```rust\n// the token check for unsafe code\nlet out = expand_typestate(attr, item.clone());\n// every `unsafe` in the output starts where one in the input does\nassert!(unsafe_starts(&out).iter().all(|s| unsafe_starts(&item).contains(s)));\n```\n\n```rust\n// a mutation corpus: every input with one token tree deleted\nfor input in corpus() {\n    for i in 0..input.len() {\n        let _ = expand_transitions(delete_tree(&input, i)); // must not panic\n    }\n}\n```\n\n```toml\n# clippy.toml\ndisallowed-methods = [{ path = \"std::fs::read\", reason = \"a macro reads only its input\" }]\ndisallowed-types   = [{ path = \"std::sync::Mutex\", reason = \"a macro keeps no state\" }]\n```\n\nThe trade-offs: a fuzzer needs no written corpus and tries inputs nobody thought of, but needs a nightly toolchain and long runs to get far into a parser; a mutation corpus starts from valid inputs, but is only as broad as the corpus. A snapshot catches any change to the expanded code and doubles as an example, but approving one is a review by eye. Compile-fail tests pin rustc's error texts, which change between Rust releases. Every added kind is one more tool for a contributor to learn.",
     "record": "The question came from the agent's batch of decisions on 2026-11-26 (commit 3ffc7ec). In session 1 (EV-002, section Risk), nikessel first held that a proc macro bug is easy to spot because it shows at compile time; after discussion they agreed the risk is code that compiles when it should not, and asked that the spec say compile-fail tests hold it. On the rule that the macros read only their input, they asked for stock Clippy where it can, and a dylint lint only where it cannot. The unsafe token check was added after EV-005 found that a test crate with `#![forbid(unsafe_code)]` cannot show it.",
     "refs": [
       {
@@ -89,6 +89,18 @@
     {
       "date": "2026-12-05",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

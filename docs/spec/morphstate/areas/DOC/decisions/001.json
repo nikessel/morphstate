@@ -7,8 +7,8 @@
   },
   "context": {
     "summary": "How morphstate draws the state diagram that NEED-005 asks for in a typestate type's documentation. The hard part is that each macro sees one impl, while the diagram a reader wants covers every transition of the type.",
-    "overview": "A state diagram draws each state as a node and each transition as an edge. Mermaid is a JavaScript library that draws such diagrams from text; GitHub and `crates.io` draw a Mermaid block in markdown themselves, but rustdoc and docs.rs do not, so on a docs page a script has to load Mermaid.\n\nEach `#[transitions]` impl is expanded on its own (MACRO-D001), so no macro call sees all transitions of a type at once. The impls of one type meet only on the rendered page of the struct.\n\ndocs.rs sends no Content-Security-Policy, so an inline script in a doc comment runs (EV-004); whether Mermaid then draws on docs.rs is DOC-A001, not checked before a release. A state may be spelled `Tagged<u8>` or `crate::Cart`, which is no valid Mermaid node id, so ids need a scheme. DOC-R001 to DOC-R008 refine the result; DOC-D002 decides whether the diagrams are on by default.",
-    "detail": "A Mermaid block for one impl, as the macro could write it:\n\n```mermaid\nstateDiagram-v2\n    %% morphstate Order S\n    state \"Placed\" as s_Placed\n    state \"Shipped\" as s_Shipped\n    state \"Lost\" as s_Lost\n    s_Placed --> s_Shipped: ship\n    s_Placed --> s_Lost: ship fails\n```\n\nThe comment line marks the block with its type and state parameter, so a script on the struct's page can find every block of `Order`'s `S` and join them into one diagram. Node ids can be made from the spelling with every character other than an ASCII letter or digit escaped (`Tagged<u8>` becomes `s_Tagged_3c_u8_3e_`), so two spellings never share an id and an id does not depend on the other states of the diagram. Where the script does not run, the block shows as text, which still lists the edges.\n\nThe hard cases: a transition from a generic old state (`impl<S: Stage> Order<S>`), drawn from each listed state or from one node for any state; an edge to an error state; and the script running on a docs host that blocks inline scripts.\n\nThe alternatives move the joining elsewhere: the author lists the edges again on the struct, one attribute on a module sees the whole machine, an image is drawn at compile time, or a script in the page header reads rustdoc's HTML.",
+    "overview": "A state diagram draws each state as a node and each transition as an edge. Mermaid is a JavaScript library that draws such diagrams from text; GitHub and `crates.io` draw a Mermaid block in markdown themselves, but rustdoc and docs.rs do not, so on a docs page a script has to load Mermaid.\n\nEach `#[transitions]` impl is expanded on its own (MACRO-D001), so no macro call sees all transitions of a type at once. The impls of one type meet only on the rendered page of the struct.\n\ndocs.rs sends no Content-Security-Policy, so an inline script in a doc comment runs (EV-004); whether Mermaid then draws on docs.rs is DOC-A001, not checked before a release. A state may be spelled `Tagged<u8>` or `crate::Cart`, which is no valid Mermaid node id, so ids need a scheme. DOC-D002 decides whether the diagrams are on by default.",
+    "detail": "A Mermaid block for one impl, as the macro could write it:\n\n```mermaid\nstateDiagram-v2\n    %% morphstate Order S\n    state \"Placed\" as s_Placed\n    state \"Shipped\" as s_Shipped\n    state \"Lost\" as s_Lost\n    s_Placed --> s_Shipped: ship\n    s_Placed --> s_Lost: ship fails\n```\n\nThe comment line marks the block with its type and state parameter, so a script on the struct's page could find every block of `Order`'s `S` and join them into one diagram; where the script does not run, the block shows as text, which still lists the edges. Node ids could be made from the tokens of a state and numbered where two would clash, with the state as written as the label.\n\nThe hard cases: a transition from a generic old state (`impl<S: Stage> Order<S>`), drawn from each listed state or from one node for any state; an edge to an error state; and the script running on a docs host that blocks inline scripts.\n\nThe other shapes move the joining elsewhere, each with its own hard case:\n\n- Edges listed again on the struct, `#[typestate(S, edges = [Cart => Placed: place])]`: one macro sees the machine, but the list and the methods can disagree.\n- One attribute on a module: one call sees every impl, but the type and its impls must share an inline module.\n- An image drawn at compile time: no script, but no macro call sees every impl, and the macro needs a layout engine.\n- A script in the page header, wired in `[package.metadata.docs.rs]`: one script per page, but it reads rustdoc's HTML, and each author sets it up.\n- Only the diagram of each impl: plain markdown, but the reader joins the machine in their head.",
     "record": "The previous crate (EV-001) drew a diagram per impl and joined them with a header script (`docs/mermaid.html`) that the author wired into `[package.metadata.docs.rs]`; it read rustdoc's page structure, and node ids could collide. In session 1 (EV-002) nikessel said the diagrams help people understand the code, more so as more of it is written by AI. The question came from the agent's batch of decisions on 2026-11-26 (commit 3ffc7ec), with the docs.rs facts checked for it (EV-004).",
     "refs": [
       {
@@ -144,6 +144,30 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "question": "How should morphstate draw the state diagram of a typestate type?",
@@ -151,7 +175,7 @@
     "blocks-and-join": {
       "summary": "A marked Mermaid block for each impl, a script on the struct that joins and draws them, and text where the script does not run.",
       "gain": "The whole machine is drawn from the methods themselves, with nothing for the author to write or wire up, and the edges stay readable as text without the script.",
-      "cost": "It rests on an inline script that docs.rs runs today and may stop running (DOC-A001), and it loads Mermaid from a CDN when the page opens.",
+      "cost": "It rests on an inline script that docs.rs ran on 2026-11-26 (EV-004) and may stop running (DOC-A001), and it loads Mermaid from a CDN when the page opens.",
       "shapes": [
         {
           "level": "summary",
@@ -219,7 +243,7 @@
   },
   "rejected": {
     "edges-on-struct": "It repeats each transition and can disagree with the methods.",
-    "header-script": "It broke when `rustdoc` changed its pages, and each author had to set it up.",
+    "header-script": "It depends on the pages `rustdoc` writes, so a change to them can break it, and each author had to set it up.",
     "module-attribute": "MACRO-D001 already rejects one module for the machine.",
     "per-impl-only": "The reader would not see the whole machine, which NEED-005 asks for.",
     "svg": "No macro sees all impls at once, so it could only draw a part."

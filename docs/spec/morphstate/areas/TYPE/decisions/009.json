@@ -6,8 +6,8 @@
     }
   },
   "context": {
-    "summary": "Whether the first release generates methods whose body depends on the combination of states, callable from code generic over the states. It is how generic code would call one method on a value in any state.",
-    "overview": "For concrete states plain Rust already gives a method of one name in each state: `impl Order<Cart> { fn label(&self) .. }` and `impl Order<Placed> { fn label(&self) .. }`. What it does not give is calling `label` on `Order<S>` for any listed `S`; that needs a trait implemented once per combination of states.\n\nThe old crate generated that trait and its impls from three attributes (EV-001). None of NEED-001 to NEED-010 asks for it. WONT-005 (no traits generic over transitions) touches it but does not forbid it. Adding it later is additive.",
+    "summary": "Whether morphstate generates methods whose body depends on the combination of states, callable from code generic over the states. It is how generic code would call one method on a value in any state.",
+    "overview": "For concrete states plain Rust already gives a method of one name in each state: `impl Order<Cart> { fn label(&self) .. }` and `impl Order<Placed> { fn label(&self) .. }`. What it does not give is calling `label` on `Order<S>` for any listed `S`; that needs a trait implemented once per combination of states.\n\nThe old crate generated that trait and its impls from three attributes (EV-001). WONT-005 (no traits generic over transitions) touches it but does not forbid it.",
     "detail": "```rust\n// the old crate's shape\n#[state_trait] trait Label { fn label(&self) -> &str; }\n#[state_case(Cart)]   fn label(&self) -> &str { \"cart\" }\n#[state_case(Placed)] fn label(&self) -> &str { \"placed\" }\n\n// by hand\ntrait Label { fn label(&self) -> &str; }\nimpl Label for Order<Cart>   { fn label(&self) -> &str { \"cart\" } }\nimpl Label for Order<Placed> { fn label(&self) -> &str { \"placed\" } }\n```\n\nThe old crate reported a missing combination where the trait was used, not where the cases were declared (EV-001, Weak points).",
     "record": "Not one of the session-2 questions: the briefing (EV-003) left per-combination behaviour to a later session. It was decided in the agent's batch of 2026-11-26 (commit 3ffc7ec), after nikessel handed the open questions to the agent. nikessel said nothing on it before it was decided.",
     "refs": [
@@ -120,14 +120,38 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
-  "question": "Should the first release generate methods whose body depends on the combination of states?",
+  "question": "Should morphstate generate methods whose body depends on the combination of states?",
   "options": {
     "per-combination": {
       "summary": "The old `state_trait`, `state_case` and `uses` attributes, which give one trait method a body for each combination of states.",
       "gain": "Generic code over `S: Stage` can call one method, and the macro writes the trait and checks every combination has a body.",
-      "cost": "Three more attributes to document and test, with a hard error case for a missing combination.",
+      "cost": "Three more attributes to document and test, with a hard error case for a missing combination; no need names it.",
       "shapes": [
         {
           "level": "summary",

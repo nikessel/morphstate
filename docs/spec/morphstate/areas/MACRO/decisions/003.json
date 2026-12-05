@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "What enforces the rule that the macros read nothing but the tokens they are given: stock Clippy, or a lint of morphstate's own. The rule keeps expansion repeatable and free of hidden inputs.",
-    "overview": "A proc macro runs as ordinary code inside the compiler and can read files, the environment, the network or a clock, or keep state in a static between calls. Any of these makes an expansion depend on more than its input.\n\nClippy's `disallowed_methods`, `disallowed_types` and `disallowed_macros` lints, set up in `clippy.toml`, refuse named paths in the crate's own code. `dylint` runs lints a project writes itself, which can express rules Clippy's lists cannot, at the cost of a lint crate to keep. Neither sees inside dependencies; `proc-macro2`, `quote` and `syn` read nothing during expansion. It touches MACRO-R003 and MACRO-R004.",
+    "overview": "A proc macro runs as ordinary code inside the compiler and can read files, the environment, the network or a clock, or keep state in a static between calls. Any of these makes an expansion depend on more than its input.\n\nClippy's `disallowed_methods`, `disallowed_types` and `disallowed_macros` lints, set up in `clippy.toml`, refuse named paths in the crate's own code. `dylint` runs lints a project writes itself, which can express rules Clippy's lists cannot, at the cost of a lint crate to keep. Neither sees inside dependencies; `proc-macro2`, `quote` and `syn` read nothing during expansion.",
     "detail": "```toml\n# clippy.toml\ndisallowed-methods = [{ path = \"std::fs::read\", reason = \"a macro reads only its input\" }]\ndisallowed-types   = [{ path = \"std::sync::Mutex\", reason = \"a macro keeps no state\" }]\ndisallowed-macros  = [{ path = \"std::thread_local\", reason = \"a macro keeps no state\" }]\n```\n\nA list names paths, so a call it misses is allowed; the lists cover `std::fs`, `std::env`, `std::process`, `std::net`, the clocks, `std::sync`, `std::cell` and the `include_*` macros.",
     "record": "In session 1 (EV-002, Review of the needs, last point) nikessel ruled that the rule is enforced by stock Clippy if Clippy can, and by a `dylint` lint only if it cannot. Session 1 also gives that the macros read no clock and keep no state (Core dimensions). The decision transcribes that ruling.",
     "refs": [
@@ -69,6 +69,18 @@
     {
       "date": "2026-12-05",
       "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

@@ -7,8 +7,8 @@
   },
   "context": {
     "summary": "How the first value of a typestate type is made: whether there is a start state, and whether code may build a value in any state. It decides who controls where a value's life begins.",
-    "overview": "Point 7 of what went wrong in the old crate (EV-003): code that can see the fields can build a value in any combination of states, skipping the transitions. That is plain Rust for any struct with visible fields, and field visibility already limits it: with private fields, other modules can build only through constructors the author writes.\n\nA default on a state parameter (`S = Cart`) is plain Rust; TRANS-D006 reads it to find the old state. Comparable crates (EV-003): `statum` generates a builder for a state the caller names; `state-shift` makes the start state the default of each parameter; `typestate` infers a start state from a function that takes no `self`. WONT-001 excludes builders that check fields. A constructor can be added later without a break.",
-    "detail": "```rust\n#[typestate(S)]\npub struct Order<S = Cart> { id: u64, stage: S }   // private fields\n\nimpl Order<Cart> {\n    pub fn new(id: u64) -> Self { Order { id, stage: Cart } }   // the only way in from outside\n}\n```\n\nA generated `new` would need the data of each start state, which a default type does not give: `Placed { address }` has no value to invent. A start marker in the attribute (`#[typestate(S, start = Cart)]`) could limit a generated constructor, but code in the module could still use a struct literal.",
+    "overview": "Point 7 of what went wrong in the old crate (EV-003): code that can see the fields can build a value in any combination of states, skipping the transitions. That is plain Rust for any struct whose fields the code can see.\n\nA default on a state parameter (`S = Cart`) is plain Rust; TRANS-D006 reads it to find the old state. Comparable crates (EV-003): `statum` generates a builder for a state the caller names; `state-shift` makes the start state the default of each parameter; `typestate` infers a start state from a function that takes no `self`.",
+    "detail": "```rust\n#[typestate(S)]\npub struct Order<S = Cart> { id: u64, stage: S }   // private fields\n\nimpl Order<Cart> {\n    pub fn new(id: u64) -> Self { Order { id, stage: Cart } }   // the only way in from outside\n}\n```\n\nThe hard cases: private fields stop other modules from building a value, but not the module itself, and a type with public fields can be built in any state by anyone; a start state with data, such as `Placed { address }`, gives a generated constructor no value to fill in; a start marker in the attribute (`#[typestate(S, start = Cart)]`) is seen by the macros, but not by a struct literal elsewhere in the module.",
     "record": "Session-2 question 5 of the briefing (EV-003), which was written to put to nikessel before any options were shown. On 2026-11-26 nikessel handed the open questions of the sessions to the agent, and this one was decided in the agent's batch of that day (commit 3ffc7ec).",
     "refs": [
       {
@@ -120,6 +120,30 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "question": "How is the first value made: is there a start state, and may code build a value in any state?",
@@ -139,7 +163,7 @@
     "builder": {
       "summary": "A builder for the first value, as `statum` has.",
       "gain": "Callers fill fields by name in any order, and the builder can be generated for every state.",
-      "cost": "A second generated API beside the transitions, of the kind that builder crates already cover.",
+      "cost": "A second generated API beside the transitions, of the kind that builder crates already cover, and WONT-001 excludes builders that check fields.",
       "shapes": [
         {
           "level": "summary",

@@ -8,8 +8,8 @@
   "context": {
     "summary": "Which return types a transition may have, and for each what happens to the old value when the transition fails: dropped, handed back, or moved to an error state.",
     "overview": "A transition can fail: a payment is refused, a parcel is lost. The caller then has the old value, nothing, or the value in some other state, and the return type is where Rust code says which. Each kind must also say what the body returns (TRANS-D003) and how several state parameters changing at once fit in.\n\nThe old crate (EV-001, Transition kinds) had five kinds, read from the return type, each also `async`, and a tuple of data for `A => B, X => Y`. The macro sees the return type as tokens only (MACRO-D002), so it can recognise `Result` and `Option` by name, but cannot know what an unknown type does with the value it wraps.\n\nThe placeholder `_` is TRANS-D002. TRANS-E001 showed which kinds Rust accepts with a closure body.",
-    "detail": "The old crate's kinds, for `impl Order<Placed>` and `#[transition(Placed => Shipped)]`:\n\n| Written | On failure |\n|---|---|\n| `-> _` | cannot fail |\n| `-> Result<_, E>` | `Err(e)`; the old value is dropped |\n| `-> Result<_, (Self, E)>` | `Err((self, e))`; the old value comes back unchanged, so the body may only borrow `self` |\n| `#[transition(Placed => Shipped else Lost)] -> Result<_, _>` | `Err(Order<Lost>)`, with the error as `Lost`'s data |\n| `-> Option<_>` | `None`; the old value is dropped |\n\nHard cases: `Self` is recognised as a token, so `(Order<Placed>, E)` is a plain error type. A `Result` named by its last segment covers aliases such as `io::Result<_>`; an alias under another name is not a `Result` to the macro. With several state parameters, an error state could hold only one parameter's data; what the others become on failure has no name. A kind that cannot fail returns a value that is easy to drop by mistake, unlike `Result` and `Option`, which are `#[must_use]`.",
-    "record": "Decided in the agent's batch of 2026-11-26 (commit 3ffc7ec), after nikessel handed the open questions of the sessions to the agent. The kinds are the old crate's (EV-001).\n\nFound while building (commit b8a0ef8): the first wording did not say what `else F` means when a transition changes several state parameters, as in `#[transition(Cart => Placed, Unpaid => Paid else Lost)]`. Such a transition is rejected at `else`, with the advice to split it or leave out `else` (TRANS-R032); a later version can give it a meaning without breaking code that compiles now.",
+    "detail": "The old crate's kinds, for `impl Order<Placed>` and `#[transition(Placed => Shipped)]`:\n\n| Written | On failure |\n|---|---|\n| `-> _` | cannot fail |\n| `-> Result<_, E>` | `Err(e)`; the old value is dropped |\n| `-> Result<_, (Self, E)>` | `Err((self, e))`; the old value comes back unchanged, so the body may only borrow `self` |\n| `#[transition(Placed => Shipped else Lost)] -> Result<_, _>` | `Err(Order<Lost>)`, with the error as `Lost`'s data |\n| `-> Option<_>` | `None`; the old value is dropped |\n\nHard cases, for any set of kinds read from tokens: `Self` can be recognised only as written, so `(Order<Placed>, E)` would be a plain error type. A `Result` recognised by its last segment would cover aliases such as `io::Result<_>`, but not an alias under another name. With several state parameters, an error state could hold only one parameter's data; what the others become on failure has no name. A kind that cannot fail returns a value that is easy to drop by mistake, unlike `Result` and `Option`, which are `#[must_use]`.",
+    "record": "Decided in the agent's batch of 2026-11-26 (commit 3ffc7ec), after nikessel handed the open questions of the sessions to the agent.",
     "refs": [
       {
         "item": "EV-001",
@@ -92,6 +92,18 @@
     {
       "date": "2026-12-05",
       "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {
