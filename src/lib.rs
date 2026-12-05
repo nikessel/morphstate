@@ -258,8 +258,9 @@
 //! - A mistake in the input is a compile error at the tokens that are wrong, and every mistake
 //!   of one input is reported in the same build.
 #![forbid(unsafe_code)]
-// The dev-lints this crate relies on, one line each so that the DEV spec anchors each one;
-// lints/run.sh runs them (see lints/shared/README.md).
+// The dev-lints the DEV spec holds, one line each so that it anchors each one. lints/run.sh
+// runs every lint of the shared library at its default level, deny, these and the rest alike
+// (see lints/shared/README.md).
 #![cfg_attr(dylint_lib = "dev_lints", deny(bogus_allow_reason))]
 #![cfg_attr(dylint_lib = "dev_lints", deny(silent_error_fallback))]
 #![cfg_attr(dylint_lib = "dev_lints", deny(string_error))]

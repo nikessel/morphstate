@@ -7,7 +7,7 @@
   },
   "context": {
     "summary": "\"Parse, don't validate\" is a broad practice: read input once into types that can hold only valid values. This decision records it for morphstate's own code, which follows it without a lint.",
-    "overview": "The three repos that share the lints agreed that this practice is too broad for one lint: a lint on any `is_*` or `validate*` function returning `bool` was dropped as too imprecise. In the other repos, three narrower lints hold parts of it. None of those shapes occurs in morphstate, so this decision has no requirement under it. The input readers are `Machine::read` for a typestate type and the reader of each `#[transition]` attribute in `src/transition.rs`; DIAG-D001 says how they gather errors.",
+    "overview": "The three repos agreed that the practice is too broad for one lint: a lint on any `is_*` or `validate*` function returning `bool` was dropped as too imprecise. In the other repos, three narrower lints hold parts of it. None of their shapes occurs in the macros' own code, so no requirement sits under this decision. `lints/run.sh` still runs every shared lint at its default level, deny, so the three run here too; the test crates, whose plain-data states stand in for a user's, expect `public_newtype_field`. DIAG-D001 says how the input readers gather errors.",
     "record": "Written with the DEV area on 2026-12-05, from the lint list the three repos agreed.",
     "refs": [
       {
@@ -35,6 +35,18 @@
     {
       "date": "2026-12-05",
       "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {

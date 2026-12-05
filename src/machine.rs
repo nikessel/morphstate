@@ -199,6 +199,11 @@ impl Args {
     }
 }
 
+/// The mistake of a typestate attribute that names no state parameter, reported whatever the
+/// item is: at its name, or at the whole item when it is no struct, enum or union.
+const UNNAMED: &str = "`#[typestate]` names the struct's state parameters, as in \
+                       `#[typestate(S)]` for `struct Order<S>`";
+
 impl Machine {
     /// Read a typestate type from the typestate attribute's arguments and the item under it.
     ///
@@ -232,6 +237,9 @@ impl Machine {
         let item = match item {
             Item::Struct(item) => item,
             Item::Enum(item) => {
+                if unnamed {
+                    errors.at(&item.ident, UNNAMED);
+                }
                 let error = syn::Error::new_spanned(
                     item.enum_token,
                     "an enum cannot be a typestate type, since its variants are a state at run \
@@ -240,6 +248,9 @@ impl Machine {
                 return (None, Err(errors.ending_with(error)));
             }
             Item::Union(item) => {
+                if unnamed {
+                    errors.at(&item.ident, UNNAMED);
+                }
                 let error = syn::Error::new_spanned(
                     item.union_token,
                     "a union cannot be a typestate type, since moving out of its fields needs \
@@ -248,6 +259,9 @@ impl Machine {
                 return (None, Err(errors.ending_with(error)));
             }
             other => {
+                if unnamed {
+                    errors.at(&other, UNNAMED);
+                }
                 let error = syn::Error::new_spanned(
                     other,
                     "`#[typestate]` goes on a struct with fields, as in \
@@ -257,11 +271,7 @@ impl Machine {
             }
         };
         if unnamed {
-            errors.at(
-                &item.ident,
-                "`#[typestate]` names the struct's state parameters, as in \
-                 `#[typestate(S)]` for `struct Order<S>`",
-            );
+            errors.at(&item.ident, UNNAMED);
         }
         if let Fields::Unit = item.fields {
             errors.at(

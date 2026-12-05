@@ -127,11 +127,11 @@
     "hash": "45278f2248109693b052967212ceee7a005c7de7",
     "mode": "autonomous"
   },
-  "src/lib.rs:283-342": {
+  "src/lib.rs:284-343": {
     "hash": "9803ec04f748b78e2fe75cc3e2030bdac77d517a",
     "mode": "autonomous"
   },
-  "src/lib.rs:317-335": {
+  "src/lib.rs:318-336": {
     "hash": "6b79701b2e46919a4b1e4f5fb7d54072b7540912",
     "mode": "autonomous"
   },
@@ -196,7 +196,7 @@
     "mode": "autonomous"
   },
   "src/machine.rs::<Machine>::read": {
-    "hash": "022c8b2671601a71d2e11922b34321b68a93c325",
+    "hash": "3aa0a8a1f33c6df64391d7e805ac13dec7c81f0b",
     "mode": "autonomous"
   },
   "src/machine.rs::<Machine>::read_struct": {
