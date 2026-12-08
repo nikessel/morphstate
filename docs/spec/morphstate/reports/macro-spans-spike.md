@@ -2,9 +2,9 @@
 
 Run by claude (claude-opus-5-5) for nikessel on 2026-11-26, after an independent review of the
 spec questioned three facts that the body spike (TRANS-E001) had only checked by hand-written
-code. The spike lives outside the repo (`/root/spikes/edition`). It has a proc-macro crate on
+code. The spike lives in a scratch workspace outside the repo. It has a proc-macro crate on
 edition 2024, built with syn and quote, and three user crates on editions 2018, 2021 and 2024
-with the same source. It was built with Rust 1.85.0 (`cargo remote +1.85.0 check`).
+with the same source. It was built with Rust 1.85.0 (`cargo +1.85.0 check`).
 
 Each macro wraps the body of a method `fn place(self) -> Result<Order<Placed>, String>` in a
 closure, runs it, then moves the other fields of `self` into the new value. The body moves

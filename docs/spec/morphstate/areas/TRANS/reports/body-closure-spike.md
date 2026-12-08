@@ -1,7 +1,7 @@
 # Spike: running a transition body in a closure
 
 Run on 2026-11-26 by claude (claude-opus-5-5) for nikessel, in a scratch crate outside this
-repository (`/root/spikes/body` in the ai-dev container). The code below is what a macro would
+repository. The code below is what a macro would
 generate; it was written by hand, with no macro, to learn what Rust accepts.
 
 ## Question
@@ -93,5 +93,5 @@ impl<P> Order<Placed, P> {
    error. The compiler enforces it: a body that moves `self.stage.address` in `recover` fails
    with E0382 at `Err((self, e))`. The macro need not check it.
 
-The crate built with `cargo remote check` on the current stable release, `#![no_std]`, with
+The crate built with `cargo check` on the current stable release, `#![no_std]`, with
 `alloc` only for `String`.

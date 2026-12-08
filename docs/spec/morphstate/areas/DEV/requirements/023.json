@@ -8,7 +8,7 @@
   "context": {
     "summary": "A test that sleeps is slow and can fail by chance, and one that reads the clock gets new input on each run. The shared lint `real_sleep_in_test` flags both.",
     "overview": "The lint flags a call to, or a use as a value of, `std::thread::sleep`, `tokio::time::sleep`, `std::time::Instant::now` or `std::time::SystemTime::now` in a `#[test]` function, a `#[cfg(test)]` module or an integration test file. Clippy's `disallowed_methods` list already refuses the two `now` functions in all of morphstate's code (MACRO-R003); this lint adds the sleeps.",
-    "record": "Added on 2026-12-05 by the coordinator's ruling that every shared lint run here holds a requirement.",
+    "record": "Added on 2026-12-05 by an agent's autonomous ruling that every shared lint run here holds a requirement.",
     "as_of": {
       "revision": "d5fec51c0296",
       "code": "d864e732fd13"
@@ -56,6 +56,18 @@
     },
     {
       "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-08",
       "act": "context",
       "mode": "autonomous",
       "author": {

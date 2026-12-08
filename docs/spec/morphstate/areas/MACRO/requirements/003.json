@@ -18,7 +18,7 @@
     "notes": [
       {
         "date": "2026-12-05",
-        "note": "NEED-009 was reworded to the need pattern of spottor 0.1.0, keeping the response word for word, so what this item refines is unchanged. EV-002 lost one clause naming toulmin at nikessel's request in PR #3, and nothing this item rests on was in it."
+        "note": "NEED-009 was reworded to the need pattern of spottor 0.1.0, keeping the response word for word, so what this item refines is unchanged. EV-002 lost one clause naming an earlier spec tool at nikessel's request in PR #3, and nothing this item rests on was in it."
       }
     ]
   },

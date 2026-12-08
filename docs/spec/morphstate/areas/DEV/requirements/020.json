@@ -8,7 +8,7 @@
   "context": {
     "summary": "A derived `Deserialize` fills the fields straight from the input and skips the constructor that checks them. The shared lint `deser_bypasses_constructor` flags that pairing.",
     "overview": "The lint flags a struct or enum that derives `serde::Deserialize` and has an associated function without `self` that returns `Result<Self, E>` (with `E` not `Infallible`) or `Option<Self>`, unless the type carries `#[serde(try_from = \"..\")]` or `#[serde(from = \"..\")]`. A written `Deserialize` impl is left alone. morphstate does not depend on serde today, so nothing derives `Deserialize`.",
-    "record": "Added on 2026-12-05 by the coordinator's ruling that every shared lint run here holds a requirement.",
+    "record": "Added on 2026-12-05 by an agent's autonomous ruling that every shared lint run here holds a requirement.",
     "as_of": {
       "revision": "1fd2f6036ab4",
       "code": "1f1eb07c21e6"
@@ -56,6 +56,18 @@
     },
     {
       "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-08",
       "act": "context",
       "mode": "autonomous",
       "author": {

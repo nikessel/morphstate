@@ -1,7 +1,7 @@
 # Spike: linking an impl to its struct through the macro namespace
 
 Run on 2026-11-26 by claude (claude-opus-5-5) for nikessel, in a scratch workspace outside this
-repository (`/root/spikes/ns2` in the ai-dev container). The full macro source is below, so the
+repository. The full macro source is below, so the
 spike can be rebuilt from this report alone.
 
 ## Question
@@ -82,7 +82,7 @@ Each case below compiled, and the callback saw the struct's fields:
 - `pub use model::Order;` at the crate root, re-exporting a `pub` struct: the hidden macro stays
   `pub(crate)` and rustc gives no warning about the private macro behind the public name;
 - a second crate (`other`) that uses the re-exported struct and calls its methods;
-- Rust 1.85.0 (`cargo remote +1.85.0 check`), as well as the current stable release.
+- Rust 1.85.0 (`cargo +1.85.0 check`), as well as the current stable release.
 
 `cargo clippy -- -D warnings` was clean on the user crate. `cargo doc` did not show the hidden
 macro.

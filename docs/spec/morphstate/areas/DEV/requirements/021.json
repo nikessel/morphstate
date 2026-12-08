@@ -8,7 +8,7 @@
   "context": {
     "summary": "Where a type exists that is never empty, taking it moves the check to where the value is built. The shared lint `emptiness_refused_at_runtime` flags a check repeated later.",
     "overview": "When `non_empty_types` in `dylint.toml` names a type, the lint flags an `if x.is_empty()` on a `String`, `str`, `Vec` or slice whose block holds `return Err(..)`, `return None` or `panic!`. With no type named it flags nothing, and `dylint.toml` names none: morphstate has no such type. The one list that is never empty, a state list, is refused when empty where the attribute is parsed, which is the boundary the lint allows.",
-    "record": "Added on 2026-12-05 by the coordinator's ruling that every shared lint run here holds a requirement.",
+    "record": "Added on 2026-12-05 by an agent's autonomous ruling that every shared lint run here holds a requirement.",
     "as_of": {
       "revision": "c00d4c262fa3",
       "code": "0fae47edc195"
@@ -56,6 +56,18 @@
     },
     {
       "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-08",
       "act": "context",
       "mode": "autonomous",
       "author": {
