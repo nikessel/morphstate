@@ -191,7 +191,7 @@ cargo doc --open --features diagrams
 ```
 
 The UI tests compare compiler errors with the expected output in `tests/ui`, which was made with
-Rust 1.97.0, the version CI tests with; another compiler version can word an error differently.
+Rust 1.97.0; another compiler version can word an error differently.
 The crate itself builds from Rust 1.85.
 
 ## Contributing
