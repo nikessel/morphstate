@@ -37,6 +37,10 @@
       {
         "date": "2026-12-05",
         "note": "EV-002 lost one clause naming an earlier spec tool at nikessel's request in PR #3, and nothing this item rests on was in it. The revision of EV-003 moved only because spottor 0.1.0 leaves a report's grade out of its revision; its content and grade are unchanged."
+      },
+      {
+        "date": "2026-12-14",
+        "note": "Reviewed when 0.1.0 was published on crates.io (2026-12-14). The item has not changed since its last review, and nothing since touches what it rests on: the diagrams feature was removed, the CI plan was dropped, and nikessel merged the pull requests up to the release without a comment on it. The grade stands; the next new information is a second user."
       }
     ]
   },
@@ -136,6 +140,18 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-14",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "question": "What may a state be?",
@@ -202,7 +218,7 @@
       "review": {
         "event": {
           "named": {
-            "name": "first-release"
+            "name": "second-user"
           }
         }
       }

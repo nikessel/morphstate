@@ -6,7 +6,7 @@ How morphstate is built and shipped: its crates, its dependencies, the Rust vers
 
 - **Risk:** low
 - **Autonomy:** ceiling autonomous
-- **Deferred:** review until when event `first-release` fires: The deferred build landed with the code pull request, which nikessel went over and merged, so the area is next checked when morphstate is published.
+- **Deferred:** review until when event `second-user` fires: Every item of the area was reviewed when 0.1.0 was published, with no change, so the area is next looked at as a whole when a second user brings new information.
 
 ## Requirements
 
@@ -80,7 +80,7 @@ Drafted on 2026-11-26 (commit 935cd3e) from NEED-007, which nikessel split from 
 
 - **Status:** active since 2026-11-26
 - **Last seen by the owner:** 2026-12-14
-- **Last write:** 2026-12-14 context at facts_only by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** high; **lock-in:** major
 - **Lock:** not locked
 - **Enforced by:** test (rustc does not lint unsafe code from the macro of another crate, and the lint on quote sources (DEV-R011) does not see interpolated tokens, so a test compares the unsafe tokens of each expansion with its input)
@@ -116,7 +116,7 @@ Drafted on 2026-11-26 (commit 935cd3e) from NEED-010. An earlier draft of CRATE-
 
 - **Status:** active since 2026-11-26
 - **Last seen by the owner:** never
-- **Last write:** 2026-12-08 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** medium; **lock-in:** major
 - **Lock:** not locked
 - **Enforced by:** test (only a build of sample crates on each edition shows it)
@@ -148,7 +148,7 @@ Drafted on 2026-11-26 (commit 935cd3e) under NEED-002, since moving the data hel
 
 - **Status:** active since 2026-11-26
 - **Last seen by the owner:** never
-- **Last write:** 2026-12-05 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** major
 - **Lock:** not locked
 - **Grounds:** [EV-001](../needs.md#ev-001) The previous morphstate, as read from its code
@@ -238,7 +238,7 @@ The question came from the agent's batch of decisions for every area on 2026-11-
 - **Chosen:** `one-crate`. Because: The generated code needs nothing at run time, so a second crate would only add a name to keep in step.
 - **Rejected:** `core-lib`. Because: Tests can call functions on `proc_macro2` inside the one crate, so a third crate gains nothing.
 - **Rejected:** `facade`. Because: It is the usual shape when a macro needs items at run time, and morphstate needs none.
-- **Taken on behalf of:** nikessel (high/likely, review when event `first-release` fires): The old crate was one proc-macro crate too, and nothing in the needs asks for items at run time.
+- **Taken on behalf of:** nikessel (high/likely, review when event `second-user` fires): The old crate was one proc-macro crate too, and nothing in the needs asks for items at run time.
 
 </details>
 
@@ -246,7 +246,7 @@ The question came from the agent's batch of decisions for every area on 2026-11-
 
 - **Status:** active since 2026-11-26
 - **Last seen by the owner:** never
-- **Last write:** 2026-12-05 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-14 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** patch
 - **Lock:** not locked
 - **Grounds:** [EV-004](../needs.md#ev-004) Facts checked on 2026-11-26: syn 3, docs.rs scripts, Rust features
@@ -296,7 +296,7 @@ The question came from the agent's batch of decisions on 2026-11-26 (commit 3ffc
 
 - **Chosen:** `syn3`. Because: The crates that most builds already hold use `syn` 3, so a build compiles `syn` once.
 - **Rejected:** `syn2`. Because: A build that holds `serde_derive`, `thiserror` or `tokio` would compile `syn` twice.
-- **Taken on behalf of:** nikessel (high/likely, review when event `first-release` fires): It follows the ecosystem, and syn is not visible to users.
+- **Taken on behalf of:** nikessel (high/likely, review when event `second-user` fires): It follows the ecosystem, and syn is not visible to users.
 
 </details>
 
@@ -304,7 +304,7 @@ The question came from the agent's batch of decisions on 2026-11-26 (commit 3ffc
 
 - **Status:** active since 2026-11-26
 - **Last seen by the owner:** never
-- **Last write:** 2026-12-08 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** patch
 - **Lock:** not locked
 - **Grounds:** [EV-004](../needs.md#ev-004) Facts checked on 2026-11-26: syn 3, docs.rs scripts, Rust features; [EV-005](../needs.md#ev-005) Spike: closures, async bodies and unsafe code through a real proc macro
@@ -387,7 +387,7 @@ The question came from the agent's batch of decisions on 2026-11-26 (commit 3ffc
 - **Chosen:** `msrv-185`. Because: Edition 2024 needs Rust 1.85, and an async body may move the old data only from edition 2021.
 - **Rejected:** `edition-2018`. Because: An async body on edition 2018 cannot move the old data, and each edition costs a test crate.
 - **Rejected:** `msrv-178`. Because: It gains users of older compilers, and a new crate has none.
-- **Taken on behalf of:** nikessel (high/likely, review when event `first-release` fires): nikessel targets current Rust, and nothing in the needs asks for older compilers.
+- **Taken on behalf of:** nikessel (high/likely, review when event `second-user` fires): nikessel targets current Rust, and nothing in the needs asks for older compilers.
 
 </details>
 
@@ -395,7 +395,7 @@ The question came from the agent's batch of decisions on 2026-11-26 (commit 3ffc
 
 - **Status:** active since 2026-11-26
 - **Last seen by the owner:** never
-- **Last write:** 2026-12-08 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** patch
 - **Lock:** not locked
 - **Grounds:** [EV-002](../needs.md#ev-002) Session 1: needs and non-goals, as nikessel put them (2026-11-23); [EV-005](../needs.md#ev-005) Spike: closures, async bodies and unsafe code through a real proc macro
@@ -495,6 +495,6 @@ The question came from the agent's batch of decisions on 2026-11-26 (commit 3ffc
 - **Chosen:** `layered`. Because: The risk nikessel named is code that compiles when it should not, which only compile-fail tests show; each other layer covers what that one cannot.
 - **Rejected:** `fuzzing`. Because: Random tokens are almost never close to valid input, so they reach few paths of the parser.
 - **Rejected:** `snapshots-only`. Because: A snapshot shows what the code is, not that wrong code fails to compile.
-- **Taken on behalf of:** nikessel (high/likely, review when event `first-release` fires): It carries out what nikessel said about compile-fail tests in session 1, and adds layers they did not ask against.
+- **Taken on behalf of:** nikessel (high/likely, review when event `second-user` fires): It carries out what nikessel said about compile-fail tests in session 1, and adds layers they did not ask against.
 
 </details>

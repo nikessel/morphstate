@@ -48,7 +48,8 @@
     },
     "first-release": {
       "how_you_will_know": "morphstate is published on crates.io.",
-      "backstop": "2027-06-01"
+      "backstop": "2027-06-01",
+      "fired": "2026-12-14"
     },
     "nikessel-review": {
       "how_you_will_know": "nikessel has reviewed the spec and the code written for them while they were away, and the two pull requests are merged or answered.",
@@ -63,6 +64,15 @@
   "autonomy": {
     "ceiling": "autonomous",
     "work": "autonomous"
+  },
+  "releases": {
+    "done": [
+      {
+        "version": "0.1.0",
+        "date": "2026-12-14",
+        "base": "a01674c38383847e2f6d50cb2b312f987a6f18de"
+      }
+    ]
   },
   "criticality": {
     "level": "low",
@@ -694,6 +704,30 @@
     {
       "date": "2026-12-05",
       "act": "setup",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "act": "setup",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "act": "released",
       "mode": "autonomous",
       "author": {
         "agent": {

@@ -7,7 +7,7 @@ Which mistakes are reported, by the macros or by the Rust compiler, where each r
 - **Risk:** medium
 - **May depend on:** [CRATE](../areas/CRATE.md) The crate, [MACRO](../areas/MACRO.md) How the macros read code and meet, [TRANS](../areas/TRANS.md) Transitions, [TYPE](../areas/TYPE.md) The typestate type
 - **Autonomy:** ceiling autonomous
-- **Deferred:** review until when event `first-release` fires: The deferred build landed with the code pull request, which nikessel went over and merged, so the area is next checked when morphstate is published.
+- **Deferred:** review until when event `second-user` fires: Every item of the area was reviewed when 0.1.0 was published, with no change, so the area is next looked at as a whole when a second user brings new information.
 
 ## Requirements
 
@@ -217,7 +217,7 @@ Clippy's `dbg_macro`, `print_stdout` and `print_stderr` flag these calls. Printe
 
 - **Status:** active since 2026-11-26
 - **Last seen by the owner:** never
-- **Last write:** 2026-12-05 amended at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** patch
 - **Lock:** not locked
 - **Grounds:** [EV-002](../needs.md#ev-002) Session 1: needs and non-goals, as nikessel put them (2026-11-23)
@@ -299,6 +299,6 @@ The question came from the agent's batch of decisions on 2026-11-26 (commit 3ffc
 - **Chosen:** `contract`. Because: Session 1 put malformed input in scope, and an author fixes mistakes faster when the build lists them all at the right place.
 - **Rejected:** `duplicate-rustc`. Because: The author would see the same mistake twice, worded in two ways.
 - **Rejected:** `first-only`. Because: The author then fixes one mistake per build.
-- **Taken on behalf of:** nikessel (high/likely, review when event `first-release` fires): It carries out NEED-008 in the way most Rust macros aim for.
+- **Taken on behalf of:** nikessel (high/likely, review when event `second-user` fires): It carries out NEED-008 in the way most Rust macros aim for.
 
 </details>

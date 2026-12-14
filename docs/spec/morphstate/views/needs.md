@@ -67,9 +67,9 @@ Named "developer" by nikessel's instruction of 2026-12-05, which names the same 
 
 - **Status:** active since 2026-11-23
 - **Last seen by the owner:** 2026-11-23; an agent changed it alone since
-- **Last write:** 2026-12-05 context at autonomous by claude (claude-opus-5-5) for nikessel
-- **Serves:** [GROUP-001](needs.md#group-001) nikessel (high/very_likely, review when event `first-release` fires)
-- **Serves:** [GROUP-002](needs.md#group-002) Rust developers who want a typestate API (low, review when event `first-release` fires)
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
+- **Serves:** [GROUP-001](needs.md#group-001) nikessel (high/very_likely, review when event `second-user` fires)
+- **Serves:** [GROUP-002](needs.md#group-002) Rust developers who want a typestate API (low, review when event `second-user` fires)
 - **Refined by:** [MACRO-R001](areas/MACRO.md#macro-r001) An impl may be in any module; [TRANS-R001](areas/TRANS.md#trans-r001) A transition returns the value in the new state; [TRANS-R010](areas/TRANS.md#trans-r010) An async body runs as an async closure; [TRANS-R012](areas/TRANS.md#trans-r012) A failed Result transition returns the error alone; [TRANS-R015](areas/TRANS.md#trans-r015) A failed Option transition returns None alone; [TRANS-R016](areas/TRANS.md#trans-r016) Async transitions; [TRANS-R020](areas/TRANS.md#trans-r020) Transitions from any state; [TRANS-R021](areas/TRANS.md#trans-r021) Transitions are must_use; [TRANS-R023](areas/TRANS.md#trans-r023) Other methods stay unchanged; [TYPE-R001](areas/TYPE.md#type-r001) The attribute names the state parameters; [TYPE-R002](areas/TYPE.md#type-r002) Other generic parameters pass through; [TYPE-R006](areas/TYPE.md#type-r006) A state list generates a trait; [TYPE-R009](areas/TYPE.md#type-r009) The trait of a state list has the visibility of the struct; [TYPE-R010](areas/TYPE.md#type-r010) Tuple structs; [TYPE-R014](areas/TYPE.md#type-r014) Several typestate types in one module
 
 **Summary.**
@@ -92,9 +92,9 @@ From nikessel's session 1 on 2026-11-23 (EV-002), answered before any options we
 
 - **Status:** active since 2026-11-23
 - **Last seen by the owner:** 2026-11-23; an agent changed it alone since
-- **Last write:** 2026-12-05 context at autonomous by claude (claude-opus-5-5) for nikessel
-- **Serves:** [GROUP-001](needs.md#group-001) nikessel (high/very_likely, review when event `first-release` fires)
-- **Serves:** [GROUP-002](needs.md#group-002) Rust developers who want a typestate API (low, review when event `first-release` fires)
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
+- **Serves:** [GROUP-001](needs.md#group-001) nikessel (high/very_likely, review when event `second-user` fires)
+- **Serves:** [GROUP-002](needs.md#group-002) Rust developers who want a typestate API (low, review when event `second-user` fires)
 - **Refined by:** [CRATE-R004](areas/CRATE.md#crate-r004) Editions 2021 and 2024; [TRANS-R003](areas/TRANS.md#trans-r003) The new data goes into the data field; [TRANS-R011](areas/TRANS.md#trans-r011) The body may move the old data; [TYPE-R003](areas/TYPE.md#type-r003) The data field of a state parameter; [TYPE-R004](areas/TYPE.md#type-r004) Two data fields for one state parameter are rejected; [TYPE-R012](areas/TYPE.md#type-r012) Any type is a state
 
 **Summary.**
@@ -117,9 +117,9 @@ From nikessel's session 1 on 2026-11-23 (EV-002), answered before any options we
 
 - **Status:** active since 2026-11-23
 - **Last seen by the owner:** 2026-11-23; an agent changed it alone since
-- **Last write:** 2026-12-05 context at autonomous by claude (claude-opus-5-5) for nikessel
-- **Serves:** [GROUP-001](needs.md#group-001) nikessel (high/very_likely, review when event `first-release` fires)
-- **Serves:** [GROUP-002](needs.md#group-002) Rust developers who want a typestate API (low, review when event `first-release` fires)
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
+- **Serves:** [GROUP-001](needs.md#group-001) nikessel (high/very_likely, review when event `second-user` fires)
+- **Serves:** [GROUP-002](needs.md#group-002) Rust developers who want a typestate API (low, review when event `second-user` fires)
 - **Refined by:** [TRANS-R002](areas/TRANS.md#trans-r002) Plain fields move unchanged; [TRANS-R004](areas/TRANS.md#trans-r004) Marker fields are made anew; [TRANS-R006](areas/TRANS.md#trans-r006) The body runs as a closure; [TRANS-R007](areas/TRANS.md#trans-r007) The return type of the body closure; [TRANS-R008](areas/TRANS.md#trans-r008) The body of a recoverable transition returns the error alone; [TRANS-R009](areas/TRANS.md#trans-r009) The body of a transition with an error state returns its data; [TRANS-R013](areas/TRANS.md#trans-r013) A failed transition can hand back the old value; [TRANS-R014](areas/TRANS.md#trans-r014) A failed transition can go to its error state; [TYPE-R005](areas/TYPE.md#type-r005) Other uses of a state parameter in a field are rejected
 
 **Summary.**
@@ -142,9 +142,9 @@ From nikessel's session 1 on 2026-11-23 (EV-002), answered before any options we
 
 - **Status:** active since 2026-11-23
 - **Last seen by the owner:** 2026-11-23; an agent changed it alone since
-- **Last write:** 2026-12-05 context at autonomous by claude (claude-opus-5-5) for nikessel
-- **Serves:** [GROUP-001](needs.md#group-001) nikessel (high/very_likely, review when event `first-release` fires)
-- **Serves:** [GROUP-002](needs.md#group-002) Rust developers who want a typestate API (low, review when event `first-release` fires)
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
+- **Serves:** [GROUP-001](needs.md#group-001) nikessel (high/very_likely, review when event `second-user` fires)
+- **Serves:** [GROUP-002](needs.md#group-002) Rust developers who want a typestate API (low, review when event `second-user` fires)
 - **Refined by:** [TRANS-R005](areas/TRANS.md#trans-r005) Unnamed state parameters keep their state; [TRANS-R017](areas/TRANS.md#trans-r017) Several state parameters change from one tuple; [TRANS-R019](areas/TRANS.md#trans-r019) Transitions from a default state; [TRANS-R025](areas/TRANS.md#trans-r025) A transition may name its state parameter; [TRANS-R026](areas/TRANS.md#trans-r026) An old state that matches several arguments is rejected; [TYPE-R001](areas/TYPE.md#type-r001) The attribute names the state parameters
 
 **Summary.**
@@ -192,9 +192,9 @@ From nikessel's session 1 on 2026-11-23 (EV-002), answered before any options we
 
 - **Status:** active since 2026-11-23
 - **Last seen by the owner:** 2026-11-23; an agent changed it alone since
-- **Last write:** 2026-12-05 context at autonomous by claude (claude-opus-5-5) for nikessel
-- **Serves:** [GROUP-001](needs.md#group-001) nikessel (high/very_likely, review when event `first-release` fires)
-- **Serves:** [GROUP-002](needs.md#group-002) Rust developers who want a typestate API (low, review when event `first-release` fires)
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
+- **Serves:** [GROUP-001](needs.md#group-001) nikessel (high/very_likely, review when event `second-user` fires)
+- **Serves:** [GROUP-002](needs.md#group-002) Rust developers who want a typestate API (low, review when event `second-user` fires)
 - **Refined by:** [CRATE-R001](areas/CRATE.md#crate-r001) Generated code needs only core
 
 **Summary.**
@@ -217,9 +217,9 @@ From nikessel's session 1 on 2026-11-23 (EV-002), answered before any options we
 
 - **Status:** active since 2026-11-24
 - **Last seen by the owner:** 2026-11-23; an agent changed it alone since
-- **Last write:** 2026-12-05 context at autonomous by claude (claude-opus-5-5) for nikessel
-- **Serves:** [GROUP-001](needs.md#group-001) nikessel (high/very_likely, review when event `first-release` fires)
-- **Serves:** [GROUP-002](needs.md#group-002) Rust developers who want a typestate API (low, review when event `first-release` fires)
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
+- **Serves:** [GROUP-001](needs.md#group-001) nikessel (high/very_likely, review when event `second-user` fires)
+- **Serves:** [GROUP-002](needs.md#group-002) Rust developers who want a typestate API (low, review when event `second-user` fires)
 - **Refined by:** [CRATE-R002](areas/CRATE.md#crate-r002) No unsafe code in the crate
 
 **Summary.**
@@ -242,9 +242,9 @@ From nikessel's session 1 on 2026-11-23 (EV-002), answered before any options we
 
 - **Status:** active since 2026-11-23
 - **Last seen by the owner:** 2026-11-23; an agent changed it alone since
-- **Last write:** 2026-12-05 context at autonomous by claude (claude-opus-5-5) for nikessel
-- **Serves:** [GROUP-001](needs.md#group-001) nikessel (high/very_likely, review when event `first-release` fires)
-- **Serves:** [GROUP-002](needs.md#group-002) Rust developers who want a typestate API (low, review when event `first-release` fires)
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
+- **Serves:** [GROUP-001](needs.md#group-001) nikessel (high/very_likely, review when event `second-user` fires)
+- **Serves:** [GROUP-002](needs.md#group-002) Rust developers who want a typestate API (low, review when event `second-user` fires)
 - **Refined by:** [DIAG-R001](areas/DIAG.md#diag-r001) Errors point at the wrong tokens; [DIAG-R002](areas/DIAG.md#diag-r002) Every mistake in one build; [DIAG-R003](areas/DIAG.md#diag-r003) No panic; [DIAG-R005](areas/DIAG.md#diag-r005) The error for an unlisted state names the list; [DIAG-R006](areas/DIAG.md#diag-r006) The error for an unlisted state names the trait; [DIAG-R007](areas/DIAG.md#diag-r007) The macros print nothing; [MACRO-R005](areas/MACRO.md#macro-r005) The documentation names the dependency; [TRANS-R018](areas/TRANS.md#trans-r018) A transition takes self by value; [TRANS-R022](areas/TRANS.md#trans-r022) A transition attribute outside a transitions impl is rejected; [TRANS-R024](areas/TRANS.md#trans-r024) An old state the impl does not have is rejected; [TRANS-R026](areas/TRANS.md#trans-r026) An old state that matches several arguments is rejected; [TRANS-R027](areas/TRANS.md#trans-r027) A return type of no allowed form is rejected; [TRANS-R028](areas/TRANS.md#trans-r028) A named state parameter must have the old state; [TRANS-R029](areas/TRANS.md#trans-r029) One change for each state parameter; [TRANS-R030](areas/TRANS.md#trans-r030) A trait impl is rejected; [TRANS-R032](areas/TRANS.md#trans-r032) An error state goes with one change; [TYPE-R004](areas/TYPE.md#type-r004) Two data fields for one state parameter are rejected; [TYPE-R005](areas/TYPE.md#type-r005) Other uses of a state parameter in a field are rejected; [TYPE-R011](areas/TYPE.md#type-r011) Other items are rejected; [TYPE-R013](areas/TYPE.md#type-r013) A name that is not a type parameter is rejected
 
 **Summary.**
@@ -267,9 +267,9 @@ From nikessel's session 1 on 2026-11-23 (EV-002), answered before any options we
 
 - **Status:** active since 2026-11-23
 - **Last seen by the owner:** 2026-11-23; an agent changed it alone since
-- **Last write:** 2026-12-05 context at autonomous by claude (claude-opus-5-5) for nikessel
-- **Serves:** [GROUP-001](needs.md#group-001) nikessel (high/very_likely, review when event `first-release` fires)
-- **Serves:** [GROUP-002](needs.md#group-002) Rust developers who want a typestate API (low, review when event `first-release` fires)
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
+- **Serves:** [GROUP-001](needs.md#group-001) nikessel (high/very_likely, review when event `second-user` fires)
+- **Serves:** [GROUP-002](needs.md#group-002) Rust developers who want a typestate API (low, review when event `second-user` fires)
 - **Refined by:** [DIAG-R004](areas/DIAG.md#diag-r004) Calls in a wrong state do not compile; [DIAG-R005](areas/DIAG.md#diag-r005) The error for an unlisted state names the list; [MACRO-R002](areas/MACRO.md#macro-r002) Generated code names items by absolute path; [MACRO-R003](areas/MACRO.md#macro-r003) Macros read only their input; [MACRO-R004](areas/MACRO.md#macro-r004) Macros keep no state; [TRANS-R031](areas/TRANS.md#trans-r031) A spelled default is checked; [TYPE-R007](areas/TYPE.md#type-r007) The trait of a state list is sealed; [TYPE-R008](areas/TYPE.md#type-r008) The struct is bounded by the trait of its state list
 
 **Summary.**
@@ -292,9 +292,9 @@ From nikessel's session 1 on 2026-11-23 (EV-002), answered before any options we
 
 - **Status:** active since 2026-11-24
 - **Last seen by the owner:** 2026-11-24; an agent changed it alone since
-- **Last write:** 2026-12-08 context at autonomous by claude (claude-opus-5-5) for nikessel
-- **Serves:** [GROUP-001](needs.md#group-001) nikessel (high/very_likely, review when event `first-release` fires)
-- **Serves:** [GROUP-002](needs.md#group-002) Rust developers who want a typestate API (low, review when event `first-release` fires)
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
+- **Serves:** [GROUP-001](needs.md#group-001) nikessel (high/very_likely, review when event `second-user` fires)
+- **Serves:** [GROUP-002](needs.md#group-002) Rust developers who want a typestate API (low, review when event `second-user` fires)
 - **Refined by:** [CRATE-R003](areas/CRATE.md#crate-r003) No unsafe code generated
 
 **Summary.**
@@ -317,8 +317,8 @@ From nikessel's session 1 on 2026-11-23 (EV-002), answered before any options we
 
 - **Status:** active since 2026-12-05
 - **Last seen by the owner:** never
-- **Last write:** 2026-12-05 status at autonomous by claude (claude-opus-5-5) for nikessel
-- **Serves:** [GROUP-003](needs.md#group-003) developer (high/very_likely, review when event `first-release` fires)
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
+- **Serves:** [GROUP-003](needs.md#group-003) developer (high/very_likely, review when event `second-user` fires)
 - **Refined by:** [DEV-R009](areas/DEV.md#dev-r009) Each test asserts; [DEV-R010](areas/DEV.md#dev-r010) A test takes one path; [DEV-R023](areas/DEV.md#dev-r023) Tests neither sleep nor read the clock
 
 **Summary.**
@@ -331,8 +331,8 @@ Many requirements are enforced by a test. A test that asserts nothing passes wha
 
 - **Status:** active since 2026-12-05
 - **Last seen by the owner:** never
-- **Last write:** 2026-12-05 context at autonomous by claude (claude-opus-5-5) for nikessel
-- **Serves:** [GROUP-003](needs.md#group-003) developer (high/very_likely, review when event `first-release` fires)
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
+- **Serves:** [GROUP-003](needs.md#group-003) developer (high/very_likely, review when event `second-user` fires)
 - **Refined by:** [DEV-R005](areas/DEV.md#dev-r005) No error turned into a fallback; [DEV-R006](areas/DEV.md#dev-r006) No must_use value dropped; [DEV-R007](areas/DEV.md#dev-r007) No error that is only text; [DEV-R008](areas/DEV.md#dev-r008) No cast that can lose part of a number; [DEV-R019](areas/DEV.md#dev-r019) No public field in a newtype; [DEV-R020](areas/DEV.md#dev-r020) Deserializing goes through the constructor; [DEV-R021](areas/DEV.md#dev-r021) No empty input refused at run time; [DEV-R022](areas/DEV.md#dev-r022) No branch on an error message
 
 **Summary.**
@@ -353,8 +353,8 @@ Written with the DEV area on 2026-12-05, from nikessel's instruction that the th
 
 - **Status:** active since 2026-12-05
 - **Last seen by the owner:** never
-- **Last write:** 2026-12-05 context at autonomous by claude (claude-opus-5-5) for nikessel
-- **Serves:** [GROUP-003](needs.md#group-003) developer (high/very_likely, review when event `first-release` fires)
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
+- **Serves:** [GROUP-003](needs.md#group-003) developer (high/very_likely, review when event `second-user` fires)
 - **Refined by:** [DEV-R001](areas/DEV.md#dev-r001) Lints are turned off only with expect; [DEV-R002](areas/DEV.md#dev-r002) Each exception has a reason; [DEV-R003](areas/DEV.md#dev-r003) A reason says something; [DEV-R004](areas/DEV.md#dev-r004) An ignored test says why
 
 **Summary.**
@@ -375,8 +375,8 @@ Written with the DEV area on 2026-12-05, from nikessel's instruction that every 
 
 - **Status:** active since 2026-12-05
 - **Last seen by the owner:** never
-- **Last write:** 2026-12-05 context at autonomous by claude (claude-opus-5-5) for nikessel
-- **Serves:** [GROUP-003](needs.md#group-003) developer (high/likely, review when event `first-release` fires)
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
+- **Serves:** [GROUP-003](needs.md#group-003) developer (high/likely, review when event `second-user` fires)
 - **Refined by:** [DEV-R016](areas/DEV.md#dev-r016) Each public item has a doc comment; [DEV-R017](areas/DEV.md#dev-r017) A public function says when it fails; [DEV-R018](areas/DEV.md#dev-r018) A public function says when it panics
 
 **Summary.**
@@ -650,8 +650,8 @@ Written to put to nikessel before any options were shown; it ranks nothing. nike
 
 - **Status:** active since 2026-11-26
 - **Last seen by the owner:** never
-- **Last write:** 2026-12-05 context at autonomous by claude (claude-opus-5-5) for nikessel
-- **Grade:** high/likely, review when event `first-release` fires
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
+- **Grade:** high/likely, review when event `second-user` fires
 - **Content reviewed at:** `230f26665a4f`
 
 **Summary.**
@@ -668,8 +668,8 @@ Each fact names its source: the crates.io API, docs.rs's responses, the Rust rel
 
 - **Status:** active since 2026-11-26
 - **Last seen by the owner:** never
-- **Last write:** 2026-12-08 context at autonomous by claude (claude-opus-5-5) for nikessel
-- **Grade:** high/very_likely, review when event `first-release` fires
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
+- **Grade:** high/very_likely, review when event `second-user` fires
 - **Content reviewed at:** `5d9797d7af40`
 
 **Summary.**

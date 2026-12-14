@@ -7,7 +7,7 @@ What the typestate attribute accepts on a struct and generates for it: state par
 - **Risk:** medium
 - **May depend on:** [CRATE](../areas/CRATE.md) The crate, [MACRO](../areas/MACRO.md) How the macros read code and meet
 - **Autonomy:** ceiling autonomous
-- **Deferred:** review until when event `first-release` fires: The deferred build landed with the code pull request, which nikessel went over and merged, so the area is next checked when morphstate is published.
+- **Deferred:** review until when event `second-user` fires: Every item of the area was reviewed when 0.1.0 was published, with no change, so the area is next looked at as a whole when a second user brings new information.
 
 ## Requirements
 
@@ -414,7 +414,7 @@ Drafted on 2026-11-26 (commit 935cd3e). `state-shift` generates its markers in t
 
 - **Status:** active since 2026-11-26
 - **Last seen by the owner:** never
-- **Last write:** 2026-12-05 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** major
 - **Lock:** not locked
 - **Grounds:** [EV-003](../needs.md#ev-003) Session 2 briefing: modelling states
@@ -499,7 +499,7 @@ Session-2 question 1 of the briefing (EV-003), which was written to put to nikes
 - **Rejected:** `every-type-parameter`. Because: The struct could then have no type parameter of its own, such as the type of an id.
 - **Rejected:** `one-parameter`. Because: NEED-004 asks for several independent states at once.
 - **Rejected:** `state-on-parameter`. Because: Attributes on generic parameters are rare and harder to read.
-- **Taken on behalf of:** nikessel (high/likely, review when event `first-release` fires): It keeps nikessel's own design from the old crate, which the session-2 briefing found no fault with.
+- **Taken on behalf of:** nikessel (high/likely, review when event `second-user` fires): It keeps nikessel's own design from the old crate, which the session-2 briefing found no fault with.
 
 </details>
 
@@ -507,7 +507,7 @@ Session-2 question 1 of the briefing (EV-003), which was written to put to nikes
 
 - **Status:** active since 2026-11-26
 - **Last seen by the owner:** never
-- **Last write:** 2026-12-05 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** major
 - **Lock:** not locked
 - **Grounds:** [EV-003](../needs.md#ev-003) Session 2 briefing: modelling states
@@ -590,7 +590,7 @@ Session-2 question 2 of the briefing (EV-003), which was written to put to nikes
 - **Rejected:** `accessors`. Because: They add names to the API for what a field already gives.
 - **Rejected:** `field-attribute`. Because: The type already says which field it is, so the mark adds nothing.
 - **Rejected:** `generated-field`. Because: The author would no longer see the full struct, and the name of the field would be the macro's.
-- **Taken on behalf of:** nikessel (high/likely, review when event `first-release` fires): It keeps nikessel's old design, and session 1 stressed that states hold their data.
+- **Taken on behalf of:** nikessel (high/likely, review when event `second-user` fires): It keeps nikessel's old design, and session 1 stressed that states hold their data.
 
 </details>
 
@@ -598,7 +598,7 @@ Session-2 question 2 of the briefing (EV-003), which was written to put to nikes
 
 - **Status:** active since 2026-11-26
 - **Last seen by the owner:** never
-- **Last write:** 2026-12-05 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** patch
 - **Lock:** not locked
 - **Grounds:** [MACRO-D002](../areas/MACRO.md#macro-d002) Types the macros see only as tokens; [EV-003](../needs.md#ev-003) Session 2 briefing: modelling states
@@ -671,7 +671,7 @@ Session-2 question 3 of the briefing (EV-003), which was written to put to nikes
 - **Chosen:** `three-roles`. Because: Only these three have a meaning when a state changes, so any other field would need a rule the author cannot see.
 - **Rejected:** `accept-wrapped`. Because: A change of state cannot make an `Option` of the old state into one of the new state.
 - **Rejected:** `default-unknown`. Because: It would drop data with nothing in the code to show it.
-- **Taken on behalf of:** nikessel (medium, review when event `first-release` fires): It keeps the old rule, but point 1 of what went wrong may show that nikessel wanted wrapped fields.
+- **Taken on behalf of:** nikessel (medium, review when event `second-user` fires): It keeps the old rule, but point 1 of what went wrong may show that nikessel wanted wrapped fields.
 
 </details>
 
@@ -679,7 +679,7 @@ Session-2 question 3 of the briefing (EV-003), which was written to put to nikes
 
 - **Status:** active since 2026-11-26
 - **Last seen by the owner:** never
-- **Last write:** 2026-12-05 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** major
 - **Lock:** not locked
 - **Grounds:** [EV-003](../needs.md#ev-003) Session 2 briefing: modelling states
@@ -756,7 +756,7 @@ Session-2 question 4 of the briefing (EV-003), which was written to put to nikes
 - **Rejected:** `author-bound`. Because: A list without the bound restricts nothing, and nothing warns the author.
 - **Rejected:** `crate-sealing`. Because: Stable Rust cannot hide an item from the child modules of a crate, so the claim would be false.
 - **Rejected:** `no-sealing`. Because: An author could not close the set of states, which other crates could then grow.
-- **Taken on behalf of:** nikessel (medium, review when event `first-release` fires): Adding the bound changes how a list behaves from the old crate, and nikessel may have left it out on purpose.
+- **Taken on behalf of:** nikessel (medium, review when event `second-user` fires): Adding the bound changes how a list behaves from the old crate, and nikessel may have left it out on purpose.
 
 </details>
 
@@ -764,7 +764,7 @@ Session-2 question 4 of the briefing (EV-003), which was written to put to nikes
 
 - **Status:** active since 2026-11-26
 - **Last seen by the owner:** never
-- **Last write:** 2026-12-05 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** patch
 - **Lock:** not locked
 - **Grounds:** [EV-003](../needs.md#ev-003) Session 2 briefing: modelling states
@@ -846,7 +846,7 @@ Session-2 question 5 of the briefing (EV-003), which was written to put to nikes
 - **Rejected:** `builder`. Because: WONT-001 rules out builders that check fields.
 - **Rejected:** `generated-new`. Because: It needs data for each start state, which a default does not give.
 - **Rejected:** `start-marker`. Because: Code that can see the fields can still build any state, so the marker would promise what it cannot hold.
-- **Taken on behalf of:** nikessel (high/likely, review when event `first-release` fires): It keeps nikessel's old design, and WONT-001 already says no builders.
+- **Taken on behalf of:** nikessel (high/likely, review when event `second-user` fires): It keeps nikessel's old design, and WONT-001 already says no builders.
 
 </details>
 
@@ -854,7 +854,7 @@ Session-2 question 5 of the briefing (EV-003), which was written to put to nikes
 
 - **Status:** active since 2026-11-26
 - **Last seen by the owner:** never
-- **Last write:** 2026-12-05 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** major
 - **Lock:** not locked
 - **Grounds:** [EV-002](../needs.md#ev-002) Session 1: needs and non-goals, as nikessel put them (2026-11-23); [EV-003](../needs.md#ev-003) Session 2 briefing: modelling states
@@ -917,7 +917,7 @@ Session-2 question 6 of the briefing (EV-003), which was written to put to nikes
 
 - **Chosen:** `any-type`. Because: States that hold data are what nikessel found missing elsewhere, and the author knows the types best.
 - **Rejected:** `generated-markers`. Because: Markers hold no data, which is the gap that morphstate exists to fill.
-- **Taken on behalf of:** nikessel (high/likely, review when event `first-release` fires): Session 1 said states hold their data, and the old crate already took any type.
+- **Taken on behalf of:** nikessel (high/likely, review when event `second-user` fires): Session 1 said states hold their data, and the old crate already took any type.
 
 </details>
 
@@ -925,7 +925,7 @@ Session-2 question 6 of the briefing (EV-003), which was written to put to nikes
 
 - **Status:** active since 2026-11-26
 - **Last seen by the owner:** never
-- **Last write:** 2026-12-05 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** major
 - **Lock:** not locked
 - **Grounds:** [EV-002](../needs.md#ev-002) Session 1: needs and non-goals, as nikessel put them (2026-11-23)
@@ -984,7 +984,7 @@ Session-2 question 7 of the briefing (EV-003), which was written to put to nikes
 - **Chosen:** `named-and-tuple`. Because: Session 1 ruled that tuple structs are supported and that an enum is not a typestate type.
 - **Rejected:** `named-only`. Because: It goes against the ruling of session 1 on tuple structs.
 - **Rejected:** `unit`. Because: A unit struct has no field to hold a state, so its states could hold no data.
-- **Taken on behalf of:** nikessel (high/very_likely, review when event `first-release` fires): nikessel ruled it in session 1, and only the way to find the field is the agent's.
+- **Taken on behalf of:** nikessel (high/very_likely, review when event `second-user` fires): nikessel ruled it in session 1, and only the way to find the field is the agent's.
 
 </details>
 
@@ -992,7 +992,7 @@ Session-2 question 7 of the briefing (EV-003), which was written to put to nikes
 
 - **Status:** active since 2026-11-26
 - **Last seen by the owner:** never
-- **Last write:** 2026-12-05 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** patch
 - **Lock:** not locked
 - **Grounds:** [EV-001](../needs.md#ev-001) The previous morphstate, as read from its code
@@ -1054,7 +1054,7 @@ Not one of the session-2 questions: the briefing (EV-003) left the erased enum t
 
 - **Chosen:** `none-yet`. Because: No need asks for it, and a value whose state is data at run time is close to what WONT-008 rules out.
 - **Rejected:** `erased-enum`. Because: It is a large feature with no need behind it, and it can come later without a break.
-- **Taken on behalf of:** nikessel (low, review when event `first-release` fires): nikessel built the erased enum in the old crate, so leaving it out may not be what they want.
+- **Taken on behalf of:** nikessel (low, review when event `second-user` fires): nikessel built the erased enum in the old crate, so leaving it out may not be what they want.
 
 </details>
 
@@ -1062,7 +1062,7 @@ Not one of the session-2 questions: the briefing (EV-003) left the erased enum t
 
 - **Status:** active since 2026-11-26
 - **Last seen by the owner:** never
-- **Last write:** 2026-12-05 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** patch
 - **Lock:** not locked
 - **Grounds:** [EV-001](../needs.md#ev-001) The previous morphstate, as read from its code
@@ -1127,6 +1127,6 @@ Not one of the session-2 questions: the briefing (EV-003) left per-combination b
 
 - **Chosen:** `plain-impls`. Because: No need asks for it, and plain Rust already gives a method of the same name in each state.
 - **Rejected:** `per-combination`. Because: It is a large feature with no need behind it.
-- **Taken on behalf of:** nikessel (low, review when event `first-release` fires): nikessel built this in the old crate, so leaving it out may not be what they want.
+- **Taken on behalf of:** nikessel (low, review when event `second-user` fires): nikessel built this in the old crate, so leaving it out may not be what they want.
 
 </details>

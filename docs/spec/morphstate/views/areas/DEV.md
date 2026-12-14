@@ -618,7 +618,7 @@ Added on 2026-12-05 by an agent's autonomous ruling that every shared lint run h
 
 - **Status:** active since 2026-12-05
 - **Last seen by the owner:** never
-- **Last write:** 2026-12-05 status at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** patch
 - **Lock:** not locked
 - **Terms:** `code`, `lint`
@@ -673,7 +673,7 @@ Written with the DEV area on 2026-12-05. nikessel's instruction for the three re
 - **Chosen:** `expect-with-reason`. Because: nikessel asked that every lint be `deny`, that the code be fixed at each place a lint finds, and that each `#[expect]` carry a reason.
 - **Rejected:** `allow-free`. Because: The shared lints were set up to end exceptions without a reason and stale ones; the code had 9 `#[allow]` attributes without a reason.
 - **Rejected:** `central-config`. Because: A rule turned off for one place would be off everywhere, so code written later would break it unseen.
-- **Taken on behalf of:** nikessel (high/very_likely, review when event `first-release` fires): It is nikessel's own instruction for the shared lints, applied as written.
+- **Taken on behalf of:** nikessel (high/very_likely, review when event `second-user` fires): It is nikessel's own instruction for the shared lints, applied as written.
 
 </details>
 
@@ -681,7 +681,7 @@ Written with the DEV area on 2026-12-05. nikessel's instruction for the three re
 
 - **Status:** active since 2026-12-05
 - **Last seen by the owner:** never
-- **Last write:** 2026-12-05 status at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** patch
 - **Lock:** not locked
 - **Terms:** `code`, `must_use`
@@ -736,7 +736,7 @@ Written with the DEV area on 2026-12-05, from the lint list the three repos agre
 - **Chosen:** `handle-or-pass`. Because: An error dropped inside the macros is a mistake in an author's input that no one is told about (NEED-012, DIAG-D001).
 - **Rejected:** `free-fallback`. Because: It leaves the failures this need is about unseen; the code had one such fallback, a tuple field index that would have become `u32::MAX`.
 - **Rejected:** `review-only`. Because: A lint finds every such call in every build, which a review cannot promise.
-- **Taken on behalf of:** nikessel (high/very_likely, review when event `first-release` fires): nikessel agreed the lint list that holds it, and the code had one fallback to fix.
+- **Taken on behalf of:** nikessel (high/very_likely, review when event `second-user` fires): nikessel agreed the lint list that holds it, and the code had one fallback to fix.
 
 </details>
 
@@ -744,7 +744,7 @@ Written with the DEV area on 2026-12-05, from the lint list the three repos agre
 
 - **Status:** active since 2026-12-05
 - **Last seen by the owner:** never
-- **Last write:** 2026-12-05 status at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** patch
 - **Lock:** not locked
 - **Terms:** `code`
@@ -790,7 +790,7 @@ Written with the DEV area on 2026-12-05, from the lint list the three repos agre
 
 - **Chosen:** `typed`. Because: Every error of the macros ends as a `syn::Error` at the tokens that are wrong, so text alone would lose the place.
 - **Rejected:** `text`. Because: Text has no span, so the caller could not put the compile error at the tokens that are wrong.
-- **Taken on behalf of:** nikessel (high/very_likely, review when event `first-release` fires): The code already used `syn::Error` everywhere, and nikessel agreed the lint list that holds it.
+- **Taken on behalf of:** nikessel (high/very_likely, review when event `second-user` fires): The code already used `syn::Error` everywhere, and nikessel agreed the lint list that holds it.
 
 </details>
 
@@ -798,7 +798,7 @@ Written with the DEV area on 2026-12-05, from the lint list the three repos agre
 
 - **Status:** active since 2026-12-05
 - **Last seen by the owner:** never
-- **Last write:** 2026-12-05 status at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** patch
 - **Lock:** not locked
 - **Terms:** `code`
@@ -852,7 +852,7 @@ Written with the DEV area on 2026-12-05, from the lint list the three repos agre
 - **Chosen:** `from-try-from`. Because: A number cut short by a cast is a failure no one sees (NEED-012).
 - **Rejected:** `all-as-denied`. Because: It flags casts that lose nothing, so the code would carry exceptions that say nothing about risk.
 - **Rejected:** `as-cast`. Because: It hides the loss the rule is about, and the code had no `as` cast to keep.
-- **Taken on behalf of:** nikessel (high/very_likely, review when event `first-release` fires): nikessel agreed the lint list that holds it, and the code had no such cast.
+- **Taken on behalf of:** nikessel (high/very_likely, review when event `second-user` fires): nikessel agreed the lint list that holds it, and the code had no such cast.
 
 </details>
 
@@ -860,7 +860,7 @@ Written with the DEV area on 2026-12-05, from the lint list the three repos agre
 
 - **Status:** active since 2026-12-05
 - **Last seen by the owner:** never
-- **Last write:** 2026-12-05 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** patch
 - **Lock:** not locked
 - **Terms:** `body`, `path`
@@ -922,7 +922,7 @@ Written with the DEV area on 2026-12-05, from the lint list the three repos agre
 - **Chosen:** `assert-no-branch`. Because: Most requirements of morphstate are held by a test, and a test that cannot fail holds nothing (NEED-011).
 - **Rejected:** `assert-only`. Because: A branch that skips the check is the same failure as a test with no assert, only harder to see.
 - **Rejected:** `compiles-is-enough`. Because: A claim that something compiles belongs in a `trybuild` case, which the lint counts; a bare test hid that it checked nothing.
-- **Taken on behalf of:** nikessel (high/likely, review when event `first-release` fires): nikessel agreed both lints in the list, but the branch rule cost three test rewrites they have not seen.
+- **Taken on behalf of:** nikessel (high/likely, review when event `second-user` fires): nikessel agreed both lints in the list, but the branch rule cost three test rewrites they have not seen.
 
 </details>
 
@@ -930,7 +930,7 @@ Written with the DEV area on 2026-12-05, from the lint list the three repos agre
 
 - **Status:** active since 2026-12-05
 - **Last seen by the owner:** never
-- **Last write:** 2026-12-05 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** patch
 - **Lock:** not locked
 - **Terms:** `code`, `lint`
@@ -986,7 +986,7 @@ Written with the DEV area on 2026-12-05, from the lint list the three repos agre
 - **Chosen:** `lint-and-test`. Because: It catches a broken rule at the line that writes it, and the tests still cover what the lint cannot see.
 - **Rejected:** `lint-only`. Because: The lint cannot see the tokens that come in through `#x`, so the expansion tests still hold part of each rule.
 - **Rejected:** `tests-only`. Because: No test would check the code that no sample input reaches.
-- **Taken on behalf of:** nikessel (high/likely, review when event `first-release` fires): nikessel agreed both lints in the list, and the tests they had before stay.
+- **Taken on behalf of:** nikessel (high/likely, review when event `second-user` fires): nikessel agreed both lints in the list, and the tests they had before stay.
 
 </details>
 
@@ -994,7 +994,7 @@ Written with the DEV area on 2026-12-05, from the lint list the three repos agre
 
 - **Status:** active since 2026-12-05
 - **Last seen by the owner:** never
-- **Last write:** 2026-12-05 status at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** patch
 - **Lock:** not locked
 - **Grounds:** [DIAG-D001](../areas/DIAG.md#diag-d001) How the macros report a mistake in their input
@@ -1042,7 +1042,7 @@ Written with the DEV area on 2026-12-05, from the lint list the three repos agre
 
 - **Chosen:** `input-and-mixed-site`. Because: It is what DIAG-R001 asks for errors, and `Span::mixed_site()` keeps the names of the macro apart from the user's.
 - **Rejected:** `call-site-where-easy`. Because: Errors at the attribute broke DIAG-R001, and four of them had to be fixed.
-- **Taken on behalf of:** nikessel (high/very_likely, review when event `first-release` fires): It is what DIAG-R001 already asks, and nikessel agreed the lint list that holds it.
+- **Taken on behalf of:** nikessel (high/very_likely, review when event `second-user` fires): It is what DIAG-R001 already asks, and nikessel agreed the lint list that holds it.
 
 </details>
 
@@ -1050,7 +1050,7 @@ Written with the DEV area on 2026-12-05, from the lint list the three repos agre
 
 - **Status:** active since 2026-12-05
 - **Last seen by the owner:** never
-- **Last write:** 2026-12-08 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** patch
 - **Lock:** not locked
 - **Grounds:** [DIAG-D001](../areas/DIAG.md#diag-d001) How the macros report a mistake in their input
@@ -1107,7 +1107,7 @@ Written with the DEV area on 2026-12-05, from the lint list the three repos agre
 - **Chosen:** `parse-once`. Because: The macros already read their input this way, and the three shared lints for it look at shapes morphstate does not have.
 - **Rejected:** `parse-with-lints`. Because: A requirement on shapes the crate does not have holds nothing, and the lint can be added if such a shape comes.
 - **Rejected:** `validate-in-place`. Because: A check that each stage must repeat is a check a stage can forget.
-- **Taken on behalf of:** nikessel (high/likely, review when event `first-release` fires): The lint list records the practice as a decision, and the code already follows it; leaving out the three lints is my own reading.
+- **Taken on behalf of:** nikessel (high/likely, review when event `second-user` fires): The lint list records the practice as a decision, and the code already follows it; leaving out the three lints is my own reading.
 
 </details>
 
@@ -1115,7 +1115,7 @@ Written with the DEV area on 2026-12-05, from the lint list the three repos agre
 
 - **Status:** active since 2026-12-05
 - **Last seen by the owner:** never
-- **Last write:** 2026-12-05 status at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** patch
 - **Lock:** not locked
 - **Terms:** `doc comment`, `panic`
@@ -1171,6 +1171,6 @@ Written with the DEV area on 2026-12-05, from the stock Clippy baseline the thre
 - **Chosen:** `doc-at-item`. Because: Clippy and the compiler hold it in all three crates that share the lints. The documentation of the macros is already where an author reads it.
 - **Rejected:** `doc-when-needed`. Because: It leaves to chance which public item has no documentation.
 - **Rejected:** `separate-file`. Because: Text far from the item drifts from it, and `docs.rs` shows the item, not the README.
-- **Taken on behalf of:** nikessel (high/very_likely, review when event `first-release` fires): It is the stock Clippy baseline nikessel agreed for the three repos.
+- **Taken on behalf of:** nikessel (high/very_likely, review when event `second-user` fires): It is the stock Clippy baseline nikessel agreed for the three repos.
 
 </details>

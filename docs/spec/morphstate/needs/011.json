@@ -11,6 +11,14 @@
       "revision": "c78ffbe931c3"
     }
   },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-14",
+        "note": "Reviewed when 0.1.0 was published on crates.io (2026-12-14). The item has not changed since its last review, and nothing since touches what it rests on: the diagrams feature was removed, the CI plan was dropped, and nikessel merged the pull requests up to the release without a comment on it. The grade stands; the next new information is a second user."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-12-05",
@@ -35,6 +43,18 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-14",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "The developer needs morphstate to have only tests that fail when the behaviour they check breaks.",
@@ -47,7 +67,7 @@
         "review": {
           "event": {
             "named": {
-              "name": "first-release"
+              "name": "second-user"
             }
           }
         }
