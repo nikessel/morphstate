@@ -217,6 +217,16 @@
 //! - Crates of edition 2021 and 2024 are supported, from Rust 1.85.
 //! - A mistake in the input is a compile error at the tokens that are wrong, and every mistake
 //!   of one input is reported in the same build.
+//!
+//! # Stability
+//!
+//! morphstate is in development, before 1.0. Until then, a minor version (0.1 to 0.2) may change
+//! what the macros accept or generate, and a patch version does not. The
+//! [changelog](https://github.com/nikessel/morphstate/blob/main/CHANGELOG.md) records each change.
+//!
+//! # Feature flags
+//!
+//! morphstate has no Cargo features.
 #![forbid(unsafe_code)]
 // Every lint of the shared dev-lints library, one line each so that the DEV spec anchors each
 // one; lints/run.sh runs them (see lints/shared/README.md).

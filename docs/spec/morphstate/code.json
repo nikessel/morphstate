@@ -123,15 +123,15 @@
     "hash": "e2a4a90167231639beb44b876ef569663242b97e",
     "mode": "autonomous"
   },
-  "src/lib.rs:220": {
+  "src/lib.rs:230": {
     "hash": "45278f2248109693b052967212ceee7a005c7de7",
     "mode": "autonomous"
   },
-  "src/lib.rs:257-311": {
+  "src/lib.rs:267-321": {
     "hash": "99661ed26fa83ff1514bfc4524647e9cca964518",
     "mode": "facts_only"
   },
-  "src/lib.rs:287-304": {
+  "src/lib.rs:297-314": {
     "hash": "13edb8006f76c9f2e5f46def14e63a897a057d70",
     "mode": "facts_only"
   },

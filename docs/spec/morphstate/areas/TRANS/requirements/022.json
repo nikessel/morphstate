@@ -224,6 +224,18 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-14",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "statement": "IF a transition attribute is on a method outside an impl with the transitions attribute, THEN morphstate SHALL reject the method.",
@@ -245,7 +257,7 @@
   "anchors": {
     "implementation": [
       "src/transitions.rs::expand_outside",
-      "src/lib.rs:287-304"
+      "src/lib.rs:297-314"
     ],
     "enforcer": [
       {
