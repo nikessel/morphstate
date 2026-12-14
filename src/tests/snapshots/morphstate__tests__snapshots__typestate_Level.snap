@@ -3,12 +3,6 @@ source: src/tests/snapshots.rs
 expression: "prettyplease::unparse(&file)"
 ---
 /// A tuple struct: its data field is found by its type.
-/**
-
-<div class="morphstate-diagrams" data-type="Level"></div>
-
-<script>..</script>
-*/
 pub struct Level<S>(pub u32, pub S);
 #[doc(hidden)]
 #[allow(unused_macros, non_snake_case)]

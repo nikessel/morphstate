@@ -2,16 +2,6 @@
 source: src/tests/snapshots.rs
 expression: "prettyplease::unparse(&file)"
 ---
-/**
-
-```mermaid
-stateDiagram-v2
-    %% morphstate Door D
-    state "Open" as s_Open
-    state "Closed" as s_Closed
-    s_Open --> s_Closed: close
-```
-*/
 impl Door<Open> {
     #[must_use]
     #[transition(__morphstate_spent)]

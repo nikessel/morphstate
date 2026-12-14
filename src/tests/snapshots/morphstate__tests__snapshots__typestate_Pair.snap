@@ -3,12 +3,6 @@ source: src/tests/snapshots.rs
 expression: "prettyplease::unparse(&file)"
 ---
 /// Two state parameters that can be in the same state.
-/**
-
-<div class="morphstate-diagrams" data-type="Pair"></div>
-
-<script>..</script>
-*/
 pub struct Pair<L, R> {
     pub left: L,
     pub right: R,

@@ -11,7 +11,7 @@
     "record": "Drafted on 2026-11-26 (commit 935cd3e), from nikessel's session-1 ruling (EV-002, Not for) and TYPE-D007.",
     "as_of": {
       "revision": "bf45dac26d44",
-      "code": "81f677892800"
+      "code": "07ff06125212"
     }
   },
   "review": {
@@ -111,6 +111,30 @@
       "date": "2026-12-05",
       "act": "context",
       "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "act": "reviewed",
+      "mode": "facts_only",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "act": "context",
+      "mode": "facts_only",
       "author": {
         "agent": {
           "name": "claude",

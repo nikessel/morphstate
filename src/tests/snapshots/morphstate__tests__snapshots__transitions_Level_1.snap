@@ -2,16 +2,6 @@
 source: src/tests/snapshots.rs
 expression: "prettyplease::unparse(&file)"
 ---
-/**
-
-```mermaid
-stateDiagram-v2
-    %% morphstate Level S
-    state "Low" as s_Low
-    state "High" as s_High
-    s_Low --> s_High: raise
-```
-*/
 impl Level<Low> {
     #[must_use]
     #[transition(__morphstate_spent)]

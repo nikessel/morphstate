@@ -2,16 +2,6 @@
 source: src/tests/snapshots.rs
 expression: "prettyplease::unparse(&file)"
 ---
-/**
-
-```mermaid
-stateDiagram-v2
-    %% morphstate Holder S
-    state "Empty" as s_Empty
-    state "Tagged<u8>" as s_Tagged_3c_u8_3e_
-    s_Empty --> s_Tagged_3c_u8_3e_: tag
-```
-*/
 impl<'a, T> Holder<'a, T, Empty, 2> {
     #[must_use]
     #[transition(__morphstate_spent)]

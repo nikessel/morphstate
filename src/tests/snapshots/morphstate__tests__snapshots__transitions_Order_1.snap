@@ -2,17 +2,6 @@
 source: src/tests/snapshots.rs
 expression: "prettyplease::unparse(&file)"
 ---
-/**
-
-```mermaid
-stateDiagram-v2
-    %% morphstate Order S
-    state "Cart" as s_Cart
-    state "Placed" as s_Placed
-    s_Cart --> s_Placed: place
-    s_Cart --> s_Placed: try_place
-```
-*/
 impl<P: Payment> Order<Cart, P> {
     /// Moves the items out of the old state into the new one.
     #[must_use]

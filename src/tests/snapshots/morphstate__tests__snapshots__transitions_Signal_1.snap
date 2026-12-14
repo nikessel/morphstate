@@ -2,16 +2,6 @@
 source: src/tests/snapshots.rs
 expression: "prettyplease::unparse(&file)"
 ---
-/**
-
-```mermaid
-stateDiagram-v2
-    %% morphstate Signal S
-    state "Red" as s_Red
-    state "Green" as s_Green
-    s_Red --> s_Green: go
-```
-*/
 impl Signal<Red> {
     #[must_use]
     #[transition(__morphstate_spent)]

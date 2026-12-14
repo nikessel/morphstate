@@ -3,12 +3,6 @@ source: src/tests/snapshots.rs
 expression: "prettyplease::unparse(&file)"
 ---
 /// A parcel.
-/**
-
-<div class="morphstate-diagrams" data-type="Parcel"></div>
-
-<script>..</script>
-*/
 pub struct Parcel<S: Where> {
     pub weight: u32,
     pub at: S,

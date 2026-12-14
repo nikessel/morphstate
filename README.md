@@ -59,19 +59,6 @@ assert_eq!((order.id, order.stage.tracking), (1, 42));
 
 `ship` exists only on `Order<Placed>`, so calling it on an `Order<Cart>` is a compile error.
 
-With the `diagrams` feature on, the documentation of `Order` draws its states and the
-transitions between them:
-
-```mermaid
-stateDiagram-v2
-    %% morphstate Order S
-    state "Cart" as s_Cart
-    state "Placed" as s_Placed
-    s_Cart --> s_Placed: place
-    state "Shipped" as s_Shipped
-    s_Placed --> s_Shipped: ship
-```
-
 ## Getting started
 
 ```toml
@@ -144,32 +131,6 @@ impl<S: Stage> Order<S> {
 let cancelled: Order<Cancelled> = Order { stage: Placed }.cancel();
 ```
 
-## State diagrams
-
-With the `diagrams` feature on, the documentation of each `#[transitions]` impl gets a Mermaid
-state diagram of its transitions, and the documentation of the struct joins them into one
-diagram of the whole type, as the one of `Order` above. The feature is off by default, so a
-crate's documentation gets no diagram and loads no script unless it asks for them:
-
-```toml
-[dependencies]
-morphstate = { git = "https://github.com/nikessel/morphstate", features = ["diagrams"] }
-```
-
-To draw them only on docs.rs, forward the feature from one of your crate's own, and name that one
-in your crate's docs.rs metadata:
-
-```toml
-[features]
-diagrams = ["morphstate/diagrams"]
-
-[package.metadata.docs.rs]
-features = ["diagrams"]
-```
-
-With the feature on, `#[typestate(S, diagram = false)]` keeps the diagrams off for one struct.
-Without the feature, that option does not exist.
-
 ## Guarantees
 
 - The generated code needs only `core`, so it works in `no_std` crates.
@@ -186,8 +147,8 @@ detail, defaults, what the body of a transition can do, and which state paramete
 
 ```sh
 cargo build
-cargo test --workspace --all-features
-cargo doc --open --features diagrams
+cargo test --workspace
+cargo doc --open
 ```
 
 The UI tests compare compiler errors with the expected output in `tests/ui`, which was made with

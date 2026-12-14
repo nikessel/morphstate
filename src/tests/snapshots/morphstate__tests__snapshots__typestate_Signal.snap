@@ -3,12 +3,6 @@ source: src/tests/snapshots.rs
 expression: "prettyplease::unparse(&file)"
 ---
 /// A second typestate type in the same module, with a list of its own.
-/**
-
-<div class="morphstate-diagrams" data-type="Signal"></div>
-
-<script>..</script>
-*/
 pub struct Signal<S: Light> {
     pub at: S,
 }

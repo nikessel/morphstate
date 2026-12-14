@@ -4,12 +4,6 @@ expression: "prettyplease::unparse(&file)"
 ---
 /// Defaults that name an earlier parameter of the struct.
 #[derive(Debug)]
-/**
-
-<div class="morphstate-diagrams" data-type="Echo"></div>
-
-<script>..</script>
-*/
 pub struct Echo<T, U = T, S = Off> {
     pub first: T,
     pub second: U,

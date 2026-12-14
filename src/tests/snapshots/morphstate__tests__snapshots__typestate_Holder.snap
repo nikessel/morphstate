@@ -4,12 +4,6 @@ expression: "prettyplease::unparse(&file)"
 ---
 /// A struct with a lifetime, a type and a const parameter besides its state, and a state
 /// with a lifetime of its own.
-/**
-
-<div class="morphstate-diagrams" data-type="Holder"></div>
-
-<script>..</script>
-*/
 pub struct Holder<'a, T, S: Kind, const N: usize> {
     pub label: &'a str,
     pub value: T,

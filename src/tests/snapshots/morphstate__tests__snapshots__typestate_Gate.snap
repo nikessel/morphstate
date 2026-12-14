@@ -4,12 +4,6 @@ expression: "prettyplease::unparse(&file)"
 ---
 /// Both state parameters default, so the impl names neither.
 #[derive(Debug)]
-/**
-
-<div class="morphstate-diagrams" data-type="Gate"></div>
-
-<script>..</script>
-*/
 pub struct Gate<A = Off, B = Off> {
     pub a: A,
     pub b: B,

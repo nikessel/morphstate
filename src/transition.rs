@@ -6,7 +6,6 @@
 //! here, so they carry this crate's edition, and a body may move data out of the old state
 //! while the other fields are moved into the new value after it.
 
-use crate::diagram::{Edge, Start};
 use crate::errors::Errors;
 use crate::machine::{Machine, Role};
 use crate::tokens::{
@@ -35,8 +34,6 @@ pub(crate) struct Impl<'a> {
     given: Vec<GenericArgument>,
     /// The spelling of each of `given` as the impl writes it, which an old state matches.
     written: Vec<String>,
-    /// The type parameters of the impl.
-    type_params: Vec<Ident>,
 }
 
 impl<'a> Impl<'a> {
@@ -70,22 +67,12 @@ impl<'a> Impl<'a> {
                 parse_quote!(#name)
             }
         };
-        let type_params = item
-            .generics
-            .params
-            .iter()
-            .filter_map(|p| match p {
-                GenericParam::Type(p) => Some(p.ident.clone()),
-                _ => None,
-            })
-            .collect();
         Impl {
             machine,
             struct_path,
             lifetimes,
             given,
             written,
-            type_params,
         }
     }
 
@@ -261,14 +248,8 @@ struct Resolved {
     to: Type,
 }
 
-/// A generated transition, and the edges it adds to the diagrams, by state parameter.
-pub(crate) struct Generated {
-    pub(crate) method: ImplItemFn,
-    pub(crate) edges: Vec<(usize, Edge)>,
-}
-
 /// Generate one transition.
-pub(crate) fn expand(cx: &Impl<'_>, mut method: ImplItemFn) -> syn::Result<Generated> {
+pub(crate) fn expand(cx: &Impl<'_>, mut method: ImplItemFn) -> syn::Result<ImplItemFn> {
     let mut errors = Errors::default();
     let attrs: Vec<Attribute> = method
         .attrs
@@ -378,12 +359,6 @@ pub(crate) fn expand(cx: &Impl<'_>, mut method: ImplItemFn) -> syn::Result<Gener
         _ => None,
     };
 
-    let edges = edges(
-        cx,
-        &method,
-        &resolved,
-        spec.else_state.as_ref().map(|(_, s)| s),
-    );
     let target = Target {
         new_type,
         else_target,
@@ -393,7 +368,7 @@ pub(crate) fn expand(cx: &Impl<'_>, mut method: ImplItemFn) -> syn::Result<Gener
     if let Some(attr) = attrs.first() {
         method.attrs.push(spent(attr));
     }
-    Ok(Generated { method, edges })
+    Ok(method)
 }
 
 /// What a transition that could not be read reports when no mistake says why.
@@ -593,54 +568,6 @@ fn resolve(cx: &Impl<'_>, spec: &Spec, errors: &mut Errors) -> Vec<Resolved> {
         });
     }
     resolved
-}
-
-/// The diagram edges of a transition, by state parameter.
-fn edges(
-    cx: &Impl<'_>,
-    method: &ImplItemFn,
-    resolved: &[Resolved],
-    else_state: Option<&Type>,
-) -> Vec<(usize, Edge)> {
-    let label = method.sig.ident.to_string();
-    let mut out = Vec::new();
-    for change in resolved {
-        let starts: Vec<Start> = match as_ident(&change.from) {
-            Some(ident) if cx.type_params.contains(ident) => {
-                match cx
-                    .machine
-                    .params
-                    .get(change.param)
-                    .and_then(|p| p.list.as_ref())
-                {
-                    Some(list) => list.states.iter().map(|s| Start::State(spell(s))).collect(),
-                    None => vec![Start::Any],
-                }
-            }
-            _ => vec![Start::State(spell(&change.from))],
-        };
-        for start in starts {
-            out.push((
-                change.param,
-                Edge {
-                    from: start.clone(),
-                    to: spell(&change.to),
-                    label: label.clone(),
-                },
-            ));
-            if let Some(state) = else_state {
-                out.push((
-                    change.param,
-                    Edge {
-                        from: start,
-                        to: spell(state),
-                        label: format!("{label} fails"),
-                    },
-                ));
-            }
-        }
-    }
-    out
 }
 
 /// The types a transition returns into.

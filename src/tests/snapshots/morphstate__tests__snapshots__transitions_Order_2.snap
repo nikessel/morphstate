@@ -2,16 +2,6 @@
 source: src/tests/snapshots.rs
 expression: "prettyplease::unparse(&file)"
 ---
-/**
-
-```mermaid
-stateDiagram-v2
-    %% morphstate Order P
-    state "Unpaid" as s_Unpaid
-    state "Paid" as s_Paid
-    s_Unpaid --> s_Paid: pay
-```
-*/
 impl crate::machines::order::Order<Placed> {
     /// A failed payment hands the order back, still unpaid; the body only borrows.
     #[morphstate::transition(__morphstate_spent)]

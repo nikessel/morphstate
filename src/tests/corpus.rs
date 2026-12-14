@@ -49,30 +49,16 @@ impl Case {
         }
     }
 
-    /// Expand the case with the `diagrams` feature on.
+    /// Expand the case.
     pub(super) fn expand(&self) -> TokenStream {
-        self.expand_diagrams(true)
+        self.expand_with(&self.inputs())
     }
 
-    /// Expand the case with the `diagrams` feature on or off.
-    pub(super) fn expand_diagrams(&self, diagrams: bool) -> TokenStream {
-        self.expand_with_diagrams(&self.inputs(), diagrams)
-    }
-
-    /// Expand the case with its inputs replaced, in the order of [`Case::inputs`], with the
-    /// `diagrams` feature on.
+    /// Expand the case with its inputs replaced, in the order of [`Case::inputs`].
     pub(super) fn expand_with(&self, inputs: &[TokenStream]) -> TokenStream {
-        self.expand_with_diagrams(inputs, true)
-    }
-
-    fn expand_with_diagrams(&self, inputs: &[TokenStream], diagrams: bool) -> TokenStream {
         match (self, inputs) {
-            (Case::Typestate { .. }, [attr, item]) => {
-                typestate::expand(attr.clone(), item.clone(), diagrams)
-            }
-            (Case::Transitions { .. }, [input]) => {
-                transitions::expand_with(input.clone(), diagrams)
-            }
+            (Case::Typestate { .. }, [attr, item]) => typestate::expand(attr.clone(), item.clone()),
+            (Case::Transitions { .. }, [input]) => transitions::expand_with(input.clone()),
             _ => TokenStream::new(),
         }
     }

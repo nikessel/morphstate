@@ -2,26 +2,6 @@
 source: src/tests/snapshots.rs
 expression: "prettyplease::unparse(&file)"
 ---
-/**
-
-```mermaid
-stateDiagram-v2
-    %% morphstate Order S
-    state "Cart" as s_Cart
-    state "Placed" as s_Placed
-    s_Cart --> s_Placed: checkout
-```
-*/
-/**
-
-```mermaid
-stateDiagram-v2
-    %% morphstate Order P
-    state "Unpaid" as s_Unpaid
-    state "Paid" as s_Paid
-    s_Unpaid --> s_Paid: checkout
-```
-*/
 impl Order<Cart, Unpaid> {
     /// Changes both state parameters from one tuple.
     #[must_use]

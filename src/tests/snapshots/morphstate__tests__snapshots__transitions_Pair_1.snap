@@ -2,16 +2,6 @@
 source: src/tests/snapshots.rs
 expression: "prettyplease::unparse(&file)"
 ---
-/**
-
-```mermaid
-stateDiagram-v2
-    %% morphstate Pair R
-    state "Off" as s_Off
-    state "On" as s_On
-    s_Off --> s_On: right_on
-```
-*/
 impl Pair<Off, Off> {
     /// Both are `Off`, so the transition names the one it changes.
     #[must_use]

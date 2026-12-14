@@ -3,12 +3,6 @@ source: src/tests/snapshots.rs
 expression: "prettyplease::unparse(&file)"
 ---
 /// A state parameter with no data field: the marker field is made anew.
-/**
-
-<div class="morphstate-diagrams" data-type="Door"></div>
-
-<script>..</script>
-*/
 pub struct Door<D: DoorState> {
     pub name: &'static str,
     pub opened: u32,

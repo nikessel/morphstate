@@ -284,7 +284,7 @@ pub mod delivery {
     }
 }
 
-/// A tuple struct, a state parameter held only by a marker field, and no diagram.
+/// A tuple struct, and a state parameter held only by a marker field.
 pub mod shapes {
     use core::marker::PhantomData;
     use morphstate::{transition, transitions, typestate};
