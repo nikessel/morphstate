@@ -19,8 +19,16 @@
       }
     ],
     "as_of": {
-      "revision": "bd614aab9264"
+      "revision": "105f7578c0fb"
     }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-14",
+        "note": "Reviewed when 0.1.0 was published on crates.io (2026-12-14). The item has not changed since its last review, and nothing since touches what it rests on: the diagrams feature was removed, the CI plan was dropped, and nikessel merged the pull requests up to the release without a comment on it. The grade stands; the next new information is a second user."
+      }
+    ]
   },
   "writes": [
     {
@@ -82,6 +90,30 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-14",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "file": "body-closure-spike.md",
@@ -91,10 +123,10 @@
     "review": {
       "event": {
         "named": {
-          "name": "first-release"
+          "name": "second-user"
         }
       }
     }
   },
-  "content": "dd525a8200cf"
+  "content": "af520f189943"
 }

@@ -7,7 +7,7 @@ How the macros read the code they are given, and how the macro on an impl learns
 - **Risk:** medium
 - **May depend on:** [CRATE](../areas/CRATE.md) The crate
 - **Autonomy:** ceiling autonomous
-- **Deferred:** review until when event `first-release` fires: The deferred build landed with the code pull request, which nikessel went over and merged, so the area is next checked when morphstate is published.
+- **Deferred:** review until when event `second-user` fires: Every item of the area was reviewed when 0.1.0 was published, with no change, so the area is next looked at as a whole when a second user brings new information.
 
 ## Requirements
 
@@ -17,7 +17,7 @@ How the macros read the code they are given, and how the macro on an impl learns
 
 - **Status:** active since 2026-11-26
 - **Last seen by the owner:** never
-- **Last write:** 2026-12-05 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** high; **lock-in:** major
 - **Lock:** not locked
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
@@ -161,7 +161,7 @@ Drafted on 2026-11-26 (commit 935cd3e), from the first cost MACRO-D001's spike f
 
 - **Status:** active since 2026-11-26
 - **Last seen by the owner:** never
-- **Last write:** 2026-12-05 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** major
 - **Lock:** not locked
 - **Grounds:** [EV-003](../needs.md#ev-003) Session 2 briefing: modelling states; [MACRO-E001](../areas/MACRO.md#macro-e001) Spike: linking an impl to its struct through the macro namespace
@@ -283,7 +283,7 @@ Point 8 of what went wrong in the session-2 briefing (EV-003): the old crate's h
 - **Rejected:** `module`. Because: It forces one module on the author, and each change expands the whole module again.
 - **Rejected:** `positional`. Because: The errors name the helpers, and with no field names a body cannot move the old data.
 - **Rejected:** `trait-helpers`. Because: The errors are better, but the impl still cannot see the field names or the defaults.
-- **Taken on behalf of:** nikessel (medium, review when event `first-release` fires): The mechanism is new to nikessel, it takes a name in the macro namespace, and it needs the dependency to keep its name.
+- **Taken on behalf of:** nikessel (medium, review when event `second-user` fires): The mechanism is new to nikessel, it takes a name in the macro namespace, and it needs the dependency to keep its name.
 
 </details>
 
@@ -291,7 +291,7 @@ Point 8 of what went wrong in the session-2 briefing (EV-003): the old crate's h
 
 - **Status:** active since 2026-11-26
 - **Last seen by the owner:** never
-- **Last write:** 2026-12-05 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** patch
 - **Lock:** not locked
 - **Grounds:** [EV-003](../needs.md#ev-003) Session 2 briefing: modelling states
@@ -367,7 +367,7 @@ Points 2 and 3 of what went wrong in the session-2 briefing (EV-003). The questi
 - **Chosen:** `absolute-paths`. Because: A wrong guess then fails to compile and never compiles to other behaviour, and aliases such as `io::Result` still work.
 - **Rejected:** `last-segment`. Because: A type of the same name from another crate compiles to code that means something else.
 - **Rejected:** `refuse-aliases`. Because: Common aliases such as `io::Result` would be refused for no gain.
-- **Taken on behalf of:** nikessel (high/likely, review when event `first-release` fires): It keeps the convenience nikessel had and closes the gap the session-2 briefing listed.
+- **Taken on behalf of:** nikessel (high/likely, review when event `second-user` fires): It keeps the convenience nikessel had and closes the gap the session-2 briefing listed.
 
 </details>
 
@@ -437,9 +437,9 @@ In session 1 (EV-002, Review of the needs, last point) nikessel ruled that the r
 
 - **Status:** active since 2026-11-26
 - **Last seen by the owner:** never
-- **Last write:** 2026-12-05 context at autonomous by claude (claude-opus-5-5) for nikessel
-- **Grade:** high/very_likely, review when event `first-release` fires
-- **Content reviewed at:** `6d05f47a38a8`
+- **Last write:** 2026-12-14 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Grade:** high/very_likely, review when event `second-user` fires
+- **Content reviewed at:** `e3ef7df23220`
 
 **Summary.**
 

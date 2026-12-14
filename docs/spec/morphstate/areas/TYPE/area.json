@@ -12,11 +12,11 @@
       "until": {
         "event": {
           "named": {
-            "name": "first-release"
+            "name": "second-user"
           }
         }
       },
-      "reason": "The deferred build landed with the code pull request, which nikessel went over and merged, so the area is next checked when morphstate is published."
+      "reason": "Every item of the area was reviewed when 0.1.0 was published, with no change, so the area is next looked at as a whole when a second user brings new information."
     }
   ],
   "writes": [
@@ -48,6 +48,18 @@
       "date": "2026-12-03",
       "act": "deferred",
       "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "act": "deferred",
+      "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",

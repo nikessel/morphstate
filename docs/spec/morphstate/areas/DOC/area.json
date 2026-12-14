@@ -14,11 +14,11 @@
       "until": {
         "event": {
           "named": {
-            "name": "first-release"
+            "name": "second-user"
           }
         }
       },
-      "reason": "The deferred build landed with the code pull request, which nikessel went over and merged, and the change to the diagrams goes to nikessel in its own pull request, so the area is next checked when morphstate is published."
+      "reason": "The area holds no active item since the state diagrams were removed, so it is next looked at when a second user asks for something in the documentation the macros add."
     }
   ],
   "writes": [
@@ -74,6 +74,18 @@
       "date": "2026-12-14",
       "act": "setup",
       "mode": "facts_only",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "act": "deferred",
+      "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",

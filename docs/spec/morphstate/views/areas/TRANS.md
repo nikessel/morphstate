@@ -7,7 +7,7 @@ The methods that change the state of a value: how an author declares them, what 
 - **Risk:** high
 - **May depend on:** [CRATE](../areas/CRATE.md) The crate, [MACRO](../areas/MACRO.md) How the macros read code and meet, [TYPE](../areas/TYPE.md) The typestate type
 - **Autonomy:** ceiling autonomous
-- **Deferred:** review until when event `first-release` fires: The deferred build landed with the code pull request, which nikessel went over and merged, so the area is next checked when morphstate is published.
+- **Deferred:** review until when event `second-user` fires: Every item of the area was reviewed when 0.1.0 was published, with no change, so the area is next looked at as a whole when a second user brings new information.
 
 ## Requirements
 
@@ -157,7 +157,7 @@ Drafted on 2026-11-26 (commit 935cd3e), from TRANS-D001.
 
 - **Status:** active since 2026-11-26
 - **Last seen by the owner:** never
-- **Last write:** 2026-12-05 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** high; **lock-in:** major
 - **Lock:** not locked
 - **Enforced by:** test (only running the generated code shows what a transition returns)
@@ -269,7 +269,7 @@ Drafted on 2026-11-26 (commit 935cd3e), from TRANS-D003 and TRANS-D004.
 
 - **Status:** active since 2026-11-26
 - **Last seen by the owner:** never
-- **Last write:** 2026-12-05 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** medium; **lock-in:** major
 - **Lock:** not locked
 - **Enforced by:** test (only running the generated code shows what a transition returns)
@@ -297,7 +297,7 @@ Drafted on 2026-11-26 (commit 935cd3e), from TRANS-D003, the spikes TRANS-E001 a
 
 - **Status:** active since 2026-11-26
 - **Last seen by the owner:** never
-- **Last write:** 2026-12-05 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** high; **lock-in:** major
 - **Lock:** not locked
 - **Enforced by:** test (only a build of sample input shows what the macros accept or reject)
@@ -353,7 +353,7 @@ Drafted on 2026-11-26 (commit 935cd3e), from TRANS-D004.
 
 - **Status:** active since 2026-11-26
 - **Last seen by the owner:** never
-- **Last write:** 2026-12-05 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Risk:** medium; **lock-in:** major
 - **Lock:** not locked
 - **Enforced by:** test (only running the generated code shows what a transition returns)
@@ -914,7 +914,7 @@ Added while building on 2026-11-26 (commit b8a0ef8), when the code showed that T
 
 - **Status:** active since 2026-11-26
 - **Last seen by the owner:** never
-- **Last write:** 2026-12-05 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** major
 - **Lock:** not locked
 - **Grounds:** [MACRO-D001](../areas/MACRO.md#macro-d001) How an impl reads its struct; [EV-001](../needs.md#ev-001) The previous morphstate, as read from its code
@@ -998,7 +998,7 @@ Decided in the agent's batch of 2026-11-26 (commit 3ffc7ec), after nikessel hand
 - **Chosen:** `method-attribute`. Because: It is the old syntax, it reads beside the method, and the state parameter is named only where two state parameters share the old state.
 - **Rejected:** `module-attribute`. Because: MACRO-D001 already rejects one module for the machine.
 - **Rejected:** `parameter-always`. Because: The old state tells which state parameter changes in almost every case, so the name would add only length.
-- **Taken on behalf of:** nikessel (high/likely, review when event `first-release` fires): It keeps nikessel's old syntax, and the optional name only adds a case the old crate could not express.
+- **Taken on behalf of:** nikessel (high/likely, review when event `second-user` fires): It keeps nikessel's old syntax, and the optional name only adds a case the old crate could not express.
 
 </details>
 
@@ -1006,7 +1006,7 @@ Decided in the agent's batch of 2026-11-26 (commit 3ffc7ec), after nikessel hand
 
 - **Status:** active since 2026-11-26
 - **Last seen by the owner:** never
-- **Last write:** 2026-12-05 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** major
 - **Lock:** not locked
 - **Grounds:** [EV-001](../needs.md#ev-001) The previous morphstate, as read from its code
@@ -1070,7 +1070,7 @@ Decided in the agent's batch of 2026-11-26 (commit 3ffc7ec), after nikessel hand
 
 - **Chosen:** `placeholder`. Because: The full type repeats what the transition attribute says, and the docs still show the full type.
 - **Rejected:** `full-type`. Because: It repeats the transition attribute, and the macro would have to check that the two agree.
-- **Taken on behalf of:** nikessel (high/likely, review when event `first-release` fires): It keeps nikessel's old syntax.
+- **Taken on behalf of:** nikessel (high/likely, review when event `second-user` fires): It keeps nikessel's old syntax.
 
 </details>
 
@@ -1078,7 +1078,7 @@ Decided in the agent's batch of 2026-11-26 (commit 3ffc7ec), after nikessel hand
 
 - **Status:** active since 2026-11-26
 - **Last seen by the owner:** never
-- **Last write:** 2026-12-08 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-14 context at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** major
 - **Lock:** not locked
 - **Grounds:** [EV-001](../needs.md#ev-001) The previous morphstate, as read from its code; [EV-005](../needs.md#ev-005) Spike: closures, async bodies and unsafe code through a real proc macro; [TRANS-E001](../areas/TRANS.md#trans-e001) Spike: running a transition body in a closure
@@ -1168,7 +1168,7 @@ The question came from the agent's batch of decisions on 2026-11-26 (commit 3ffc
 - **Rejected:** `inline-block`. Because: `return` and `?` would leave the method with the type of the data.
 - **Rejected:** `old-mix`. Because: `return` means one thing in one kind and another in the next.
 - **Rejected:** `wrap-tail`. Because: The tail and `return` would then disagree on what the body returns.
-- **Taken on behalf of:** nikessel (medium, review when event `first-release` fires): It changes what a body means from the old crate, and nikessel may prefer bodies that return the whole value.
+- **Taken on behalf of:** nikessel (medium, review when event `second-user` fires): It changes what a body means from the old crate, and nikessel may prefer bodies that return the whole value.
 
 </details>
 
@@ -1176,7 +1176,7 @@ The question came from the agent's batch of decisions on 2026-11-26 (commit 3ffc
 
 - **Status:** active since 2026-11-26
 - **Last seen by the owner:** never
-- **Last write:** 2026-12-05 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** major
 - **Lock:** not locked
 - **Grounds:** [EV-001](../needs.md#ev-001) The previous morphstate, as read from its code; [TRANS-E001](../areas/TRANS.md#trans-e001) Spike: running a transition body in a closure
@@ -1251,7 +1251,7 @@ Decided in the agent's batch of 2026-11-26 (commit 3ffc7ec), after nikessel hand
 - **Chosen:** `old-kinds`. Because: They are the kinds of the old crate, and each answers a different question of what happens to the old value on failure.
 - **Rejected:** `any-container`. Because: The macro cannot know what a `map` of an unknown type does with the old value.
 - **Rejected:** `result-self`. Because: `Option` and the kind with `Self` and an error cover it.
-- **Taken on behalf of:** nikessel (high/likely, review when event `first-release` fires): They are nikessel's own kinds from the old crate.
+- **Taken on behalf of:** nikessel (high/likely, review when event `second-user` fires): They are nikessel's own kinds from the old crate.
 
 </details>
 
@@ -1259,7 +1259,7 @@ Decided in the agent's batch of 2026-11-26 (commit 3ffc7ec), after nikessel hand
 
 - **Status:** active since 2026-11-26
 - **Last seen by the owner:** never
-- **Last write:** 2026-12-05 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** patch
 - **Lock:** not locked
 - **Grounds:** [EV-001](../needs.md#ev-001) The previous morphstate, as read from its code
@@ -1329,7 +1329,7 @@ Decided in the agent's batch of 2026-11-26 (commit 3ffc7ec), after nikessel hand
 - **Chosen:** `by-value`. Because: A transition changes the type of the value, which needs the value itself.
 - **Rejected:** `boxed`. Because: The box would have to be rebuilt for the new type, and no need asks for it.
 - **Rejected:** `mut-ref`. Because: A borrow cannot change the type of the value it borrows.
-- **Taken on behalf of:** nikessel (high/very_likely, review when event `first-release` fires): Session 1 ruled that a transition moves the value.
+- **Taken on behalf of:** nikessel (high/very_likely, review when event `second-user` fires): Session 1 ruled that a transition moves the value.
 
 </details>
 
@@ -1337,7 +1337,7 @@ Decided in the agent's batch of 2026-11-26 (commit 3ffc7ec), after nikessel hand
 
 - **Status:** active since 2026-11-26
 - **Last seen by the owner:** never
-- **Last write:** 2026-12-05 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Last write:** 2026-12-14 reviewed at autonomous by claude (claude-opus-5-5) for nikessel
 - **Lock-in:** major
 - **Lock:** not locked
 - **Grounds:** [MACRO-D001](../areas/MACRO.md#macro-d001) How an impl reads its struct; [MACRO-D002](../areas/MACRO.md#macro-d002) Types the macros see only as tokens; [EV-003](../needs.md#ev-003) Session 2 briefing: modelling states
@@ -1410,7 +1410,7 @@ The session-2 briefing (EV-003) noted the old crate's blindness to defaults. The
 - **Chosen:** `spelling-with-defaults`. Because: The macro now sees the struct, so an impl that leaves a state to its default works, and a wrong match fails to compile.
 - **Rejected:** `parameter-always`. Because: TRANS-D001 lets the author name it where the old state does not tell, which is rare.
 - **Rejected:** `trait-matching`. Because: It needs a trait for each state, which an open state parameter does not have.
-- **Taken on behalf of:** nikessel (medium, review when event `first-release` fires): Reading defaults is new, and spelling as the rule may surprise an author who writes the same state two ways.
+- **Taken on behalf of:** nikessel (medium, review when event `second-user` fires): Reading defaults is new, and spelling as the rule may surprise an author who writes the same state two ways.
 
 </details>
 
@@ -1422,9 +1422,9 @@ The session-2 briefing (EV-003) noted the old crate's blindness to defaults. The
 
 - **Status:** active since 2026-11-26
 - **Last seen by the owner:** never
-- **Last write:** 2026-12-08 context at autonomous by claude (claude-opus-5-5) for nikessel
-- **Grade:** high/very_likely, review when event `first-release` fires
-- **Content reviewed at:** `dd525a8200cf`
+- **Last write:** 2026-12-14 context at autonomous by claude (claude-opus-5-5) for nikessel
+- **Grade:** high/very_likely, review when event `second-user` fires
+- **Content reviewed at:** `af520f189943`
 
 **Summary.**
 

@@ -7,7 +7,7 @@ What the macros add to the documentation of an author's crate. It holds no activ
 - **Risk:** low
 - **May depend on:** [CRATE](../areas/CRATE.md) The crate, [MACRO](../areas/MACRO.md) How the macros read code and meet, [TRANS](../areas/TRANS.md) Transitions, [TYPE](../areas/TYPE.md) The typestate type
 - **Autonomy:** ceiling autonomous
-- **Deferred:** review until when event `first-release` fires: The deferred build landed with the code pull request, which nikessel went over and merged, and the change to the diagrams goes to nikessel in its own pull request, so the area is next checked when morphstate is published.
+- **Deferred:** review until when event `second-user` fires: The area holds no active item since the state diagrams were removed, so it is next looked at when a second user asks for something in the documentation the macros add.
 
 ## Retired
 
