@@ -2,24 +2,6 @@
 source: src/tests/snapshots.rs
 expression: "prettyplease::unparse(&file)"
 ---
-/**
-
-```mermaid
-stateDiagram-v2
-    %% morphstate Parcel S
-    state "Sent" as s_Sent
-    state "Delivered" as s_Delivered
-    state "Lost" as s_Lost
-    s_Sent --> s_Delivered: deliver
-    s_Sent --> s_Lost: deliver fails
-    s_Sent --> s_Delivered: deliver_later
-    s_Sent --> s_Lost: deliver_later fails
-    s_Sent --> s_Delivered: try_deliver
-    s_Sent --> s_Delivered: deliver_or_keep
-    s_Sent --> s_Delivered: deliver_or_drop
-    s_Sent --> s_Delivered: hand_over
-```
-*/
 impl Parcel<Sent> {
     /// On failure the parcel moves to `Lost`, with the error as its data.
     #[transition(__morphstate_spent)]

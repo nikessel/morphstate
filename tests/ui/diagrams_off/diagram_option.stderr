@@ -1,5 +1,0 @@
-error: `diagram` is an option of the `diagrams` feature of morphstate, which is off; turn it on where the crate depends on morphstate, as in `morphstate = { version = "0.1", features = ["diagrams"] }`, or remove the option
- --> tests/ui/diagrams_off/diagram_option.rs:4:16
-  |
-4 | #[typestate(S, diagram = false)]
-  |                ^^^^^^^

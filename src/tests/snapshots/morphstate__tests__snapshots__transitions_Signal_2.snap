@@ -2,16 +2,6 @@
 source: src/tests/snapshots.rs
 expression: "prettyplease::unparse(&file)"
 ---
-/**
-
-```mermaid
-stateDiagram-v2
-    %% morphstate Signal S
-    state "Green" as s_Green
-    state "Red" as s_Red
-    s_Green --> s_Red: stop
-```
-*/
 impl Signal<Green> {
     /// The receiver written with its type.
     #[expect(

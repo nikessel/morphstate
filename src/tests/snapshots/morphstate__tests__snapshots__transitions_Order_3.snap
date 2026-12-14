@@ -2,17 +2,6 @@
 source: src/tests/snapshots.rs
 expression: "prettyplease::unparse(&file)"
 ---
-/**
-
-```mermaid
-stateDiagram-v2
-    %% morphstate Order S
-    state "Placed" as s_Placed
-    state "Shipped" as s_Shipped
-    s_Placed --> s_Shipped: ship
-    s_Placed --> s_Shipped: ship_later
-```
-*/
 impl Order<Placed, Paid> {
     /// A failed shipment drops the order; `?` and `return` act on the body.
     #[transition(__morphstate_spent)]

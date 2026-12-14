@@ -1,16 +1,15 @@
 //! `#[typestate]`: the struct, the traits of its state lists, and the hidden macro that hands
 //! the struct to each impl.
 
-use crate::diagram;
 use crate::machine::{Machine, StateList};
 use crate::tokens::{lifetimes, mentions, spell};
 use proc_macro2::{Ident, Span, TokenStream};
 use quote::{format_ident, quote};
 use syn::{GenericParam, ItemStruct, TypeParamBound, parse_quote};
 
-/// Expand `#[typestate(..)]` on an item; `diagrams` says whether the `diagrams` feature is on.
-pub(crate) fn expand(attr: TokenStream, item: TokenStream, diagrams: bool) -> TokenStream {
-    let (parsed, machine) = Machine::read(attr.clone(), item.clone(), diagrams);
+/// Expand `#[typestate(..)]` on an item.
+pub(crate) fn expand(attr: TokenStream, item: TokenStream) -> TokenStream {
+    let (parsed, machine) = Machine::read(attr.clone(), item.clone());
     match (parsed, machine) {
         (Some(item), Ok(machine)) => generate(&machine, item, &attr),
         (Some(item), Err(error)) => {
@@ -52,11 +51,6 @@ fn generate(machine: &Machine, mut item: ItemStruct, attr: &TokenStream) -> Toke
                 }
             }
         }
-    }
-
-    if machine.diagram {
-        let script = diagram::struct_doc(&machine.ident.to_string());
-        item.attrs.push(parse_quote!(#[doc = #script]));
     }
 
     let lists = state_lists(machine, &item);

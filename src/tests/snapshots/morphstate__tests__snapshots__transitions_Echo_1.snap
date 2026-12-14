@@ -2,16 +2,6 @@
 source: src/tests/snapshots.rs
 expression: "prettyplease::unparse(&file)"
 ---
-/**
-
-```mermaid
-stateDiagram-v2
-    %% morphstate Echo S
-    state "Off" as s_Off
-    state "On" as s_On
-    s_Off --> s_On: switch
-```
-*/
 impl Echo<u8> {
     /// `U` is spelled out as the impl's `T`, which is `u8`.
     #[must_use]

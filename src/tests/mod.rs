@@ -2,7 +2,6 @@
 //! the generated code, a mutation corpus, and a check that no `unsafe` is added.
 
 mod corpus;
-mod diagrams;
 mod mutations;
 mod no_unsafe;
 mod snapshots;

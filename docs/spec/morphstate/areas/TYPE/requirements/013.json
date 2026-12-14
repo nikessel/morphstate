@@ -11,7 +11,7 @@
     "record": "Drafted on 2026-11-26 (commit 935cd3e), from TYPE-D001; the old crate had the same rule (EV-003).",
     "as_of": {
       "revision": "d8781843b6e3",
-      "code": "7e0fe2155700"
+      "code": "de93a44362ec"
     }
   },
   "review": {
@@ -111,6 +111,30 @@
       "date": "2026-12-05",
       "act": "context",
       "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "act": "reviewed",
+      "mode": "facts_only",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "act": "context",
+      "mode": "facts_only",
       "author": {
         "agent": {
           "name": "claude",

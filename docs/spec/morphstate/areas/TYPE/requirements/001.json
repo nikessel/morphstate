@@ -11,7 +11,7 @@
     "record": "Drafted with the requirements of every area on 2026-11-26 (commit 935cd3e), from TYPE-D001.",
     "as_of": {
       "revision": "2897570c03f2",
-      "code": "bddfd8c12db5"
+      "code": "c88b19fbc4c8"
     }
   },
   "review": {
@@ -159,6 +159,30 @@
       "date": "2026-12-05",
       "act": "context",
       "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "act": "reviewed",
+      "mode": "facts_only",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "act": "context",
+      "mode": "facts_only",
       "author": {
         "agent": {
           "name": "claude",

@@ -2,16 +2,6 @@
 source: src/tests/snapshots.rs
 expression: "prettyplease::unparse(&file)"
 ---
-/**
-
-```mermaid
-stateDiagram-v2
-    %% morphstate Holder S
-    state "Borrowed<'a>" as s_Borrowed_3c__27_a_3e_
-    state "Mode" as s_Mode
-    s_Borrowed_3c__27_a_3e_ --> s_Mode: mode
-```
-*/
 impl<'a, T> Holder<'a, T, Borrowed<'a>, 2> {
     #[must_use]
     #[transition(__morphstate_spent)]

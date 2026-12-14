@@ -11,7 +11,7 @@
     "record": "Drafted on 2026-11-26 (commit 935cd3e), from TYPE-D001; point 8 of the session-2 briefing (EV-003) found the old crate's helpers broke when a const parameter came first.",
     "as_of": {
       "revision": "c85933722c19",
-      "code": "7b4f8189fe30"
+      "code": "79490d8ddedf"
     }
   },
   "review": {
@@ -99,6 +99,30 @@
       "date": "2026-12-05",
       "act": "context",
       "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "act": "reviewed",
+      "mode": "facts_only",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "act": "context",
+      "mode": "facts_only",
       "author": {
         "agent": {
           "name": "claude",

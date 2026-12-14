@@ -1,0 +1,2264 @@
+{
+  "items": {
+    "DOC-R001": {
+      "title": "A diagram for each transitions impl",
+      "status": {
+        "retired": {
+          "since": "2026-12-14",
+          "cause": "deleted"
+        }
+      },
+      "context": {
+        "summary": "Each impl is expanded on its own, so its diagram is the piece the macro can draw; the script of DOC-R002 joins the pieces (NEED-005, DOC-D001).",
+        "overview": "It covers every `#[transitions]` impl of a type whose diagrams are on: one marked Mermaid block for each state parameter the impl changes. It leaves out impls with no transition. DOC-R003 to DOC-R008 say what the block draws.",
+        "record": "Drafted with the requirements of every area on 2026-11-26 (commit 935cd3e); the WHERE clause was added on 2026-12-03 with the feature of DOC-D002.",
+        "as_of": {
+          "revision": "2e89c9a0f11d",
+          "code": "c81c308a6897"
+        }
+      },
+      "review": {
+        "notes": [
+          {
+            "date": "2026-12-05",
+            "note": "NEED-005 was reworded to the need pattern of spottor 0.1.0, keeping the response word for word, so what this item refines is unchanged."
+          }
+        ]
+      },
+      "writes": [
+        {
+          "date": "2026-11-26",
+          "act": "created",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "status",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "linked",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "reviewed",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "act": "amended",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "act": "linked",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-05",
+          "act": "reviewed",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-05",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-14",
+          "act": "status",
+          "mode": "facts_only",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        }
+      ],
+      "statement": "WHERE the `diagrams` feature is on, morphstate SHALL add to the documentation of each transitions impl a Mermaid state diagram of its transitions.",
+      "parents": [
+        {
+          "parent": "NEED-005",
+          "revision": "8d0b42d98674"
+        }
+      ],
+      "risk": "high",
+      "lock_in": "major",
+      "enforcers": [
+        {
+          "test": {
+            "why_not_stronger": "only the generated documentation shows the diagram"
+          }
+        }
+      ],
+      "anchors": {
+        "implementation": [
+          "src/diagram.rs::impl_block",
+          "src/transitions.rs::expand_impl"
+        ],
+        "enforcer": [
+          {
+            "class": "test",
+            "selector": "src/tests/diagrams.rs::each_transitions_impl_gets_a_diagram_for_each_parameter_it_changes"
+          }
+        ]
+      },
+      "cites": {
+        "decisions": {
+          "DOC-D001": {
+            "revision": "53b6ba8e69ec"
+          },
+          "DOC-D002": {
+            "revision": "bf01833c1626"
+          }
+        },
+        "terms": {
+          "Mermaid": "f4ac7610750b",
+          "feature": "5f04934b0a21",
+          "impl": "768833e0ad52",
+          "state": "745cefe3c433",
+          "transition": "9f77f8a5f7f6"
+        }
+      }
+    },
+    "DOC-R002": {
+      "title": "A script joins the diagrams",
+      "status": {
+        "retired": {
+          "since": "2026-12-14",
+          "cause": "deleted"
+        }
+      },
+      "context": {
+        "summary": "A reader wants the whole machine of a state parameter in one diagram, which only the struct's page can show, where every impl's block meets (NEED-005, DOC-D001).",
+        "overview": "It covers the script on the struct's docs: it finds the blocks marked with its type, joins them per state parameter and loads a pinned Mermaid release with an integrity hash. That it runs on docs.rs is DOC-A001. A test checks the script is there; an inspection of `SCRIPT` covers what it does, since no test runs it in a browser.",
+        "record": "Drafted on 2026-11-26 (commit 935cd3e); the WHERE clause was added on 2026-12-03 (DOC-D002).",
+        "refs": [
+          {
+            "item": "DOC-A001",
+            "revision": "775ee61de542"
+          }
+        ],
+        "as_of": {
+          "revision": "ea7beb4dc4d0",
+          "code": "765eaeadc810"
+        }
+      },
+      "review": {
+        "notes": [
+          {
+            "date": "2026-12-05",
+            "note": "NEED-005 was reworded to the need pattern of spottor 0.1.0, keeping the response word for word, so what this item refines is unchanged. The revision of DOC-A001 moved only because spottor 0.1.0 leaves an assumption's grade out of its revision; its content and grade are unchanged. The revision of EV-004 moved only because spottor 0.1.0 leaves a report's grade out of its revision; its content and grade are unchanged."
+          }
+        ]
+      },
+      "writes": [
+        {
+          "date": "2026-11-26",
+          "act": "created",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "status",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "linked",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "act": "amended",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "act": "linked",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "act": "reviewed",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-05",
+          "act": "reviewed",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-05",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-14",
+          "act": "status",
+          "mode": "facts_only",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        }
+      ],
+      "statement": "WHERE the `diagrams` feature is on, morphstate SHALL give each typestate type a script in its documentation that joins its diagrams per state parameter.",
+      "parents": [
+        {
+          "parent": "NEED-005",
+          "revision": "8d0b42d98674"
+        }
+      ],
+      "risk": "high",
+      "lock_in": "major",
+      "enforcers": [
+        {
+          "test": {
+            "why_not_stronger": "The script runs in a browser, which no type, lint or test here can run; a test checks that the struct carries the script, and its drawing was inspected in headless Chromium."
+          }
+        },
+        {
+          "inspection": {
+            "why_not_stronger": "only a browser runs the script, and the tests run none"
+          }
+        }
+      ],
+      "anchors": {
+        "implementation": [
+          "src/diagram.rs::SCRIPT",
+          "src/diagram.rs::struct_doc",
+          "src/typestate.rs::generate"
+        ],
+        "enforcer": [
+          {
+            "class": "test",
+            "selector": "src/tests/diagrams.rs::the_struct_gets_the_script_that_joins_the_diagrams"
+          },
+          {
+            "class": "inspection",
+            "selector": "src/diagram.rs::SCRIPT"
+          }
+        ]
+      },
+      "cites": {
+        "decisions": {
+          "DOC-D001": {
+            "revision": "53b6ba8e69ec"
+          },
+          "DOC-D002": {
+            "revision": "bf01833c1626"
+          }
+        },
+        "assumptions": {
+          "DOC-A001": {
+            "revision": "775ee61de542",
+            "grade": {
+              "confidence": "medium"
+            }
+          }
+        },
+        "reports": {
+          "EV-004": {
+            "revision": "48f290a6eadb",
+            "grade": {
+              "confidence": "high",
+              "likelihood": "likely"
+            }
+          }
+        },
+        "terms": {
+          "feature": "5f04934b0a21",
+          "script": "a63d51d5ab23",
+          "state parameter": "4f18e2d400ce",
+          "typestate type": "1bc064d68935"
+        }
+      }
+    },
+    "DOC-R003": {
+      "title": "Edges carry the name of the transition",
+      "status": {
+        "retired": {
+          "since": "2026-12-14",
+          "cause": "deleted"
+        }
+      },
+      "context": {
+        "summary": "An edge without a name shows that a state can change but not which method changes it; the name ties the diagram to the API (NEED-005).",
+        "overview": "It covers every edge: the label is the method's name, as in `Placed --> Shipped: ship`. An edge to an error state adds \" fails\" (DOC-R006).",
+        "record": "Drafted on 2026-11-26 (commit 935cd3e) from DOC-D001.",
+        "as_of": {
+          "revision": "0b772887bd47",
+          "code": "2ed033537e03"
+        }
+      },
+      "review": {
+        "notes": [
+          {
+            "date": "2026-12-05",
+            "note": "NEED-005 was reworded to the need pattern of spottor 0.1.0, keeping the response word for word, so what this item refines is unchanged."
+          }
+        ]
+      },
+      "writes": [
+        {
+          "date": "2026-11-26",
+          "act": "created",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "status",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "linked",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "reviewed",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-05",
+          "act": "reviewed",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-05",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-14",
+          "act": "status",
+          "mode": "facts_only",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        }
+      ],
+      "statement": "morphstate SHALL label each edge of a diagram with the name of its transition.",
+      "parents": [
+        {
+          "parent": "NEED-005",
+          "revision": "8d0b42d98674"
+        }
+      ],
+      "risk": "low",
+      "lock_in": "patch",
+      "enforcers": [
+        {
+          "test": {
+            "why_not_stronger": "only the generated documentation shows the diagram"
+          }
+        }
+      ],
+      "anchors": {
+        "implementation": [
+          "src/transition.rs::edges",
+          "src/diagram.rs::impl_block"
+        ],
+        "enforcer": [
+          {
+            "class": "test",
+            "selector": "src/tests/diagrams.rs::edges_carry_the_name_of_their_transition"
+          }
+        ]
+      },
+      "cites": {
+        "decisions": {
+          "DOC-D001": {
+            "revision": "53b6ba8e69ec"
+          }
+        },
+        "terms": {
+          "transition": "9f77f8a5f7f6"
+        }
+      }
+    },
+    "DOC-R004": {
+      "title": "Diagrams can be turned off",
+      "status": {
+        "retired": {
+          "since": "2026-12-14",
+          "cause": "deleted"
+        }
+      },
+      "context": {
+        "summary": "An author may not want a diagram, or its script, on a given type's docs, even when the build has the feature on.",
+        "overview": "It covers one typestate type: `#[typestate(S, diagram = false)]` leaves out its blocks and its script. Since Cargo unites features across a build, this is how one crate keeps them off when another crate turns the feature on. Without the feature the option is an error (DOC-R012).",
+        "record": "Drafted on 2026-11-26 (commit 935cd3e) from DOC-D001; the previous crate had no such option (EV-001).",
+        "as_of": {
+          "revision": "7baafda0e8f3",
+          "code": "313e6aedb542"
+        }
+      },
+      "review": {
+        "notes": [
+          {
+            "date": "2026-12-05",
+            "note": "NEED-005 was reworded to the need pattern of spottor 0.1.0, keeping the response word for word, so what this item refines is unchanged."
+          }
+        ]
+      },
+      "writes": [
+        {
+          "date": "2026-11-26",
+          "act": "created",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "status",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "linked",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "reviewed",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "act": "reviewed",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-05",
+          "act": "reviewed",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-05",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-14",
+          "act": "status",
+          "mode": "facts_only",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        }
+      ],
+      "statement": "WHERE the typestate attribute sets `diagram = false`, morphstate SHALL add no diagram for that typestate type.",
+      "parents": [
+        {
+          "parent": "NEED-005",
+          "revision": "8d0b42d98674"
+        }
+      ],
+      "risk": "low",
+      "lock_in": "major",
+      "enforcers": [
+        {
+          "test": {
+            "why_not_stronger": "only the generated documentation shows the diagram"
+          }
+        }
+      ],
+      "anchors": {
+        "implementation": [
+          "src/typestate.rs::generate",
+          "src/transitions.rs::expand_impl"
+        ],
+        "enforcer": [
+          {
+            "class": "test",
+            "selector": "src/tests/diagrams.rs::diagram_false_turns_off_the_diagrams_and_the_script"
+          }
+        ]
+      },
+      "cites": {
+        "decisions": {
+          "DOC-D001": {
+            "revision": "53b6ba8e69ec"
+          }
+        },
+        "terms": {
+          "typestate attribute": "04df99c9237b",
+          "typestate type": "1bc064d68935"
+        }
+      }
+    },
+    "DOC-R005": {
+      "title": "Each state has its own node",
+      "status": {
+        "retired": {
+          "since": "2026-12-14",
+          "cause": "deleted"
+        }
+      },
+      "context": {
+        "summary": "Two states that share a node id are drawn as one, which shows a false machine; the previous crate's ids could collide (EV-001).",
+        "overview": "It covers any spelling of a state, `Tagged<u8>` and `crate::Cart` included. Each id is `s_` and the spelling, with every character other than an ASCII letter or digit written as an escape of its code point, so two spellings never share one. The state as written is the label.",
+        "detail": "```text\nCart          -> s_Cart\nTagged<u8>    -> s_Tagged_3c_u8_3e_\na_b           -> s_a_5f_b\ncrate::Cart   -> s_crate_3a__3a_Cart\n```\n\nTwo spellings of one type, such as `Cart` and `crate::Cart`, get two nodes: the macros see tokens, not types (TRANS-D006).",
+        "record": "Drafted on 2026-11-26 (commit 935cd3e). DOC-D001's first design numbered ids where two would clash; the code built the escape scheme instead, since a numbered id depends on which other states a diagram holds.",
+        "refs": [
+          {
+            "item": "EV-001",
+            "revision": "a9dc205b28cd"
+          }
+        ],
+        "as_of": {
+          "revision": "8ebcc6d84bb8",
+          "code": "302d8f0d575b"
+        }
+      },
+      "review": {
+        "notes": [
+          {
+            "date": "2026-12-05",
+            "note": "NEED-005 was reworded to the need pattern of spottor 0.1.0, keeping the response word for word, so what this item refines is unchanged."
+          }
+        ]
+      },
+      "writes": [
+        {
+          "date": "2026-11-26",
+          "act": "created",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "status",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "linked",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "linked",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-05",
+          "act": "reviewed",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-05",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-14",
+          "act": "status",
+          "mode": "facts_only",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        }
+      ],
+      "statement": "morphstate SHALL give each state of a diagram a node id that no other state of that diagram shares.",
+      "parents": [
+        {
+          "parent": "NEED-005",
+          "revision": "8d0b42d98674"
+        }
+      ],
+      "risk": "medium",
+      "lock_in": "major",
+      "enforcers": [
+        {
+          "test": {
+            "why_not_stronger": "only the generated documentation shows the diagram"
+          }
+        }
+      ],
+      "anchors": {
+        "implementation": [
+          "src/diagram.rs::node_id"
+        ],
+        "enforcer": [
+          {
+            "class": "test",
+            "selector": "src/diagram.rs::tests::different_spellings_never_share_a_node_id"
+          },
+          {
+            "class": "test",
+            "selector": "src/tests/diagrams.rs::states_of_any_spelling_get_node_ids_of_their_own"
+          },
+          {
+            "class": "test",
+            "selector": "src/diagram.rs::tests::a_quote_in_a_state_stays_inside_its_label"
+          }
+        ]
+      },
+      "cites": {
+        "decisions": {
+          "DOC-D001": {
+            "revision": "53b6ba8e69ec"
+          }
+        },
+        "terms": {
+          "state": "745cefe3c433"
+        }
+      }
+    },
+    "DOC-R006": {
+      "title": "Edges to an error state are marked",
+      "status": {
+        "retired": {
+          "since": "2026-12-14",
+          "cause": "deleted"
+        }
+      },
+      "context": {
+        "summary": "A failure edge drawn like a success would show a path the author never meant as normal; the reader should see which way the machine goes when a step fails.",
+        "overview": "It covers transitions with an error state (`A => B else F`): the edge to `F` is labelled with the method name and \" fails\", as in `ship fails`.",
+        "record": "Drafted on 2026-11-26 (commit 935cd3e) from DOC-D001.",
+        "as_of": {
+          "revision": "7a8f1ecbae74",
+          "code": "150b67234017"
+        }
+      },
+      "review": {
+        "notes": [
+          {
+            "date": "2026-12-05",
+            "note": "NEED-005 was reworded to the need pattern of spottor 0.1.0, keeping the response word for word, so what this item refines is unchanged."
+          }
+        ]
+      },
+      "writes": [
+        {
+          "date": "2026-11-26",
+          "act": "created",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "status",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "linked",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "reviewed",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-05",
+          "act": "reviewed",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-05",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-14",
+          "act": "status",
+          "mode": "facts_only",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        }
+      ],
+      "statement": "morphstate SHALL mark each edge to an error state as a failure.",
+      "parents": [
+        {
+          "parent": "NEED-005",
+          "revision": "8d0b42d98674"
+        }
+      ],
+      "risk": "low",
+      "lock_in": "patch",
+      "enforcers": [
+        {
+          "test": {
+            "why_not_stronger": "only the generated documentation shows the diagram"
+          }
+        }
+      ],
+      "anchors": {
+        "implementation": [
+          "src/transition.rs::edges",
+          "src/diagram.rs::impl_block"
+        ],
+        "enforcer": [
+          {
+            "class": "test",
+            "selector": "src/tests/diagrams.rs::edges_to_an_error_state_are_marked_as_failures"
+          }
+        ]
+      },
+      "cites": {
+        "decisions": {
+          "DOC-D001": {
+            "revision": "53b6ba8e69ec"
+          }
+        },
+        "terms": {
+          "error state": "eb08f8771d93"
+        }
+      }
+    },
+    "DOC-R007": {
+      "title": "A transition from any listed state",
+      "status": {
+        "retired": {
+          "since": "2026-12-14",
+          "cause": "deleted"
+        }
+      },
+      "context": {
+        "summary": "A transition on a generic old state with a state list can start from each listed state, and the diagram should show every one of those paths.",
+        "overview": "It covers impls such as `impl<S: Stage> Order<S>`, where `Stage` lists `Cart` and `Placed` (TYPE-D004): the edge is drawn once from each. TRANS-R020 accepts such a transition from each state.",
+        "record": "Drafted on 2026-11-26 (commit 935cd3e) from DOC-D001.",
+        "as_of": {
+          "revision": "78e82b554662",
+          "code": "e4e851fa561f"
+        }
+      },
+      "review": {
+        "notes": [
+          {
+            "date": "2026-12-05",
+            "note": "NEED-005 was reworded to the need pattern of spottor 0.1.0, keeping the response word for word, so what this item refines is unchanged."
+          }
+        ]
+      },
+      "writes": [
+        {
+          "date": "2026-11-26",
+          "act": "created",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "status",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "linked",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-05",
+          "act": "reviewed",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-05",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-05",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-14",
+          "act": "status",
+          "mode": "facts_only",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        }
+      ],
+      "statement": "WHERE the old state of a transition is a type parameter with a state list, morphstate SHALL draw its edge from each listed state.",
+      "parents": [
+        {
+          "parent": "NEED-005",
+          "revision": "8d0b42d98674"
+        }
+      ],
+      "risk": "low",
+      "lock_in": "patch",
+      "enforcers": [
+        {
+          "test": {
+            "why_not_stronger": "only the generated documentation shows the diagram"
+          }
+        }
+      ],
+      "anchors": {
+        "implementation": [
+          "src/transition.rs::edges"
+        ],
+        "enforcer": [
+          {
+            "class": "test",
+            "selector": "src/tests/diagrams.rs::a_transition_from_a_listed_parameter_starts_at_each_listed_state"
+          }
+        ]
+      },
+      "cites": {
+        "decisions": {
+          "DOC-D001": {
+            "revision": "53b6ba8e69ec"
+          }
+        },
+        "terms": {
+          "state": "745cefe3c433",
+          "state list": "7ab6a8ed82d0",
+          "transition": "9f77f8a5f7f6",
+          "type parameter": "f213b962ee2e"
+        }
+      }
+    },
+    "DOC-R008": {
+      "title": "A transition from any state",
+      "status": {
+        "retired": {
+          "since": "2026-12-14",
+          "cause": "deleted"
+        }
+      },
+      "context": {
+        "summary": "Without a state list the macros cannot know the states a generic old state stands for, so the diagram draws one node that stands for any.",
+        "overview": "It covers impls generic over a state parameter that has no list (TYPE-D004): the edge starts at a node labelled \"any state\".",
+        "record": "Drafted on 2026-11-26 (commit 935cd3e) from DOC-D001.",
+        "as_of": {
+          "revision": "74783f7730fe",
+          "code": "adcd2fbb0c05"
+        }
+      },
+      "review": {
+        "notes": [
+          {
+            "date": "2026-12-05",
+            "note": "NEED-005 was reworded to the need pattern of spottor 0.1.0, keeping the response word for word, so what this item refines is unchanged."
+          }
+        ]
+      },
+      "writes": [
+        {
+          "date": "2026-11-26",
+          "act": "created",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "status",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "linked",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "act": "reviewed",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-05",
+          "act": "reviewed",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-05",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-05",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-14",
+          "act": "status",
+          "mode": "facts_only",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        }
+      ],
+      "statement": "WHERE the old state of a transition is a type parameter with no list, morphstate SHALL draw its edge from one node for any state.",
+      "parents": [
+        {
+          "parent": "NEED-005",
+          "revision": "8d0b42d98674"
+        }
+      ],
+      "risk": "low",
+      "lock_in": "patch",
+      "enforcers": [
+        {
+          "test": {
+            "why_not_stronger": "only the generated documentation shows the diagram"
+          }
+        }
+      ],
+      "anchors": {
+        "implementation": [
+          "src/transition.rs::edges",
+          "src/diagram.rs::impl_block"
+        ],
+        "enforcer": [
+          {
+            "class": "test",
+            "selector": "src/tests/diagrams.rs::a_transition_from_a_parameter_without_a_list_starts_at_any_state"
+          }
+        ]
+      },
+      "cites": {
+        "decisions": {
+          "DOC-D001": {
+            "revision": "53b6ba8e69ec"
+          }
+        },
+        "terms": {
+          "state": "745cefe3c433",
+          "transition": "9f77f8a5f7f6",
+          "type parameter": "f213b962ee2e"
+        }
+      }
+    },
+    "DOC-R009": {
+      "title": "No diagrams without the feature",
+      "status": {
+        "retired": {
+          "since": "2026-12-14",
+          "cause": "deleted"
+        }
+      },
+      "context": {
+        "summary": "nikessel asked that a crate get the diagrams and their script only when it asks for them (DOC-D002).",
+        "overview": "It covers every typestate type and impl of a build without the feature: no Mermaid block and no script. A test builds the cases with the feature off, and another checks that the macros read the feature from Cargo.",
+        "record": "Added on 2026-12-03 with the feature, after nikessel's request (DOC-D002).",
+        "as_of": {
+          "revision": "500f5d0ed004",
+          "code": "7a4d0921d5e8"
+        }
+      },
+      "review": {
+        "rephrases": [
+          {
+            "from": "0f5fbda0e694",
+            "to": "500f5d0ed004"
+          }
+        ],
+        "notes": [
+          {
+            "date": "2026-12-05",
+            "note": "NEED-005 was reworded to the need pattern of spottor 0.1.0, keeping the response word for word, so what this item refines is unchanged."
+          }
+        ]
+      },
+      "writes": [
+        {
+          "date": "2026-12-03",
+          "act": "created",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "act": "status",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "act": "linked",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "act": "amended",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "act": "linked",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-05",
+          "act": "reviewed",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-05",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-05",
+          "act": "reviewed",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-05",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-14",
+          "act": "status",
+          "mode": "facts_only",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        }
+      ],
+      "statement": "WHERE the `diagrams` feature is off, morphstate SHALL add neither a diagram nor a script to the documentation.",
+      "parents": [
+        {
+          "parent": "NEED-005",
+          "revision": "8d0b42d98674"
+        }
+      ],
+      "risk": "medium",
+      "lock_in": "major",
+      "enforcers": [
+        {
+          "test": {
+            "why_not_stronger": "only the generated documentation shows the diagram"
+          }
+        }
+      ],
+      "anchors": {
+        "implementation": [
+          "src/lib.rs::DIAGRAMS",
+          "src/machine.rs::<Machine>::read_struct"
+        ],
+        "enforcer": [
+          {
+            "class": "test",
+            "selector": "src/tests/diagrams.rs::without_the_feature_no_case_gets_a_diagram_or_the_script"
+          },
+          {
+            "class": "test",
+            "selector": "src/tests/diagrams.rs::the_macros_take_the_feature_from_cargo"
+          }
+        ]
+      },
+      "cites": {
+        "decisions": {
+          "DOC-D002": {
+            "revision": "bf01833c1626"
+          }
+        },
+        "terms": {
+          "feature": "5f04934b0a21",
+          "script": "a63d51d5ab23"
+        }
+      }
+    },
+    "DOC-R010": {
+      "title": "The feature is off by default",
+      "status": {
+        "retired": {
+          "since": "2026-12-14",
+          "cause": "deleted"
+        }
+      },
+      "context": {
+        "summary": "nikessel asked for the diagrams to be off unless a crate turns them on (DOC-D002).",
+        "overview": "It covers `Cargo.toml`: the `diagrams` feature is not in `default`. A test reads the manifest.",
+        "record": "Added on 2026-12-03 with the feature, after nikessel's request (DOC-D002).",
+        "as_of": {
+          "revision": "8f91d8b749a1",
+          "code": "11b30fe6133f"
+        }
+      },
+      "review": {
+        "notes": [
+          {
+            "date": "2026-12-05",
+            "note": "NEED-005 was reworded to the need pattern of spottor 0.1.0, keeping the response word for word, so what this item refines is unchanged."
+          }
+        ]
+      },
+      "writes": [
+        {
+          "date": "2026-12-03",
+          "act": "created",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "act": "status",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "act": "linked",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "act": "linked",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "act": "reviewed",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-05",
+          "act": "reviewed",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-05",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-05",
+          "act": "reviewed",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-05",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-14",
+          "act": "status",
+          "mode": "facts_only",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        }
+      ],
+      "statement": "morphstate SHALL leave the `diagrams` feature off by default.",
+      "parents": [
+        {
+          "parent": "NEED-005",
+          "revision": "8d0b42d98674"
+        }
+      ],
+      "risk": "low",
+      "lock_in": "patch",
+      "enforcers": [
+        {
+          "test": {
+            "why_not_stronger": "the manifest of the crate holds the default and a test reads it"
+          }
+        }
+      ],
+      "anchors": {
+        "implementation": [
+          "Cargo.toml:18-20"
+        ],
+        "enforcer": [
+          {
+            "class": "test",
+            "selector": "src/tests/diagrams.rs::the_feature_is_off_by_default"
+          },
+          {
+            "class": "test",
+            "selector": "src/tests/diagrams.rs::the_macros_take_the_feature_from_cargo"
+          }
+        ]
+      },
+      "cites": {
+        "decisions": {
+          "DOC-D002": {
+            "revision": "bf01833c1626"
+          }
+        },
+        "terms": {
+          "default": "8c3690864ee0",
+          "feature": "5f04934b0a21"
+        }
+      }
+    },
+    "DOC-R011": {
+      "title": "The documentation draws its first example",
+      "status": {
+        "retired": {
+          "since": "2026-12-14",
+          "cause": "deleted"
+        }
+      },
+      "context": {
+        "summary": "docs.rs shows the crate documentation as morphstate's main page, where a first-time reader lands, so the diagram belongs right after its first example (DOC-D005).",
+        "overview": "It covers `src/lib.rs`'s first example. A test expands that example and checks that the diagram after it is the one the macros give, so the two cannot drift apart.",
+        "record": "Drafted on 2026-12-03 under DOC-D003 and moved to the start of the documentation the same day after nikessel's review (DOC-D005).",
+        "as_of": {
+          "revision": "cc139c127c5a",
+          "code": "33dd4836a24d"
+        }
+      },
+      "review": {
+        "notes": [
+          {
+            "date": "2026-12-05",
+            "note": "NEED-005 was reworded to the need pattern of spottor 0.1.0, keeping the response word for word, so what this item refines is unchanged."
+          }
+        ]
+      },
+      "writes": [
+        {
+          "date": "2026-12-03",
+          "act": "created",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "act": "status",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "act": "linked",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "act": "amended",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "act": "unlinked",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "act": "linked",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "act": "linked",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-05",
+          "act": "reviewed",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-05",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-14",
+          "act": "status",
+          "mode": "facts_only",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        }
+      ],
+      "statement": "morphstate SHALL show the diagram that the macros give for its first example right after that example in its own documentation.",
+      "parents": [
+        {
+          "parent": "NEED-005",
+          "revision": "8d0b42d98674"
+        }
+      ],
+      "risk": "low",
+      "lock_in": "patch",
+      "enforcers": [
+        {
+          "test": {
+            "why_not_stronger": "only the generated documentation shows the diagram"
+          }
+        }
+      ],
+      "anchors": {
+        "implementation": [
+          "src/example_diagram.md",
+          "src/lib.rs:77"
+        ],
+        "enforcer": [
+          {
+            "class": "test",
+            "selector": "src/tests/diagrams.rs::the_crate_documentation_draws_the_diagram_of_its_first_example"
+          }
+        ]
+      },
+      "cites": {
+        "decisions": {
+          "DOC-D005": {
+            "revision": "9d6b1716a8a0"
+          }
+        }
+      }
+    },
+    "DOC-R012": {
+      "title": "The diagram option needs the feature",
+      "status": {
+        "retired": {
+          "since": "2026-12-14",
+          "cause": "deleted"
+        }
+      },
+      "context": {
+        "summary": "nikessel asked that without the feature the `diagram` option not exist; an error says the diagrams are off and how to turn them on (DOC-D004).",
+        "overview": "It covers `diagram = false` and `diagram = true` with the feature off. A sample under `tests/ui/diagrams_off` checks the message, which names the feature and the line to add to `Cargo.toml`.",
+        "record": "Added on 2026-12-03 after nikessel's review of the feature's pull request (DOC-D004).",
+        "as_of": {
+          "revision": "1c58b9739c07",
+          "code": "779753ceba18"
+        }
+      },
+      "review": {
+        "notes": [
+          {
+            "date": "2026-12-05",
+            "note": "NEED-005 was reworded to the need pattern of spottor 0.1.0, keeping the response word for word, so what this item refines is unchanged."
+          }
+        ]
+      },
+      "writes": [
+        {
+          "date": "2026-12-03",
+          "act": "created",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "act": "status",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "act": "linked",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-05",
+          "act": "reviewed",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-05",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-14",
+          "act": "status",
+          "mode": "facts_only",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        }
+      ],
+      "statement": "WHERE the `diagrams` feature is off, IF the typestate attribute sets `diagram`, THEN morphstate SHALL report a compile error that names the feature.",
+      "parents": [
+        {
+          "parent": "NEED-005",
+          "revision": "8d0b42d98674"
+        }
+      ],
+      "risk": "low",
+      "lock_in": "patch",
+      "enforcers": [
+        {
+          "test": {
+            "why_not_stronger": "a compile-fail test and a unit test of the parser check the error"
+          }
+        }
+      ],
+      "anchors": {
+        "implementation": [
+          "src/machine.rs::<Args>::parse"
+        ],
+        "enforcer": [
+          {
+            "class": "test",
+            "selector": "src/tests/diagrams.rs::without_the_feature_the_diagram_option_is_an_error"
+          },
+          {
+            "class": "test",
+            "selector": "tests/ui/diagrams_off/diagram_option.rs"
+          }
+        ]
+      },
+      "cites": {
+        "decisions": {
+          "DOC-D004": {
+            "revision": "90427907c125"
+          }
+        },
+        "terms": {
+          "compile error": "b0fa63f48fd0",
+          "feature": "5f04934b0a21",
+          "typestate attribute": "04df99c9237b"
+        }
+      }
+    },
+    "DOC-R013": {
+      "title": "The README draws the first example",
+      "status": {
+        "retired": {
+          "since": "2026-12-14",
+          "cause": "deleted"
+        }
+      },
+      "context": {
+        "summary": "The README is the front page of morphstate on GitHub, and would be on `crates.io` once published, where a reader first lands, so it should show a diagram (DOC-D005).",
+        "overview": "It covers the README's first example and the Mermaid block below it, which GitHub and `crates.io` draw without a script. A test checks that the example matches the crate documentation's and that the block is what the macros give for it.",
+        "record": "Added on 2026-12-03 after nikessel's review of the feature's pull request (DOC-D005).",
+        "as_of": {
+          "revision": "0aed3c0d90e1",
+          "code": "5f8d032e36c1"
+        }
+      },
+      "review": {
+        "notes": [
+          {
+            "date": "2026-12-05",
+            "note": "NEED-005 was reworded to the need pattern of spottor 0.1.0, keeping the response word for word, so what this item refines is unchanged."
+          }
+        ]
+      },
+      "writes": [
+        {
+          "date": "2026-12-03",
+          "act": "created",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "act": "status",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "act": "amended",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "act": "linked",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "act": "amended",
+          "mode": "before:autonomous+delegated",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-05",
+          "act": "reviewed",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-05",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-08",
+          "act": "reviewed",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-08",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-10",
+          "act": "reviewed",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-10",
+          "act": "context",
+          "mode": "autonomous",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        },
+        {
+          "date": "2026-12-14",
+          "act": "status",
+          "mode": "facts_only",
+          "author": {
+            "agent": {
+              "name": "claude",
+              "model": "claude-opus-5-5",
+              "acting_for": "nikessel"
+            }
+          }
+        }
+      ],
+      "statement": "morphstate SHALL show in its README the diagram that the macros give for its first example, below a copy of that example.",
+      "parents": [
+        {
+          "parent": "NEED-005",
+          "revision": "8d0b42d98674"
+        }
+      ],
+      "risk": "low",
+      "lock_in": "patch",
+      "enforcers": [
+        {
+          "test": {
+            "why_not_stronger": "a test reads the README and compares it with the documentation"
+          }
+        }
+      ],
+      "anchors": {
+        "implementation": [
+          "README.md"
+        ],
+        "enforcer": [
+          {
+            "class": "test",
+            "selector": "src/tests/diagrams.rs::the_readme_draws_the_diagram_of_the_same_first_example"
+          }
+        ]
+      },
+      "cites": {
+        "decisions": {
+          "DOC-D005": {
+            "revision": "9d6b1716a8a0"
+          }
+        },
+        "terms": {
+          "copy": "caccec43189b"
+        }
+      }
+    }
+  },
+  "tombstones": {}
+}

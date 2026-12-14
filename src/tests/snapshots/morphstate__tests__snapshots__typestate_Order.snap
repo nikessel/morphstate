@@ -4,12 +4,6 @@ expression: "prettyplease::unparse(&file)"
 ---
 /// An order.
 #[derive(Debug)]
-/**
-
-<div class="morphstate-diagrams" data-type="Order"></div>
-
-<script>..</script>
-*/
 pub struct Order<S: Stage, P: Payment = Unpaid> {
     pub id: u32,
     pub note: &'static str,

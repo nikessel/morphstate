@@ -1,7 +1,6 @@
 //! `#[transitions]` on an impl, routed through the struct's hidden macro to the callback that
 //! sees both the struct and the impl.
 
-use crate::diagram::{self, Edge};
 use crate::errors::Errors;
 use crate::machine::Machine;
 use crate::tokens::{bare, name_of_item, spell, without_last_arguments};
@@ -94,9 +93,8 @@ pub(crate) fn expand_outside(attr: TokenStream, item: TokenStream) -> TokenStrea
 }
 
 /// Expand the callback: `{ <typestate arguments> } { <struct> } <impl>`, as the struct's
-/// hidden macro writes it. Empty braces stand for a struct that had mistakes. `diagrams` says
-/// whether the `diagrams` feature is on.
-pub(crate) fn expand_with(input: TokenStream, diagrams: bool) -> TokenStream {
+/// hidden macro writes it. Empty braces stand for a struct that had mistakes.
+pub(crate) fn expand_with(input: TokenStream) -> TokenStream {
     let mut tokens = input.clone().into_iter();
     let (Some(TokenTree::Group(attr)), Some(TokenTree::Group(strukt))) =
         (tokens.next(), tokens.next())
@@ -119,32 +117,24 @@ pub(crate) fn expand_with(input: TokenStream, diagrams: bool) -> TokenStream {
         // The struct's own errors stand for this impl's too.
         return without_transitions(item);
     }
-    let machine = match Machine::read(attr.stream(), strukt.stream(), diagrams) {
+    let machine = match Machine::read(attr.stream(), strukt.stream()) {
         (_, Ok(machine)) => machine,
         (_, Err(_)) => return without_transitions(item),
     };
     expand_impl(&machine, item)
 }
 
-/// The impl with each transition generated, and its diagram in its documentation.
+/// The impl with each transition generated.
 fn expand_impl(machine: &Machine, mut item: ItemImpl) -> TokenStream {
     let mut errors = Errors::default();
     let context = Impl::new(machine, &mut item);
-    let mut edges: Vec<Vec<Edge>> = machine.params.iter().map(|_| Vec::new()).collect();
     let mut items = Vec::new();
     let mut failed = Vec::new();
     for impl_item in std::mem::take(&mut item.items) {
         match impl_item {
             ImplItem::Fn(method) if method.attrs.iter().any(is_transition) => {
                 match transition::expand(&context, method.clone()) {
-                    Ok(generated) => {
-                        for (param, edge) in generated.edges {
-                            if let Some(list) = edges.get_mut(param) {
-                                list.push(edge);
-                            }
-                        }
-                        items.push(ImplItem::Fn(generated.method));
-                    }
+                    Ok(generated) => items.push(ImplItem::Fn(generated)),
                     Err(error) => {
                         errors.push(error);
                         failed.extend(method.attrs.into_iter().filter(is_transition));
@@ -168,16 +158,6 @@ fn expand_impl(machine: &Machine, mut item: ItemImpl) -> TokenStream {
         }
     }
     item.items = items;
-    if machine.diagram {
-        let type_name = machine.ident.to_string();
-        for (param, edges) in machine.params.iter().zip(&edges) {
-            if edges.is_empty() {
-                continue;
-            }
-            let block = diagram::impl_block(&type_name, &param.ident.to_string(), edges);
-            item.attrs.push(syn::parse_quote!(#[doc = #block]));
-        }
-    }
     let errors = errors.to_compile_errors();
     let used = keep_imports_used(&failed);
     quote! { #errors #item #used }
