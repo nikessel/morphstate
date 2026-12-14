@@ -6,9 +6,9 @@
     }
   },
   "context": {
-    "summary": "Excludes any view of the states and moves at run time: the diagram serves a reader of the documentation, and no need asks a program to read the graph.",
-    "overview": "Once diagrams are drawn from the transitions, the same graph as data is one step away. It would add generated items to every typestate type and a format to keep stable; adding it later breaks nothing.",
-    "record": "Agreed by nikessel in session 1 on 2026-11-23 (EV-002).",
+    "summary": "Excludes any view of the states and moves at run time: no need asks a program to read the graph of a typestate type.",
+    "overview": "The transitions name every move, so the same graph as data is one step away. It would add generated items to every typestate type and a format to keep stable; adding it later breaks nothing.",
+    "record": "Agreed by nikessel in session 1 on 2026-11-23 (EV-002). On 2026-12-14 its context stopped leaning on the state diagrams, which nikessel removed before morphstate went public; the non-goal holds without them.",
     "refs": [
       {
         "item": "EV-002",
@@ -55,6 +55,42 @@
       "date": "2026-12-05",
       "act": "context",
       "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "act": "context",
+      "mode": "facts_only",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "act": "context",
+      "mode": "facts_only",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "act": "context",
+      "mode": "facts_only",
       "author": {
         "agent": {
           "name": "claude",
