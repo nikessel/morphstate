@@ -4,6 +4,7 @@
   <p>Typestate structs whose states hold their data, with the transitions between them generated.</p>
   <p>
     <a href="#getting-started">Getting started</a> ·
+    <a href="https://docs.rs/morphstate">Documentation</a> ·
     <a href="#how-it-compares">How it compares</a> ·
     <a href="CHANGELOG.md">Changelog</a> ·
     <a href="docs/spec">Spec</a>
@@ -17,8 +18,7 @@ call that the current state does not allow. Each state is a type of its own that
 the value has in that state, and `morphstate` writes the boilerplate of moving the other fields
 into the new value.
 
-**Status:** pre-release, in development. `morphstate` is not on crates.io yet; depend on it from
-git. Until 1.0, a minor version may break the API.
+**Status:** early and in development. Until 1.0, a minor version may break the API.
 
 A typestate type is a struct with a type parameter for its state, such as `Order<Cart>` and
 `Order<Placed>`. Each state is a type of its own, and the value of that type is the data the
@@ -130,9 +130,8 @@ Other crates in this space, and how they differ:
 
 ## Getting started
 
-```toml
-[dependencies]
-morphstate = { git = "https://github.com/nikessel/morphstate" }
+```sh
+cargo add morphstate
 ```
 
 The macros work only where a crate depends on morphstate by the name `morphstate`, since the
