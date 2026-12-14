@@ -1,0 +1,134 @@
+{
+  "title": "Where the rules on generated code are checked",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "Two rules on morphstate's generated code, no `unsafe` (CRATE-R003) and absolute paths (MACRO-R002), were held only by tests on expanded samples. Two shared lints now read the `quote!` sources themselves. This decision says how the two kinds of check share the work.",
+    "overview": "The shared lint `unsafe_in_quote` flags each `unsafe` keyword written in the input of `quote!`, `quote_spanned!`, `parse_quote!` or `parse_quote_spanned!`. The shared lint `non_absolute_path_in_quote` flags, in the same input, a path that starts at a standard library crate other than an allowed root, or at a bare prelude name such as `Result` or `Vec`; morphstate allows only `::core`. Both leave interpolations (`#x`) alone, since those are the caller's tokens. The path lint runs before macro expansion, so a quote inside another macro's input, as in `vec![quote! { .. }]`, is not checked, and it skips test code, where a quote builds sample input.",
+    "record": "Written with the DEV area on 2026-12-05, from the lint list the three repos agreed. The macros had no hit of either lint when they came.",
+    "refs": [
+      {
+        "item": "CRATE-R003",
+        "revision": "721a0946b245"
+      },
+      {
+        "item": "MACRO-R002",
+        "revision": "5e62173b0c99"
+      }
+    ],
+    "as_of": {
+      "revision": "cc94f3f63c78"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Where are the rules on morphstate's generated code checked: on the code the macros write, or on the `quote!` sources that write it?",
+  "options": {
+    "lint-and-test": {
+      "summary": "A lint checks the tokens written in each `quote!` call for what can be seen there (no `unsafe`, paths from an allowed root), and the tests on expanded samples stay for what only an expansion shows.",
+      "gain": "A breach is caught in the line that writes it, in every build, without a sample input that reaches that line.",
+      "cost": "The lint sees only tokens written in the quote: what comes in through `#x`, and a quote inside another macro's input, still need the tests.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "quote! { impl ::core::default::Default for #name { .. } }"
+        }
+      ]
+    },
+    "lint-only": {
+      "summary": "Check generated code only with the lints on the `quote!` sources, and drop the expansion tests.",
+      "gain": "One check, with no sample corpus to keep.",
+      "cost": "A breach that comes through an interpolation, or from a quote inside another macro, is never found.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "(no test on expansions)"
+        }
+      ]
+    },
+    "tests-only": {
+      "summary": "Check generated code only through expansions of sample input, as morphstate did before: a test compares the `unsafe` tokens of each expansion with its input (CRATE-R003), and the UI samples build with names the user shadows (MACRO-R002).",
+      "gain": "Checks what the user's crate really compiles, interpolations included.",
+      "cost": "A quote that no sample reaches is never checked, and a breach shows up far from the line that wrote it.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "assert_eq!(unsafe_tokens(&expansion), unsafe_tokens(&input));"
+        }
+      ]
+    }
+  },
+  "ruling": "morphstate checks the rules on its generated code both by lints on its `quote!` sources and by tests on expanded samples.",
+  "chosen": {
+    "key": "lint-and-test",
+    "because": "It catches a broken rule at the line that writes it, and the tests still cover what the lint cannot see."
+  },
+  "rejected": {
+    "lint-only": "The lint cannot see the tokens that come in through `#x`, so the expansion tests still hold part of each rule.",
+    "tests-only": "No test would check the code that no sample input reaches."
+  },
+  "lock_in": "patch",
+  "grounds": {
+    "terms": {
+      "code": "6f99873cf04b",
+      "lint": "0ea265ef733e"
+    }
+  },
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "high",
+      "likelihood": "likely",
+      "review": {
+        "event": {
+          "named": {
+            "name": "first-release"
+          }
+        }
+      }
+    },
+    "why": "nikessel agreed both lints in the list, and the tests they had before stay."
+  }
+}

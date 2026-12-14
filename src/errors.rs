@@ -46,6 +46,25 @@ impl Errors {
             .unwrap_or_default()
     }
 
+    /// The mistakes, with `last` added: what a reader reports when it cannot go on.
+    pub(crate) fn ending_with(self, last: syn::Error) -> syn::Error {
+        match self.0 {
+            Some(mut all) => {
+                all.combine(last);
+                all
+            }
+            None => last,
+        }
+    }
+
+    /// The mistakes, or, should there be none, `message` at the given tokens.
+    pub(crate) fn or_at(self, tokens: impl ToTokens, message: impl Display) -> syn::Error {
+        match self.0 {
+            Some(error) => error,
+            None => syn::Error::new_spanned(tokens, message),
+        }
+    }
+
     /// The mistakes, or `Ok` when there are none.
     pub(crate) fn finish(self) -> syn::Result<()> {
         match self.0 {

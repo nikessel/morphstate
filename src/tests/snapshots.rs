@@ -7,7 +7,7 @@ use syn::{Expr, Lit, LitStr, Meta};
 
 /// The generated code of every case, one snapshot each.
 #[test]
-#[allow(
+#[expect(
     clippy::disallowed_macros,
     reason = "insta reads the environment of the test run, not of a macro expansion"
 )]

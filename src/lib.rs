@@ -258,6 +258,26 @@
 //! - A mistake in the input is a compile error at the tokens that are wrong, and every mistake
 //!   of one input is reported in the same build.
 #![forbid(unsafe_code)]
+// Every lint of the shared dev-lints library, one line each so that the DEV spec anchors each
+// one; lints/run.sh runs them (see lints/shared/README.md).
+#![cfg_attr(dylint_lib = "dev_lints", deny(bogus_allow_reason))]
+#![cfg_attr(dylint_lib = "dev_lints", deny(silent_error_fallback))]
+#![cfg_attr(dylint_lib = "dev_lints", deny(string_error))]
+#![cfg_attr(dylint_lib = "dev_lints", deny(lossy_as_conversion))]
+#![cfg_attr(dylint_lib = "dev_lints", deny(ignored_test_without_reason))]
+#![cfg_attr(dylint_lib = "dev_lints", deny(test_without_assertion))]
+#![cfg_attr(dylint_lib = "dev_lints", deny(branch_in_test))]
+#![cfg_attr(dylint_lib = "dev_lints", deny(unsafe_in_quote))]
+#![cfg_attr(dylint_lib = "dev_lints", deny(non_absolute_path_in_quote))]
+#![cfg_attr(dylint_lib = "dev_lints", deny(call_site_error))]
+#![cfg_attr(dylint_lib = "dev_lints", deny(call_site_ident))]
+#![cfg_attr(dylint_lib = "dev_lints", deny(public_newtype_field))]
+#![cfg_attr(dylint_lib = "dev_lints", deny(deser_bypasses_constructor))]
+#![cfg_attr(dylint_lib = "dev_lints", deny(emptiness_refused_at_runtime))]
+#![cfg_attr(dylint_lib = "dev_lints", deny(error_message_branch))]
+#![cfg_attr(dylint_lib = "dev_lints", deny(real_sleep_in_test))]
+#![cfg_attr(dylint_lib = "dev_lints", deny(restricted_use))]
+#![cfg_attr(dylint_lib = "dev_lints", deny(unordered_in_output))]
 
 mod diagram;
 mod errors;

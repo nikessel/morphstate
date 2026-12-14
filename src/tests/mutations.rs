@@ -34,7 +34,7 @@ fn deletions(stream: &TokenStream) -> Vec<TokenStream> {
 
 #[test]
 fn deletions_reach_every_depth() {
-    let stream: TokenStream = quote::quote!(a (b [c]));
+    let stream: TokenStream = quote::quote!(a(b[c]));
     let spelled: Vec<String> = deletions(&stream)
         .iter()
         .map(|s| s.to_string().replace(' ', ""))
@@ -44,6 +44,17 @@ fn deletions_reach_every_depth() {
 
 #[test]
 fn no_deletion_panics() {
+    let (tried, panicked) = expand_every_deletion();
+    assert!(tried > 1000, "only {tried} mutations were tried");
+    assert!(
+        panicked.is_empty(),
+        "these inputs panicked:\n{}",
+        panicked.join("\n")
+    );
+}
+
+/// Expands every deletion of every corpus input: how many it tried, and the ones that panicked.
+fn expand_every_deletion() -> (usize, Vec<String>) {
     let mut panicked: Vec<String> = Vec::new();
     let mut tried = 0_usize;
     for case in cases() {
@@ -71,6 +82,5 @@ fn no_deletion_panics() {
             }
         }
     }
-    assert!(tried > 1000, "only {tried} mutations were tried");
-    assert!(panicked.is_empty(), "these inputs panicked:\n{}", panicked.join("\n"));
+    (tried, panicked)
 }

@@ -1,0 +1,150 @@
+{
+  "title": "Names the macros make up are mixed-site",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "A made-up name at the call site can clash with a user's name and change what generated code means (MACRO-R002). The shared lint `call_site_ident` flags it.",
+    "overview": "The shared lint `call_site_ident` flags `proc_macro2::Ident::new` or `proc_macro::Ident::new` whose span argument is a direct `Span::call_site()` call, and `quote::format_ident!(.., span = Span::call_site())`. A name the user calls takes an `#[expect]` that names it. Like MACRO-R002, it keeps generated code from meaning something else in the user's crate: there through a path, here through a name of the macro that clashes with the user's.",
+    "as_of": {
+      "revision": "b59a1b1a73a2",
+      "code": "5626bbcd6826"
+    }
+  },
+  "allow": {
+    "L005": "@shapes-of-one-lint"
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-05",
+        "note": "MACRO-R002 changed only to name DEV-R012 and DEV-R013 in its test's why_not_stronger and its overview; this requirement still serves it as written."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "morphstate SHALL pass no direct `Span::call_site()` call as the span of `Ident::new` or as the `span` of `format_ident!`.",
+  "parents": [
+    {
+      "parent": "MACRO-R002",
+      "revision": "5e62173b0c99"
+    }
+  ],
+  "risk": "medium",
+  "lock_in": "patch",
+  "enforcers": [
+    {
+      "analysis": {
+        "why_not_stronger": "@lint"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/lib.rs::lints::dev_lints::call_site_ident"
+    ],
+    "enforcer": [
+      {
+        "class": "analysis",
+        "selector": "src/lib.rs::lints::dev_lints::call_site_ident"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "DEV-D007": {
+        "revision": "1a04767b461e"
+      }
+    },
+    "terms": {
+      "span": "7055bf92db7a"
+    }
+  }
+}

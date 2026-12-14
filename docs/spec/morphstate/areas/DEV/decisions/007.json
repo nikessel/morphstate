@@ -1,0 +1,110 @@
+{
+  "title": "The span of errors and of names the macros make up",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "A span tells rustc where an error points and how a name resolves. This decision says which span morphstate gives the errors it reports and the names it makes up.",
+    "overview": "`Span::call_site()` is the span of the whole macro call: an error there points at the attribute, and a name there resolves as if the user had written it. `Span::mixed_site()` resolves local names as `macro_rules!` does, apart from the user's. The shared lint `call_site_error` flags `syn::Error::new` with a span written as a direct `Span::call_site()` call; `call_site_ident` flags `Ident::new` with such a span and `format_ident!` with `span = Span::call_site()`. A span held in a variable is left alone, so the lints catch the shape most often written, not every call-site span.",
+    "record": "Written with the DEV area on 2026-12-05, from the lint list the three repos agreed. Commit fc7ca66 moved morphstate's call-site errors to the user's names and its hidden names to `Span::mixed_site()` before the lints came.",
+    "refs": [
+      {
+        "item": "DIAG-R001",
+        "revision": "1be9ef9eba33"
+      }
+    ],
+    "as_of": {
+      "revision": "1a04767b461e"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Which span does morphstate give the errors it reports and the names it makes up?",
+  "options": {
+    "call-site-where-easy": {
+      "summary": "Use `Span::call_site()` where no better span is at hand, as some of morphstate's errors and names did before the shared lints.",
+      "gain": "No search for a span: an error or a name can be made anywhere.",
+      "cost": "An error at the call site points at the whole attribute, so the author must find the mistake, and a call-site name can clash with the user's own.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "syn::Error::new(Span::call_site(), \"expected a struct\")"
+        }
+      ]
+    },
+    "input-and-mixed-site": {
+      "summary": "An error takes the span of the input tokens it is about, never `Span::call_site()`; a name the macro makes up takes `Span::mixed_site()`, and the few the user must call by name carry an `#[expect]` that says so.",
+      "gain": "Each error points at the tokens that are wrong (DIAG-R001), and a local name of the macro can neither capture the user's names nor be captured by them.",
+      "cost": "Every error needs tokens to point at, and a name the user calls needs an `#[expect]` with a reason.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "syn::Error::new_spanned(&method.sig.ident, \"a transition takes `self` by value\");\nlet hidden = Ident::new(\"__morphstate_spent\", Span::mixed_site());"
+        }
+      ]
+    }
+  },
+  "ruling": "morphstate gives each error the span of the input tokens it is about, and each name it makes up `Span::mixed_site()` unless the user calls it.",
+  "chosen": {
+    "key": "input-and-mixed-site",
+    "because": "It is what DIAG-R001 asks for errors, and `Span::mixed_site()` keeps the names of the macro apart from the user's."
+  },
+  "rejected": {
+    "call-site-where-easy": "Errors at the attribute broke DIAG-R001, and four of them had to be fixed."
+  },
+  "lock_in": "patch",
+  "grounds": {
+    "decisions": {
+      "DIAG-D001": {
+        "revision": "0f6d5fc627ff"
+      }
+    },
+    "terms": {
+      "span": "7055bf92db7a",
+      "token": "9f361783021f"
+    }
+  },
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "high",
+      "likelihood": "very_likely",
+      "review": {
+        "event": {
+          "named": {
+            "name": "first-release"
+          }
+        }
+      }
+    },
+    "why": "It is what DIAG-R001 already asks, and nikessel agreed the lint list that holds it."
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "title": "Each exception has a reason",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "Clippy's `allow_attributes_without_reason` flags an `#[expect]` or `#[allow]` with no `reason = \"..\"`.",
+    "as_of": {
+      "revision": "24ac9c6f30c0",
+      "code": "d5d3ce9ed04a"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "morphstate SHALL give a `reason` in each attribute of its code that turns a lint off.",
+  "parents": [
+    {
+      "parent": "NEED-013",
+      "revision": "7d981b045f76"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "patch",
+  "enforcers": [
+    {
+      "analysis": {
+        "why_not_stronger": "@lint"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "Cargo.toml::lints::clippy::allow_attributes_without_reason"
+    ],
+    "enforcer": [
+      {
+        "class": "analysis",
+        "selector": "Cargo.toml::lints::clippy::allow_attributes_without_reason"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "DEV-D001": {
+        "revision": "cb65006e35c5"
+      }
+    },
+    "terms": {
+      "attribute": "a81ae53cb3c7",
+      "code": "6f99873cf04b",
+      "lint": "0ea265ef733e"
+    }
+  }
+}

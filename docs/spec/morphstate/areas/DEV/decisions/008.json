@@ -1,0 +1,178 @@
+{
+  "title": "How the code checks its input",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "\"Parse, don't validate\" is a broad practice: read input once into types that can hold only valid values. Three shared lints hold the parts of it that a lint can see.",
+    "overview": "The three repos agreed that the practice is too broad for one lint: a lint on any `is_*` or `validate*` function returning `bool` was dropped as too imprecise. Three narrower lints hold parts of it, each a requirement here: a newtype with a public field (DEV-R019), a derived `Deserialize` that skips a checking constructor (DEV-R020), and an empty value refused at run time where a type that is never empty exists (DEV-R021). None of their shapes occurs in the library itself; the test crates, whose plain-data states stand in for a user's, expect `public_newtype_field`. DIAG-D001 says how the input readers gather errors.",
+    "record": "Written with the DEV area on 2026-12-05, from the lint list the three repos agreed. The three requirements came on 2026-12-05 with an agent's autonomous ruling that every shared lint run here holds one.",
+    "refs": [
+      {
+        "item": "DIAG-D001",
+        "revision": "0f6d5fc627ff"
+      }
+    ],
+    "as_of": {
+      "revision": "3dd01281de79"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-05",
+        "note": "The three lints no longer stay out: by an agent's autonomous ruling of 2026-12-05 each holds a requirement (DEV-R019, R020, R021); the ruling itself is unchanged."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "How does morphstate's code check its input: once, into types that hold only valid values, or with checks at each place that uses it?",
+  "options": {
+    "parse-once": {
+      "summary": "Parse, don't validate: each macro reads its input once into types (`Machine`, `StateParam`, and a transition's `Spec` and `Kind`) that hold only what passed the checks, and later code takes those types, not the raw tokens; no lint holds it in morphstate.",
+      "gain": "A later stage cannot meet input that skipped a check, and every check sits in one reader, where its errors are gathered (DIAG-D001).",
+      "cost": "Each rule on the input needs a place in a type, and the reader is larger than a pass of checks.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "let machine = Machine::read(..)?; // later stages take `&Machine`"
+        }
+      ]
+    },
+    "parse-with-lints": {
+      "summary": "Parse once, and also deny the three shared lints that hold the practice in the other repos (`deser_bypasses_constructor`, `public_newtype_field`, `emptiness_refused_at_runtime`).",
+      "gain": "The same lints in all three repos, so a later `Deserialize` derive or public newtype in morphstate is caught.",
+      "cost": "Each would be a requirement held by a lint that finds nothing: morphstate has no `serde`, no public newtype and no non-empty type.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "#![cfg_attr(dylint_lib = \"dev_lints\", deny(public_newtype_field))]"
+        }
+      ]
+    },
+    "validate-in-place": {
+      "summary": "Check the raw `syn` tree where each part is used, with `is_*` or `validate*` functions that return `bool`.",
+      "gain": "Less code up front: each stage checks what it needs.",
+      "cost": "A stage can forget a check, and the same rule is checked, and worded, more than once.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "if !is_state_param(&ty) { return Err(..) }"
+        }
+      ]
+    }
+  },
+  "ruling": "morphstate's code reads each macro input once into types that hold only checked values, and later code takes those types.",
+  "chosen": {
+    "key": "parse-once",
+    "because": "The macros already read their input this way, and the three shared lints for it look at shapes morphstate does not have."
+  },
+  "rejected": {
+    "parse-with-lints": "A requirement on shapes the crate does not have holds nothing, and the lint can be added if such a shape comes.",
+    "validate-in-place": "A check that each stage must repeat is a check a stage can forget."
+  },
+  "lock_in": "patch",
+  "grounds": {
+    "decisions": {
+      "DIAG-D001": {
+        "revision": "0f6d5fc627ff"
+      }
+    },
+    "terms": {
+      "code": "6f99873cf04b"
+    }
+  },
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "high",
+      "likelihood": "likely",
+      "review": {
+        "event": {
+          "named": {
+            "name": "first-release"
+          }
+        }
+      }
+    },
+    "why": "The lint list records the practice as a decision, and the code already follows it; leaving out the three lints is my own reading."
+  }
+}

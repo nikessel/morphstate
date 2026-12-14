@@ -1,0 +1,112 @@
+{
+  "title": "What the code does with an error it does not pass on",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "Where a call can fail, Rust returns the failure as a value, and the code may drop it in one call: `unwrap_or`, `.ok()`, `let _ =`. This decision says what the code may do with such an error instead (NEED-012).",
+    "overview": "The shared lint `silent_error_fallback` flags the calls that turn a `Result`'s error into a fallback value, and Clippy's `let_underscore_must_use` flags a `#[must_use]` value dropped with `let _ =`. A fallback on an `Option` is not an error dropped, so neither lint looks at it. The requirements under this decision state what each flags.",
+    "record": "Written with the DEV area on 2026-12-05, from the lint list the three repos agreed and nikessel's instruction that every lint is deny. Commit 79c234c fixed the one hit in morphstate.",
+    "as_of": {
+      "revision": "d22d6cf80ad5"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "What may morphstate's code do with an error it does not pass on?",
+  "options": {
+    "free-fallback": {
+      "summary": "The code may turn an error into a default where the writer judges it harmless (`unwrap_or`, `unwrap_or_default`, `.ok()`), as the code could before the shared lints.",
+      "gain": "Shorter code at each place where a default is a fine answer.",
+      "cost": "Nothing marks the places where the judgment was wrong: a failed parse becomes zero or empty, and the author sees a wrong expansion with no error.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "index: u32::try_from(index).unwrap_or(u32::MAX),"
+        }
+      ]
+    },
+    "handle-or-pass": {
+      "summary": "An error is passed on with `?`, matched, or reported; it is never turned into a default value unseen, and a `#[must_use]` value is never dropped with `let _ =`.",
+      "gain": "Every failure reaches code that decides what it means, so an input the macros could not read becomes a compile error, not a quiet wrong expansion.",
+      "cost": "Where a default really is the meaning of the failure, the code says so with an `expect` and its reason, or matches the error to show it.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "// count in the type the index takes, so no conversion can fail\nfor ((index, field), number) in item.fields.iter().enumerate().zip(0_u32..) { .. }"
+        }
+      ]
+    },
+    "review-only": {
+      "summary": "Leave fallbacks to review: no lint, and a reviewer asks for each one why the error may go.",
+      "gain": "No lint to keep, and no `expect` where a reviewer agrees with the fallback.",
+      "cost": "A review misses what it does not look for, and there is no reviewer but the agent for most of morphstate's code.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "(nothing in the code; a review note per fallback)"
+        }
+      ]
+    }
+  },
+  "ruling": "morphstate's code passes on, matches or reports each error, and never turns one into a fallback value or drops a must_use value unseen.",
+  "chosen": {
+    "key": "handle-or-pass",
+    "because": "An error dropped inside the macros is a mistake in an author's input that no one is told about (NEED-012, DIAG-D001)."
+  },
+  "rejected": {
+    "free-fallback": "It leaves the failures this need is about unseen; the code had one such fallback, a tuple field index that would have become `u32::MAX`.",
+    "review-only": "A lint finds every such call in every build, which a review cannot promise."
+  },
+  "lock_in": "patch",
+  "grounds": {
+    "terms": {
+      "code": "6f99873cf04b",
+      "must_use": "96f035c73410"
+    }
+  },
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "high",
+      "likelihood": "very_likely",
+      "review": {
+        "event": {
+          "named": {
+            "name": "first-release"
+          }
+        }
+      }
+    },
+    "why": "nikessel agreed the lint list that holds it, and the code had one fallback to fix."
+  }
+}

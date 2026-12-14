@@ -1,0 +1,43 @@
+{
+  "title": "developer",
+  "status": {
+    "proposed": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "The people and agents who change morphstate itself, not the authors who use its macros. The lint rules of the DEV area serve them.",
+    "overview": "Each rule keeps a kind of mistake out of the code they write or review.",
+    "record": "Named \"developer\" by nikessel's instruction of 2026-12-05, which names the same group in spottor and siglum.",
+    "as_of": {
+      "revision": "8f3d67cbe653"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "description": "Whoever changes morphstate's source: nikessel, and the agents that write code for them. They know Rust, proc macros, syn and quote, read the spec, and run lints/run.sh and the tests before every push."
+}

@@ -1,0 +1,130 @@
+{
+  "title": "A reason says something",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "A reason that says nothing lets an exception pass review unjudged. The shared lint `bogus_allow_reason` flags such reasons; morphstate adds no placeholder to its list.",
+    "overview": "The shared lint `bogus_allow_reason` flags a reason that is empty or blank; or, trimmed, lowercased and stripped of end punctuation, is one of `todo`, `fixme`, `tbd`, `n/a`, `na`, `none`, `needed`, `required`, `necessary`, `false positive`, `allowed`, `temporary`, `temp`, `hack`, `ok`, `fine`, `intentional`, `on purpose`, `reason`, `because`; or names one of the attribute's own lints. morphstate adds no word to that list (no `extra_placeholders`). It reads `cfg_attr` at any depth.",
+    "as_of": {
+      "revision": "6d2f2af01906",
+      "code": "4c1edbb1ad29"
+    }
+  },
+  "allow": {
+    "L005": "@shapes-of-one-lint"
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "morphstate SHALL give no lint exception a reason that is empty, on the list of `bogus_allow_reason`, or the name of a lint it turns off.",
+  "parents": [
+    {
+      "parent": "NEED-013",
+      "revision": "7d981b045f76"
+    }
+  ],
+  "risk": "low",
+  "lock_in": "patch",
+  "enforcers": [
+    {
+      "analysis": {
+        "why_not_stronger": "@lint"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/lib.rs::lints::dev_lints::bogus_allow_reason"
+    ],
+    "enforcer": [
+      {
+        "class": "analysis",
+        "selector": "src/lib.rs::lints::dev_lints::bogus_allow_reason"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "DEV-D001": {
+        "revision": "cb65006e35c5"
+      }
+    },
+    "terms": {
+      "lint": "0ea265ef733e"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "doc comment": {
+    "kind": {
+      "noun": {
+        "plural": "doc comments"
+      }
+    },
+    "definition": "A comment written as `///` before an item, which `rustdoc` turns into the documentation of that item.",
+    "status": "approved"
+  },
+  "span": {
+    "kind": {
+      "noun": {
+        "plural": "spans"
+      }
+    },
+    "definition": "The part of the source that a token comes from: a compile error points at it, and the compiler finds what a name means by it.",
+    "status": "approved"
+  }
+}

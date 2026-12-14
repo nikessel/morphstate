@@ -7,11 +7,11 @@
   },
   "context": {
     "summary": "An author who fixes one mistake per build waits on the compiler once for each; reporting them all at once saves those rounds (NEED-008).",
-    "overview": "It covers the mistakes of one macro input, gathered as DIAG-D001 shows. A mistake that stops an attribute from parsing hides none of the others: the struct or method under it is still checked (`parse_error_and_more`). `many_mistakes` tests the usual case.",
+    "overview": "It covers the mistakes of one macro input, gathered as DIAG-D001 shows. A mistake that stops an attribute from parsing hides none of the others: the struct or method under it is still checked (`parse_error_and_more`). An item that is no struct gets both its own error and the one for a missing state parameter (`no_state_parameter_not_a_struct`). `many_mistakes` tests the usual case.",
     "record": "Drafted on 2026-11-26 (commit 935cd3e) from DIAG-D001.",
     "as_of": {
       "revision": "95d4e474f8ad",
-      "code": "27e3e6f34b0a"
+      "code": "97b76a440a3e"
     }
   },
   "review": {
@@ -122,6 +122,54 @@
     {
       "date": "2026-12-05",
       "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
       "mode": "autonomous",
       "author": {
         "agent": {

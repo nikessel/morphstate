@@ -3,6 +3,18 @@
     "hash": "99c8de585920cdf4f910fbab902a83957d8ca2fe",
     "mode": "autonomous"
   },
+  "Cargo.toml::lints::clippy::allow_attributes": {
+    "hash": "de6c5729ef1d490c5ad34823463d8073ab1b42a6",
+    "mode": "autonomous"
+  },
+  "Cargo.toml::lints::clippy::allow_attributes_without_reason": {
+    "hash": "1ec94e728043dc8901d161a4191deac72e29829b",
+    "mode": "autonomous"
+  },
+  "Cargo.toml::lints::clippy::dbg_macro": {
+    "hash": "2d50c51619800543c392fd0f1ca3e954d5ad18c3",
+    "mode": "autonomous"
+  },
   "Cargo.toml::lints::clippy::disallowed_macros": {
     "hash": "ac9120141983ff1fba1b680fc71e1d5547b7f663",
     "mode": "autonomous"
@@ -23,8 +35,36 @@
     "hash": "5fc9a94d9b4893f7b8a3d04d1e1832dcfa1fffa3",
     "mode": "autonomous"
   },
+  "Cargo.toml::lints::clippy::let_underscore_must_use": {
+    "hash": "0492d1be71d6ab3b591c07ad71354fbe52f584b7",
+    "mode": "autonomous"
+  },
+  "Cargo.toml::lints::clippy::missing_errors_doc": {
+    "hash": "7158896b4fc1a7197672a3826a28d10a5b8ad4dc",
+    "mode": "autonomous"
+  },
+  "Cargo.toml::lints::clippy::missing_panics_doc": {
+    "hash": "71d22c35dbb1766ed2b929971b1130de242d65c2",
+    "mode": "autonomous"
+  },
   "Cargo.toml::lints::clippy::panic": {
     "hash": "c51540ed0a03a4c9782a0eff7ebb71658a4b0e04",
+    "mode": "autonomous"
+  },
+  "Cargo.toml::lints::clippy::print_stderr": {
+    "hash": "7e48077d018f77f07ed9cc5d2423be6a3bcae6dc",
+    "mode": "autonomous"
+  },
+  "Cargo.toml::lints::clippy::print_stdout": {
+    "hash": "d907f52b9eb2bffe5ac1e3dcfc625ba21722a5ef",
+    "mode": "autonomous"
+  },
+  "Cargo.toml::lints::clippy::todo": {
+    "hash": "a3b2949bf33154974910d01d2730639c67bda2f4",
+    "mode": "autonomous"
+  },
+  "Cargo.toml::lints::clippy::unimplemented": {
+    "hash": "2e1b6cb9534c856afaf515b0f2918f106b29b29e",
     "mode": "autonomous"
   },
   "Cargo.toml::lints::clippy::unreachable": {
@@ -33,6 +73,10 @@
   },
   "Cargo.toml::lints::clippy::unwrap_used": {
     "hash": "595a2abde3e99747c6109f5ba57f5becde9fe5f8",
+    "mode": "autonomous"
+  },
+  "Cargo.toml::lints::rust::missing_docs": {
+    "hash": "81eb7276bb25136c08227b505360f28fca4a1878",
     "mode": "autonomous"
   },
   "Cargo.toml::lints::rust::unsafe_code": {
@@ -72,7 +116,7 @@
     "mode": "autonomous"
   },
   "src/errors.rs": {
-    "hash": "9a56a5dc75120e67332570852208890d0839913f",
+    "hash": "49398e40ba7e1362098095f2e023678c668fae49",
     "mode": "autonomous"
   },
   "src/example_diagram.md": {
@@ -83,12 +127,12 @@
     "hash": "45278f2248109693b052967212ceee7a005c7de7",
     "mode": "autonomous"
   },
-  "src/lib.rs:283-342": {
-    "hash": "cc5d246c2c3018ccb5c7bbf211d2e4c65459bb25",
+  "src/lib.rs:290-349": {
+    "hash": "9803ec04f748b78e2fe75cc3e2030bdac77d517a",
     "mode": "autonomous"
   },
-  "src/lib.rs:317-335": {
-    "hash": "c4db62f9a5070076e6666179084c568cb3420a12",
+  "src/lib.rs:324-342": {
+    "hash": "6b79701b2e46919a4b1e4f5fb7d54072b7540912",
     "mode": "autonomous"
   },
   "src/lib.rs:77": {
@@ -103,16 +147,88 @@
     "hash": "6d7a49130858bf4d324e74bffd9202da9235cf24",
     "mode": "autonomous"
   },
+  "src/lib.rs::lints::dev_lints::bogus_allow_reason": {
+    "hash": "f36d2efc4bd1b37f2f8fe5973a2804c8c8d9c928",
+    "mode": "autonomous"
+  },
+  "src/lib.rs::lints::dev_lints::branch_in_test": {
+    "hash": "c8eb4d05b78bfe137eefa48f99833d38d22a3e6a",
+    "mode": "autonomous"
+  },
+  "src/lib.rs::lints::dev_lints::call_site_error": {
+    "hash": "fd4b740103a90d406cbc3b0bb5c85d87fe3d6cb7",
+    "mode": "autonomous"
+  },
+  "src/lib.rs::lints::dev_lints::call_site_ident": {
+    "hash": "47329d3881773cb2539fe2bf780725b9512cf031",
+    "mode": "autonomous"
+  },
+  "src/lib.rs::lints::dev_lints::deser_bypasses_constructor": {
+    "hash": "6922e52ce307a4446824508280c855b307e5e35f",
+    "mode": "autonomous"
+  },
+  "src/lib.rs::lints::dev_lints::emptiness_refused_at_runtime": {
+    "hash": "aa5b3549321ceb8e876f68900cdcd33342529c85",
+    "mode": "autonomous"
+  },
+  "src/lib.rs::lints::dev_lints::error_message_branch": {
+    "hash": "64a34678316093f3068c7ae9a9245b249e6075e0",
+    "mode": "autonomous"
+  },
+  "src/lib.rs::lints::dev_lints::ignored_test_without_reason": {
+    "hash": "2dabde7640f4d9483f2dc70fd8b383af2763837d",
+    "mode": "autonomous"
+  },
+  "src/lib.rs::lints::dev_lints::lossy_as_conversion": {
+    "hash": "094a93fd5d5c9aff17038bb2e5af1bd85d46934e",
+    "mode": "autonomous"
+  },
+  "src/lib.rs::lints::dev_lints::non_absolute_path_in_quote": {
+    "hash": "50984b8cac5869ea74e33b90a99292b2ddef5da4",
+    "mode": "autonomous"
+  },
+  "src/lib.rs::lints::dev_lints::public_newtype_field": {
+    "hash": "de09721c2d11d956e3c06bf954778e64b6125adb",
+    "mode": "autonomous"
+  },
+  "src/lib.rs::lints::dev_lints::real_sleep_in_test": {
+    "hash": "5d15cdeeea7ee2c30450107b477d0eef8bdf4dc2",
+    "mode": "autonomous"
+  },
+  "src/lib.rs::lints::dev_lints::restricted_use": {
+    "hash": "78d5184e70cffa519a30f2c5ba47a71dfb2aa545",
+    "mode": "autonomous"
+  },
+  "src/lib.rs::lints::dev_lints::silent_error_fallback": {
+    "hash": "f51fbe4171b84853865992b9df86ae93f71b2bc2",
+    "mode": "autonomous"
+  },
+  "src/lib.rs::lints::dev_lints::string_error": {
+    "hash": "999633d4f3b83703800d326b9702f4faf54efde2",
+    "mode": "autonomous"
+  },
+  "src/lib.rs::lints::dev_lints::test_without_assertion": {
+    "hash": "cc7055bb5bf8a758609a2ae6d2facf4a502c6010",
+    "mode": "autonomous"
+  },
+  "src/lib.rs::lints::dev_lints::unordered_in_output": {
+    "hash": "b4e9d308d0551642f2de34b463257c91b6bde486",
+    "mode": "autonomous"
+  },
+  "src/lib.rs::lints::dev_lints::unsafe_in_quote": {
+    "hash": "4dae75624ca89db6de8c9a715fe204362508a020",
+    "mode": "autonomous"
+  },
   "src/machine.rs::<Args>::parse": {
     "hash": "29732134463ba1b8783851b0c7848b1ead425ce5",
     "mode": "autonomous"
   },
   "src/machine.rs::<Machine>::read": {
-    "hash": "595fb6c03a318dbe7e3d8ddd855f73352d52f6ae",
+    "hash": "3aa0a8a1f33c6df64391d7e805ac13dec7c81f0b",
     "mode": "autonomous"
   },
   "src/machine.rs::<Machine>::read_struct": {
-    "hash": "d241d64b8c2a6b3266ff102c15eead72346c388c",
+    "hash": "1615a461e5c0a9eeb155a1c8266400a6217a8ed9",
     "mode": "autonomous"
   },
   "src/machine.rs::field_role": {
@@ -156,7 +272,7 @@
     "mode": "autonomous"
   },
   "src/tests/diagrams.rs::the_feature_is_off_by_default": {
-    "hash": "c1d2d884b097002aee5b18174c216622ab8003bb",
+    "hash": "0db4a209ae1f580ce049bc3883d602986b5fb5f5",
     "mode": "autonomous"
   },
   "src/tests/diagrams.rs::the_macros_take_the_feature_from_cargo": {
@@ -180,7 +296,7 @@
     "mode": "autonomous"
   },
   "src/tests/mutations.rs::no_deletion_panics": {
-    "hash": "af3ae7dcb8ef1f7ef0edd1794b2a44583ab78ef2",
+    "hash": "ca53350afa17c38185b0d7a402f5438a69cc72fc",
     "mode": "autonomous"
   },
   "src/tests/no_unsafe.rs::the_expansion_adds_no_unsafe": {
@@ -232,7 +348,7 @@
     "mode": "autonomous"
   },
   "src/transition.rs::build": {
-    "hash": "3cbf61a76d86d8552e3711eb66166f89160b8067",
+    "hash": "58ab033fddd5e1db0384624824ba29ef9150ba41",
     "mode": "autonomous"
   },
   "src/transition.rs::edges": {
@@ -240,7 +356,7 @@
     "mode": "autonomous"
   },
   "src/transition.rs::expand": {
-    "hash": "bb5cafa1e085d5ac84327c40f94eed56323a7e92",
+    "hash": "e34626f0ab2686e9425987dc2a44e3a1d2f0e8ef",
     "mode": "autonomous"
   },
   "src/transition.rs::kind_of": {
@@ -256,7 +372,7 @@
     "mode": "autonomous"
   },
   "src/transitions.rs::expand": {
-    "hash": "da60d36dcb1028ae8c0c3665f2772e50479c210f",
+    "hash": "52ffc7c124040820ade6bda8a6705f1e55b46a94",
     "mode": "autonomous"
   },
   "src/transitions.rs::expand_impl": {
@@ -264,7 +380,7 @@
     "mode": "autonomous"
   },
   "src/transitions.rs::expand_outside": {
-    "hash": "b5f68a1910675614b706e9dea049d10317dcd8ee",
+    "hash": "50e45ea6dc4a8f923cd2deaa1d69ef526f274b62",
     "mode": "autonomous"
   },
   "src/typestate.rs::generate": {
@@ -272,7 +388,7 @@
     "mode": "autonomous"
   },
   "src/typestate.rs::hidden_macro": {
-    "hash": "9abeafa9e6a530e1de58355e5893ea29b3dd79fd",
+    "hash": "5d282821bc705371eb278f140c9fef7b03abd8e7",
     "mode": "autonomous"
   },
   "src/typestate.rs::impl_generics": {
@@ -280,15 +396,15 @@
     "mode": "autonomous"
   },
   "src/typestate.rs::state_lists": {
-    "hash": "ff18b7aa7e21a2c2c175af379cafee6a02937127",
+    "hash": "3f328aa417480d75c2d4df1267f5351583efa55b",
     "mode": "autonomous"
   },
   "tests/crates/user2021/src/lib.rs": {
-    "hash": "b3bbd02d3ee53ca6e1635774c596ed54fd1ab6b3",
+    "hash": "361dd08a0fcf581d161af07036780cc5dc31319c",
     "mode": "autonomous"
   },
   "tests/crates/user2024/src/lib.rs": {
-    "hash": "a4f2361d6c2a6501c08947d7411c86a9961d2161",
+    "hash": "92d8d092ec3808d3841ff3b820142b7605bcdb56",
     "mode": "autonomous"
   },
   "tests/shared/checks.rs::a_default_names_the_impls_arguments": {
@@ -320,7 +436,7 @@
     "mode": "autonomous"
   },
   "tests/shared/checks.rs::a_state_may_bind_lifetimes_of_its_own": {
-    "hash": "85c70b2931dde4320559315ec36d1f41936712cf",
+    "hash": "72b17529d045769ff16a370625a58abea699defa",
     "mode": "autonomous"
   },
   "tests/shared/checks.rs::a_state_parameter_not_named_keeps_its_state": {
@@ -392,7 +508,7 @@
     "mode": "autonomous"
   },
   "tests/ui.rs::ui": {
-    "hash": "c550ac421764ffd6957bf4057d70608c11af6326",
+    "hash": "775ae9881965e80bbf99978297817a56b387105b",
     "mode": "autonomous"
   },
   "tests/ui/diagrams_off/diagram_option.rs": {

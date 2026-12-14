@@ -1,0 +1,149 @@
+{
+  "title": "Standard library paths in a quote start at ::core",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "A path to the standard library that does not start at `::core` can resolve to something in the user's crate (MACRO-R002). The shared lint `non_absolute_path_in_quote` flags it.",
+    "overview": "The shared lint `non_absolute_path_in_quote` flags, in the input of `quote!`, `quote_spanned!`, `parse_quote!` or `parse_quote_spanned!`, a path whose first segment is `std`, `alloc` or `core` with or without a leading `::`, unless it starts at an allowed root; `dylint.toml` sets `allowed_roots = [\"::core\"]`. It skips test builds, test functions and items under `#[cfg(test)]`, interpolations, and a quote inside another macro's input.",
+    "as_of": {
+      "revision": "a6ba46c649fc",
+      "code": "714e154b1bff"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-05",
+        "note": "MACRO-R002 changed only to name DEV-R012 and DEV-R013 in its test's why_not_stronger and its overview; this requirement still serves it as written."
+      }
+    ]
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "morphstate SHALL start each path to the standard library that it writes in the input of a quote macro outside test code at `::core`.",
+  "parents": [
+    {
+      "parent": "MACRO-R002",
+      "revision": "5e62173b0c99"
+    }
+  ],
+  "risk": "medium",
+  "lock_in": "patch",
+  "enforcers": [
+    {
+      "analysis": {
+        "why_not_stronger": "@lint"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/lib.rs::lints::dev_lints::non_absolute_path_in_quote"
+    ],
+    "enforcer": [
+      {
+        "class": "analysis",
+        "selector": "src/lib.rs::lints::dev_lints::non_absolute_path_in_quote"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "DEV-D006": {
+        "revision": "cc94f3f63c78"
+      }
+    },
+    "terms": {
+      "code": "6f99873cf04b",
+      "path": "740b9f452041",
+      "standard library": "f51f1caa5643"
+    }
+  }
+}

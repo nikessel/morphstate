@@ -1,0 +1,112 @@
+{
+  "title": "Where public items are documented",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "morphstate's public items are its three macros and one hidden helper the macros call. This decision says where each is documented and what its documentation must say (NEED-014).",
+    "overview": "rustc's `missing_docs` flags a public item with no doc comment; Clippy's `missing_errors_doc` and `missing_panics_doc` flag a public function that returns a `Result` with no `# Errors` section, or can panic with no `# Panics` section. The DOC area says what the documentation holds for an author; this decision covers only that each public item has it.",
+    "record": "Written with the DEV area on 2026-12-05, from the stock Clippy baseline the three repos share (commit 02426a1).",
+    "as_of": {
+      "revision": "8740f0ccaabf"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "Where is each public item of morphstate documented, and what must its documentation say?",
+  "options": {
+    "doc-at-item": {
+      "summary": "Each public item has a doc comment where it is declared, and a public function that returns an error or can panic says when, under `# Errors` or `# Panics`.",
+      "gain": "A reader finds what an item promises at the item, and the compiler refuses a public item with no doc.",
+      "cost": "Every public item needs a doc, including the hidden `__transitions_with` helper the macros call.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "/// Generate the transitions of an impl of a typestate type.\n#[proc_macro_attribute]\npub fn transitions(attr: TokenStream, item: TokenStream) -> TokenStream"
+        }
+      ]
+    },
+    "doc-when-needed": {
+      "summary": "Document the items the writer judges need it, with no lint.",
+      "gain": "No doc for an item whose name says it all.",
+      "cost": "Nothing marks the public item that was missed.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "pub fn transition(attr: TokenStream, item: TokenStream) -> TokenStream"
+        }
+      ]
+    },
+    "separate-file": {
+      "summary": "Document the public items in the README or a guide, and leave the items without doc comments.",
+      "gain": "One text to read top to bottom, written in the order a reader learns.",
+      "cost": "The text drifts from the code it describes, and `docs.rs` shows the items with no word on them.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "README.md: \"## The transitions attribute ..\""
+        }
+      ]
+    }
+  },
+  "ruling": "Each public item of morphstate has a doc comment where it is declared, which says when a function fails or panics.",
+  "chosen": {
+    "key": "doc-at-item",
+    "because": "Clippy and the compiler hold it in all three crates that share the lints. The documentation of the macros is already where an author reads it."
+  },
+  "rejected": {
+    "doc-when-needed": "It leaves to chance which public item has no documentation.",
+    "separate-file": "Text far from the item drifts from it, and `docs.rs` shows the item, not the README."
+  },
+  "lock_in": "patch",
+  "grounds": {
+    "terms": {
+      "doc comment": "69aa4514cac0",
+      "panic": "5e1526ec305f"
+    }
+  },
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "high",
+      "likelihood": "very_likely",
+      "review": {
+        "event": {
+          "named": {
+            "name": "first-release"
+          }
+        }
+      }
+    },
+    "why": "It is the stock Clippy baseline nikessel agreed for the three repos."
+  }
+}

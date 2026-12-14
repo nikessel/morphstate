@@ -93,7 +93,10 @@ fn a_failed_result_transition_returns_the_error_alone() {
 fn a_failed_transition_hands_back_the_old_value() {
     let (order, error): (Order<Placed, Unpaid>, PayError) = placed_order().pay(1).err().unwrap();
     assert_eq!(error, PayError::TooLittle);
-    assert_eq!((order.id, order.stage.items, &order.payment), (7, 3, &Unpaid));
+    assert_eq!(
+        (order.id, order.stage.items, &order.payment),
+        (7, 3, &Unpaid)
+    );
     // The value handed back can try again.
     assert!(order.pay(10).is_ok());
 }
@@ -111,7 +114,10 @@ fn a_failed_transition_goes_to_its_error_state() {
         at: Sent { to: "Ada" },
     };
     let delivered: Parcel<Delivered> = parcel.deliver(true).ok().unwrap();
-    assert_eq!((delivered.weight, delivered.at), (5, Delivered { to: "Ada" }));
+    assert_eq!(
+        (delivered.weight, delivered.at),
+        (5, Delivered { to: "Ada" })
+    );
 }
 
 #[test]
@@ -128,15 +134,34 @@ fn async_transitions_of_each_kind() {
         at: Sent { to: "Bo" },
     };
     assert_eq!(block_on(sent().hand_over()).at, Delivered { to: "Bo" });
-    assert_eq!(block_on(sent().deliver_or_drop(false)).err(), Some("dropped"));
-    assert_eq!(block_on(sent().deliver_or_drop(true)).ok().unwrap().at.to, "Bo");
+    assert_eq!(
+        block_on(sent().deliver_or_drop(false)).err(),
+        Some("dropped")
+    );
+    assert_eq!(
+        block_on(sent().deliver_or_drop(true)).ok().unwrap().at.to,
+        "Bo"
+    );
     let (kept, why) = block_on(sent().deliver_or_keep(false)).err().unwrap();
     assert_eq!((kept.at, why), (Sent { to: "Bo" }, "not yet"));
     assert!(block_on(sent().deliver_or_keep(true)).is_ok());
-    assert_eq!(block_on(sent().deliver_later(false)).err().unwrap().at.reason, "late");
-    assert_eq!(block_on(sent().deliver_later(true)).ok().unwrap().at.to, "Bo");
+    assert_eq!(
+        block_on(sent().deliver_later(false))
+            .err()
+            .unwrap()
+            .at
+            .reason,
+        "late"
+    );
+    assert_eq!(
+        block_on(sent().deliver_later(true)).ok().unwrap().at.to,
+        "Bo"
+    );
     assert!(block_on(sent().try_deliver(None)).is_none());
-    assert_eq!(block_on(sent().try_deliver(Some("Cy"))).unwrap().at.to, "Cy");
+    assert_eq!(
+        block_on(sent().try_deliver(Some("Cy"))).unwrap().at.to,
+        "Cy"
+    );
     let paid = placed_order().pay(20).ok().unwrap();
     let shipped = block_on(paid.ship_later(9)).ok().unwrap();
     assert_eq!(shipped.stage.address, "1 Main St");
@@ -215,7 +240,10 @@ fn states_of_any_type() {
     let holder: Holder<'_, f32, Borrowed<'_>, 2> = holder.borrow();
     assert_eq!(holder.stage, Borrowed("x"));
     let holder: Holder<'_, f32, Mode, 2> = holder.mode();
-    assert_eq!((holder.stage, holder.value, holder.raw), (Mode::Fast, 1.5, [1, 2]));
+    assert_eq!(
+        (holder.stage, holder.value, holder.raw),
+        (Mode::Fast, 1.5, [1, 2])
+    );
 }
 
 #[test]
@@ -233,8 +261,17 @@ fn an_impl_may_elide_its_lifetimes() {
 
 #[test]
 fn a_state_may_bind_lifetimes_of_its_own() {
-    fn is_kind<K: Kind>() {}
-    is_kind::<for<'x> fn(&'x u8)>();
+    fn is_kind<K: Kind>(_: &K) {}
+    fn ignore(_: &u8) {}
+    let stage: for<'x> fn(&'x u8) = ignore;
+    let holder: Holder<'_, (), for<'x> fn(&'x u8), 0> = Holder {
+        label: "f",
+        value: (),
+        stage,
+        raw: [],
+    };
+    is_kind(&holder.stage);
+    assert_eq!((holder.label, holder.raw), ("f", []));
 }
 
 #[test]

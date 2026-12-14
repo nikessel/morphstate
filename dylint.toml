@@ -1,0 +1,5 @@
+# Configuration of the dev-lints that read any (lints/run.sh runs them; see lints/shared/README.md).
+
+[non_absolute_path_in_quote]
+# Generated code names the standard library from `::core` only, so it builds in a `no_std` crate.
+allowed_roots = ["::core"]

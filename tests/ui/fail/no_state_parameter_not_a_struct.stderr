@@ -1,0 +1,35 @@
+error: `#[typestate]` names the struct's state parameters, as in `#[typestate(S)]` for `struct Order<S>`
+ --> tests/ui/fail/no_state_parameter_not_a_struct.rs:5:10
+  |
+5 | pub enum Stage<S> {
+  |          ^^^^^
+
+error: an enum cannot be a typestate type, since its variants are a state at run time already; make it a struct, or use the enum as a state
+ --> tests/ui/fail/no_state_parameter_not_a_struct.rs:5:5
+  |
+5 | pub enum Stage<S> {
+  |     ^^^^
+
+error: `#[typestate]` names the struct's state parameters, as in `#[typestate(S)]` for `struct Order<S>`
+  --> tests/ui/fail/no_state_parameter_not_a_struct.rs:10:11
+   |
+10 | pub union Raw<S: Copy> {
+   |           ^^^
+
+error: a union cannot be a typestate type, since moving out of its fields needs unsafe code; make it a struct
+  --> tests/ui/fail/no_state_parameter_not_a_struct.rs:10:5
+   |
+10 | pub union Raw<S: Copy> {
+   |     ^^^^^
+
+error: `#[typestate]` names the struct's state parameters, as in `#[typestate(S)]` for `struct Order<S>`
+  --> tests/ui/fail/no_state_parameter_not_a_struct.rs:15:1
+   |
+15 | pub fn order() {}
+   | ^^^^^^^^^^^^^^^^^
+
+error: `#[typestate]` goes on a struct with fields, as in `#[typestate(S)] struct Order<S> { stage: S }`
+  --> tests/ui/fail/no_state_parameter_not_a_struct.rs:15:1
+   |
+15 | pub fn order() {}
+   | ^^^^^^^^^^^^^^^^^

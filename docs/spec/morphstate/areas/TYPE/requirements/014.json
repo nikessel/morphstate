@@ -11,7 +11,7 @@
     "record": "Drafted on 2026-11-26 (commit 935cd3e). `state-shift` generates its markers in the enclosing module, so two of its machines in one module need different state names (EV-003).",
     "as_of": {
       "revision": "ad46c05c98c9",
-      "code": "bfc5d6f4953d"
+      "code": "77c33296e8ef"
     }
   },
   "review": {
@@ -51,6 +51,42 @@
       "date": "2026-11-26",
       "act": "linked",
       "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
+      "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",

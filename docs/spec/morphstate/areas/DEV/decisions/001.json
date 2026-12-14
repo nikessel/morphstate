@@ -1,0 +1,112 @@
+{
+  "title": "How the code turns a lint off at one place",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "Every lint of morphstate is deny, so code that breaks one does not build. This decision says how the code makes an exception at one place, and what it must say there (NEED-013).",
+    "overview": "Rust has two attributes that turn a lint off: `#[allow]`, which stays whether or not the lint fires, and `#[expect]` (stable since 1.81), which fails the build once the lint stops firing. Either may carry a `reason`. Clippy can deny `allow` itself (`allow_attributes`) and an exception without a reason (`allow_attributes_without_reason`); the shared dev-lints add a check that the reason says something (`bogus_allow_reason`) and that an ignored test says why (`ignored_test_without_reason`). The requirements under this decision state what each of those flags.",
+    "record": "Written with the DEV area on 2026-12-05. nikessel's instruction for the three repos that share the lints: every lint is deny, every hit is fixed, and an expect carries a reason. Commit 02426a1 turned morphstate's 15 `allow`s into `expect`s with reasons.",
+    "as_of": {
+      "revision": "cb65006e35c5"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "How does morphstate's code turn a lint off at one place, and what must it say there?",
+  "options": {
+    "allow-free": {
+      "summary": "`#[allow(..)]` where a lint is wrong, with a reason when the writer chooses to give one, as the code had before the shared lints.",
+      "gain": "No friction: an exception is one line and never breaks a later build.",
+      "cost": "An exception without a reason passes review unseen, and it stays after the code that needed it is gone, turning the lint off for code written later.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "#[allow(clippy::too_many_arguments)]"
+        }
+      ]
+    },
+    "central-config": {
+      "summary": "Turn a lint off for the whole crate in `Cargo.toml` or `clippy.toml`, with a comment there, and never at a place in the code.",
+      "gain": "One file lists every exception, so a reviewer sees them all at once.",
+      "cost": "An exception covers every place in the crate, including code written after it, and its reason is far from the code it is about.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "toml",
+          "text": "[lints.clippy]\ntoo_many_arguments = \"allow\"  # transition::build takes one argument per part"
+        }
+      ]
+    },
+    "expect-with-reason": {
+      "summary": "Only `#[expect(lint, reason = \"..\")]` at the place, never `#[allow]`; the reason is required and may not be a placeholder; an `#[ignore]` on a test gives its reason too.",
+      "gain": "A reviewer reads why at the place the rule is broken, and an `expect` that no longer fires fails the build, so no exception outlives its cause.",
+      "cost": "Each exception costs a sentence, and a new toolchain whose lint stops firing breaks the build until the `expect` is removed.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "#[expect(clippy::too_many_arguments, reason = \"one argument per part of the generated impl, each named at the call\")]"
+        }
+      ]
+    }
+  },
+  "ruling": "morphstate's code turns a lint off at one place only with an `#[expect]` that gives a real reason, and each `#[ignore]` gives its reason.",
+  "chosen": {
+    "key": "expect-with-reason",
+    "because": "nikessel asked that every lint be `deny`, that the code be fixed at each place a lint finds, and that each `#[expect]` carry a reason."
+  },
+  "rejected": {
+    "allow-free": "The shared lints were set up to end exceptions without a reason and stale ones; the code had 9 `#[allow]` attributes without a reason.",
+    "central-config": "A rule turned off for one place would be off everywhere, so code written later would break it unseen."
+  },
+  "lock_in": "patch",
+  "grounds": {
+    "terms": {
+      "code": "6f99873cf04b",
+      "lint": "0ea265ef733e"
+    }
+  },
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "high",
+      "likelihood": "very_likely",
+      "review": {
+        "event": {
+          "named": {
+            "name": "first-release"
+          }
+        }
+      }
+    },
+    "why": "It is nikessel's own instruction for the shared lints, applied as written."
+  }
+}

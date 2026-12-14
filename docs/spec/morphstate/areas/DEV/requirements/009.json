@@ -1,0 +1,163 @@
+{
+  "title": "Each test asserts",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "A test that asserts nothing passes whatever the code does. The shared lint `test_without_assertion` flags a test with no assertion it can see; morphstate keeps its default prefixes.",
+    "overview": "The shared lint `test_without_assertion` flags a test (`#[test]`, `#[<path>::test]`, `#[rstest]`, `#[test_case(..)]`) whose body, closures included and nested items left out, has no macro whose name starts with `assert` or `debug_assert` (also inside another macro), no call to a function or method whose name starts with `assert_` or `check_` (the default `extra_assertion_prefixes`, which morphstate keeps), no `.assert()`, and no `trybuild` `TestCases::new()` with `.pass` or `.compile_fail`. A test with `#[should_panic]` is not flagged; `.unwrap()` and a final `Ok(())` do not count.",
+    "as_of": {
+      "revision": "5a34b91ab038",
+      "code": "bc3baad9c492"
+    }
+  },
+  "allow": {
+    "L005": "@shapes-of-one-lint"
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "linked",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "statement": "morphstate SHALL give each test an assert macro, a call whose name starts with `assert_` or `check_`, an `assert` method, a `trybuild` case, or `#[should_panic]`.",
+  "parents": [
+    {
+      "parent": "NEED-011",
+      "revision": "c78ffbe931c3"
+    }
+  ],
+  "risk": "medium",
+  "lock_in": "patch",
+  "enforcers": [
+    {
+      "analysis": {
+        "why_not_stronger": "@lint"
+      }
+    }
+  ],
+  "anchors": {
+    "implementation": [
+      "src/lib.rs::lints::dev_lints::test_without_assertion"
+    ],
+    "enforcer": [
+      {
+        "class": "analysis",
+        "selector": "src/lib.rs::lints::dev_lints::test_without_assertion"
+      }
+    ]
+  },
+  "cites": {
+    "decisions": {
+      "DEV-D005": {
+        "revision": "eeb67840c64e"
+      }
+    }
+  }
+}

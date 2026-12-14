@@ -4,7 +4,7 @@
 use crate::diagram::{self, Edge};
 use crate::errors::Errors;
 use crate::machine::Machine;
-use crate::tokens::{bare, spell, without_last_arguments};
+use crate::tokens::{bare, name_of_item, spell, without_last_arguments};
 use crate::transition::{self, Impl};
 use proc_macro2::{Ident, Span, TokenStream, TokenTree};
 use quote::quote;
@@ -24,11 +24,11 @@ pub(crate) fn expand(attr: TokenStream, item: TokenStream) -> TokenStream {
     let item = match syn::parse2::<Item>(item.clone()) {
         Ok(Item::Impl(item)) => item,
         Ok(_) | Err(_) => {
-            errors.push(syn::Error::new(
-                Span::call_site(),
+            errors.at(
+                name_of_item(&item),
                 "`#[transitions]` goes on an impl of a typestate type, as in \
                  `#[transitions] impl Order<Cart> { .. }`",
-            ));
+            );
             let errors = errors.to_compile_errors();
             return quote! { #errors #item };
         }
@@ -70,7 +70,7 @@ const SPENT: &str = "__morphstate_spent";
 /// `transition` counts as used, and arguments that make it hand the method back unchanged.
 pub(crate) fn spent(attr: &Attribute) -> Attribute {
     let path = attr.path();
-    let spent = Ident::new(SPENT, Span::call_site());
+    let spent = Ident::new(SPENT, Span::mixed_site());
     syn::parse_quote!(#[#path(#spent)])
 }
 
@@ -84,8 +84,8 @@ pub(crate) fn expand_outside(attr: TokenStream, item: TokenStream) -> TokenStrea
             return item;
         }
     }
-    let error = syn::Error::new(
-        Span::call_site(),
+    let error = syn::Error::new_spanned(
+        name_of_item(&item),
         "`#[transition]` works only on a method of an impl with `#[transitions]`; add \
          `#[transitions]` to the impl",
     )
@@ -97,12 +97,12 @@ pub(crate) fn expand_outside(attr: TokenStream, item: TokenStream) -> TokenStrea
 /// hidden macro writes it. Empty braces stand for a struct that had mistakes. `diagrams` says
 /// whether the `diagrams` feature is on.
 pub(crate) fn expand_with(input: TokenStream, diagrams: bool) -> TokenStream {
-    let mut tokens = input.into_iter();
+    let mut tokens = input.clone().into_iter();
     let (Some(TokenTree::Group(attr)), Some(TokenTree::Group(strukt))) =
         (tokens.next(), tokens.next())
     else {
-        return syn::Error::new(
-            Span::call_site(),
+        return syn::Error::new_spanned(
+            input,
             "`__transitions_with!` is morphstate's own; write `#[transitions]` on the impl",
         )
         .to_compile_error();

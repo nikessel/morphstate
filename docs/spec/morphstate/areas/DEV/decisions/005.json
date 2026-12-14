@@ -1,0 +1,136 @@
+{
+  "title": "What a test must do to count as a check",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "Most requirements of morphstate are held by a test. This decision says what a test must do to count as a check (NEED-011).",
+    "overview": "The shared lint `test_without_assertion` flags a test whose body has no assertion; it counts `assert*!` and `debug_assert*!` macros, calls whose name starts with `assert_` or `check_` (the default list, which morphstate keeps), `.assert()`, a trybuild `TestCases::new()` with `.pass` or `.compile_fail`, and `#[should_panic]`. The shared lint `branch_in_test` flags an `if`, `if let`, `match` or `let .. else` in a test body, except in closures and helper functions and where every path but one panics. The shared lint `real_sleep_in_test` flags a sleep or a read of the clock in test code, since such a test can pass or fail by chance.",
+    "record": "Written with the DEV area on 2026-12-05, from the lint list the three repos agreed. Commit 79c234c made one test assert; commit eac3f04 moved three branches out of tests into helpers or `#[cfg]`.",
+    "as_of": {
+      "revision": "eeb67840c64e"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "What must each of morphstate's tests do to count as a check?",
+  "options": {
+    "assert-no-branch": {
+      "summary": "Each test asserts its claim (an `assert*!` macro, a helper named `assert_` or `check_`, a trybuild case, or `#[should_panic]`), and its body takes one path: no `if`, `match` or `let .. else` unless every path but one panics.",
+      "gain": "A test fails when what it checks breaks, and checks the same thing on every run, so a passing test is evidence for the requirement it holds.",
+      "cost": "A test that must look at a value first moves the look into a helper or an assert, and a test of several cases becomes several tests or a table.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "#[test]\nfn parses_one() {\n    assert_eq!(parse(\"1\"), Ok(1));\n}"
+        }
+      ]
+    },
+    "assert-only": {
+      "summary": "Each test asserts something, but may branch.",
+      "gain": "A test may check different cases on different paths without a helper.",
+      "cost": "The path that skips the assert passes in silence: `if let Ok(n) = parse(..) { assert_eq!(n, 1) }` passes when the parse fails.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "if let Ok(n) = parse(\"1\") {\n    assert_eq!(n, 1);\n}"
+        }
+      ]
+    },
+    "compiles-is-enough": {
+      "summary": "A test may assert nothing where building and running it is the claim, as some of morphstate's tests did before the shared lints.",
+      "gain": "A test that only shows that some code compiles is one line.",
+      "cost": "It passes whatever the code does short of a panic, so it reads as a check it does not give.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "#[test]\nfn a_state_may_bind_lifetimes_of_its_own() {\n    let _ = Holder::<for<'x> fn(&'x u8)>::new;\n}"
+        }
+      ]
+    }
+  },
+  "ruling": "Each test of morphstate asserts its claim, takes one path through its body, and neither sleeps nor reads the real clock.",
+  "chosen": {
+    "key": "assert-no-branch",
+    "because": "Most requirements of morphstate are held by a test, and a test that cannot fail holds nothing (NEED-011)."
+  },
+  "rejected": {
+    "assert-only": "A branch that skips the check is the same failure as a test with no assert, only harder to see.",
+    "compiles-is-enough": "A claim that something compiles belongs in a `trybuild` case, which the lint counts; a bare test hid that it checked nothing."
+  },
+  "lock_in": "patch",
+  "grounds": {
+    "terms": {
+      "body": "d865fc4d6c5b",
+      "path": "740b9f452041"
+    }
+  },
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "high",
+      "likelihood": "likely",
+      "review": {
+        "event": {
+          "named": {
+            "name": "first-release"
+          }
+        }
+      }
+    },
+    "why": "nikessel agreed both lints in the list, but the branch rule cost three test rewrites they have not seen."
+  }
+}

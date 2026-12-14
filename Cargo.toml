@@ -35,6 +35,8 @@ morphstate-user2021 = { path = "tests/crates/user2021" }
 [lints.rust]
 unsafe_code = "forbid"
 missing_docs = "deny"
+# `dylint_lib` is set when lints/run.sh builds the crate under the dev-lints driver.
+unexpected_cfgs = { level = "deny", check-cfg = ['cfg(dylint_lib, values(any()))'] }
 
 [lints.clippy]
 # The macros read nothing but their input and keep no state; clippy.toml lists what that rules out.
@@ -49,6 +51,22 @@ indexing_slicing = "deny"
 unreachable = "deny"
 todo = "deny"
 unimplemented = "deny"
+# Every suppression is an `#[expect]` that says why; it fails once the lint stops firing.
+allow_attributes = "deny"
+allow_attributes_without_reason = "deny"
+# No value marked `#[must_use]` is thrown away unseen.
+let_underscore_must_use = "deny"
+# No debugging leftovers: a macro prints nothing.
+dbg_macro = "deny"
+print_stdout = "deny"
+print_stderr = "deny"
+# A public function says when it fails and when it panics.
+missing_errors_doc = "deny"
+missing_panics_doc = "deny"
 
 [workspace]
 members = ["tests/crates/user2021", "tests/crates/user2024"]
+
+# lints/shared is a read-only copy of one dev-lints commit (lints/shared/VERSION); lints/run.sh runs it.
+[workspace.metadata.dylint]
+libraries = [{ path = "lints/shared/dev_lints" }]

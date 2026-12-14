@@ -51,6 +51,10 @@ disallowed-types = [
     { path = "std::sync::Once", reason = "a macro keeps no state" },
     { path = "std::cell::LazyCell", reason = "a macro keeps no state" },
     { path = "std::fs::File", reason = "a macro reads only its input" },
+    # A macro's output is the same on every run, so nothing it iterates may have a random order.
+    { path = "std::collections::HashMap", reason = "a macro's output is the same on every run" },
+    { path = "std::collections::HashSet", reason = "a macro's output is the same on every run" },
+    { path = "std::hash::RandomState", reason = "a macro's output is the same on every run" },
 ]
 disallowed-macros = [
     { path = "std::thread_local", reason = "a macro keeps no state" },

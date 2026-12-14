@@ -4,7 +4,24 @@ use proc_macro2::{Delimiter, Ident, Spacing, TokenStream, TokenTree};
 use quote::ToTokens;
 use syn::visit::Visit;
 use syn::visit_mut::VisitMut;
-use syn::{GenericArgument, GenericParam, Path, PathArguments, PathSegment, Type};
+use syn::{GenericArgument, GenericParam, Item, Path, PathArguments, PathSegment, Type};
+
+/// Where a mistake about a whole item points: the item's name, or the item when it has none.
+pub(crate) fn name_of_item(item: &TokenStream) -> TokenStream {
+    let name = match syn::parse2::<Item>(item.clone()) {
+        Ok(Item::Fn(item)) => Some(item.sig.ident),
+        Ok(Item::Struct(item)) => Some(item.ident),
+        Ok(Item::Enum(item)) => Some(item.ident),
+        Ok(Item::Union(item)) => Some(item.ident),
+        Ok(Item::Trait(item)) => Some(item.ident),
+        Ok(Item::Type(item)) => Some(item.ident),
+        Ok(Item::Mod(item)) => Some(item.ident),
+        Ok(Item::Const(item)) => Some(item.ident),
+        Ok(Item::Static(item)) => Some(item.ident),
+        Ok(_) | Err(_) => None,
+    };
+    name.map_or_else(|| item.clone(), |name| name.to_token_stream())
+}
 
 /// The spelling of tokens: one string per spelling, with spaces only where they read well.
 ///
@@ -213,7 +230,11 @@ pub(crate) fn lifetimes(ty: &Type) -> Vec<syn::Lifetime> {
         bound: Vec<syn::Lifetime>,
     }
     impl Finder {
-        fn binding(&mut self, lifetimes: Option<&syn::BoundLifetimes>, visit: impl FnOnce(&mut Self)) {
+        fn binding(
+            &mut self,
+            lifetimes: Option<&syn::BoundLifetimes>,
+            visit: impl FnOnce(&mut Self),
+        ) {
             let before = self.bound.len();
             if let Some(lifetimes) = lifetimes {
                 for param in &lifetimes.lifetimes {
@@ -389,10 +410,13 @@ mod tests {
         let cases: Vec<(Type, &str)> = vec![
             (parse_quote!(Cart), "Cart"),
             (parse_quote!(crate::Cart), "crate::Cart"),
-            (parse_quote!(Tagged < u8 >), "Tagged<u8>"),
+            (parse_quote!(Tagged<u8>), "Tagged<u8>"),
             (parse_quote!((A, B)), "(A, B)"),
             (parse_quote!(&'a mut str), "&'a mut str"),
-            (parse_quote!(dyn Fn(u8) -> u8 + Send), "dyn Fn(u8) -> u8 + Send"),
+            (
+                parse_quote!(dyn Fn(u8) -> u8 + Send),
+                "dyn Fn(u8) -> u8 + Send",
+            ),
             (parse_quote!([u8; 4]), "[u8; 4]"),
             (parse_quote!(Iter<Item = S>), "Iter<Item = S>"),
             (parse_quote!(Big<{ N + 1 }>), "Big<{ N + 1 }>"),
@@ -410,7 +434,10 @@ mod tests {
     fn mentions_find_first_segments_only() {
         let names: Vec<Ident> = vec![parse_quote!(S), parse_quote!(P)];
         let found = |ty: Type| -> Vec<String> {
-            mentions(&ty, &names).iter().map(|i| i.to_string()).collect()
+            mentions(&ty, &names)
+                .iter()
+                .map(|i| i.to_string())
+                .collect()
         };
         assert_eq!(found(parse_quote!(S)), ["S"]);
         assert_eq!(found(parse_quote!(Option<S>)), ["S"]);
@@ -446,8 +473,10 @@ mod tests {
 
     #[test]
     fn defaults_name_the_given_arguments() {
-        let with: Vec<(Ident, TokenStream)> =
-            vec![(parse_quote!(T), quote::quote!(u8)), (parse_quote!(N), quote::quote!(2))];
+        let with: Vec<(Ident, TokenStream)> = vec![
+            (parse_quote!(T), quote::quote!(u8)),
+            (parse_quote!(N), quote::quote!(2)),
+        ];
         let substituted = |arg: TokenStream| spell(&substitute(&arg, &with));
         assert_eq!(substituted(quote::quote!(T)), "u8");
         assert_eq!(substituted(quote::quote!(Vec<T>)), "Vec<u8>");

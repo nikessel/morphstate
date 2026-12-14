@@ -1,0 +1,111 @@
+{
+  "title": "How the code converts numbers",
+  "status": {
+    "active": {
+      "since": "2026-12-05"
+    }
+  },
+  "context": {
+    "summary": "An `as` cast between number types never fails: it cuts or rounds the value without a word. This decision says how the code converts numbers instead (NEED-012).",
+    "overview": "The shared lint `lossy_as_conversion` is Clippy's `as_conversions` narrowed to the casts that can lose information: narrowing, a change of sign, and integer to float or back. It leaves pure coercions, `dyn` targets, widening that keeps the sign on 32- and 64-bit targets, and a fieldless `#[repr(int)]` enum to a wide enough integer. morphstate had no `as` cast when the lint came.",
+    "record": "Written with the DEV area on 2026-12-05, from the lint list the three repos agreed.",
+    "as_of": {
+      "revision": "5871c108080d"
+    }
+  },
+  "writes": [
+    {
+      "date": "2026-12-05",
+      "act": "created",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "status",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    }
+  ],
+  "question": "How does morphstate's code convert a number from one type to another?",
+  "options": {
+    "all-as-denied": {
+      "summary": "Deny every `as`, with Clippy's `as_conversions`, lossless ones included.",
+      "gain": "A stock Clippy lint, with no shared lint to keep.",
+      "cost": "A widening that cannot lose a value, such as `u8` to `u32`, needs an `#[expect]` or a rewrite for no gain.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "let wide = byte as u32; // flagged, though no value is lost"
+        }
+      ]
+    },
+    "as-cast": {
+      "summary": "With `as` where the writer judges the value fits.",
+      "gain": "Short, and the usual way in older Rust code.",
+      "cost": "`as` truncates or saturates without a word when the judgment is wrong.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "let index = position as u32;"
+        }
+      ]
+    },
+    "from-try-from": {
+      "summary": "With `From` where no value is lost, and `TryFrom` where one can be, handling its error; never with an `as` cast that can narrow, change the sign, or move between integer and float.",
+      "gain": "A conversion that can lose a value says so in the code, and the loss becomes an error the code must handle.",
+      "cost": "A conversion the writer knows to be safe still needs a `TryFrom` and an answer for its error, or a type that makes it lossless.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "let index = u32::try_from(position)?;"
+        }
+      ]
+    }
+  },
+  "ruling": "morphstate's code converts a number with `From` or `TryFrom`, never with an `as` cast that can lose part of the value.",
+  "chosen": {
+    "key": "from-try-from",
+    "because": "A number cut short by a cast is a failure no one sees (NEED-012)."
+  },
+  "rejected": {
+    "all-as-denied": "It flags casts that lose nothing, so the code would carry exceptions that say nothing about risk.",
+    "as-cast": "It hides the loss the rule is about, and the code had no `as` cast to keep."
+  },
+  "lock_in": "patch",
+  "grounds": {
+    "terms": {
+      "code": "6f99873cf04b"
+    }
+  },
+  "on_behalf": {
+    "of": "nikessel",
+    "grade": {
+      "confidence": "high",
+      "likelihood": "very_likely",
+      "review": {
+        "event": {
+          "named": {
+            "name": "first-release"
+          }
+        }
+      }
+    },
+    "why": "nikessel agreed the lint list that holds it, and the code had no such cast."
+  }
+}
