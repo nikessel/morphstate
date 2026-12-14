@@ -1,8 +1,24 @@
-# morphstate
+<div align="center">
+  <img src="docs/logo.svg" width="96" height="96" alt="">
+  <h1>morphstate</h1>
+  <p>Typestate structs whose states hold their data, with the transitions between them generated.</p>
+  <p>
+    <a href="#getting-started">Getting started</a> ·
+    <a href="#how-it-compares">How it compares</a> ·
+    <a href="CHANGELOG.md">Changelog</a> ·
+    <a href="docs/spec">Spec</a>
+  </p>
+</div>
 
-Typestate structs whose states hold their data, with the transitions between them generated.
+`morphstate` is a Rust macro crate for the typestate pattern (also written type-state): a state
+machine in the type system, with compile-time checked state transitions. You write a struct
+with a type parameter for its state and the methods that change it, and the compiler rejects a
+call that the current state does not allow. Each state is a type of its own that holds the data
+the value has in that state, and `morphstate` writes the boilerplate of moving the other fields
+into the new value.
 
-**Status:** pre-release, in development. morphstate is not on crates.io; depend on it from git.
+**Status:** pre-release, in development. `morphstate` is not on crates.io yet; depend on it from
+git. Until 1.0, a minor version may break the API.
 
 A typestate type is a struct with a type parameter for its state, such as `Order<Cart>` and
 `Order<Placed>`. Each state is a type of its own, and the value of that type is the data the
@@ -59,6 +75,59 @@ assert_eq!((order.id, order.stage.tracking), (1, 42));
 
 `ship` exists only on `Order<Placed>`, so calling it on an `Order<Cart>` is a compile error.
 
+## What it does
+
+- **`#[typestate]`** goes on your own struct and names its state parameters. A state list, as
+  in `S: Stage in [Cart, Placed, Shipped]`, also generates a sealed trait, so no other state
+  compiles.
+- **`#[transition(Old => New)]`** goes on a method whose body returns only the data of the new
+  state. The generated method builds the new value and moves every other field from `self`.
+- **Transitions can fail** in the ways the [table below](#transitions) lists: drop the value,
+  hand it back unchanged, or move it into an error state.
+- A struct can have **several state parameters**, a state can be held **without data**, and a
+  transition can start **from every state** or be **async**.
+- The generated code **needs only `core`** and adds nothing at run time but the moves of the
+  fields, and a mistake in the input is a compile error at the tokens that are wrong.
+
+## Is it for you?
+
+`morphstate` pays off for a value that goes through a few states that are known when you write
+the code, such as an order, a connection, a document under review or a handshake, and whose
+data differs from state to state. Without it, you either keep one struct with `Option` fields
+that are set in some states and checked at run time, or write the typestate by hand: one
+`impl` per state and a struct literal in every transition that moves each field over.
+
+It is not the right tool when:
+
+- **The state is only known at run time**, because it is read from input, a queue or a
+  database. `Order<S>` needs `S` at compile time, so you would match on an enum of every state
+  anyway. A runtime state machine fits better.
+- **The machine is event-driven or hierarchical**, with events dispatched to the current
+  state, entry and exit actions, or nested states. `morphstate` has none of these.
+- **You need values in different states in one collection.** Each state is its own type, and
+  `morphstate` generates no enum over them.
+
+## How it compares
+
+Other crates in this space, and how they differ:
+
+- [typestate](https://github.com/rustype/typestate-rs) (archived) declares states and
+  transitions in a module of structs and traits, and can export diagrams; `morphstate`
+  annotates an ordinary struct and its impls, and a transition body returns only the new
+  state's data.
+- [state-machines](https://github.com/state-machines/state-machines-rs) generates a typestate
+  machine from a DSL with guards, callbacks, hierarchy and an optional runtime mode;
+  `morphstate` has no DSL, and each state is your own type stored in your own struct.
+- [state-shift](https://github.com/ozgunozerk/state-shift) adds attribute macros to your struct
+  with marker states, and a method returns the whole struct; in `morphstate` each state carries
+  its own data and a transition returns only that data.
+- [statig](https://github.com/mdeloof/statig) builds event-driven hierarchical machines that
+  hold the current state in a runtime enum; `morphstate` checks transitions at compile time,
+  with the state in the type.
+- [rust-fsm](https://github.com/eugene-babichenko/rust-fsm) describes input/output machines in
+  a compact DSL and steps them at run time; `morphstate` is for values whose state, with its
+  data, is in the type.
+
 ## Getting started
 
 ```toml
@@ -86,15 +155,15 @@ struct, `u8`, `Tagged<u8>` or `Borrowed<'a>`. Each field has one of three roles:
 A state list, as in `#[typestate(S: Stage in [Cart, Placed])]`, generates a sealed trait
 `Stage` that each listed state implements, and bounds `S` by it, so a state outside the list
 does not compile. A default for a state parameter goes on the struct, as in
-`struct Order<S, P = Unpaid>`. morphstate generates no constructor: you build the first value,
+`struct Order<S, P = Unpaid>`. `morphstate` generates no constructor: you build the first value,
 and control who may build it through the visibility of the fields.
 
 ## Transitions
 
 `#[transitions]` goes on an inherent impl of a typestate type, in any module of the crate, and
 `#[transition(Old => New)]` on each method that changes the state. The body returns the data of
-the new state, and morphstate builds the new value from it, moving every other field from `self`.
-The return type names the new value with `_`, and the generated method spells it out:
+the new state, and `morphstate` builds the new value from it, moving every other field from
+`self`. The return type names the new value with `_`, and the generated method spells it out:
 
 | Return type | The body returns | On failure, the method returns |
 |---|---|---|
@@ -134,7 +203,7 @@ let cancelled: Order<Cancelled> = Order { stage: Placed }.cancel();
 ## Guarantees
 
 - The generated code needs only `core`, so it works in `no_std` crates.
-- morphstate holds no unsafe code, and the code it generates holds no `unsafe` that its input
+- `morphstate` holds no unsafe code, and the code it generates holds no `unsafe` that its input
   does not.
 - Crates of edition 2021 and 2024 are supported, from Rust 1.85.
 - A mistake in the input is a compile error at the tokens that are wrong, and every mistake of
@@ -157,9 +226,14 @@ The crate itself builds from Rust 1.85.
 
 ## Contributing
 
-Issues are welcome. The design is spec-first: see [`docs/spec`](docs/spec).
+Issues are welcome. The design is spec-first: a change starts in the
+requirements under [`docs/spec`](docs/spec), and the code follows them.
 
 ## License
 
 Licensed under either of the [Apache License, Version 2.0](LICENSE-APACHE) or the
 [MIT license](LICENSE-MIT), at your option.
+
+Unless you explicitly state otherwise, any contribution intentionally submitted for inclusion in
+the work by you, as defined in the Apache-2.0 license, shall be dual licensed as above, without
+any additional terms or conditions.
