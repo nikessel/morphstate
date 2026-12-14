@@ -2,6 +2,8 @@
 
 Typestate structs whose states hold their data, with the transitions between them generated.
 
+**Status:** pre-release, in development. morphstate is not on crates.io; depend on it from git.
+
 A typestate type is a struct with a type parameter for its state, such as `Order<Cart>` and
 `Order<Placed>`. Each state is a type of its own, and the value of that type is the data the
 order has in that state. A transition is a method that takes the value in one state and returns
@@ -74,7 +76,7 @@ stateDiagram-v2
 
 ```toml
 [dependencies]
-morphstate = "0.1"
+morphstate = { git = "https://github.com/nikessel/morphstate" }
 ```
 
 The macros work only where a crate depends on morphstate by the name `morphstate`, since the
@@ -151,7 +153,7 @@ crate's documentation gets no diagram and loads no script unless it asks for the
 
 ```toml
 [dependencies]
-morphstate = { version = "0.1", features = ["diagrams"] }
+morphstate = { git = "https://github.com/nikessel/morphstate", features = ["diagrams"] }
 ```
 
 To draw them only on docs.rs, forward the feature from one of your crate's own, and name that one
@@ -177,8 +179,24 @@ Without the feature, that option does not exist.
 - A mistake in the input is a compile error at the tokens that are wrong, and every mistake of
   one input is reported in the same build.
 
-The [crate documentation](https://docs.rs/morphstate) covers the rest: the roles of fields in
+The crate documentation (`cargo doc --open`) covers the rest: the roles of fields in
 detail, defaults, what the body of a transition can do, and which state parameter changes.
+
+## Building
+
+```sh
+cargo build
+cargo test --workspace --all-features
+cargo doc --open --features diagrams
+```
+
+The UI tests compare compiler errors with the expected output in `tests/ui`, which was made with
+Rust 1.97.0; another compiler version can word an error differently.
+The crate itself builds from Rust 1.85.
+
+## Contributing
+
+Issues are welcome. The design is spec-first: see [`docs/spec`](docs/spec).
 
 ## License
 

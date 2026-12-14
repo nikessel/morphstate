@@ -230,7 +230,7 @@
 //!
 //! ```toml
 //! [dependencies]
-//! morphstate = { version = "0.1", features = ["diagrams"] }
+//! morphstate = { git = "https://github.com/nikessel/morphstate", features = ["diagrams"] }
 //! ```
 //!
 //! To draw them only on docs.rs, forward the feature from one of the crate's own, and name that
@@ -248,6 +248,11 @@
 //! diagrams, every typestate type of that build gets them. With the feature on,
 //! `#[typestate(S, diagram = false)]` keeps them off for one struct. Without it the option does
 //! not exist and is a compile error, so a crate that writes it turns the feature on itself.
+//!
+//! # Feature flags
+//!
+//! - `diagrams` (off by default): Mermaid state diagrams in the documentation of each typestate
+//!   type and each `#[transitions]` impl, as [State diagrams](#state-diagrams) describes.
 //!
 //! # Guarantees
 //!

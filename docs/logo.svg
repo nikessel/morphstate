@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <title>morphstate</title>
+  <!-- Three states, each morphing into the next: circle, rounded square, hexagon. -->
+  <circle cx="10" cy="26" r="6"/>
+  <rect x="26" y="20" width="12" height="12" rx="3"/>
+  <polygon points="54,20 59.2,23 59.2,29 54,32 48.8,29 48.8,23"/>
+  <!-- The transitions between them. -->
+  <path d="M18 26h5M21 23.5l2.5 2.5-2.5 2.5"/>
+  <path d="M41 26h5M44 23.5l2.5 2.5-2.5 2.5"/>
+  <!-- <S>, drawn as paths so it needs no font. -->
+  <path d="M24 44l-4 4 4 4M40 44l4 4-4 4"/>
+  <path d="M35 43.5c-1-1-2.2-1.5-3.5-1.5-2 0-3.5 1.1-3.5 2.7 0 3.6 7 2 7 5.6 0 1.6-1.5 2.7-3.5 2.7-1.4 0-2.7-.6-3.6-1.6"/>
+</svg>

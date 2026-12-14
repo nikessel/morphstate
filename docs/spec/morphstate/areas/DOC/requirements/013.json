@@ -6,12 +6,12 @@
     }
   },
   "context": {
-    "summary": "The README is morphstate's page on `crates.io`, where a reader first lands, so it should show a diagram (DOC-D005).",
+    "summary": "The README is the front page of morphstate on GitHub, and would be on `crates.io` once published, where a reader first lands, so it should show a diagram (DOC-D005).",
     "overview": "It covers the README's first example and the Mermaid block below it, which GitHub and `crates.io` draw without a script. A test checks that the example matches the crate documentation's and that the block is what the macros give for it.",
     "record": "Added on 2026-12-03 after nikessel's review of the feature's pull request (DOC-D005).",
     "as_of": {
       "revision": "0aed3c0d90e1",
-      "code": "24d92ece9e28"
+      "code": "5f8d032e36c1"
     }
   },
   "review": {
@@ -97,6 +97,54 @@
     },
     {
       "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-10",
+      "act": "reviewed",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-10",
       "act": "context",
       "mode": "autonomous",
       "author": {
