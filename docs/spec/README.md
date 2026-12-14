@@ -14,3 +14,11 @@ with the spec tool spottor and checked against the code.
 The files under `morphstate/` are JSON for the tool. To read the spec, start at
 [`morphstate/views/index.md`](morphstate/views/index.md): the views are the same spec rendered
 as Markdown, one page per area, plus the decisions, needs and the trace from requirement to code.
+
+The views are committed so that they can be read on GitHub. spottor writes a `.gitignore` that
+ignores them, so after a change to the spec, render them again and add them by force:
+
+```sh
+spottor render
+git add -f docs/spec/morphstate/views
+```

@@ -7,6 +7,8 @@ the API.
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-14
+
 The first release.
 
 ### Added
@@ -21,3 +23,6 @@ The first release.
   from every state through an impl generic over the state.
 - The generated code needs only `core` and holds no `unsafe` that its input does not. Supports
   crates of edition 2021 and 2024, from Rust 1.85.
+
+[Unreleased]: https://github.com/nikessel/morphstate/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/nikessel/morphstate/releases/tag/v0.1.0

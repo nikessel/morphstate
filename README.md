@@ -4,6 +4,7 @@
   <p>Typestate structs whose states hold their data, with the transitions between them generated.</p>
   <p>
     <a href="#getting-started">Getting started</a> ·
+    <a href="https://docs.rs/morphstate">Documentation</a> ·
     <a href="#how-it-compares">How it compares</a> ·
     <a href="CHANGELOG.md">Changelog</a> ·
     <a href="docs/spec">Spec</a>
@@ -17,8 +18,7 @@ call that the current state does not allow. Each state is a type of its own that
 the value has in that state, and `morphstate` writes the boilerplate of moving the other fields
 into the new value.
 
-**Status:** pre-release, in development. `morphstate` is not on crates.io yet; depend on it from
-git. Until 1.0, a minor version may break the API.
+**Status:** early and in development. Until 1.0, a minor version may break the API.
 
 A typestate type is a struct with a type parameter for its state, such as `Order<Cart>` and
 `Order<Placed>`. Each state is a type of its own, and the value of that type is the data the
@@ -99,9 +99,11 @@ that are set in some states and checked at run time, or write the typestate by h
 
 It is not the right tool when:
 
-- **The state is only known at run time**, because it is read from input, a queue or a
-  database. `Order<S>` needs `S` at compile time, so you would match on an enum of every state
-  anyway. A runtime state machine fits better.
+- **The state can only be known at run time.** A lot of code checks at run time a state that
+  its own flow already settles, and that code is what `morphstate` is for. But where the state
+  truly comes from outside, such as the next event from a queue, `Order<S>` needs `S` at compile
+  time, so you would match on an enum of every state anyway, and a runtime state machine fits
+  better. Such cases are fewer than they first seem.
 - **The machine is event-driven or hierarchical**, with events dispatched to the current
   state, entry and exit actions, or nested states. `morphstate` has none of these.
 - **You need values in different states in one collection.** Each state is its own type, and
@@ -130,9 +132,8 @@ Other crates in this space, and how they differ:
 
 ## Getting started
 
-```toml
-[dependencies]
-morphstate = { git = "https://github.com/nikessel/morphstate" }
+```sh
+cargo add morphstate
 ```
 
 The macros work only where a crate depends on morphstate by the name `morphstate`, since the
