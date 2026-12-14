@@ -140,7 +140,7 @@ From session 1 (EV-002, Core dimensions), drafted on 2026-11-26 (commit 935cd3e)
 - **Refines:** [NEED-008](../needs.md#need-008) Errors that say what is wrong
 - **Cites:** [MACRO-D001](../areas/MACRO.md#macro-d001) How an impl reads its struct
 - **Terms:** `state`
-- **Implemented in:** `src/lib.rs:74-84` (autonomous), `README.md:137-138` (autonomous)
+- **Implemented in:** `src/lib.rs:74-84` (autonomous), `README.md:139-140` (autonomous)
 - **Enforced in:** inspection: `src/lib.rs:74-84` (autonomous)
 
 **Summary.**

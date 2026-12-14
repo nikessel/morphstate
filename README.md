@@ -99,9 +99,11 @@ that are set in some states and checked at run time, or write the typestate by h
 
 It is not the right tool when:
 
-- **The state is only known at run time**, because it is read from input, a queue or a
-  database. `Order<S>` needs `S` at compile time, so you would match on an enum of every state
-  anyway. A runtime state machine fits better.
+- **The state can only be known at run time.** A lot of code checks at run time a state that
+  its own flow already settles, and that code is what `morphstate` is for. But where the state
+  truly comes from outside, such as the next event from a queue, `Order<S>` needs `S` at compile
+  time, so you would match on an enum of every state anyway, and a runtime state machine fits
+  better. Such cases are fewer than they first seem.
 - **The machine is event-driven or hierarchical**, with events dispatched to the current
   state, entry and exit actions, or nested states. `morphstate` has none of these.
 - **You need values in different states in one collection.** Each state is its own type, and
