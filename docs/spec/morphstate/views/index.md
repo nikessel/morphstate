@@ -137,7 +137,7 @@ None.
 | question | 0 | 0 | 0 | 0 | 0 |
 | assumption | 0 | 0 | 0 | 1 | 1 |
 | spike | 0 | 0 | 0 | 2 | 2 |
-| check-in | 1 | 0 | 0 | 0 | 1 |
+| check-in | 0 | 1 | 0 | 0 | 1 |
 | term | | | | | 78 |
 
 ## Areas

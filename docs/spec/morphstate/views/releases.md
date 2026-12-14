@@ -20,4 +20,4 @@ None.
 
 ## Reviews
 
-- [CHK-001](check-ins.md#chk-001) Review of release 0.1.0: release 0.1.0, 0 of 119 items answered
+- [CHK-001](check-ins.md#chk-001) Review of release 0.1.0: release 0.1.0, 119 of 119 items answered

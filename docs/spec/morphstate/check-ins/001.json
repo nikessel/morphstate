@@ -1,7 +1,7 @@
 {
   "title": "Review of release 0.1.0",
   "status": {
-    "proposed": {
+    "active": {
       "since": "2026-12-14"
     }
   },
@@ -17,10 +17,393 @@
           "acting_for": "nikessel"
         }
       }
+    },
+    {
+      "date": "2026-12-14",
+      "act": "amended",
+      "mode": "recommend:agent_first:took",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "act": "status",
+      "mode": "recommend:agent_first:took",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
     }
   ],
   "release": {
-    "version": "0.1.0"
+    "version": "0.1.0",
+    "verdicts": {
+      "CRATE-R001": {
+        "locked": false
+      },
+      "CRATE-R002": {
+        "locked": false
+      },
+      "CRATE-R003": {
+        "locked": false
+      },
+      "CRATE-R004": {
+        "locked": false
+      },
+      "DEV-R001": {
+        "locked": false
+      },
+      "DEV-R002": {
+        "locked": false
+      },
+      "DEV-R003": {
+        "locked": false
+      },
+      "DEV-R004": {
+        "locked": false
+      },
+      "DEV-R005": {
+        "locked": false
+      },
+      "DEV-R006": {
+        "locked": false
+      },
+      "DEV-R007": {
+        "locked": false
+      },
+      "DEV-R008": {
+        "locked": false
+      },
+      "DEV-R009": {
+        "locked": false
+      },
+      "DEV-R010": {
+        "locked": false
+      },
+      "DEV-R011": {
+        "locked": false
+      },
+      "DEV-R012": {
+        "locked": false
+      },
+      "DEV-R013": {
+        "locked": false
+      },
+      "DEV-R014": {
+        "locked": false
+      },
+      "DEV-R015": {
+        "locked": false
+      },
+      "DEV-R016": {
+        "locked": false
+      },
+      "DEV-R017": {
+        "locked": false
+      },
+      "DEV-R018": {
+        "locked": false
+      },
+      "DEV-R019": {
+        "locked": false
+      },
+      "DEV-R020": {
+        "locked": false
+      },
+      "DEV-R021": {
+        "locked": false
+      },
+      "DEV-R022": {
+        "locked": false
+      },
+      "DEV-R023": {
+        "locked": false
+      },
+      "DEV-R024": {
+        "locked": false
+      },
+      "DEV-R025": {
+        "locked": false
+      },
+      "DIAG-R001": {
+        "locked": false
+      },
+      "DIAG-R002": {
+        "locked": false
+      },
+      "DIAG-R003": {
+        "locked": false
+      },
+      "DIAG-R004": {
+        "locked": false
+      },
+      "DIAG-R005": {
+        "locked": false
+      },
+      "DIAG-R006": {
+        "locked": false
+      },
+      "DIAG-R007": {
+        "locked": false
+      },
+      "MACRO-R001": {
+        "locked": false
+      },
+      "MACRO-R002": {
+        "locked": false
+      },
+      "MACRO-R003": {
+        "locked": false
+      },
+      "MACRO-R004": {
+        "locked": false
+      },
+      "MACRO-R005": {
+        "locked": false
+      },
+      "TRANS-R001": {
+        "locked": false
+      },
+      "TRANS-R002": {
+        "locked": false
+      },
+      "TRANS-R003": {
+        "locked": false
+      },
+      "TRANS-R004": {
+        "locked": false
+      },
+      "TRANS-R005": {
+        "locked": false
+      },
+      "TRANS-R006": {
+        "locked": false
+      },
+      "TRANS-R007": {
+        "locked": false
+      },
+      "TRANS-R008": {
+        "locked": false
+      },
+      "TRANS-R009": {
+        "locked": false
+      },
+      "TRANS-R010": {
+        "locked": false
+      },
+      "TRANS-R011": {
+        "locked": false
+      },
+      "TRANS-R012": {
+        "locked": false
+      },
+      "TRANS-R013": {
+        "locked": false
+      },
+      "TRANS-R014": {
+        "locked": false
+      },
+      "TRANS-R015": {
+        "locked": false
+      },
+      "TRANS-R016": {
+        "locked": false
+      },
+      "TRANS-R017": {
+        "locked": false
+      },
+      "TRANS-R018": {
+        "locked": false
+      },
+      "TRANS-R019": {
+        "locked": false
+      },
+      "TRANS-R020": {
+        "locked": false
+      },
+      "TRANS-R021": {
+        "locked": false
+      },
+      "TRANS-R022": {
+        "locked": false
+      },
+      "TRANS-R023": {
+        "locked": false
+      },
+      "TRANS-R024": {
+        "locked": false
+      },
+      "TRANS-R025": {
+        "locked": false
+      },
+      "TRANS-R026": {
+        "locked": false
+      },
+      "TRANS-R027": {
+        "locked": false
+      },
+      "TRANS-R028": {
+        "locked": false
+      },
+      "TRANS-R029": {
+        "locked": false
+      },
+      "TRANS-R030": {
+        "locked": false
+      },
+      "TRANS-R031": {
+        "locked": false
+      },
+      "TRANS-R032": {
+        "locked": false
+      },
+      "TYPE-R001": {
+        "locked": false
+      },
+      "TYPE-R002": {
+        "locked": false
+      },
+      "TYPE-R003": {
+        "locked": false
+      },
+      "TYPE-R004": {
+        "locked": false
+      },
+      "TYPE-R005": {
+        "locked": false
+      },
+      "TYPE-R006": {
+        "locked": false
+      },
+      "TYPE-R007": {
+        "locked": false
+      },
+      "TYPE-R008": {
+        "locked": false
+      },
+      "TYPE-R009": {
+        "locked": false
+      },
+      "TYPE-R010": {
+        "locked": false
+      },
+      "TYPE-R011": {
+        "locked": false
+      },
+      "TYPE-R012": {
+        "locked": false
+      },
+      "TYPE-R013": {
+        "locked": false
+      },
+      "TYPE-R014": {
+        "locked": false
+      },
+      "CRATE-D001": {
+        "locked": false
+      },
+      "CRATE-D002": {
+        "locked": false
+      },
+      "CRATE-D003": {
+        "locked": false
+      },
+      "CRATE-D004": {
+        "locked": false
+      },
+      "DEV-D001": {
+        "locked": false
+      },
+      "DEV-D002": {
+        "locked": false
+      },
+      "DEV-D003": {
+        "locked": false
+      },
+      "DEV-D004": {
+        "locked": false
+      },
+      "DEV-D005": {
+        "locked": false
+      },
+      "DEV-D006": {
+        "locked": false
+      },
+      "DEV-D007": {
+        "locked": false
+      },
+      "DEV-D008": {
+        "locked": false
+      },
+      "DEV-D009": {
+        "locked": false
+      },
+      "DIAG-D001": {
+        "locked": false
+      },
+      "MACRO-D001": {
+        "locked": false
+      },
+      "MACRO-D002": {
+        "locked": false
+      },
+      "MACRO-D003": {
+        "locked": false
+      },
+      "TRANS-D001": {
+        "locked": false
+      },
+      "TRANS-D002": {
+        "locked": false
+      },
+      "TRANS-D003": {
+        "locked": false
+      },
+      "TRANS-D004": {
+        "locked": false
+      },
+      "TRANS-D005": {
+        "locked": false
+      },
+      "TRANS-D006": {
+        "locked": false
+      },
+      "TYPE-D001": {
+        "locked": false
+      },
+      "TYPE-D002": {
+        "locked": false
+      },
+      "TYPE-D003": {
+        "locked": false
+      },
+      "TYPE-D004": {
+        "locked": false
+      },
+      "TYPE-D005": {
+        "locked": false
+      },
+      "TYPE-D006": {
+        "locked": false
+      },
+      "TYPE-D007": {
+        "locked": false
+      },
+      "TYPE-D008": {
+        "locked": false
+      },
+      "TYPE-D009": {
+        "locked": false
+      }
+    }
   },
   "covers": {
     "CRATE-R001": "6df73a4716dd",
