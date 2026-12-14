@@ -1,17 +1,29 @@
 {
-  "title": "The diagram option exists only with the feature",
+  "title": "The diagram option without the feature",
   "status": {
     "active": {
       "since": "2026-12-03"
+    }
+  },
+  "context": {
+    "summary": "What the `diagram` option of the typestate attribute does when the `diagrams` feature is off. It decides whether the option silently does nothing or tells the author the diagrams are off.",
+    "overview": "With the feature on (DOC-D002), `#[typestate(S, diagram = false)]` keeps the diagrams off for one struct. With the feature off there are no diagrams, so the option has nothing to do. It can be accepted and ignored, or be a compile error.\n\nThe macros learn whether the feature is on from Cargo at their own build, so the same source can be accepted in one build and rejected in another.",
+    "record": "On 2026-12-03, reviewing the pull request of the feature, nikessel said that without the `diagrams` feature the `diagram` option should not exist at all. The first code of the feature accepted the option and ignored it.",
+    "refs": [
+      {
+        "item": "DOC-D002",
+        "revision": "bf01833c1626"
+      }
+    ],
+    "as_of": {
+      "revision": "90427907c125"
     }
   },
   "writes": [
     {
       "date": "2026-12-03",
       "act": "created",
-      "mode": {
-        "options": "human_first"
-      },
+      "mode": "before:options:owner_first",
       "author": {
         "person": {
           "name": "nikessel"
@@ -21,30 +33,93 @@
     {
       "date": "2026-12-03",
       "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "amended",
       "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
   ],
+  "question": "What should the `diagram` option do when the `diagrams` feature is off?",
+  "options": {
+    "error-without-feature": {
+      "summary": "With the feature off, `diagram = false` and `diagram = true` are compile errors that say to turn the feature on or to remove the option. With the feature on, `diagram = false` keeps the diagrams off for one struct, as before.",
+      "gain": "An author who writes the option learns at once that the diagrams are off and how to turn them on.",
+      "cost": "A crate that writes `diagram = false` stops compiling if no crate of its build turns the feature on, so the option cannot be left in place as a safeguard.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "error: `diagram` is an option of the `diagrams` feature of morphstate, which is off; turn it on where the crate depends on morphstate, as in `morphstate = { version = \"0.1\", features = [\"diagrams\"] }`, or remove the option"
+        }
+      ]
+    },
+    "ignored": {
+      "summary": "The option is accepted and does nothing without the feature, as the first code of the feature did",
+      "gain": "Source that writes the option compiles in every build, whatever features other crates turn on.",
+      "cost": "An author who writes `diagram = true` or expects diagrams gets none and no word why."
+    }
+  },
   "ruling": "Without the `diagrams` feature, the typestate attribute takes no option, and `diagram` is a compile error that names the feature.",
   "chosen": {
     "key": "error-without-feature",
-    "summary": "With the feature off, `diagram = false` and `diagram = true` are compile errors that say to turn the feature on or to remove the option. With the feature on, `diagram = false` keeps the diagrams off for one struct, as before.",
     "because": "nikessel asked that without the feature the option not exist at all."
   },
   "rejected": {
-    "ignored": {
-      "summary": "The option is accepted and does nothing without the feature, as the first code of the feature did",
-      "because": "nikessel asked that the option not exist without the feature, and an option that does nothing hides that the diagrams are off."
-    }
+    "ignored": "nikessel asked that the option not exist without the feature, and an option that does nothing hides that the diagrams are off."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "decisions": {
       "DOC-D002": {
@@ -56,8 +131,5 @@
       "feature": "5f04934b0a21",
       "typestate attribute": "04df99c9237b"
     }
-  },
-  "context": [
-    "On 2026-12-03, reviewing the pull request of the feature, nikessel said that without the `diagrams` feature the `diagram` option should not exist at all."
-  ]
+  }
 }

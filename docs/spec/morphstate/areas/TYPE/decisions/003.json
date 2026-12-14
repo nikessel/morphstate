@@ -1,8 +1,31 @@
 {
-  "title": "Three roles of a field; any other use of a state parameter is rejected",
+  "title": "Which fields may name a state parameter",
   "status": {
     "active": {
       "since": "2026-11-26"
+    }
+  },
+  "context": {
+    "summary": "Which fields of a typestate type may name a state parameter, and what happens to each when the state changes. A field the macro cannot rebuild for the new state would lose data or fail to compile in generated code.",
+    "overview": "A change of state builds a new value of the struct with another type in place of the state parameter, so every field that names that parameter must be rebuilt. Three kinds of field each have a rule a macro could follow: a data field whose whole type is the parameter (TYPE-D002), which gets the new state's data; a marker field, a `PhantomData<..>` that names the parameter, which can be made anew; and a plain field that names no state parameter, which moves unchanged.\n\nOther fields, such as `Option<S>`, `Vec<S>`, `Box<S>`, `&S` or `(S, u8)`, need a rule of their own if they are accepted: an `Option<S>` could become `None`, a `Vec<S>` could be emptied, or the field could be refused. The old crate refused them (EV-003, How a field relates to a dimension, and point 1 of what went wrong). How `PhantomData` is recognised is MACRO-D002.",
+    "detail": "```rust\n#[typestate(S, P)]\nstruct Order<S, P> {\n    id: u64,                               // plain: moved\n    stage: S,                              // data: gets the new state\n    _pay: PhantomData<fn() -> P>,          // marker: made anew when P changes\n    history: Vec<S>,                       // ? no rule for Vec<Cart> -> Vec<Placed>\n}\n```\n\nA state that holds optional data can write `Option` inside the state type (`struct Placed { note: Option<String> }`). A state parameter with neither a data nor a marker field is rejected by rustc as unused (E0392).",
+    "record": "Session-2 question 3 of the briefing (EV-003), which was written to put to nikessel before any options were shown. On 2026-11-26 nikessel handed the open questions of the sessions to the agent, and this one was decided in the agent's batch of that day (commit 3ffc7ec).",
+    "refs": [
+      {
+        "item": "EV-003",
+        "revision": "8e02b63b862a"
+      },
+      {
+        "item": "MACRO-D002",
+        "revision": "71434152cb5c"
+      },
+      {
+        "item": "TYPE-D002",
+        "revision": "38232e02aa9c"
+      }
+    ],
+    "as_of": {
+      "revision": "1d6b98938592"
     }
   },
   "review": {
@@ -10,6 +33,10 @@
       {
         "date": "2026-12-03",
         "note": "nikessel merged the spec and code pull requests on 2026-12-03 with no change and no comment on this item. A merge is not a ruling on each decision, so the grade stays and comes back when morphstate is published."
+      },
+      {
+        "date": "2026-12-05",
+        "note": "The revision of EV-003 moved only because spottor 0.1.0 leaves a report's grade out of its revision; its content and grade are unchanged."
       }
     ]
   },
@@ -17,60 +44,149 @@
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-12-03",
       "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
       "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
   ],
-  "ruling": "Each field is a data field, a marker field or a plain field, and any other field that names a state parameter is rejected.",
-  "chosen": {
-    "key": "three-roles",
-    "summary": "A data field gets the new data, a marker field is made anew, a plain field is moved unchanged, and anything else is an error.",
-    "because": "Only these three have a meaning when a state changes, so any other field would need a rule the author cannot see."
-  },
-  "rejected": {
+  "question": "Which fields may name a state parameter, and what happens to each on a change of state?",
+  "options": {
     "accept-wrapped": {
       "summary": "Accept a field such as `Option<S>` or `Vec<S>` and rebuild it.",
-      "because": "A change of state cannot make an `Option` of the old state into one of the new state."
+      "gain": "Authors may keep the field shapes they already use, such as an optional state or a list of past states.",
+      "cost": "The macro needs a rule for each wrapper, and `Option<Cart>` has no natural value in state `Placed`, so data is dropped or invented.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "maybe: Option<S>   // rebuilt as None?"
+        }
+      ]
     },
     "default-unknown": {
       "summary": "Rebuild any other field with `Default`.",
-      "because": "It would drop data with nothing in the code to show it."
+      "gain": "Any field shape compiles, with one simple rule for everything that is not data, marker or plain.",
+      "cost": "A field's value silently resets on every change of state, with nothing in the source to show it.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "history: Default::default(),   // on every change"
+        }
+      ]
+    },
+    "three-roles": {
+      "summary": "A data field gets the new data, a marker field is made anew, a plain field is moved unchanged, and anything else is an error.",
+      "gain": "Every field has a rule an author can predict, and a field without one is an error at that field with a fix.",
+      "cost": "Authors who want `Option<S>` or a history of states must restructure, by moving the wrapper inside the state type.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "text",
+          "text": "error: a field may hold `S` only as its whole type or inside `PhantomData`"
+        }
+      ]
     }
   },
-  "lock_in": "cheap",
+  "ruling": "Each field is a data field, a marker field or a plain field, and any other field that names a state parameter is rejected.",
+  "chosen": {
+    "key": "three-roles",
+    "because": "Only these three have a meaning when a state changes, so any other field would need a rule the author cannot see."
+  },
+  "rejected": {
+    "accept-wrapped": "A change of state cannot make an `Option` of the old state into one of the new state.",
+    "default-unknown": "It would drop data with nothing in the code to show it."
+  },
+  "lock_in": "patch",
   "grounds": {
     "decisions": {
       "MACRO-D002": {
@@ -79,7 +195,7 @@
     },
     "reports": {
       "EV-003": {
-        "revision": "091e46759c15",
+        "revision": "8e02b63b862a",
         "grade": {
           "confidence": "medium"
         }
@@ -91,9 +207,6 @@
       "state parameter": "4f18e2d400ce"
     }
   },
-  "context": [
-    "Session-2 question 3. Roles: (1) data field, whose whole type is a state parameter (`stage: S`); (2) marker field, a `PhantomData<..>` whose argument names one or more state parameters anywhere (`_m: PhantomData<fn() -> (S, P)>`), rebuilt as `::core::marker::PhantomData` whenever a state parameter it names changes; (3) plain field, which names no state parameter, moved unchanged. Rejected at the field, with a message that says why and what to write: `Option<S>`, `Vec<S>`, `Box<S>`, `&S`, `(S, u8)`, a second data field for the same parameter. A state that holds optional data writes `Option` inside the state type, not around the parameter. A state parameter with neither a data nor a marker field is left to rustc (E0392, parameter never used). This is the old crate's rule (EV-003, How a field relates to a dimension) with MACRO-D002's absolute paths, which closes point 2 of what went wrong. Point 1 (wrapped fields rejected) is kept on purpose. Lock-in cheap: allowing more later is additive."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

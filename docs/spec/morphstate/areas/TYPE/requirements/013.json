@@ -5,56 +5,93 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "A misspelled or missing state parameter should be an error at the name in the attribute, not a confusing error in generated code (NEED-008).",
+    "overview": "It covers each name in the attribute that is not a type parameter of the struct, such as a lifetime, a const parameter or a typo. The error points at the name.",
+    "record": "Drafted on 2026-11-26 (commit 935cd3e), from TYPE-D001; the old crate had the same rule (EV-003).",
+    "as_of": {
+      "revision": "d8781843b6e3",
+      "code": "f4bc1c09d63c"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-05",
+        "note": "NEED-008 was reworded to the need pattern of spottor 0.1.0, keeping the response word for word, so what this item refines is unchanged."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "linked",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-12-03",
       "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
       "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
@@ -63,11 +100,11 @@
   "parents": [
     {
       "parent": "NEED-008",
-      "revision": "d1bf27c5449e"
+      "revision": "a06dea0fd15d"
     }
   ],
   "risk": "low",
-  "lock_in": "costly",
+  "lock_in": "major",
   "enforcers": [
     {
       "test": {
@@ -77,16 +114,12 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/machine.rs::<Machine>::read_struct",
-        "hash": "d241d64b8c2a6b3266ff102c15eead72346c388c"
-      }
+      "src/machine.rs::<Machine>::read_struct"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/ui/fail/not_a_type_parameter.rs",
-        "hash": "9bf5acc722dc808f69981a6857df3c2841eb4dc2"
+        "selector": "tests/ui/fail/not_a_type_parameter.rs"
       }
     ]
   },
@@ -101,6 +134,5 @@
       "type parameter": "f213b962ee2e",
       "typestate attribute": "04df99c9237b"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

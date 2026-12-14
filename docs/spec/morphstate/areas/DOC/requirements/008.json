@@ -5,56 +5,105 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "Without a state list the macros cannot know the states a generic old state stands for, so the diagram draws one node that stands for any.",
+    "overview": "It covers impls generic over a state parameter that has no list (TYPE-D004): the edge starts at a node labelled \"any state\".",
+    "record": "Drafted on 2026-11-26 (commit 935cd3e) from DOC-D001.",
+    "as_of": {
+      "revision": "74783f7730fe",
+      "code": "adcd2fbb0c05"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-05",
+        "note": "NEED-005 was reworded to the need pattern of spottor 0.1.0, keeping the response word for word, so what this item refines is unchanged."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "linked",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
       "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
@@ -63,11 +112,11 @@
   "parents": [
     {
       "parent": "NEED-005",
-      "revision": "6913c77e63dc"
+      "revision": "8d0b42d98674"
     }
   ],
   "risk": "low",
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "enforcers": [
     {
       "test": {
@@ -77,20 +126,13 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/transition.rs::edges",
-        "hash": "33e0ecb0c8a33d94c82ba8445aa52cd1721d42ed"
-      },
-      {
-        "selector": "src/diagram.rs::impl_block",
-        "hash": "fddb5726bab42c50aded66eb68cbaa7244c859ab"
-      }
+      "src/transition.rs::edges",
+      "src/diagram.rs::impl_block"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "src/tests/diagrams.rs::a_transition_from_a_parameter_without_a_list_starts_at_any_state",
-        "hash": "01692b4a7f95f733263f6834e918916412820501"
+        "selector": "src/tests/diagrams.rs::a_transition_from_a_parameter_without_a_list_starts_at_any_state"
       }
     ]
   },
@@ -105,6 +147,5 @@
       "transition": "9f77f8a5f7f6",
       "type parameter": "f213b962ee2e"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

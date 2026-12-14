@@ -5,69 +5,117 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "The old crate could not see a struct's defaults and made the author write them out (EV-003); an impl should leave other state parameters to their default (NEED-004).",
+    "overview": "It covers an impl whose type gives fewer arguments than the struct has parameters, for a transition whose old state is a default. A default that names an earlier parameter of the struct, as `P = T`, is read with the impl's argument for it. TRANS-R031 checks the default's spelling.",
+    "record": "Drafted on 2026-11-26 (commit 935cd3e), from TRANS-D006. While building (commit b8a0ef8), TRANS-D006's first wording turned out to write the default in the attribute, as `#[typestate(S, P = Unpaid)]`, which was a slip: the attribute takes no defaults, and the macro reads the default from the struct.",
+    "as_of": {
+      "revision": "344f65a87829",
+      "code": "24486ccdbdab"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-05",
+        "note": "NEED-004 was reworded to the need pattern of spottor 0.1.0, keeping the response word for word, so what this item refines is unchanged."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "linked",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "linked",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
       "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
@@ -76,11 +124,11 @@
   "parents": [
     {
       "parent": "NEED-004",
-      "revision": "ba11c997b371"
+      "revision": "f8b0f53ddf81"
     }
   ],
   "risk": "medium",
-  "lock_in": "costly",
+  "lock_in": "major",
   "enforcers": [
     {
       "test": {
@@ -90,29 +138,18 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/transition.rs::<Impl<'a>>::argument",
-        "hash": "b211b7640c9db3cf8ed116feee037d01e14c20f7"
-      },
-      {
-        "selector": "src/transition.rs::resolve",
-        "hash": "db01691ab1197bfe83a08f42db71bbd661a26273"
-      },
-      {
-        "selector": "src/tokens.rs::substitute",
-        "hash": "15b68844163d06f068fa763e048953952f9f0e51"
-      }
+      "src/transition.rs::<Impl<'a>>::argument",
+      "src/transition.rs::resolve",
+      "src/tokens.rs::substitute"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/shared/checks.rs::a_transition_from_a_default_state",
-        "hash": "e031493dbf2db2a29e3957f984dcc69bdf4aa26f"
+        "selector": "tests/shared/checks.rs::a_transition_from_a_default_state"
       },
       {
         "class": "test",
-        "selector": "tests/shared/checks.rs::a_default_names_the_impls_arguments",
-        "hash": "a2278f4d2af09ab189d4086bf1d57a8e654176c4"
+        "selector": "tests/shared/checks.rs::a_default_names_the_impls_arguments"
       }
     ]
   },
@@ -129,6 +166,5 @@
       "state parameter": "4f18e2d400ce",
       "transition": "9f77f8a5f7f6"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

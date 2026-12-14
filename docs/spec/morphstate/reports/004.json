@@ -5,30 +5,47 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "Facts checked on 2026-11-26 for the dependency and diagram decisions: syn 3's release and features, what docs.rs allows in inline scripts, and the Rust features the design uses.",
+    "overview": "Each fact names its source: the crates.io API, docs.rs's responses, the Rust release notes. CRATE-D002, CRATE-D003, DOC-D001 and DOC-R002 rest on it; a fact here that changes, such as a new syn major, brings them back.",
+    "as_of": {
+      "revision": "48f290a6eadb"
+    }
+  },
   "writes": [
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     }

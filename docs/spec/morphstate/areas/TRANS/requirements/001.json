@@ -5,43 +5,81 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "The point of a transition is that the value comes out in a type that allows only the new state's methods (NEED-001); the method's return type says so.",
+    "overview": "It covers every method with `#[transition]` in a `#[transitions]` impl, of every kind of TRANS-D004; the attribute's syntax is TRANS-D001 and the placeholder TRANS-D002. What happens on failure is TRANS-R012 to TRANS-R015.",
+    "record": "Drafted on 2026-11-26 (commit 935cd3e), from TRANS-D001 and TRANS-D002.",
+    "as_of": {
+      "revision": "87ed72899b6e",
+      "code": "923e10130921"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-05",
+        "note": "NEED-001 was reworded to the need pattern of spottor 0.1.0, keeping the response word for word, so what this item refines is unchanged."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
       "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
@@ -50,11 +88,11 @@
   "parents": [
     {
       "parent": "NEED-001",
-      "revision": "50925df105b2"
+      "revision": "23c3c8cfdce6"
     }
   ],
   "risk": "high",
-  "lock_in": "costly",
+  "lock_in": "major",
   "enforcers": [
     {
       "test": {
@@ -64,16 +102,12 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/transition.rs::build",
-        "hash": "3cbf61a76d86d8552e3711eb66166f89160b8067"
-      }
+      "src/transition.rs::build"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/shared/checks.rs::a_transition_returns_the_value_in_its_new_state",
-        "hash": "1c093fadffd2c57db4c22849fa1f1538ecf4a520"
+        "selector": "tests/shared/checks.rs::a_transition_returns_the_value_in_its_new_state"
       }
     ]
   },
@@ -91,6 +125,5 @@
       "state": "745cefe3c433",
       "transition attribute": "843577cb0246"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

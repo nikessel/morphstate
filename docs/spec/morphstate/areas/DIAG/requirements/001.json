@@ -5,56 +5,99 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "An error at the attribute, or at a whole struct, leaves the author to find the mistake; at the wrong tokens it shows itself (NEED-008).",
+    "overview": "It covers every mistake the macros find themselves, as DIAG-D001 lays them out. Mistakes left to rustc point where rustc puts them. Each sample input in `tests/ui/fail` has its expected error and span checked in, so a span that moves fails the test.",
+    "record": "Drafted with the requirements of every area on 2026-11-26 (commit 935cd3e). The previous crate reported some mistakes where they surfaced rather than where they were made (EV-001, Weak points).",
+    "refs": [
+      {
+        "item": "EV-001",
+        "revision": "a9dc205b28cd"
+      }
+    ],
+    "as_of": {
+      "revision": "1be9ef9eba33",
+      "code": "1f4533456f3c"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-05",
+        "note": "NEED-008 was reworded to the need pattern of spottor 0.1.0, keeping the response word for word, so what this item refines is unchanged."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "linked",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-12-03",
       "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
       "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
@@ -63,11 +106,11 @@
   "parents": [
     {
       "parent": "NEED-008",
-      "revision": "d1bf27c5449e"
+      "revision": "a06dea0fd15d"
     }
   ],
   "risk": "high",
-  "lock_in": "costly",
+  "lock_in": "major",
   "enforcers": [
     {
       "test": {
@@ -77,16 +120,12 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/errors.rs",
-        "hash": "9a56a5dc75120e67332570852208890d0839913f"
-      }
+      "src/errors.rs"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/ui.rs::ui",
-        "hash": "c550ac421764ffd6957bf4057d70608c11af6326"
+        "selector": "tests/ui.rs::ui"
       }
     ]
   },
@@ -100,6 +139,5 @@
       "compile error": "b0fa63f48fd0",
       "token": "9f361783021f"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

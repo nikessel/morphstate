@@ -5,43 +5,81 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "A return type outside the kinds of TRANS-D004 has no meaning the macro could give it; the error lists the forms it accepts (NEED-008).",
+    "overview": "It covers a missing return type, a full type in place of the placeholder, other containers, `Result<_, _>` without an error state, and, with an error state, anything other than `Result<_, _>`.",
+    "record": "Drafted on 2026-11-26 (commit 935cd3e), from TRANS-D004.",
+    "as_of": {
+      "revision": "1c4cbaef1bbb",
+      "code": "ce4ef5872d48"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-05",
+        "note": "NEED-008 was reworded to the need pattern of spottor 0.1.0, keeping the response word for word, so what this item refines is unchanged."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
       "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
@@ -50,11 +88,11 @@
   "parents": [
     {
       "parent": "NEED-008",
-      "revision": "d1bf27c5449e"
+      "revision": "a06dea0fd15d"
     }
   ],
   "risk": "medium",
-  "lock_in": "costly",
+  "lock_in": "major",
   "enforcers": [
     {
       "test": {
@@ -64,16 +102,12 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/transition.rs::kind_of",
-        "hash": "e2b3d019bd4d9128c2ed017d2fcf5494a8d9d57c"
-      }
+      "src/transition.rs::kind_of"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/ui/fail/return_type.rs",
-        "hash": "27ad699b8999f7af909fd1faf7adfa6ef43a69ca"
+        "selector": "tests/ui/fail/return_type.rs"
       }
     ]
   },
@@ -88,6 +122,5 @@
       "transition": "9f77f8a5f7f6",
       "transition attribute": "843577cb0246"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

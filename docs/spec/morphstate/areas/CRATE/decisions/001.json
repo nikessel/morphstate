@@ -1,8 +1,35 @@
 {
-  "title": "One proc-macro crate, with its logic on proc_macro2",
+  "title": "How the crate is split",
   "status": {
     "active": {
       "since": "2026-11-26"
+    }
+  },
+  "context": {
+    "summary": "How morphstate is cut into crates: one `proc-macro` crate, or a library crate in front of the macros, or a third crate for the logic. The cut fixes the path users name the macros by, and where any item needed at run time could live.",
+    "overview": "A `proc-macro` crate (one with `proc-macro = true`) can export only macros: no traits, types or functions. A macro crate whose output needs an item at run time therefore usually sits behind a library crate that exports both the item and the macros.\n\nWhat morphstate's output names decides how much that matters. MACRO-D002 lets the output name only items of `core`, and MACRO-D001 links the `transitions` macro to the type through a hidden `macro_rules!` callback that the output names as `::morphstate::__transitions_with!`, so the crate users depend on must be called `morphstate`. TYPE-D008 leaves out an erased enum of all states; a feature like it could later want a trait at run time.\n\nThe cut also decides how the logic is tested. `proc_macro::TokenStream` exists only inside a running macro, so tests call functions that take and return `proc_macro2::TokenStream`. Where those functions live is part of the question.\n\nIt touches NEED-006 (no standard library) and the unit and snapshot tests of CRATE-D004.",
+    "detail": "The three cuts, as `Cargo.toml` would show them:\n\n```toml\n# one crate\n[package] name = \"morphstate\"\n[lib] proc-macro = true\n\n# facade\n[package] name = \"morphstate\"          # re-exports the macros, holds run-time items\n[dependencies] morphstate-macros = \"=0.1.0\"\n\n# third crate for the logic\nmorphstate          # facade or proc-macro\nmorphstate-macros   # proc-macro, thin\nmorphstate-core     # the parser and generator on proc_macro2\n```\n\nThe hard case is a later need for a run-time item. With one crate, the macros then move to a new crate under users, and `morphstate` becomes a facade of the same name; paths such as `morphstate::typestate` and the callback `::morphstate::` can stay valid, but the crate's layout changes in a release. A facade from the start has a home for the item ready, and keeps two version numbers in step for every release until then. A third crate for the logic is independent of both: it changes how tests link to the code, not what users name.\n\nComparable crates, from memory and not checked here: `serde` and `thiserror` are facades over a derive crate; `serde`'s derived code implements the traits the facade exports.",
+    "record": "The question came from the agent's batch of decisions for every area on 2026-11-26 (commit 3ffc7ec), drafted from the previous crate (EV-001), which was one `proc-macro` crate with no crate for run time. nikessel said nothing on this question before it was decided.",
+    "refs": [
+      {
+        "item": "EV-001",
+        "revision": "a9dc205b28cd"
+      },
+      {
+        "item": "MACRO-D001",
+        "revision": "1565d040fbb1"
+      },
+      {
+        "item": "MACRO-D002",
+        "revision": "71434152cb5c"
+      },
+      {
+        "item": "TYPE-D008",
+        "revision": "bfc3e14d38ac"
+      }
+    ],
+    "as_of": {
+      "revision": "1b7b87103c4e"
     }
   },
   "review": {
@@ -10,6 +37,10 @@
       {
         "date": "2026-12-03",
         "note": "nikessel merged the spec and code pull requests on 2026-12-03 with no change and no comment on this item. A merge is not a ruling on each decision, so the grade stays and comes back when morphstate is published."
+      },
+      {
+        "date": "2026-12-05",
+        "note": "The revision of EV-001 moved only because spottor 0.1.0 leaves a report's grade out of its revision; its content and grade are unchanged."
       }
     ]
   },
@@ -17,64 +48,153 @@
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-12-03",
       "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
       "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
   ],
-  "ruling": "morphstate is one `proc-macro` crate with no crate for run time, and its logic works on `proc_macro2` tokens so that tests can call it.",
-  "chosen": {
-    "key": "one-crate",
-    "summary": "One `proc-macro` crate named morphstate, whose macros only convert tokens and call functions on `proc_macro2`.",
-    "because": "The generated code needs nothing at run time, so a second crate would only add a name to keep in step."
-  },
-  "rejected": {
+  "question": "How many crates should morphstate be, and what does each hold?",
+  "options": {
     "core-lib": {
       "summary": "A third crate that holds the logic, shared by the macros and by tests.",
-      "because": "Tests can call functions on `proc_macro2` inside the one crate, so a third crate gains nothing."
+      "gain": "The parser and generator are an ordinary library: tests, benchmarks and other tools can link to it without the `proc-macro` crate type, and its API is explicit.",
+      "cost": "A third crate to publish and version, with a public API that exists only for morphstate's own use and that semver then covers.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "// morphstate-core/src/lib.rs\npub fn expand_typestate(attr: TokenStream, item: TokenStream) -> TokenStream;"
+        }
+      ]
     },
     "facade": {
       "summary": "A small library crate that exports the macros of a second, `proc-macro` crate.",
-      "because": "It is the usual shape when a macro needs items at run time, and morphstate needs none."
+      "gain": "A trait or type needed at run time can be added at any time without moving the macros, and the shape is the one most macro crates use, so readers know it.",
+      "cost": "Two crates to publish and keep at the same version on every release, for a library crate that would hold nothing but re-exports until such an item exists.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "// morphstate/src/lib.rs\n#![no_std]\npub use morphstate_macros::{typestate, transitions, transition};"
+        }
+      ]
+    },
+    "one-crate": {
+      "summary": "One `proc-macro` crate named morphstate, whose macros only convert tokens and call functions on `proc_macro2`.",
+      "gain": "One name, one version and one crate to publish; users depend on `morphstate` and nothing else, and the macro callback path `::morphstate::` is always right.",
+      "cost": "If a run-time item is ever needed, the macros must move to a new crate behind a facade of the same name, a change to the crate's layout made under users.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "toml",
+          "text": "[lib]\nproc-macro = true"
+        }
+      ]
     }
   },
-  "lock_in": "costly",
+  "ruling": "morphstate is one `proc-macro` crate with no crate for run time, and its logic works on `proc_macro2` tokens so that tests can call it.",
+  "chosen": {
+    "key": "one-crate",
+    "because": "The generated code needs nothing at run time, so a second crate would only add a name to keep in step."
+  },
+  "rejected": {
+    "core-lib": "Tests can call functions on `proc_macro2` inside the one crate, so a third crate gains nothing.",
+    "facade": "It is the usual shape when a macro needs items at run time, and morphstate needs none."
+  },
+  "lock_in": "major",
   "grounds": {
     "reports": {
       "EV-001": {
-        "revision": "e1a420fcc1ee",
+        "revision": "a9dc205b28cd",
         "grade": {
           "confidence": "high"
         }
@@ -84,9 +204,6 @@
       "token": "9f361783021f"
     }
   },
-  "context": [
-    "A proc-macro crate can export only macros, so a crate that also needs traits or types at run time usually becomes a facade (`morphstate`) over a macro crate (`morphstate-macros`). The generated code here names only items of `core` (see MACRO-D002, syntactic guesses confirmed by the compiler), so no run-time crate is needed. The callback that MACRO-D001 (link through the macro namespace) uses is a hidden function-like macro of the same crate, `::morphstate::__transitions_with!`. Testing: the `#[proc_macro_attribute]` functions convert `proc_macro::TokenStream` to `proc_macro2::TokenStream` and call `expand_typestate(attr, item) -> proc_macro2::TokenStream`; unit tests and expansion snapshots call those functions directly. Cost of the choice: if a run-time item is ever needed (a trait the erased enum of TYPE-D008 would need, for one), the crate must split, which renames the macros' crate for users who name it in paths. The generated macro_rules already names `::morphstate::`, so the facade would have to keep that name."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

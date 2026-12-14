@@ -5,43 +5,81 @@
       "since": "2026-12-03"
     }
   },
+  "context": {
+    "summary": "nikessel asked that without the feature the `diagram` option not exist; an error says the diagrams are off and how to turn them on (DOC-D004).",
+    "overview": "It covers `diagram = false` and `diagram = true` with the feature off. A sample under `tests/ui/diagrams_off` checks the message, which names the feature and the line to add to `Cargo.toml`.",
+    "record": "Added on 2026-12-03 after nikessel's review of the feature's pull request (DOC-D004).",
+    "as_of": {
+      "revision": "1c58b9739c07",
+      "code": "779753ceba18"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-05",
+        "note": "NEED-005 was reworded to the need pattern of spottor 0.1.0, keeping the response word for word, so what this item refines is unchanged."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-12-03",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-12-03",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-12-03",
       "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
       "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
@@ -50,11 +88,11 @@
   "parents": [
     {
       "parent": "NEED-005",
-      "revision": "6913c77e63dc"
+      "revision": "8d0b42d98674"
     }
   ],
   "risk": "low",
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "enforcers": [
     {
       "test": {
@@ -64,21 +102,16 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/machine.rs::<Args>::parse",
-        "hash": "29732134463ba1b8783851b0c7848b1ead425ce5"
-      }
+      "src/machine.rs::<Args>::parse"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "src/tests/diagrams.rs::without_the_feature_the_diagram_option_is_an_error",
-        "hash": "bd9854a33df3efe3956fb54e3c903620048fa680"
+        "selector": "src/tests/diagrams.rs::without_the_feature_the_diagram_option_is_an_error"
       },
       {
         "class": "test",
-        "selector": "tests/ui/diagrams_off/diagram_option.rs",
-        "hash": "9cdeb587e4ebf090383f96bbdd7244fc116a8e84"
+        "selector": "tests/ui/diagrams_off/diagram_option.rs"
       }
     ]
   },
@@ -93,6 +126,5 @@
       "feature": "5f04934b0a21",
       "typestate attribute": "04df99c9237b"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

@@ -5,82 +5,117 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "An enum is not a typestate type (WONT-006), and a unit struct or union cannot hold a state; refusing them with a message beats a confusing failure later.",
+    "overview": "It covers enums, unions, unit structs and any other item under the attribute. The error is at the item and says what the attribute accepts.",
+    "record": "Drafted on 2026-11-26 (commit 935cd3e), from TYPE-D007 and WONT-006.",
+    "as_of": {
+      "revision": "298c2a71cd59",
+      "code": "5befd4964419"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-05",
+        "note": "NEED-008 was reworded to the need pattern of spottor 0.1.0, keeping the response word for word, so what this item refines is unchanged."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "linked",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "reviewed",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-12-03",
       "act": "reviewed",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-12-03",
       "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
       "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
@@ -93,12 +128,12 @@
     },
     {
       "parent": "NEED-008",
-      "revision": "d1bf27c5449e",
+      "revision": "a06dea0fd15d",
       "reason": "the mistake is reported as a compile error"
     }
   ],
   "risk": "low",
-  "lock_in": "costly",
+  "lock_in": "major",
   "enforcers": [
     {
       "test": {
@@ -108,16 +143,12 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/machine.rs::<Machine>::read",
-        "hash": "595fb6c03a318dbe7e3d8ddd855f73352d52f6ae"
-      }
+      "src/machine.rs::<Machine>::read"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/ui/fail/not_a_struct.rs",
-        "hash": "742d67005b69cb8f1aa091f4347ad16eb5e54410"
+        "selector": "tests/ui/fail/not_a_struct.rs"
       }
     ]
   },
@@ -131,6 +162,5 @@
       "struct": "6f3679c3792c",
       "typestate attribute": "04df99c9237b"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

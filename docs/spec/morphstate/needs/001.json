@@ -5,10 +5,27 @@
       "since": "2026-11-23"
     }
   },
-  "rationale": [
-    "It rests on the report EV-002 (session-1-needs.md)."
-  ],
+  "context": {
+    "summary": "The core of a typestate API: a call in the wrong state is a compile error. Without it, misuse shows only at run time, if at all.",
+    "overview": "An author models a value that moves through states, as an order from cart to shipped, and wants the compiler to refuse a method the current state does not allow. Session 1 named this the reason to use morphstate: make invalid states impossible to represent and lean on the compiler, up to complex state transitions.",
+    "record": "From nikessel's session 1 on 2026-11-23 (EV-002), answered before any options were shown. Reworded on 2026-12-05 to spottor 0.1.0's need pattern, with the response unchanged.",
+    "refs": [
+      {
+        "item": "EV-002",
+        "revision": "e11b1b65c3d3"
+      }
+    ],
+    "as_of": {
+      "revision": "23c3c8cfdce6"
+    }
+  },
   "review": {
+    "rephrases": [
+      {
+        "from": "50925df105b2",
+        "to": "23c3c8cfdce6"
+      }
+    ],
     "notes": [
       {
         "date": "2026-11-26",
@@ -20,9 +37,7 @@
     {
       "date": "2026-11-23",
       "act": "created",
-      "mode": {
-        "options": "human_first"
-      },
+      "mode": "before:options:owner_first",
       "author": {
         "person": {
           "name": "nikessel"
@@ -32,44 +47,65 @@
     {
       "date": "2026-11-26",
       "act": "linked",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "linked",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "amended",
       "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
   ],
-  "statement": "morphstate SHALL let an author write a typestate type whose methods exist only in the states where calling them is valid.",
+  "statement": "nikessel needs morphstate to let an author write a typestate type whose methods exist only in the states where calling them is valid.",
   "serves": {
     "GROUP-001": {
       "revision": "19806ff48603",
@@ -101,6 +137,7 @@
   },
   "terms": {
     "author": "638580d240b5",
+    "nikessel": "51f2718343f9",
     "state": "745cefe3c433",
     "typestate type": "1bc064d68935"
   }

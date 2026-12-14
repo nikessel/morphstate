@@ -1,55 +1,153 @@
 {
-  "title": "Macros read only their input, held by Clippy",
+  "title": "What holds the rule that the macros read only their input",
   "status": {
     "active": {
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "What enforces the rule that the macros read nothing but the tokens they are given: stock Clippy, or a lint of morphstate's own. The rule keeps expansion repeatable and free of hidden inputs.",
+    "overview": "A proc macro runs as ordinary code inside the compiler and can read files, the environment, the network or a clock, or keep state in a static between calls. Any of these makes an expansion depend on more than its input.\n\nClippy's `disallowed_methods`, `disallowed_types` and `disallowed_macros` lints, set up in `clippy.toml`, refuse named paths in the crate's own code. `dylint` runs lints a project writes itself, which can express rules Clippy's lists cannot, at the cost of a lint crate to keep. Neither sees inside dependencies; `proc-macro2`, `quote` and `syn` read nothing during expansion.",
+    "detail": "```toml\n# clippy.toml\ndisallowed-methods = [{ path = \"std::fs::read\", reason = \"a macro reads only its input\" }]\ndisallowed-types   = [{ path = \"std::sync::Mutex\", reason = \"a macro keeps no state\" }]\ndisallowed-macros  = [{ path = \"std::thread_local\", reason = \"a macro keeps no state\" }]\n```\n\nA list names paths, so a call it misses is allowed; the lists cover `std::fs`, `std::env`, `std::process`, `std::net`, the clocks, `std::sync`, `std::cell` and the `include_*` macros.",
+    "record": "In session 1 (EV-002, Review of the needs, last point) nikessel ruled that the rule is enforced by stock Clippy if Clippy can, and by a `dylint` lint only if it cannot. Session 1 also gives that the macros read no clock and keep no state (Core dimensions). The decision transcribes that ruling.",
+    "refs": [
+      {
+        "item": "EV-002",
+        "revision": "e11b1b65c3d3",
+        "quote": "The rule that the macros read only the code they are given is enforced by stock Clippy if Clippy can (its `disallowed_methods` lint, set up in `clippy.toml`), and by a dylint lint only if it can not."
+      }
+    ],
+    "as_of": {
+      "revision": "f78df2952d5a"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-05",
+        "note": "EV-002 lost one clause naming toulmin at nikessel's request in PR #3, and nothing this item rests on was in it."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "facts_only",
+      "mode": "before:facts_only",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "kept"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
       "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
   ],
+  "question": "What should hold the rule that the macros read only their input?",
+  "options": {
+    "clippy": {
+      "summary": "Clippy alone, with `disallowed_methods` and `disallowed_types` set up in `clippy.toml`.",
+      "gain": "No extra tool or crate: the lists sit in `clippy.toml`, run with the usual Clippy pass, and any contributor can read them.",
+      "cost": "A list catches only the paths it names, so a new way to read a file or keep state passes until someone adds it.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "toml",
+          "text": "disallowed-methods = [{ path = \"std::fs::read\", reason = \"a macro reads only its input\" }]"
+        }
+      ]
+    },
+    "dylint": {
+      "summary": "A `dylint` lint of its own as the first means.",
+      "gain": "A lint written for the rule can refuse whole modules or any call with a side effect, not just named paths.",
+      "cost": "A lint crate to write and keep in step with the compiler's internals, and a tool every contributor must install."
+    }
+  },
   "ruling": "The macros read nothing but their input, which Clippy holds through its `disallowed_methods` lint, with a `dylint` lint only where Clippy cannot.",
   "chosen": {
     "key": "clippy",
-    "summary": "Clippy alone, with `disallowed_methods` and `disallowed_types` set up in `clippy.toml`.",
     "because": "nikessel ruled it so in session 1."
   },
   "rejected": {
-    "dylint": {
-      "summary": "A `dylint` lint of its own as the first means.",
-      "because": "nikessel ruled that `dylint` is used only where Clippy cannot hold the rule."
-    }
+    "dylint": "nikessel ruled that `dylint` is used only where Clippy cannot hold the rule."
   },
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-002": {
-        "revision": "5869bbc580b4",
+        "revision": "e11b1b65c3d3",
         "grade": {
           "confidence": "high"
         }
@@ -58,8 +156,5 @@
     "terms": {
       "Clippy": "1c1e9762dc63"
     }
-  },
-  "context": [
-    "Transcribed from nikessel's own ruling in session 1 (EV-002, Review of the needs, last point): the rule that the macros read only the code they are given is enforced by stock Clippy if Clippy can (its `disallowed_methods` lint, set up in `clippy.toml`), and by a dylint lint only if it can not. Written at facts_only, with no on_behalf, because the choice is nikessel's and not the agent's. The plan for the lists: `disallowed_methods` and `disallowed_types` cover `std::fs`, `std::env`, `std::process`, `std::net` and `std::time::SystemTime::now`; `include_str!` and `include_bytes!` are not used in the crate (a proc macro cannot use them on user files anyway). Session 1 (EV-002, Core dimensions) also gives that the macros read no clock and keep no state; the same lists hold it, with `disallowed_types` for `std::sync` and `std::cell` and `disallowed_macros` for `thread_local`. Clippy sees morphstate's own code only; its dependencies `proc-macro2`, `quote` and `syn` read nothing during expansion."
-  ]
+  }
 }

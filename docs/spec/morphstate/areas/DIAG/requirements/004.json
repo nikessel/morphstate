@@ -5,56 +5,93 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "This is what a typestate type is for: a method called in a state where it is not valid must not compile (NEED-009).",
+    "overview": "It covers transitions: each is generated in the impl for its old state only, so calling it on another state gives rustc's E0599, which names the states that have it. The error is the compiler's, as DIAG-D001 leaves it. How the old state is found from the impl is TRANS-D006.",
+    "record": "Drafted on 2026-11-26 (commit 935cd3e), from NEED-009, which nikessel stated in session 1.",
+    "as_of": {
+      "revision": "000ddd735140",
+      "code": "6aa77e6bcf0b"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-05",
+        "note": "NEED-009 was reworded to the need pattern of spottor 0.1.0, keeping the response word for word, so what this item refines is unchanged."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "linked",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
       "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
@@ -63,11 +100,11 @@
   "parents": [
     {
       "parent": "NEED-009",
-      "revision": "e076f15170f4"
+      "revision": "714c1580c9fb"
     }
   ],
   "risk": "critical",
-  "lock_in": "costly",
+  "lock_in": "major",
   "enforcers": [
     {
       "test": {
@@ -77,16 +114,12 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/transitions.rs::expand_impl",
-        "hash": "ffe3021ccc5dd5997255c785188f2d40cf370e09"
-      }
+      "src/transitions.rs::expand_impl"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/ui/fail/wrong_state_call.rs",
-        "hash": "b0fa9a1cd207d77842ebafa3d5608081df4d7dce"
+        "selector": "tests/ui/fail/wrong_state_call.rs"
       }
     ]
   },
@@ -103,6 +136,5 @@
       "impl": "768833e0ad52",
       "transition": "9f77f8a5f7f6"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

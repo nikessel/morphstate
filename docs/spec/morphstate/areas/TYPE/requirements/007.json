@@ -5,43 +5,81 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "A list another crate can extend no longer closes the set, so wrong-state code could compile in a downstream crate (NEED-009, TYPE-D004).",
+    "overview": "It covers other crates: the trait's supertrait lives in a hidden module named for the struct, which they cannot name. Inside the defining crate a child module can still implement it, as TYPE-D004 says; this requirement does not claim otherwise. A sample in another crate checks the impl fails.",
+    "record": "Drafted on 2026-11-26 (commit 935cd3e), from TYPE-D004.",
+    "as_of": {
+      "revision": "d3fc1d4f9175",
+      "code": "151476e37527"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-05",
+        "note": "NEED-009 was reworded to the need pattern of spottor 0.1.0, keeping the response word for word, so what this item refines is unchanged."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
       "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
@@ -50,11 +88,11 @@
   "parents": [
     {
       "parent": "NEED-009",
-      "revision": "e076f15170f4"
+      "revision": "714c1580c9fb"
     }
   ],
   "risk": "high",
-  "lock_in": "costly",
+  "lock_in": "major",
   "enforcers": [
     {
       "test": {
@@ -64,16 +102,12 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/typestate.rs::state_lists",
-        "hash": "ff18b7aa7e21a2c2c175af379cafee6a02937127"
-      }
+      "src/typestate.rs::state_lists"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/ui/fail/sealed.rs",
-        "hash": "c7ea9b8179a015229a9a50743f9301d848738113"
+        "selector": "tests/ui/fail/sealed.rs"
       }
     ]
   },
@@ -88,6 +122,5 @@
       "state parameter": "4f18e2d400ce",
       "trait": "30c1bff53907"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

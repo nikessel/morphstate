@@ -1,8 +1,27 @@
 {
-  "title": "The return type uses the placeholder",
+  "title": "How the return type names the new value",
   "status": {
     "active": {
       "since": "2026-11-26"
+    }
+  },
+  "context": {
+    "summary": "How the return type of a transition names the value in its new state: written out in full by the author, or with a placeholder that the macro fills in.",
+    "overview": "The type of the new value follows from the impl's type and the transition attribute: in `impl<P> Order<Placed, P>`, `#[transition(Placed => Shipped)]` gives `Order<Shipped, P>`. A return type can repeat that, or leave it to the macro.\n\nThe old crate (EV-001) used `_` in place of the new value, inside `Result` and `Option` too. `_` in a return type is not valid Rust on its own (E0121): a macro has to replace it before the compiler sees it.\n\nThe kinds of return type are TRANS-D004; the type of the body is TRANS-D003.",
+    "detail": "For `impl<P> Order<Placed, P>` and `#[transition(Placed => Shipped)]`:\n\n| Written | Generated |\n|---|---|\n| `-> _` | `-> Order<Shipped, P>` |\n| `-> Result<_, E>` | `-> Result<Order<Shipped, P>, E>` |\n| `-> Option<_>` | `-> Option<Order<Shipped, P>>` |\n| `-> Order<Shipped, P>` | (the same, if written out) |\n\nThe hard cases for a full type: an impl that leaves a state parameter to its default (TRANS-D006) must still write it, and the macro must check that what is written agrees with the attribute, or the two can drift. The hard cases for a placeholder: a reader of the source sees `_` and must look at the attribute or the docs for the type, and a tool that does not expand macros, such as an IDE without it, reports the `_` as an error.",
+    "record": "Decided in the agent's batch of 2026-11-26 (commit 3ffc7ec), after nikessel handed the open questions of the sessions to the agent. The placeholder is the old crate's (EV-001).",
+    "refs": [
+      {
+        "item": "EV-001",
+        "revision": "a9dc205b28cd"
+      },
+      {
+        "item": "TRANS-D004",
+        "revision": "d67f00decc58"
+      }
+    ],
+    "as_of": {
+      "revision": "c61b9d22cda1"
     }
   },
   "review": {
@@ -10,6 +29,10 @@
       {
         "date": "2026-12-03",
         "note": "nikessel merged the spec and code pull requests on 2026-12-03 with no change and no comment on this item. A merge is not a ruling on each decision, so the grade stays and comes back when morphstate is published."
+      },
+      {
+        "date": "2026-12-05",
+        "note": "The revision of EV-001 moved only because spottor 0.1.0 leaves a report's grade out of its revision; its content and grade are unchanged."
       }
     ]
   },
@@ -17,60 +40,140 @@
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-12-03",
       "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
       "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
   ],
+  "question": "How does the return type of a transition name the value in its new state?",
+  "options": {
+    "full-type": {
+      "summary": "The author writes the full return type, as in `-> Order<Shipped, P>`.",
+      "gain": "The source is plain Rust that any reader or tool understands, and the signature reads the same before and after expansion.",
+      "cost": "Every transition repeats the new state, the macro must check that the type and the attribute agree, and defaults left out of the impl must be spelled.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "#[transition(Placed => Shipped)] fn ship(self) -> Result<Order<Shipped, P>, E> { .. }"
+        }
+      ]
+    },
+    "placeholder": {
+      "summary": "The author writes `-> _`, `-> Result<_, E>` or `-> Option<_>`, and the generated method has the full type.",
+      "gain": "Nothing is written twice, the type cannot disagree with the attribute, and an impl that leaves a default out needs no extra spelling.",
+      "cost": "The source shows `_` where Rust readers expect a type, and an IDE that does not expand macros sees invalid code.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "#[transition(Placed => Shipped)] fn ship(self) -> Result<_, E> { .. }"
+        }
+      ]
+    }
+  },
   "ruling": "The return type of a transition names the new value with the placeholder, and morphstate writes out the full type.",
   "chosen": {
     "key": "placeholder",
-    "summary": "The author writes `-> _`, `-> Result<_, E>` or `-> Option<_>`, and the generated method has the full type.",
     "because": "The full type repeats what the transition attribute says, and the docs still show the full type."
   },
   "rejected": {
-    "full-type": {
-      "summary": "The author writes the full return type, as in `-> Order<Shipped, P>`.",
-      "because": "It repeats the transition attribute, and the macro would have to check that the two agree."
-    }
+    "full-type": "It repeats the transition attribute, and the macro would have to check that the two agree."
   },
-  "lock_in": "costly",
+  "lock_in": "major",
   "grounds": {
     "reports": {
       "EV-001": {
-        "revision": "e1a420fcc1ee",
+        "revision": "a9dc205b28cd",
         "grade": {
           "confidence": "high"
         }
@@ -82,9 +185,6 @@
       "transition": "9f77f8a5f7f6"
     }
   },
-  "context": [
-    "The old crate used `_` the same way (EV-001). Substitution: the impl's self type `Order<Placed, P>` with `Placed` replaced by `Shipped` gives `Order<Shipped, P>`; the generated signature reads `-> Order<Shipped, P>`, `-> Result<Order<Shipped, P>, E>`, and so on, which rustdoc shows. `_` in return position is not valid Rust, so a method without `#[transition]` cannot use it by accident. Lock-in costly: the syntax is public."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

@@ -5,69 +5,105 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "A borrowed or boxed receiver cannot change the type of the value, so a transition with one would not do what it says; the error says why (NEED-008).",
+    "overview": "It covers `&self`, `&mut self`, `self: Box<Self>` and other typed receivers, and a method with no receiver. `self: Self` is accepted as `self`. Other methods of the impl keep any receiver (TRANS-R023).",
+    "record": "Drafted on 2026-11-26 (commit 935cd3e), from TRANS-D005.",
+    "as_of": {
+      "revision": "44e6a62970ba",
+      "code": "01591780c504"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-05",
+        "note": "NEED-008 was reworded to the need pattern of spottor 0.1.0, keeping the response word for word, so what this item refines is unchanged."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "linked",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "linked",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
       "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
@@ -76,11 +112,11 @@
   "parents": [
     {
       "parent": "NEED-008",
-      "revision": "d1bf27c5449e"
+      "revision": "a06dea0fd15d"
     }
   ],
   "risk": "low",
-  "lock_in": "costly",
+  "lock_in": "major",
   "enforcers": [
     {
       "test": {
@@ -90,21 +126,16 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/transition.rs::expand",
-        "hash": "bb5cafa1e085d5ac84327c40f94eed56323a7e92"
-      }
+      "src/transition.rs::expand"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/ui/fail/receiver.rs",
-        "hash": "aeb642502e9a9d880b8d7c523a2db217289b41a4"
+        "selector": "tests/ui/fail/receiver.rs"
       },
       {
         "class": "test",
-        "selector": "tests/shared/checks.rs::a_receiver_may_be_written_with_its_type",
-        "hash": "df3322beac5cc4991887b4529194d3cf1addf33b"
+        "selector": "tests/shared/checks.rs::a_receiver_may_be_written_with_its_type"
       }
     ]
   },
@@ -118,6 +149,5 @@
       "self": "36a7a842f9f1",
       "transition": "9f77f8a5f7f6"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

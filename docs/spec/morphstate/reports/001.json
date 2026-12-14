@@ -5,16 +5,33 @@
       "since": "2026-11-23"
     }
   },
+  "context": {
+    "summary": "What the previous, unpublished morphstate did, read from its code at commit `26fdbba`: its macros, its transition kinds, its footprint and its weak points.",
+    "overview": "Prior art, not a contract: nothing in it is a requirement. It covers the 22 commits of 2026-11-18 to 2026-11-20. Decisions that keep or change the old behaviour rest on it, among them CRATE-D001, DOC-D001, TRANS-D001 to TRANS-D005 and TYPE-D008.",
+    "as_of": {
+      "revision": "a9dc205b28cd"
+    }
+  },
   "writes": [
     {
       "date": "2026-11-23",
       "act": "created",
-      "mode": {
-        "options": "human_first"
-      },
+      "mode": "before:options:owner_first",
       "author": {
         "person": {
           "name": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }

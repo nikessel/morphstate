@@ -5,56 +5,93 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "An error state holds one state parameter's data, so with several changes the others would have no state on failure; rejecting it leaves room to define it later (NEED-008).",
+    "overview": "It covers `else F` after a list of several changes; the error is at `else` and advises splitting the transition or leaving out `else`.",
+    "record": "Added while building on 2026-11-26 (commit b8a0ef8), when the code showed that TRANS-D004 did not say what `else F` means with several changes.",
+    "as_of": {
+      "revision": "0240e3a6e5f1",
+      "code": "fbe27d791c59"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-05",
+        "note": "NEED-008 was reworded to the need pattern of spottor 0.1.0, keeping the response word for word, so what this item refines is unchanged."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "linked",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
       "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
@@ -63,11 +100,11 @@
   "parents": [
     {
       "parent": "NEED-008",
-      "revision": "d1bf27c5449e"
+      "revision": "a06dea0fd15d"
     }
   ],
   "risk": "low",
-  "lock_in": "costly",
+  "lock_in": "major",
   "enforcers": [
     {
       "test": {
@@ -77,16 +114,12 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/transition.rs::expand",
-        "hash": "bb5cafa1e085d5ac84327c40f94eed56323a7e92"
-      }
+      "src/transition.rs::expand"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/ui/fail/error_state_with_several_changes.rs",
-        "hash": "685f2e9c167651774eaad61183d2b0870c84eb5f"
+        "selector": "tests/ui/fail/error_state_with_several_changes.rs"
       }
     ]
   },
@@ -104,6 +137,5 @@
       "state parameter": "4f18e2d400ce",
       "transition": "9f77f8a5f7f6"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

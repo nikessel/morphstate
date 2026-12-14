@@ -5,14 +5,38 @@
       "since": "2026-11-26"
     }
   },
-  "rationale": [
-    "Found while building: the context above does not say what `else F` means when a transition changes several state parameters, as in `#[transition(Cart => Placed, Unpaid => Paid else Lost)]`. The error is the data of one error state, so it could stand in for only one of the state parameters, and the others would need a state of their own on failure that nothing names. Such a transition is rejected, at `else`, with the advice to split it or leave out `else`. A later version can give it a meaning without breaking code that compiles now."
-  ],
+  "context": {
+    "summary": "Which return types a transition may have, and for each what happens to the old value when the transition fails: dropped, handed back, or moved to an error state.",
+    "overview": "A transition can fail: a payment is refused, a parcel is lost. The caller then has the old value, nothing, or the value in some other state, and the return type is where Rust code says which. Each kind must also say what the body returns (TRANS-D003) and how several state parameters changing at once fit in.\n\nThe old crate (EV-001, Transition kinds) had five kinds, read from the return type, each also `async`, and a tuple of data for `A => B, X => Y`. The macro sees the return type as tokens only (MACRO-D002), so it can recognise `Result` and `Option` by name, but cannot know what an unknown type does with the value it wraps.\n\nThe placeholder `_` is TRANS-D002. TRANS-E001 showed which kinds Rust accepts with a closure body.",
+    "detail": "The old crate's kinds, for `impl Order<Placed>` and `#[transition(Placed => Shipped)]`:\n\n| Written | On failure |\n|---|---|\n| `-> _` | cannot fail |\n| `-> Result<_, E>` | `Err(e)`; the old value is dropped |\n| `-> Result<_, (Self, E)>` | `Err((self, e))`; the old value comes back unchanged, so the body may only borrow `self` |\n| `#[transition(Placed => Shipped else Lost)] -> Result<_, _>` | `Err(Order<Lost>)`, with the error as `Lost`'s data |\n| `-> Option<_>` | `None`; the old value is dropped |\n\nHard cases, for any set of kinds read from tokens: `Self` can be recognised only as written, so `(Order<Placed>, E)` would be a plain error type. A `Result` recognised by its last segment would cover aliases such as `io::Result<_>`, but not an alias under another name. With several state parameters, an error state could hold only one parameter's data; what the others become on failure has no name. A kind that cannot fail returns a value that is easy to drop by mistake, unlike `Result` and `Option`, which are `#[must_use]`.",
+    "record": "Decided in the agent's batch of 2026-11-26 (commit 3ffc7ec), after nikessel handed the open questions of the sessions to the agent.",
+    "refs": [
+      {
+        "item": "EV-001",
+        "revision": "a9dc205b28cd"
+      },
+      {
+        "item": "TRANS-E001",
+        "revision": "bd614aab9264"
+      },
+      {
+        "item": "MACRO-D002",
+        "revision": "71434152cb5c"
+      }
+    ],
+    "as_of": {
+      "revision": "d67f00decc58"
+    }
+  },
   "review": {
     "notes": [
       {
         "date": "2026-12-03",
         "note": "nikessel merged the spec and code pull requests on 2026-12-03 with no change and no comment on this item. A merge is not a ruling on each decision, so the grade stays and comes back when morphstate is published."
+      },
+      {
+        "date": "2026-12-05",
+        "note": "The revision of EV-001 moved only because spottor 0.1.0 leaves a report's grade out of its revision; its content and grade are unchanged. The revision of TRANS-E001 moved only because spottor 0.1.0 leaves a report's grade out of its revision; its content and grade are unchanged."
       }
     ]
   },
@@ -20,83 +44,159 @@
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "amended",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-12-03",
       "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
       "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
   ],
-  "ruling": "A transition returns the new value, or `Result` or `Option` of it, in the five kinds of the old crate, each also async.",
-  "chosen": {
-    "key": "old-kinds",
-    "summary": "Five kinds by return type, each also async, with a tuple of data for several state parameters at once.",
-    "because": "They are the kinds of the old crate, and each answers a different question of what happens to the old value on failure."
-  },
-  "rejected": {
+  "question": "Which return types may a transition have, and what happens to the old value when it fails?",
+  "options": {
     "any-container": {
       "summary": "Any return type with a `map` method over the new data.",
-      "because": "The macro cannot know what a `map` of an unknown type does with the old value."
+      "gain": "One rule covers `Result`, `Option`, `Poll` and the author's own types, with no list of kinds to learn or keep up to date.",
+      "cost": "The macro cannot know what an unknown type's `map` does with the old value, so it cannot hand the old value back or move it to an error state.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "-> MyOutcome<_>   // generated: (|| <body>)().map(|d| Order { stage: d, .. })"
+        }
+      ]
+    },
+    "old-kinds": {
+      "summary": "Five kinds by return type, each also async, with a tuple of data for several state parameters at once.",
+      "gain": "Each kind answers a different question of what happens to the old value on failure, the macro can check each one, and code from the old crate keeps working.",
+      "cost": "Five forms to learn and document, a return type outside them is refused, and an alias of `Result` under another name is not recognised.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "-> _ | -> Result<_, E> | -> Result<_, (Self, E)> | -> Result<_, _> with `else F` | -> Option<_>"
+        }
+      ]
     },
     "result-self": {
       "summary": "`Result<_, Self>` as a kind that hands back the old value with no error.",
-      "because": "`Option` and the kind with `Self` and an error cover it."
+      "gain": "A caller whose only failure is \"not now\" gets the old value back without inventing an error type.",
+      "cost": "A sixth form, close to `Option<_>` and to `Result<_, (Self, E)>` with a unit error, so authors must pick among three near-equal shapes.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "#[transition(Placed => Shipped)] fn try_ship(self) -> Result<_, Self> { .. }"
+        }
+      ]
     }
   },
-  "lock_in": "costly",
+  "ruling": "A transition returns the new value, or `Result` or `Option` of it, in the five kinds of the old crate, each also async.",
+  "chosen": {
+    "key": "old-kinds",
+    "because": "They are the kinds of the old crate, and each answers a different question of what happens to the old value on failure."
+  },
+  "rejected": {
+    "any-container": "The macro cannot know what a `map` of an unknown type does with the old value.",
+    "result-self": "`Option` and the kind with `Self` and an error cover it."
+  },
+  "lock_in": "major",
   "grounds": {
     "reports": {
       "EV-001": {
-        "revision": "e1a420fcc1ee",
+        "revision": "a9dc205b28cd",
         "grade": {
           "confidence": "high"
         }
       },
       "TRANS-E001": {
-        "revision": "f96724b6d282",
+        "revision": "bd614aab9264",
         "grade": {
           "confidence": "high",
           "likelihood": "very_likely"
@@ -108,9 +208,6 @@
       "transition": "9f77f8a5f7f6"
     }
   },
-  "context": [
-    "Kinds, by the declared return type: (1) `-> _`: the body returns the new data. (2) `-> Result<_, E>`: on `Err(e)` the old value is dropped and `Err(e)` returned. (3) `-> Result<_, (Self, E)>`, recognised by the token `Self` (MACRO-D002): on `Err(e)` the old value comes back unchanged as `Err((self, e))`; the body may only borrow `self` (TRANS-E001). (4) `#[transition(A => B else F)] -> Result<_, _>`: on `Err(e)` the value moves to state `F` with `e` as F's data, so the return type is `Result<Order<B>, Order<F>>`, and the second `_` stands for that value. (5) `-> Option<_>`: on `None` the old value is dropped. Each may be `async fn`; the body then runs in an async closure (TRANS-D003). With several state parameters (`A => B, X => Y`) the body returns `(B_data, Y_data)` in place of the data. Generated methods of kind (1) get `#[must_use]`; `Result` and `Option` are must_use already. Any other return type, a type alias of one of these included, is rejected, as is `else F` with a kind other than `Result<_, _>`. These are the old crate's kinds (EV-001)."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

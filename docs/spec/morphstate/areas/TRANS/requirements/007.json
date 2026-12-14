@@ -5,56 +5,93 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "The closure's declared return type is what `return`, `?` and inference in the body work against; it must name the new data where the transition names the new value.",
+    "overview": "It covers the kinds whose type has the placeholder in place, `_`, `Result<_, E>` and `Option<_>`, with a tuple of data for several state parameters. The recoverable kind and the error-state kind change the error type too: TRANS-R008, TRANS-R009.",
+    "record": "Drafted on 2026-11-26 (commit 935cd3e), from TRANS-D002 and TRANS-D003.",
+    "as_of": {
+      "revision": "1eabb174886d",
+      "code": "08b57ec92f3b"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-05",
+        "note": "NEED-003 was reworded to the need pattern of spottor 0.1.0, keeping the response word for word, so what this item refines is unchanged."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "linked",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
       "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
@@ -63,11 +100,11 @@
   "parents": [
     {
       "parent": "NEED-003",
-      "revision": "00bbe9e1d030"
+      "revision": "661bb6e625c2"
     }
   ],
   "risk": "high",
-  "lock_in": "costly",
+  "lock_in": "major",
   "enforcers": [
     {
       "test": {
@@ -77,25 +114,17 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/transition.rs::build",
-        "hash": "3cbf61a76d86d8552e3711eb66166f89160b8067"
-      },
-      {
-        "selector": "src/tokens.rs::fill_placeholders",
-        "hash": "bea803b0c8db15cb0504beaf60cceb57994d4f9c"
-      }
+      "src/transition.rs::build",
+      "src/tokens.rs::fill_placeholders"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/ui/fail/body_type.rs",
-        "hash": "4cdd251adb20e6f63fb90e741b9552f441b44370"
+        "selector": "tests/ui/fail/body_type.rs"
       },
       {
         "class": "test",
-        "selector": "src/tests/snapshots.rs::expansions",
-        "hash": "254d3cd7a479e086f5fa56be63fa6a46a6821591"
+        "selector": "src/tests/snapshots.rs::expansions"
       }
     ]
   },
@@ -115,6 +144,5 @@
       "return type": "aa9f8ef9c0c9",
       "transition": "9f77f8a5f7f6"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

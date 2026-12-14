@@ -1,18 +1,42 @@
 {
-  "title": "The body runs in a closure that returns the new data",
+  "title": "How the body of a transition runs",
   "status": {
     "active": {
       "since": "2026-11-26"
     }
   },
-  "rationale": [
-    "Found while building: a state parameter may have no data field, only `PhantomData` markers. Its body still returns a value of the new state, as `-> _ { Open }`, so that the closure has the same type in every case; the generated code drops that value and makes each marker anew. The context above says the closure returns the data of the new state, which holds for a state parameter with a data field."
-  ],
+  "context": {
+    "summary": "How the body of a transition runs inside the generated method, which settles what `return` and `?` mean in it and whether it may move data out of the old state.",
+    "overview": "The author writes a body that produces the data of the new state; the macro moves every other field across. So the body is not the whole method, and whatever wraps it decides what `return` and `?` act on.\n\nThe old crate (EV-001) ran the body inline for the infallible kind and in a closure that it wrapped for the fallible kinds, so `return` left the method in one kind and only the closure in another (EV-001, Weak points).\n\nTwo spikes give the facts every option has to live with: TRANS-E001 (hand-written code) and EV-005 (through a real proc macro). The body must be able to move a field of the old state while the other fields are still moved afterwards, and the recoverable kind of TRANS-D004 must still have `self` to hand back. The kinds and their return types are TRANS-D004; the edition support that follows is CRATE-D003.",
+    "detail": "Facts from the spikes:\n\n- A closure captures fields one by one on edition 2021 and later, and the whole of `self` on 2018. Which edition applies follows the span of the closure's tokens, not the user's crate: tokens a proc macro makes at `Span::call_site()` carry the macro crate's edition (EV-005).\n- So a sync closure made by the macro may move `self.stage.address` on any edition, and the other fields move after it. An async closure's body keeps the user's tokens and fails on 2018 with E0382. Async closures are stable from Rust 1.85.\n- In a closure with a declared return type, `return` and `?` act as in an ordinary function of that type. A body that moves out of `self` in the recoverable kind fails with E0382 where `self` is handed back, so rustc enforces that such a body only borrows.\n\nA closure form, for `-> Result<_, E>`:\n\n```rust\nmatch (|| -> ::core::result::Result<Shipped, E> { <body> })() {\n    Ok(d) => Ok(Order { id: self.id, stage: d, payment: self.payment }),\n    Err(e) => Err(e),\n}\n```\n\nAn inline form puts `<body>` in the method itself, where `return` leaves the method with the type of the data. What any wrapper costs: a body cannot `yield`, cannot `break` out of the method, and a `const fn` cannot call a closure.",
+    "record": "The question came from the agent's batch of decisions on 2026-11-26 (commit 3ffc7ec), after nikessel handed the open questions of the sessions to the agent; the spike TRANS-E001 was written for it by hand. An independent review of the spec later questioned three facts the spike had not shown through a macro; EV-005 checked them and corrected TRANS-E001's reason for leaving out edition 2018, which holds for async bodies only.",
+    "refs": [
+      {
+        "item": "TRANS-E001",
+        "revision": "bd614aab9264"
+      },
+      {
+        "item": "EV-005",
+        "revision": "7e0be3b31d55"
+      },
+      {
+        "item": "CRATE-D003",
+        "revision": "7a4b539dd793"
+      }
+    ],
+    "as_of": {
+      "revision": "a4c0530b44a4"
+    }
+  },
   "review": {
     "notes": [
       {
         "date": "2026-12-03",
         "note": "nikessel merged the spec and code pull requests on 2026-12-03 with no change and no comment on this item. A merge is not a ruling on each decision, so the grade stays and comes back when morphstate is published."
+      },
+      {
+        "date": "2026-12-05",
+        "note": "The revision of EV-001 moved only because spottor 0.1.0 leaves a report's grade out of its revision; its content and grade are unchanged. The revision of EV-005 moved only because spottor 0.1.0 leaves a report's grade out of its revision; its content and grade are unchanged. The revision of TRANS-E001 moved only because spottor 0.1.0 leaves a report's grade out of its revision; its content and grade are unchanged."
       }
     ]
   },
@@ -20,94 +44,191 @@
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "amended",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-12-03",
       "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
       "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
   ],
-  "ruling": "The body of a transition always runs in a closure with its return type written out, an async closure for an async method.",
-  "chosen": {
-    "key": "closure",
-    "summary": "The body returns the data of the new state, as `Ok(Shipped { .. })`, and `return` and `?` act as in a function of that type.",
-    "because": "`return` and `?` then mean the same in every kind, and the body may still move the old data."
-  },
-  "rejected": {
+  "question": "How does the body of a transition run inside the generated method, and what do `return` and `?` act on?",
+  "options": {
+    "closure": {
+      "summary": "The body returns the data of the new state, as `Ok(Shipped { .. })`, and `return` and `?` act as in a function of that type.",
+      "gain": "`return` and `?` mean the same in every kind, the closure's declared type gives the body a type to infer against, and a sync body may move old data on any edition.",
+      "cost": "`return` returns the data, not the method's value, unlike an ordinary method; no `yield`, no `break` out, no `const fn`; async bodies need Rust 1.85 and edition 2021.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "let data = (|| -> Result<Shipped, E> { <body> })(); // then rebuild Order from data and self"
+        }
+      ]
+    },
     "inline-block": {
       "summary": "Always a block inline in the generated method.",
-      "because": "`return` and `?` would leave the method with the type of the data."
+      "gain": "No closure, so a body may move old data on every edition, the method may be `const fn` or use labelled `break`, and the generated code is the simplest.",
+      "cost": "`return` and `?` leave the method with the type of the data, which does not match the method's return type, so neither can be used in a body.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "let data: Shipped = { <body> }; Order { stage: data, ..moved }"
+        }
+      ]
     },
     "old-mix": {
       "summary": "A block inline for the infallible kind and a closure that wraps in `Ok` for the others, as the old crate did.",
-      "because": "`return` means one thing in one kind and another in the next."
+      "gain": "Code written for the old crate keeps its meaning, and an infallible body has none of a closure's limits.",
+      "cost": "`return` leaves the method in one kind and only the closure in another, so moving a method between kinds changes what its body does.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "// infallible: { <body> } inline; fallible: (|| { <body> })() wrapped in Ok"
+        }
+      ]
     },
     "wrap-tail": {
       "summary": "A bare tail that the macro wraps in `Ok`.",
-      "because": "The tail and `return` would then disagree on what the body returns."
+      "gain": "A fallible body ends with the new data alone, as `Shipped { .. }`, with no `Ok(..)` to write, and `?` still works.",
+      "cost": "The tail gives the data while `return` must give a `Result`, so two exits of one body have different types.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "fn ship(self) -> Result<_, E> { check()?; Shipped { .. } } // macro adds Ok(..)"
+        }
+      ]
     }
   },
-  "lock_in": "costly",
+  "ruling": "The body of a transition always runs in a closure with its return type written out, an async closure for an async method.",
+  "chosen": {
+    "key": "closure",
+    "because": "`return` and `?` then mean the same in every kind, and the body may still move the old data."
+  },
+  "rejected": {
+    "inline-block": "`return` and `?` would leave the method with the type of the data.",
+    "old-mix": "`return` means one thing in one kind and another in the next.",
+    "wrap-tail": "The tail and `return` would then disagree on what the body returns."
+  },
+  "lock_in": "major",
   "grounds": {
     "reports": {
       "EV-001": {
-        "revision": "e1a420fcc1ee",
+        "revision": "a9dc205b28cd",
         "grade": {
           "confidence": "high"
         }
       },
       "EV-005": {
-        "revision": "a8214b76819b",
+        "revision": "7e0be3b31d55",
         "grade": {
           "confidence": "high",
           "likelihood": "very_likely"
         }
       },
       "TRANS-E001": {
-        "revision": "f96724b6d282",
+        "revision": "bd614aab9264",
         "grade": {
           "confidence": "high",
           "likelihood": "very_likely"
@@ -122,9 +243,6 @@
       "transition": "9f77f8a5f7f6"
     }
   },
-  "context": [
-    "Shape of the generated code for `#[transition(Placed => Shipped)] fn try_ship(self, t: &str) -> Result<_, E> { if t.is_empty() { return Err(E); } Ok(Shipped { address: self.stage.address, tracking: t.into() }) }`: `match (|| -> ::core::result::Result<Shipped, E> { <body> })() { Ok(d) => Ok(Order { id: self.id, stage: d, payment: self.payment }), Err(e) => Err(e) }`. The declared return type of the closure, by kind (TRANS-D004), with D the new data (a tuple for several state parameters): (1) `-> _` gives D; (2) `Result<_, E>` gives `Result<D, E>`; (3) `Result<_, (Self, E)>` gives `Result<D, E>`, and the macro pairs the error with `self`; (4) `else F` with `Result<_, _>` gives `Result<D, F_data>`; (5) `Option<_>` gives `Option<D>`. An async method runs its body as `(async || -> T { <body> })().await`; async closures are stable from Rust 1.85. The spikes (TRANS-E001, then EV-005 through a real macro) showed: `?` and `return` act on the closure; the recoverable kind (3) needs the body to borrow only, which rustc enforces; what a closure captures follows the edition of the closure's span. The macro makes the closure tokens at `Span::call_site()`, which carry morphstate's edition 2024, so a sync body may move `self.stage.address` and the other fields move after it, on any user edition. An async body keeps the user's edition inside the async closure and fails on 2018 with E0382, so CRATE-D003 supports editions 2021 and 2024. Costs: a closure cannot `yield` or `break` out of the method; `return` in a body returns the data, not the value, which differs from an ordinary method and must be documented. The old crate (EV-001) mixed inline and closure, so `return` in the infallible kind left the method while in the fallible kind it was wrapped. Lock-in costly: the meaning of a body is public."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

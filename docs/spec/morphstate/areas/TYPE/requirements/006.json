@@ -5,43 +5,81 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "A state list needs a type-level form for the compiler to check it; a trait implemented by exactly the listed states is that form (TYPE-D004).",
+    "overview": "It covers `S: Stage in [Cart, Placed]`: a trait `Stage` with an impl for each listed state, including generic states such as `Tagged<u8>`. A state parameter without a list gets no trait. Sealing, the bound and visibility are TYPE-R007 to TYPE-R009.",
+    "record": "Drafted on 2026-11-26 (commit 935cd3e), from TYPE-D004.",
+    "as_of": {
+      "revision": "c80a38905fc3",
+      "code": "9a71b7dcde29"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-05",
+        "note": "NEED-001 was reworded to the need pattern of spottor 0.1.0, keeping the response word for word, so what this item refines is unchanged."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
       "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
@@ -50,11 +88,11 @@
   "parents": [
     {
       "parent": "NEED-001",
-      "revision": "50925df105b2"
+      "revision": "23c3c8cfdce6"
     }
   ],
   "risk": "medium",
-  "lock_in": "costly",
+  "lock_in": "major",
   "enforcers": [
     {
       "test": {
@@ -64,16 +102,12 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/typestate.rs::state_lists",
-        "hash": "ff18b7aa7e21a2c2c175af379cafee6a02937127"
-      }
+      "src/typestate.rs::state_lists"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/ui/fail/unlisted_state.rs",
-        "hash": "7e8f2e589e8182f984bbd16e675fe2b23a9790b5"
+        "selector": "tests/ui/fail/unlisted_state.rs"
       }
     ]
   },
@@ -89,6 +123,5 @@
       "state parameter": "4f18e2d400ce",
       "trait": "30c1bff53907"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

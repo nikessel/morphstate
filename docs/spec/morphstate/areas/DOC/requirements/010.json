@@ -5,69 +5,105 @@
       "since": "2026-12-03"
     }
   },
+  "context": {
+    "summary": "nikessel asked for the diagrams to be off unless a crate turns them on (DOC-D002).",
+    "overview": "It covers `Cargo.toml`: the `diagrams` feature is not in `default`. A test reads the manifest.",
+    "record": "Added on 2026-12-03 with the feature, after nikessel's request (DOC-D002).",
+    "as_of": {
+      "revision": "8f91d8b749a1",
+      "code": "e6901e120ff6"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-05",
+        "note": "NEED-005 was reworded to the need pattern of spottor 0.1.0, keeping the response word for word, so what this item refines is unchanged."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-12-03",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-12-03",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-12-03",
       "act": "linked",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-12-03",
       "act": "linked",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-12-03",
       "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
       "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
@@ -76,11 +112,11 @@
   "parents": [
     {
       "parent": "NEED-005",
-      "revision": "6913c77e63dc"
+      "revision": "8d0b42d98674"
     }
   ],
   "risk": "low",
-  "lock_in": "cheap",
+  "lock_in": "patch",
   "enforcers": [
     {
       "test": {
@@ -90,21 +126,16 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "Cargo.toml:18-20",
-        "hash": "99c8de585920cdf4f910fbab902a83957d8ca2fe"
-      }
+      "Cargo.toml:18-20"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "src/tests/diagrams.rs::the_feature_is_off_by_default",
-        "hash": "c1d2d884b097002aee5b18174c216622ab8003bb"
+        "selector": "src/tests/diagrams.rs::the_feature_is_off_by_default"
       },
       {
         "class": "test",
-        "selector": "src/tests/diagrams.rs::the_macros_take_the_feature_from_cargo",
-        "hash": "55694e2cb6f2a583ef0963d3c9fd7ea0d9b84479"
+        "selector": "src/tests/diagrams.rs::the_macros_take_the_feature_from_cargo"
       }
     ]
   },
@@ -118,6 +149,5 @@
       "default": "8c3690864ee0",
       "feature": "5f04934b0a21"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

@@ -5,43 +5,87 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "Authors split a type's transitions across modules as their code grows, and NEED-001 holds only if an impl anywhere in the crate gets its transitions.",
+    "overview": "It covers impls in the struct's module or any other module of the same crate, reaching the struct by `use`, a full path, a glob or `super::`. It leaves out impls in another crate, which Rust's orphan rule forbids anyway. The link is MACRO-D001's hidden macro; the spike (MACRO-E001) tried each path form, and the shared test machines put transitions in submodules.",
+    "record": "Drafted with the requirements of every area on 2026-11-26 (commit 935cd3e), from MACRO-D001.",
+    "refs": [
+      {
+        "item": "MACRO-E001",
+        "revision": "cb68fdba0bbd"
+      }
+    ],
+    "as_of": {
+      "revision": "6b45563850cd",
+      "code": "149e3795516f"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-05",
+        "note": "NEED-001 was reworded to the need pattern of spottor 0.1.0, keeping the response word for word, so what this item refines is unchanged. The revision of MACRO-E001 moved only because spottor 0.1.0 leaves a report's grade out of its revision; its content and grade are unchanged."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
       "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
@@ -50,11 +94,11 @@
   "parents": [
     {
       "parent": "NEED-001",
-      "revision": "50925df105b2"
+      "revision": "23c3c8cfdce6"
     }
   ],
   "risk": "high",
-  "lock_in": "costly",
+  "lock_in": "major",
   "enforcers": [
     {
       "test": {
@@ -64,20 +108,13 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/typestate.rs::hidden_macro",
-        "hash": "9abeafa9e6a530e1de58355e5893ea29b3dd79fd"
-      },
-      {
-        "selector": "src/transitions.rs::expand",
-        "hash": "da60d36dcb1028ae8c0c3665f2772e50479c210f"
-      }
+      "src/typestate.rs::hidden_macro",
+      "src/transitions.rs::expand"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/shared/checks.rs::a_state_parameter_not_named_keeps_its_state",
-        "hash": "0fe7e61854a814227a7f9f0f4611e03b2fe26181"
+        "selector": "tests/shared/checks.rs::a_state_parameter_not_named_keeps_its_state"
       }
     ]
   },
@@ -89,7 +126,7 @@
     },
     "reports": {
       "MACRO-E001": {
-        "revision": "dcd8f2e229f5",
+        "revision": "cb68fdba0bbd",
         "grade": {
           "confidence": "high",
           "likelihood": "very_likely"
@@ -102,6 +139,5 @@
       "transitions attribute": "d550d0ebe9e4",
       "typestate type": "1bc064d68935"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

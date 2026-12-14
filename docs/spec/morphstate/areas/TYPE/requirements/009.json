@@ -5,43 +5,81 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "Code that can name the typestate type must also name its list's trait to write a generic impl, and the trait should be no more public than the type (TYPE-D004).",
+    "overview": "It covers the trait of each state list: `pub struct` gives `pub trait`, `pub(crate) struct` gives `pub(crate) trait`. A sample checks a private struct's trait is not reachable from outside its module.",
+    "record": "Drafted on 2026-11-26 (commit 935cd3e), from TYPE-D004.",
+    "as_of": {
+      "revision": "9b0c659f19ef",
+      "code": "d45cfb25428b"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-05",
+        "note": "NEED-001 was reworded to the need pattern of spottor 0.1.0, keeping the response word for word, so what this item refines is unchanged."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
       "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
@@ -50,11 +88,11 @@
   "parents": [
     {
       "parent": "NEED-001",
-      "revision": "50925df105b2"
+      "revision": "23c3c8cfdce6"
     }
   ],
   "risk": "low",
-  "lock_in": "costly",
+  "lock_in": "major",
   "enforcers": [
     {
       "test": {
@@ -64,16 +102,12 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/typestate.rs::state_lists",
-        "hash": "ff18b7aa7e21a2c2c175af379cafee6a02937127"
-      }
+      "src/typestate.rs::state_lists"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/ui/fail/private_trait.rs",
-        "hash": "ff3cf08d1ab2dee432dcd2780ccad4c028ad0b17"
+        "selector": "tests/ui/fail/private_trait.rs"
       }
     ]
   },
@@ -89,6 +123,5 @@
       "typestate type": "1bc064d68935",
       "visibility": "de1a44173281"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

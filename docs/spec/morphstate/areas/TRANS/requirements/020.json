@@ -5,56 +5,93 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "Some transitions, as a cancel, start from every state; written once with a type parameter, they need no copy per state (NEED-001).",
+    "overview": "It covers an impl like `impl<S: Stage> Order<S>` with `#[transition(S => Cancelled)]`. Which states that means is up to the impl's bounds: a sealed list (TYPE-R006) gives exactly its states.",
+    "record": "Drafted on 2026-11-26 (commit 935cd3e), from TRANS-D006.",
+    "as_of": {
+      "revision": "44f931adc896",
+      "code": "d901a441026a"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-05",
+        "note": "NEED-001 was reworded to the need pattern of spottor 0.1.0, keeping the response word for word, so what this item refines is unchanged."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "linked",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
       "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
@@ -63,11 +100,11 @@
   "parents": [
     {
       "parent": "NEED-001",
-      "revision": "50925df105b2"
+      "revision": "23c3c8cfdce6"
     }
   ],
   "risk": "medium",
-  "lock_in": "costly",
+  "lock_in": "major",
   "enforcers": [
     {
       "test": {
@@ -77,16 +114,12 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/transition.rs::resolve",
-        "hash": "db01691ab1197bfe83a08f42db71bbd661a26273"
-      }
+      "src/transition.rs::resolve"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/shared/checks.rs::a_transition_from_any_state",
-        "hash": "7cb8cb185d5c7b09d2985ff03aac47bc4976ce68"
+        "selector": "tests/shared/checks.rs::a_transition_from_any_state"
       }
     ]
   },
@@ -102,6 +135,5 @@
       "transition": "9f77f8a5f7f6",
       "type parameter": "f213b962ee2e"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

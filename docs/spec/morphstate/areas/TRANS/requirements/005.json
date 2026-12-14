@@ -5,43 +5,81 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "With several independent state parameters (NEED-004), a transition of one must leave the others as they were, or changing the stage would silently change the payment.",
+    "overview": "It covers each state parameter the transition does not name, whether the impl writes its argument, leaves it to the struct's default, or makes it a type parameter. A default left unchanged stays out of the generated type, for the compiler to fill in, unless a later state parameter changes.",
+    "record": "Drafted on 2026-11-26 (commit 935cd3e), from TRANS-D001.",
+    "as_of": {
+      "revision": "b9b44feb50ff",
+      "code": "c6d2f4c77408"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-05",
+        "note": "NEED-004 was reworded to the need pattern of spottor 0.1.0, keeping the response word for word, so what this item refines is unchanged."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
       "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
@@ -50,11 +88,11 @@
   "parents": [
     {
       "parent": "NEED-004",
-      "revision": "ba11c997b371"
+      "revision": "f8b0f53ddf81"
     }
   ],
   "risk": "high",
-  "lock_in": "costly",
+  "lock_in": "major",
   "enforcers": [
     {
       "test": {
@@ -64,20 +102,13 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/transition.rs::<Impl<'a>>::type_with",
-        "hash": "e1037ba55256d3b7fbeb4c570ad7425f84a9d4f5"
-      },
-      {
-        "selector": "src/transition.rs::literal",
-        "hash": "83233985814608280c598c59bbd78ecc306756c2"
-      }
+      "src/transition.rs::<Impl<'a>>::type_with",
+      "src/transition.rs::literal"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/shared/checks.rs::a_state_parameter_not_named_keeps_its_state",
-        "hash": "0fe7e61854a814227a7f9f0f4611e03b2fe26181"
+        "selector": "tests/shared/checks.rs::a_state_parameter_not_named_keeps_its_state"
       }
     ]
   },
@@ -92,6 +123,5 @@
       "state parameter": "4f18e2d400ce",
       "transition": "9f77f8a5f7f6"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

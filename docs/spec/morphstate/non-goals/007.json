@@ -5,9 +5,20 @@
       "since": "2026-11-23"
     }
   },
-  "rationale": [
-    "The library checks each move on its own, and a check of the whole graph costs more than any need asks for."
-  ],
+  "context": {
+    "summary": "Excludes checking that the start reaches each state and each state an end: each move is checked on its own, and a whole-graph check costs more than any need asks.",
+    "overview": "With the states and moves known, a reachability check at compile time is tempting. It needs the whole machine in one place, which the per-impl design does not have (MACRO-D001); it can be added later.",
+    "record": "Agreed by nikessel in session 1 on 2026-11-23 (EV-002).",
+    "refs": [
+      {
+        "item": "EV-002",
+        "revision": "e11b1b65c3d3"
+      }
+    ],
+    "as_of": {
+      "revision": "df49a887a099"
+    }
+  },
   "deferrals": [
     {
       "act": "review",
@@ -21,9 +32,7 @@
     {
       "date": "2026-11-23",
       "act": "created",
-      "mode": {
-        "options": "human_first"
-      },
+      "mode": "before:options:owner_first",
       "author": {
         "person": {
           "name": "nikessel"
@@ -33,13 +42,24 @@
     {
       "date": "2026-12-03",
       "act": "deferred",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     }

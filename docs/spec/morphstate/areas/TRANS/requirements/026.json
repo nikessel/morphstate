@@ -5,56 +5,93 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "Guessing among several matching state parameters would change the wrong one silently; the error asks for the name instead (NEED-008, NEED-004).",
+    "overview": "It covers an old state whose spelling matches the arguments of several state parameters, as `Cart` in `impl Order<Cart, Cart>`; the message names them and shows the `P: Cart => ..` form.",
+    "record": "Drafted on 2026-11-26 (commit 935cd3e), from TRANS-D001 and TRANS-D006.",
+    "as_of": {
+      "revision": "1f407b2463ee",
+      "code": "6faff8d42de0"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-05",
+        "note": "NEED-008, NEED-004 were reworded to the need pattern of spottor 0.1.0, keeping the response word for word, so what this item refines is unchanged."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "linked",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
       "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
@@ -63,16 +100,16 @@
   "parents": [
     {
       "parent": "NEED-008",
-      "revision": "d1bf27c5449e"
+      "revision": "a06dea0fd15d"
     },
     {
       "parent": "NEED-004",
-      "revision": "ba11c997b371",
+      "revision": "f8b0f53ddf81",
       "reason": "the clash comes from several state parameters sharing a state"
     }
   ],
   "risk": "medium",
-  "lock_in": "costly",
+  "lock_in": "major",
   "enforcers": [
     {
       "test": {
@@ -82,16 +119,12 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/transition.rs::resolve",
-        "hash": "db01691ab1197bfe83a08f42db71bbd661a26273"
-      }
+      "src/transition.rs::resolve"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/ui/fail/ambiguous_old_state.rs",
-        "hash": "3d3dd7e2a8be958de44aef5a0643f3c3dca8ef92"
+        "selector": "tests/ui/fail/ambiguous_old_state.rs"
       }
     ]
   },
@@ -111,6 +144,5 @@
       "state parameter": "4f18e2d400ce",
       "transition": "9f77f8a5f7f6"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

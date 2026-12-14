@@ -5,30 +5,69 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "A spike that tested, with hand-written code, whether a transition body can run in a closure: moving old data, `return` and `?`, and handing the old value back.",
+    "overview": "Run on 2026-11-26 in a scratch crate outside the repository, `no_std` with `alloc`, with the code in the report. It found that moving out of the old state works on edition 2021 and later, that `return` and `?` act on the closure, and that rustc enforces that a recoverable body only borrows `self`. Its reason for leaving out edition 2018 was later corrected by EV-005, which ran the same cases through a real proc macro: it holds for async bodies only. TRANS-D003 and TRANS-D004 rest on it.",
+    "refs": [
+      {
+        "item": "EV-005",
+        "revision": "7e0be3b31d55"
+      },
+      {
+        "item": "TRANS-D003",
+        "revision": "a4c0530b44a4"
+      }
+    ],
+    "as_of": {
+      "revision": "bd614aab9264"
+    }
+  },
   "writes": [
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }

@@ -1,8 +1,27 @@
 {
-  "title": "Structs with named fields and tuple structs",
+  "title": "Which struct shapes are accepted",
   "status": {
     "active": {
       "since": "2026-11-26"
+    }
+  },
+  "context": {
+    "summary": "Which items the typestate attribute accepts as a typestate type: structs with named fields, tuple structs, unit structs, or others. Session 1 settled part of it; the rest decides how the data field is found.",
+    "overview": "In session 1 (EV-002, Not for) nikessel ruled that tuple structs are to be supported and that an enum is not a typestate type (WONT-006). The old crate accepted structs with named fields only (EV-003, Shapes).\n\nIn a tuple struct the data field has no name, so it must be found by its type, and a transition rebuilds the struct by position. A unit struct has no field to name a state parameter, which rustc rejects as an unused parameter anyway. A union is a struct-like item whose fields can only be moved out with `unsafe`, which NEED-010 and CRATE-R003 rule out of generated code.",
+    "detail": "```rust\n#[typestate(S)]\nstruct Order<S>(u64, S);          // the data field is .1, found by its type\n\n// in state Placed:\nlet a = &order.1.address;\n// a transition rebuilds by index:\nOrder(self.0, new_data)\n```",
+    "record": "Session-2 question 7 of the briefing (EV-003), which was written to put to nikessel before any options were shown. On 2026-11-26 nikessel handed the open questions of the sessions to the agent, and this one was decided in the agent's batch of that day (commit 3ffc7ec).",
+    "refs": [
+      {
+        "item": "EV-002",
+        "revision": "e11b1b65c3d3"
+      },
+      {
+        "item": "EV-003",
+        "revision": "8e02b63b862a"
+      }
+    ],
+    "as_of": {
+      "revision": "0e16e3f1b52d"
     }
   },
   "review": {
@@ -10,6 +29,10 @@
       {
         "date": "2026-12-03",
         "note": "nikessel merged the spec and code pull requests on 2026-12-03 with no change and no comment on this item. A merge is not a ruling on each decision, so the grade stays and comes back when morphstate is published."
+      },
+      {
+        "date": "2026-12-05",
+        "note": "EV-002 lost one clause naming toulmin at nikessel's request in PR #3, and nothing this item rests on was in it."
       }
     ]
   },
@@ -17,64 +40,139 @@
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-12-03",
       "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
       "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
   ],
-  "ruling": "The typestate attribute accepts structs with named fields and tuple structs, and it rejects other items.",
-  "chosen": {
-    "key": "named-and-tuple",
-    "summary": "Both struct shapes with fields, and the data field of a tuple struct is found by its type.",
-    "because": "Session 1 ruled that tuple structs are supported and that an enum is not a typestate type."
-  },
-  "rejected": {
+  "question": "Which struct shapes does the typestate attribute accept?",
+  "options": {
+    "named-and-tuple": {
+      "summary": "Both struct shapes with fields, and the data field of a tuple struct is found by its type.",
+      "gain": "Authors who use newtype-like tuple structs can make them typestate types, with the same rules as named fields.",
+      "cost": "Two code paths for rebuilding the struct, and a tuple struct's data is read as `order.1`, which says less than a name.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "#[typestate(S)] struct Order<S>(u64, S);"
+        }
+      ]
+    },
     "named-only": {
       "summary": "Only structs with named fields, as the old crate had.",
-      "because": "It goes against the ruling of session 1 on tuple structs."
+      "gain": "One code path, and every data field has a name that documents it.",
+      "cost": "A tuple struct must be rewritten with named fields before it can be a typestate type."
     },
     "unit": {
       "summary": "Unit structs as well.",
-      "because": "A unit struct has no field to hold a state, so its states could hold no data."
+      "gain": "Every struct shape is accepted, so the attribute never refuses a struct.",
+      "cost": "A unit struct has no field, so its state parameter is unused, which rustc rejects, and it could hold no data."
     }
   },
-  "lock_in": "costly",
+  "ruling": "The typestate attribute accepts structs with named fields and tuple structs, and it rejects other items.",
+  "chosen": {
+    "key": "named-and-tuple",
+    "because": "Session 1 ruled that tuple structs are supported and that an enum is not a typestate type."
+  },
+  "rejected": {
+    "named-only": "It goes against the ruling of session 1 on tuple structs.",
+    "unit": "A unit struct has no field to hold a state, so its states could hold no data."
+  },
+  "lock_in": "major",
   "grounds": {
     "reports": {
       "EV-002": {
-        "revision": "5869bbc580b4",
+        "revision": "e11b1b65c3d3",
         "grade": {
           "confidence": "high"
         }
@@ -86,9 +184,6 @@
       "typestate attribute": "04df99c9237b"
     }
   },
-  "context": [
-    "Session-2 question 7. Shape: `#[typestate(S)] struct Order<S>(u64, S);` with `self.1.address` to read the data. A transition rebuilds the struct by index (`Order(self.0, new_data)`). Unions are rejected because moving out of a union field is unsafe, which would break NEED-010. A unit struct cannot name its parameter in any field, so rustc would reject it anyway."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

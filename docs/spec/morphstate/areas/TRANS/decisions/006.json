@@ -1,18 +1,42 @@
 {
-  "title": "The old state is found by its spelling, through defaults",
+  "title": "How a transition finds the state parameter it changes",
   "status": {
     "active": {
       "since": "2026-11-26"
     }
   },
-  "rationale": [
-    "The context above writes the default in the attribute, as `#[typestate(S, P = Unpaid)]`; that is a slip. The attribute takes no defaults: a default is written on the struct, as `#[typestate(S, P)] struct Order<S, P = Unpaid>`, and the macro reads it from there."
-  ],
+  "context": {
+    "summary": "How a transition finds the state parameter it changes when its attribute names only the old state, and whether an impl may leave a state parameter to its default.",
+    "overview": "`#[transition(Placed => Shipped)]` names states, not parameters. A struct may have several state parameters, and the impl's type gives each an argument: a concrete state, a type parameter of the impl, or nothing where the struct has a default. Something has to tie `Placed` to one of them.\n\nThe macro sees types as tokens only (MACRO-D002), so `Cart` and `crate::Cart` look different to it, while the compiler resolves both to one type. Under MACRO-D001 an impl can read the struct's tokens, defaults included; the old crate could not, and asked the author to write the default state out (EV-003, point 6 of what went wrong).\n\nTRANS-D001 lets a transition name its parameter as `P: Cart => Paid`; this decision is about the transitions that do not.",
+    "detail": "Cases to cover, with `#[typestate(S, P)] struct Order<S, P = Unpaid>`:\n\n- `impl Order<Cart>` and `Cart => Placed`: `P` is left to its default, `Unpaid`.\n- `impl Order<Cart, Unpaid>` and `Unpaid => Paid`: the default is written out.\n- `impl<S: Stage> Order<S> { #[transition(S => Cancelled)] .. }`: the old state is a type parameter of the impl, so the transition starts from every state.\n- `impl Order<Cart, Cart>` and `Cart => Paid`: two arguments match.\n- `impl Order<crate::Cart>` and `Cart => Placed`: the same type spelled two ways.\n\nThe hard case for defaults: the tokens of a default resolve in the module of the impl, not of the struct, so `Unpaid` may name another type there. Generated code that spells a default out could add a check such as `let _: PhantomData<Self> = PhantomData::<Order<Cart, Unpaid>>;`, which fails to compile if the spellings disagree (MACRO-D002); code that never spells a default needs no such check.",
+    "record": "The session-2 briefing (EV-003) noted the old crate's blindness to defaults. The question came from the agent's batch of decisions on 2026-11-26 (commit 3ffc7ec), after nikessel handed the open questions of the sessions to the agent.",
+    "refs": [
+      {
+        "item": "MACRO-D001",
+        "revision": "1565d040fbb1"
+      },
+      {
+        "item": "MACRO-D002",
+        "revision": "71434152cb5c"
+      },
+      {
+        "item": "EV-003",
+        "revision": "8e02b63b862a"
+      }
+    ],
+    "as_of": {
+      "revision": "82433a9b0090"
+    }
+  },
   "review": {
     "notes": [
       {
         "date": "2026-12-03",
         "note": "nikessel merged the spec and code pull requests on 2026-12-03 with no change and no comment on this item. A merge is not a ruling on each decision, so the grade stays and comes back when morphstate is published."
+      },
+      {
+        "date": "2026-12-05",
+        "note": "The revision of EV-003 moved only because spottor 0.1.0 leaves a report's grade out of its revision; its content and grade are unchanged."
       }
     ]
   },
@@ -20,73 +44,161 @@
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "amended",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-12-03",
       "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
       "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
   ],
-  "ruling": "morphstate finds the state parameter that a transition changes by matching its old state against the arguments of the type of the impl.",
-  "chosen": {
-    "key": "spelling-with-defaults",
-    "summary": "Match the old state token by token against each argument of the type of the impl, with the defaults of the struct filled in.",
-    "because": "The macro now sees the struct, so an impl that leaves a state to its default works, and a wrong match fails to compile."
-  },
-  "rejected": {
+  "question": "How does a transition that names no state parameter find the one it changes?",
+  "options": {
     "parameter-always": {
       "summary": "Name the state parameter in each transition.",
-      "because": "TRANS-D001 lets the author name it where the old state does not tell, which is rare."
+      "gain": "No matching at all: the name says which parameter changes, any spelling of the old state works, and no default needs to be read.",
+      "cost": "Every transition repeats a name that the old state tells in almost every case, and code from the old crate must be rewritten.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "#[transition(S: Cart => Placed)] fn place(self) -> _ { Placed }"
+        }
+      ]
+    },
+    "spelling-with-defaults": {
+      "summary": "Match the old state token by token against each argument of the type of the impl, with the defaults of the struct filled in.",
+      "gain": "No name to write in the common case, an impl may leave a state parameter to its default, and a type parameter as old state gives a transition from every state.",
+      "cost": "`Cart` and `crate::Cart` do not match, two arguments in the same state need the name, and a spelled default needs a compile-time check of what it names.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "impl Order<Cart> { #[transition(Cart => Placed)] fn place(self) -> _ { Placed } }   // Order<Cart, Unpaid>"
+        }
+      ]
     },
     "trait-matching": {
       "summary": "Find the state parameter through traits at compile time.",
-      "because": "It needs a trait for each state, which an open state parameter does not have."
+      "gain": "The compiler, not the tokens, decides which argument holds the old state, so `Cart` and `crate::Cart` are the same.",
+      "cost": "It needs a trait for each state to dispatch on, which an open state parameter does not have, and errors come from trait resolution rather than from morphstate.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "impl<P> __ChangeOf<Cart> for Order<Cart, P> { type Param = __S; }   // one impl per state"
+        }
+      ]
     }
   },
-  "lock_in": "costly",
+  "ruling": "morphstate finds the state parameter that a transition changes by matching its old state against the arguments of the type of the impl.",
+  "chosen": {
+    "key": "spelling-with-defaults",
+    "because": "The macro now sees the struct, so an impl that leaves a state to its default works, and a wrong match fails to compile."
+  },
+  "rejected": {
+    "parameter-always": "TRANS-D001 lets the author name it where the old state does not tell, which is rare.",
+    "trait-matching": "It needs a trait for each state, which an open state parameter does not have."
+  },
+  "lock_in": "major",
   "grounds": {
     "decisions": {
       "MACRO-D001": {
@@ -98,7 +210,7 @@
     },
     "reports": {
       "EV-003": {
-        "revision": "091e46759c15",
+        "revision": "8e02b63b862a",
         "grade": {
           "confidence": "medium"
         }
@@ -112,9 +224,6 @@
       "transition": "9f77f8a5f7f6"
     }
   },
-  "context": [
-    "With `#[typestate(S, P = Unpaid)] struct Order<S, P = Unpaid>`, `#[transitions] impl Order<Cart>` is `Order<Cart, Unpaid>`; the old crate could not see the default and asked the author to write the state out (EV-003, point 6 of what went wrong). Through MACRO-D001 the struct's tokens are at hand, so the default fills the gap. The old state may be a type parameter of the impl: `impl<S: Stage> Order<S> { #[transition(S => Cancelled)] fn cancel(self) -> _ }` is a transition from every state. Spelling means tokens: `Cart` and `crate::Cart` do not match, which gives an error at the transition (\"`crate::Cart` is not an argument of `Order<Cart>`\"). Two arguments with the same spelling need the parameter name (TRANS-D001). The tokens of a default resolve in the module of the impl, not of the struct, so per MACRO-D002 each default the generated code spells out is checked against the impl's own type, and a wrong match fails to compile."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

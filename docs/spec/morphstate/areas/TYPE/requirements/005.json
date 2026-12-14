@@ -5,56 +5,105 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "A field such as `Option<S>` cannot be rebuilt for a new state, so the macro rejects it at the field with the fix, before generated code fails (TYPE-D003).",
+    "overview": "It covers any field type that names a state parameter other than the parameter itself or a `PhantomData`, such as `Vec<S>`, `Box<S>`, `&S` or `(S, u8)`. The message says to put the wrapper inside the state type. A type alias of `PhantomData` is not recognised from its tokens (MACRO-D002), so a field of that type that names a state parameter gets the same error.",
+    "record": "Drafted on 2026-11-26 (commit 935cd3e), from TYPE-D003 and MACRO-D002.",
+    "as_of": {
+      "revision": "f662656aa80a",
+      "code": "cd1349085277"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-05",
+        "note": "NEED-003, NEED-008 were reworded to the need pattern of spottor 0.1.0, keeping the response word for word, so what this item refines is unchanged."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "linked",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
       "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
@@ -63,16 +112,16 @@
   "parents": [
     {
       "parent": "NEED-003",
-      "revision": "00bbe9e1d030"
+      "revision": "661bb6e625c2"
     },
     {
       "parent": "NEED-008",
-      "revision": "d1bf27c5449e",
+      "revision": "a06dea0fd15d",
       "reason": "the mistake is reported as a compile error"
     }
   ],
   "risk": "medium",
-  "lock_in": "costly",
+  "lock_in": "major",
   "enforcers": [
     {
       "test": {
@@ -82,20 +131,13 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/machine.rs::rejected_mention",
-        "hash": "167a3531f31499d10343d64ec33e2d3326cded1e"
-      },
-      {
-        "selector": "src/tokens.rs::mentions",
-        "hash": "fcc26f77167752a1331bf1edee8e4b2c3919dca5"
-      }
+      "src/machine.rs::rejected_mention",
+      "src/tokens.rs::mentions"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/ui/fail/state_inside_another_type.rs",
-        "hash": "3fe0e5c08a77b023fd2ec2ff1a189a5b7018c780"
+        "selector": "tests/ui/fail/state_inside_another_type.rs"
       }
     ]
   },
@@ -112,6 +154,5 @@
       "PhantomData": "924eec813516",
       "state parameter": "4f18e2d400ce"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

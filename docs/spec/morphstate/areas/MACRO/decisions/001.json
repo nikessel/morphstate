@@ -1,8 +1,39 @@
 {
-  "title": "Link an impl to its struct through the macro namespace",
+  "title": "How an impl reads its struct",
   "status": {
     "active": {
       "since": "2026-11-26"
+    }
+  },
+  "context": {
+    "summary": "How the `transitions` macro on an impl learns what the `typestate` macro saw on the struct: its fields, state parameters, defaults and state lists. An attribute macro sees only the item it is on, so without a link an impl cannot rebuild the struct in a new state.",
+    "overview": "Rust runs each attribute macro on its own item and shares no state between calls; MACRO-D003 also rules out reading files. Yet a transition must know the struct's field names to move the old data into the new value (TRANS-D003), and its defaults and state lists to find the old state (TRANS-D006).\n\nRust has two places a name can live that matter here: the type namespace, where the struct `Order` is, and the macro namespace, where a `macro_rules!` can be bound under the same name. A path such as `super::Order` resolves in both.\n\nThe link must work wherever the impl is: another module, through `use`, a glob, `super::`, a re-export, or a struct inside a function body. What it costs shows in three places: the names it takes, the errors an author sees when the link is missing, and whether the user's crate must name the dependency in a particular way.",
+    "detail": "The macro-namespace shape, as the spike MACRO-E001 wrote it:\n\n```rust\n#[typestate(S)] pub struct Order<S> { .. }\n// also emits:\n#[doc(hidden)]\nmacro_rules! __morphstate_Order {\n    ($($t:tt)*) => { ::morphstate::__transitions_with! { { /* struct tokens */ } $($t)* } };\n}\n#[doc(hidden)] pub(crate) use __morphstate_Order as Order;\n\n#[transitions] impl Order<Cart> { .. }\n// emits:\nOrder! { impl Order<Cart> { .. } }\n```\n\nThe spike found it resolves through `use`, full paths, globs, `super::`, a `pub use` re-export and a struct in a function body, on Rust 1.85. The hard cases of this shape: the dependency must be named `morphstate`, since the callback names `::morphstate::`; an impl on a struct without `#[typestate]`, or through a type alias, gets rustc's \"cannot find macro `Order`\", which points at the right tokens but does not name morphstate; and the name `Order` is taken in the macro namespace of the struct's module.\n\nThe other shapes and their hard cases:\n\n- Positional helpers per state parameter, as the old crate had, need no callback and allow any dependency name, but carry no field names and shift when a const parameter comes first.\n- Helper traits with `on_unimplemented` give errors worded by morphstate and resolve across crates, but carry types, not field names or defaults.\n- A public `#[macro_export]` macro per struct is reachable from anywhere as `crate::__morphstate_Order!`, but adds a public name at the crate root for each struct, and two structs of one name clash.\n- One attribute on a module (`#[morphstate::machine] mod order { .. }`) sees the whole machine with no link, but the struct and every impl must sit in one inline module.\n- A build script that parses `src/**/*.rs` with `syn` sees the whole crate before expansion, with no constraint on layout, but every user adds it and the macros then depend on files.",
+    "record": "Point 8 of what went wrong in the session-2 briefing (EV-003): the old crate's helpers were chosen by position, so a const parameter before a state parameter shifted them, and their errors named generated items. The question came from the agent's batch of decisions on 2026-11-26 (commit 3ffc7ec), after nikessel handed the open questions of the sessions to the agent; the same day the spike MACRO-E001 checked how a macro-namespace link resolves, the one shape whose resolution was in doubt. nikessel said nothing on this question before it was decided.",
+    "refs": [
+      {
+        "item": "EV-003",
+        "revision": "8e02b63b862a"
+      },
+      {
+        "item": "MACRO-E001",
+        "revision": "cb68fdba0bbd"
+      },
+      {
+        "item": "MACRO-D003",
+        "revision": "f78df2952d5a"
+      },
+      {
+        "item": "TRANS-D003",
+        "revision": "a4c0530b44a4"
+      },
+      {
+        "item": "TRANS-D006",
+        "revision": "82433a9b0090"
+      }
+    ],
+    "as_of": {
+      "revision": "1565d040fbb1"
     }
   },
   "review": {
@@ -10,6 +41,10 @@
       {
         "date": "2026-12-03",
         "note": "nikessel merged the spec and code pull requests on 2026-12-03 with no change and no comment on this item. A merge is not a ruling on each decision, so the grade stays and comes back when morphstate is published."
+      },
+      {
+        "date": "2026-12-05",
+        "note": "The revision of EV-003 moved only because spottor 0.1.0 leaves a report's grade out of its revision; its content and grade are unchanged. The revision of MACRO-E001 moved only because spottor 0.1.0 leaves a report's grade out of its revision; its content and grade are unchanged."
       }
     ]
   },
@@ -17,82 +52,198 @@
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-12-03",
       "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
       "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
   ],
-  "ruling": "The typestate attribute binds a hidden macro under the name of the struct, and the transitions attribute calls it to read the struct.",
-  "chosen": {
-    "key": "namespace",
-    "summary": "A hidden macro, bound under the name of the struct in the macro namespace, gives the tokens of the struct to each impl.",
-    "because": "Each impl then sees the field names, the defaults and the state lists, in any module, with no public macro and no file read."
-  },
-  "rejected": {
+  "question": "How should an impl with the `transitions` attribute find the fields, defaults and state lists of its struct?",
+  "options": {
     "build-script": {
       "summary": "A build script that reads the source of the crate.",
-      "because": "It reads files, which nikessel ruled out in session 1."
+      "gain": "It sees every struct and impl of the crate before the macros run, with no constraint on module layout or naming.",
+      "cost": "Every user writes a build script, the source is parsed twice, and the macros then depend on files outside their input.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "// build.rs\nmorphstate_build::scan(\"src/**/*.rs\");"
+        }
+      ]
     },
     "macro-export": {
       "summary": "A public macro, exported at the root of the crate, for each struct.",
-      "because": "It is public, and it fills the root of the crate with a name for each struct."
+      "gain": "A `#[macro_export]` macro is reachable from anywhere by `crate::__morphstate_Order!`, with no reliance on how the impl names the struct.",
+      "cost": "Each struct adds a public name at the root of the user's crate, visible to other crates and in conflict when two modules hold structs of one name.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "#[macro_export] #[doc(hidden)] macro_rules! __morphstate_Order { .. }"
+        }
+      ]
     },
     "module": {
       "summary": "One attribute on an inline module that holds the struct and its impls.",
-      "because": "It forces one module on the author, and each change expands the whole module again."
+      "gain": "One macro call sees the whole machine, so it needs no link at all and could check or draw the machine as a whole.",
+      "cost": "The struct and every impl must sit in one inline module, and any change to it expands the whole module again.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "#[morphstate::machine]\nmod order { pub struct Order<S> {..} impl Order<Cart> {..} }"
+        }
+      ]
+    },
+    "namespace": {
+      "summary": "A hidden macro, bound under the name of the struct in the macro namespace, gives the tokens of the struct to each impl.",
+      "gain": "Each impl sees the whole struct, found by the same path the impl uses for the struct, in any module, with no public macro and no file read.",
+      "cost": "The dependency must be named `morphstate`, the struct's name is taken in the macro namespace, and an impl on a struct without the attribute gets a rustc error that does not name morphstate.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "#[doc(hidden)] pub(crate) use __morphstate_Order as Order;   // then: Order! { impl Order<Cart> {..} }"
+        }
+      ]
     },
     "positional": {
       "summary": "Hidden helpers named by the position of each state parameter, as the old crate had.",
-      "because": "The errors name the helpers, and with no field names a body cannot move the old data."
+      "gain": "A known shape with no callback macro: the impl calls helpers that the struct macro generated, and the dependency may have any name.",
+      "cost": "The impl learns no field names or defaults, a const parameter before a state parameter shifts positions, and errors name the generated helpers.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "Order::<_, _>::__morphstate_0(self, new_state)"
+        }
+      ]
     },
     "trait-helpers": {
       "summary": "Helpers as traits with an `on_unimplemented` attribute on each.",
-      "because": "The errors are better, but the impl still cannot see the field names or the defaults."
+      "gain": "A missing or wrong helper gives an error worded by morphstate, and traits resolve across modules and crates.",
+      "cost": "Traits carry types, not tokens, so the impl still cannot see the field names, the defaults or the state lists.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "#[diagnostic::on_unimplemented(message = \"`Order` has no `#[typestate]`\")]\ntrait __OrderRebuild<S> { .. }"
+        }
+      ]
     }
   },
-  "lock_in": "costly",
+  "ruling": "The typestate attribute binds a hidden macro under the name of the struct, and the transitions attribute calls it to read the struct.",
+  "chosen": {
+    "key": "namespace",
+    "because": "Each impl then sees the field names, the defaults and the state lists, in any module, with no public macro and no file read."
+  },
+  "rejected": {
+    "build-script": "It reads files, which nikessel ruled out in session 1.",
+    "macro-export": "It is public, and it fills the root of the crate with a name for each struct.",
+    "module": "It forces one module on the author, and each change expands the whole module again.",
+    "positional": "The errors name the helpers, and with no field names a body cannot move the old data.",
+    "trait-helpers": "The errors are better, but the impl still cannot see the field names or the defaults."
+  },
+  "lock_in": "major",
   "grounds": {
     "reports": {
       "EV-003": {
-        "revision": "091e46759c15",
+        "revision": "8e02b63b862a",
         "grade": {
           "confidence": "medium"
         }
       },
       "MACRO-E001": {
-        "revision": "dcd8f2e229f5",
+        "revision": "cb68fdba0bbd",
         "grade": {
           "confidence": "high",
           "likelihood": "very_likely"
@@ -105,9 +256,6 @@
       "typestate attribute": "04df99c9237b"
     }
   },
-  "context": [
-    "An attribute macro sees only the item it is on, so `#[transitions]` cannot see the struct's fields, defaults or lists. The old crate generated helpers per state parameter, chosen by position (EV-003, the session-2 briefing, point 8 of what went wrong); they made a const parameter before a state parameter shift positions, gave errors that name generated items, and gave no field names, so a body could not move the old state's data (needed by TRANS-D003). Chosen shape, proven by the spike (MACRO-E001): `#[typestate] pub struct Order<S> {..}` also emits `#[doc(hidden)] macro_rules! __morphstate_Order { ($($t:tt)*) => { ::morphstate::__transitions_with! { { <struct tokens> } $($t)* } } }` and `#[doc(hidden)] pub(crate) use __morphstate_Order as Order;`. Then `#[transitions] impl Order<Cart> {..}` emits `Order! { impl Order<Cart> {..} }`, resolved by the same path the impl used for the struct. It works through `use`, full paths, globs, `super::`, a `pub use` re-export, a struct in a function body, and from Rust 1.85. Costs: (1) the dependency must be named `morphstate`, since the macro_rules calls `::morphstate::__transitions_with!`; (2) an impl on a struct without `#[typestate]`, or through a type alias, gets rustc's \"cannot find macro `Order` in this scope ... it is a struct, not a macro\", which points at the right tokens but does not name morphstate; (3) the name is taken in the struct's module in the macro namespace, and the documentation must say that the dependency keeps its name. `#[transitions]` on a trait impl is rejected, since a trait impl cannot hold a method that its trait does not declare. Option code shapes: the module option is `#[morphstate::machine] mod order { struct Order<S>..; impl Order<Cart>.. }`; the build script parses `src/**/*.rs` with syn. Lock-in costly: the user-facing syntax does not depend on it, but the generated items and the callback's input format do."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

@@ -5,43 +5,81 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "A default's tokens resolve where the impl is, which may name another type than where the struct is; a wrong spelling must fail the build, not change the type (NEED-009).",
+    "overview": "It covers generated types that spell out a default, and old states matched against a default. The check is a `PhantomData<Self>` assignment that type-checks only if the spelling names the impl's own type (MACRO-D002).",
+    "record": "Drafted on 2026-11-26 (commit 935cd3e), from TRANS-D006 and MACRO-D002.",
+    "as_of": {
+      "revision": "6d532f4e5ca1",
+      "code": "f6c95f3913c1"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-05",
+        "note": "NEED-009 was reworded to the need pattern of spottor 0.1.0, keeping the response word for word, so what this item refines is unchanged."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
       "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
@@ -50,11 +88,11 @@
   "parents": [
     {
       "parent": "NEED-009",
-      "revision": "e076f15170f4"
+      "revision": "714c1580c9fb"
     }
   ],
   "risk": "high",
-  "lock_in": "costly",
+  "lock_in": "major",
   "enforcers": [
     {
       "test": {
@@ -64,25 +102,17 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/transition.rs::build",
-        "hash": "3cbf61a76d86d8552e3711eb66166f89160b8067"
-      },
-      {
-        "selector": "src/transition.rs::<Impl<'_>>::spelled_through",
-        "hash": "5c538ac7b78c3a42c89eee110aa753f321e517d1"
-      }
+      "src/transition.rs::build",
+      "src/transition.rs::<Impl<'_>>::spelled_through"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/shared/checks.rs::a_spelled_default_is_the_default",
-        "hash": "3d46541e23b05f6a9c2f117ab545b18d602bb1de"
+        "selector": "tests/shared/checks.rs::a_spelled_default_is_the_default"
       },
       {
         "class": "test",
-        "selector": "tests/ui/fail/spelled_default_elsewhere.rs",
-        "hash": "16bd34779b7e19f36c8a633ede22b291c7725374"
+        "selector": "tests/ui/fail/spelled_default_elsewhere.rs"
       }
     ]
   },
@@ -100,6 +130,5 @@
       "default": "8c3690864ee0",
       "state parameter": "4f18e2d400ce"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

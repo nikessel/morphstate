@@ -5,16 +5,33 @@
       "since": "2026-11-23"
     }
   },
-  "rationale": [
-    "It rests on the report EV-002 (session-1-needs.md)."
-  ],
+  "context": {
+    "summary": "The real risk of a typestate macro is code that compiles when it should not, since nobody writes the invalid call. Without it, the type safety is unproven.",
+    "overview": "In session 1 nikessel first held that a proc-macro bug is easy to spot at compile time, then agreed the risk is the reverse: a wrong call that compiles. Compile-fail tests hold this need, and the spec says so.",
+    "record": "From nikessel's session 1 on 2026-11-23 (EV-002), answered before any options were shown. Reworded on 2026-12-05 to spottor 0.1.0's need pattern, with the response unchanged.",
+    "refs": [
+      {
+        "item": "EV-002",
+        "revision": "e11b1b65c3d3"
+      }
+    ],
+    "as_of": {
+      "revision": "714c1580c9fb"
+    }
+  },
+  "review": {
+    "rephrases": [
+      {
+        "from": "e076f15170f4",
+        "to": "714c1580c9fb"
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-11-23",
       "act": "created",
-      "mode": {
-        "options": "human_first"
-      },
+      "mode": "before:options:owner_first",
       "author": {
         "person": {
           "name": "nikessel"
@@ -24,31 +41,53 @@
     {
       "date": "2026-11-26",
       "act": "linked",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "amended",
       "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
   ],
-  "statement": "morphstate SHALL let an author rely on each call in a wrong state failing to compile.",
+  "statement": "nikessel needs morphstate to let an author rely on each call in a wrong state failing to compile.",
   "serves": {
     "GROUP-001": {
       "revision": "19806ff48603",
@@ -80,6 +119,7 @@
   },
   "terms": {
     "author": "638580d240b5",
+    "nikessel": "51f2718343f9",
     "state": "745cefe3c433"
   }
 }

@@ -5,56 +5,100 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "Two states that share a node id are drawn as one, which shows a false machine; the previous crate's ids could collide (EV-001).",
+    "overview": "It covers any spelling of a state, `Tagged<u8>` and `crate::Cart` included. Each id is `s_` and the spelling, with every character other than an ASCII letter or digit written as an escape of its code point, so two spellings never share one. The state as written is the label.",
+    "detail": "```text\nCart          -> s_Cart\nTagged<u8>    -> s_Tagged_3c_u8_3e_\na_b           -> s_a_5f_b\ncrate::Cart   -> s_crate_3a__3a_Cart\n```\n\nTwo spellings of one type, such as `Cart` and `crate::Cart`, get two nodes: the macros see tokens, not types (TRANS-D006).",
+    "record": "Drafted on 2026-11-26 (commit 935cd3e). DOC-D001's first design numbered ids where two would clash; the code built the escape scheme instead, since a numbered id depends on which other states a diagram holds.",
+    "refs": [
+      {
+        "item": "EV-001",
+        "revision": "a9dc205b28cd"
+      }
+    ],
+    "as_of": {
+      "revision": "8ebcc6d84bb8",
+      "code": "302d8f0d575b"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-05",
+        "note": "NEED-005 was reworded to the need pattern of spottor 0.1.0, keeping the response word for word, so what this item refines is unchanged."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "linked",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
       "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
@@ -63,11 +107,11 @@
   "parents": [
     {
       "parent": "NEED-005",
-      "revision": "6913c77e63dc"
+      "revision": "8d0b42d98674"
     }
   ],
   "risk": "medium",
-  "lock_in": "costly",
+  "lock_in": "major",
   "enforcers": [
     {
       "test": {
@@ -77,26 +121,20 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/diagram.rs::node_id",
-        "hash": "1658fcf80f5f1439108639289d43ac72310f897c"
-      }
+      "src/diagram.rs::node_id"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "src/diagram.rs::tests::different_spellings_never_share_a_node_id",
-        "hash": "48186a63b0ac3c5a68e69a918dfa836775cc728a"
+        "selector": "src/diagram.rs::tests::different_spellings_never_share_a_node_id"
       },
       {
         "class": "test",
-        "selector": "src/tests/diagrams.rs::states_of_any_spelling_get_node_ids_of_their_own",
-        "hash": "e7eba342f46a98359b6cceede23b9d8d7abfb979"
+        "selector": "src/tests/diagrams.rs::states_of_any_spelling_get_node_ids_of_their_own"
       },
       {
         "class": "test",
-        "selector": "src/diagram.rs::tests::a_quote_in_a_state_stays_inside_its_label",
-        "hash": "5a79cbc034d2beb6fe42218f58f9266d74840588"
+        "selector": "src/diagram.rs::tests::a_quote_in_a_state_stays_inside_its_label"
       }
     ]
   },
@@ -109,6 +147,5 @@
     "terms": {
       "state": "745cefe3c433"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

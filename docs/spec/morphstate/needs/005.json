@@ -5,10 +5,27 @@
       "since": "2026-11-23"
     }
   },
-  "rationale": [
-    "It rests on the report EV-002 (session-1-needs.md)."
-  ],
+  "context": {
+    "summary": "Generated state diagrams help people understand the code, which matters more now that more code is written by AI. Without them, a reader reconstructs the machine from impls.",
+    "overview": "Session 1 named the diagrams as a reason to use morphstate. The reader is someone reading the generated documentation, on docs.rs or locally, not a program; a graph at run time is WONT-003. How diagrams are drawn and shown is the DOC area.",
+    "record": "From nikessel's session 1 on 2026-11-23 (EV-002), answered before any options were shown. Reworded on 2026-12-05 to spottor 0.1.0's need pattern, with the response unchanged.",
+    "refs": [
+      {
+        "item": "EV-002",
+        "revision": "e11b1b65c3d3"
+      }
+    ],
+    "as_of": {
+      "revision": "8d0b42d98674"
+    }
+  },
   "review": {
+    "rephrases": [
+      {
+        "from": "6913c77e63dc",
+        "to": "8d0b42d98674"
+      }
+    ],
     "notes": [
       {
         "date": "2026-11-26",
@@ -20,9 +37,7 @@
     {
       "date": "2026-11-23",
       "act": "created",
-      "mode": {
-        "options": "human_first"
-      },
+      "mode": "before:options:owner_first",
       "author": {
         "person": {
           "name": "nikessel"
@@ -32,44 +47,65 @@
     {
       "date": "2026-11-26",
       "act": "linked",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "linked",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "amended",
       "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
   ],
-  "statement": "morphstate SHALL let a reader of the documentation see the state machine of a typestate type as a diagram.",
+  "statement": "nikessel needs morphstate to let a reader of the documentation see the state machine of a typestate type as a diagram.",
   "serves": {
     "GROUP-001": {
       "revision": "19806ff48603",
@@ -100,6 +136,7 @@
     }
   },
   "terms": {
+    "nikessel": "51f2718343f9",
     "state machine": "2a58b09f0d54",
     "typestate type": "1bc064d68935"
   }

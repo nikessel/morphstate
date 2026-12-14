@@ -1,8 +1,27 @@
 {
-  "title": "No start state and no generated constructor",
+  "title": "How the first value is made",
   "status": {
     "active": {
       "since": "2026-11-26"
+    }
+  },
+  "context": {
+    "summary": "How the first value of a typestate type is made: whether there is a start state, and whether code may build a value in any state. It decides who controls where a value's life begins.",
+    "overview": "Point 7 of what went wrong in the old crate (EV-003): code that can see the fields can build a value in any combination of states, skipping the transitions. That is plain Rust for any struct whose fields the code can see.\n\nA default on a state parameter (`S = Cart`) is plain Rust; TRANS-D006 reads it to find the old state. Comparable crates (EV-003): `statum` generates a builder for a state the caller names; `state-shift` makes the start state the default of each parameter; `typestate` infers a start state from a function that takes no `self`.",
+    "detail": "```rust\n#[typestate(S)]\npub struct Order<S = Cart> { id: u64, stage: S }   // private fields\n\nimpl Order<Cart> {\n    pub fn new(id: u64) -> Self { Order { id, stage: Cart } }   // the only way in from outside\n}\n```\n\nThe hard cases: private fields stop other modules from building a value, but not the module itself, and a type with public fields can be built in any state by anyone; a start state with data, such as `Placed { address }`, gives a generated constructor no value to fill in; a start marker in the attribute (`#[typestate(S, start = Cart)]`) is seen by the macros, but not by a struct literal elsewhere in the module.",
+    "record": "Session-2 question 5 of the briefing (EV-003), which was written to put to nikessel before any options were shown. On 2026-11-26 nikessel handed the open questions of the sessions to the agent, and this one was decided in the agent's batch of that day (commit 3ffc7ec).",
+    "refs": [
+      {
+        "item": "EV-003",
+        "revision": "8e02b63b862a"
+      },
+      {
+        "item": "TRANS-D006",
+        "revision": "82433a9b0090"
+      }
+    ],
+    "as_of": {
+      "revision": "e47d1e3b2dc9"
     }
   },
   "review": {
@@ -10,6 +29,10 @@
       {
         "date": "2026-12-03",
         "note": "nikessel merged the spec and code pull requests on 2026-12-03 with no change and no comment on this item. A merge is not a ruling on each decision, so the grade stays and comes back when morphstate is published."
+      },
+      {
+        "date": "2026-12-05",
+        "note": "The revision of EV-003 moved only because spottor 0.1.0 leaves a report's grade out of its revision; its content and grade are unchanged."
       }
     ]
   },
@@ -17,68 +40,178 @@
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-12-03",
       "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
       "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "amended",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
   ],
-  "ruling": "morphstate generates no constructor and has no start state, so the author builds the first value and controls who may build it.",
-  "chosen": {
-    "key": "author-builds",
-    "summary": "The first value is a struct literal or a constructor that the author writes.",
-    "because": "Field visibility already says who may build a value in a state, and it is what the old crate did."
-  },
-  "rejected": {
+  "question": "How is the first value made: is there a start state, and may code build a value in any state?",
+  "options": {
+    "author-builds": {
+      "summary": "The first value is a struct literal or a constructor that the author writes.",
+      "gain": "No new syntax, and the author decides with field visibility who may build a value in which state.",
+      "cost": "Every author writes their own constructor, and a type with public fields can be built in any state.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "impl Order<Cart> { pub fn new(id: u64) -> Self { Order { id, stage: Cart } } }"
+        }
+      ]
+    },
     "builder": {
       "summary": "A builder for the first value, as `statum` has.",
-      "because": "WONT-001 rules out builders that check fields."
+      "gain": "Callers fill fields by name in any order, and the builder can be generated for every state.",
+      "cost": "A second generated API beside the transitions, of the kind that builder crates already cover, and WONT-001 excludes builders that check fields.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "Order::builder().id(7).stage(Cart).build()"
+        }
+      ]
     },
     "generated-new": {
       "summary": "A constructor generated from the defaults of the state parameters.",
-      "because": "It needs data for each start state, which a default does not give."
+      "gain": "A ready `new` for the common case, with the start state written once as the default.",
+      "cost": "It needs a value of each start state, so it works only for states with no data or with `Default`.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "struct Order<S = Cart>   // generates Order::<Cart>::new(id)"
+        }
+      ]
     },
     "start-marker": {
       "summary": "A start state named in the attribute, with a constructor only for it.",
-      "because": "Code that can see the fields can still build any state, so the marker would promise what it cannot hold."
+      "gain": "The start state is part of the declared machine, so docs and diagrams can show it.",
+      "cost": "Code that sees the fields can still build any state with a literal, so the marker states a rule it cannot enforce.",
+      "shapes": [
+        {
+          "level": "summary",
+          "lang": "rust",
+          "text": "#[typestate(S, start = Cart)]"
+        }
+      ]
     }
   },
-  "lock_in": "cheap",
+  "ruling": "morphstate generates no constructor and has no start state, so the author builds the first value and controls who may build it.",
+  "chosen": {
+    "key": "author-builds",
+    "because": "Field visibility already says who may build a value in a state, and it is what the old crate did."
+  },
+  "rejected": {
+    "builder": "WONT-001 rules out builders that check fields.",
+    "generated-new": "It needs data for each start state, which a default does not give.",
+    "start-marker": "Code that can see the fields can still build any state, so the marker would promise what it cannot hold."
+  },
+  "lock_in": "patch",
   "grounds": {
     "reports": {
       "EV-003": {
-        "revision": "091e46759c15",
+        "revision": "8e02b63b862a",
         "grade": {
           "confidence": "medium"
         }
@@ -89,9 +222,6 @@
       "state": "745cefe3c433"
     }
   },
-  "context": [
-    "Session-2 question 5. Point 7 of what went wrong (EV-003): anyone who can see the fields can build a value in any combination of states. That is plain Rust and holds for every typestate library without hidden fields; the answer is field visibility: private fields plus `impl Order<Cart> { pub fn new(..) -> Self }` written by the author means other modules can only start in `Cart`. A default on a state parameter (`S = Cart`) is plain Rust and stays allowed; TRANS-D006 reads it. Lock-in cheap: a constructor can be added later."
-  ],
   "on_behalf": {
     "of": "nikessel",
     "grade": {

@@ -5,43 +5,93 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "The data of a state lives in its data field (TYPE-D002), so a change of state puts the body's result there, or the new data would be lost (NEED-002).",
+    "overview": "It covers each state parameter that the transition changes and that has a data field. A state parameter with only marker fields has no data field; its body's value is dropped and TRANS-R004 makes the markers.",
+    "record": "Drafted on 2026-11-26 (commit 935cd3e), from TRANS-D003 and TYPE-D002. Found while building (commit b8a0ef8): a state parameter may have only `PhantomData` markers. Its body still returns a value of the new state, as `-> _ { Open }`, so the closure of TRANS-D003 has one type in every case, and the generated code drops that value.",
+    "as_of": {
+      "revision": "5d5688412c48",
+      "code": "98f738ce3503"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-05",
+        "note": "NEED-002 was reworded to the need pattern of spottor 0.1.0, keeping the response word for word, so what this item refines is unchanged."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
       "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
@@ -50,11 +100,11 @@
   "parents": [
     {
       "parent": "NEED-002",
-      "revision": "3302a82f63c2"
+      "revision": "73e49d854c15"
     }
   ],
   "risk": "high",
-  "lock_in": "costly",
+  "lock_in": "major",
   "enforcers": [
     {
       "test": {
@@ -64,16 +114,12 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/transition.rs::literal",
-        "hash": "83233985814608280c598c59bbd78ecc306756c2"
-      }
+      "src/transition.rs::literal"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/shared/checks.rs::the_new_data_goes_into_the_data_field",
-        "hash": "997e5a53898639b7f2a68b70b3902df3615a5970"
+        "selector": "tests/shared/checks.rs::the_new_data_goes_into_the_data_field"
       }
     ]
   },
@@ -92,6 +138,5 @@
       "state parameter": "4f18e2d400ce",
       "transition": "9f77f8a5f7f6"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

@@ -5,30 +5,47 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "A spike that ran closures, async bodies and unsafe code through a real proc macro on editions 2018, 2021 and 2024, to check what TRANS-E001 had only shown by hand.",
+    "overview": "Run on 2026-11-26 after an independent review questioned three facts. It found that a closure's captures follow the edition of its span, that async bodies need edition 2021, and that rustc does not lint unsafe code from another crate's macro. TRANS-D003, CRATE-D003, CRATE-D004 and TRANS-R010 rest on it.",
+    "as_of": {
+      "revision": "7e0be3b31d55"
+    }
+  },
   "writes": [
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
       "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     }

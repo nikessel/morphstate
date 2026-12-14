@@ -5,56 +5,93 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "A relative path in generated code resolves in the user's module, where a type of the same name can take its place; an absolute path cannot be shadowed (MACRO-D002).",
+    "overview": "It covers every item the macros name that the input does not, such as `::core::result::Result` and `::core::marker::PhantomData`. Names the author wrote stay as written. A sample input shadows `core`, `Result`, `Option`, `PhantomData` and the variants of the prelude, so a relative path in the output fails to build.",
+    "record": "Drafted on 2026-11-26 (commit 935cd3e) from MACRO-D002.",
+    "as_of": {
+      "revision": "d84a4abeecb1",
+      "code": "7159b72be493"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-05",
+        "note": "NEED-009 was reworded to the need pattern of spottor 0.1.0, keeping the response word for word, so what this item refines is unchanged."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "linked",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "reviewed",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
       "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
@@ -63,11 +100,11 @@
   "parents": [
     {
       "parent": "NEED-009",
-      "revision": "e076f15170f4"
+      "revision": "714c1580c9fb"
     }
   ],
   "risk": "medium",
-  "lock_in": "costly",
+  "lock_in": "major",
   "enforcers": [
     {
       "test": {
@@ -77,24 +114,14 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/transition.rs::build",
-        "hash": "3cbf61a76d86d8552e3711eb66166f89160b8067"
-      },
-      {
-        "selector": "src/transition.rs::literal",
-        "hash": "83233985814608280c598c59bbd78ecc306756c2"
-      },
-      {
-        "selector": "src/typestate.rs::hidden_macro",
-        "hash": "9abeafa9e6a530e1de58355e5893ea29b3dd79fd"
-      }
+      "src/transition.rs::build",
+      "src/transition.rs::literal",
+      "src/typestate.rs::hidden_macro"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/ui/pass/names_of_the_user.rs",
-        "hash": "f4ac8fbb91b6684bb1600c7b41213ab174af4c4a"
+        "selector": "tests/ui/pass/names_of_the_user.rs"
       }
     ]
   },
@@ -108,6 +135,5 @@
       "absolute path": "5ba66844ff9e",
       "code": "6f99873cf04b"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }

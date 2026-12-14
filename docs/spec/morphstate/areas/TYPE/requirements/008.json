@@ -5,43 +5,81 @@
       "since": "2026-11-26"
     }
   },
+  "context": {
+    "summary": "A list without the bound on the parameter restricts nothing, which the old crate left to the author to remember (TYPE-D004, NEED-009).",
+    "overview": "It covers the struct's declaration: `struct Order<S>` becomes `struct Order<S: Stage>`, so `Order<Lost>` is an error naming the list (DIAG-R005). A generic impl must then repeat the bound, which the error's note says.",
+    "record": "Drafted on 2026-11-26 (commit 935cd3e), from TYPE-D004; point 5 of what went wrong in the session-2 briefing (EV-003).",
+    "as_of": {
+      "revision": "e81c5efdb65f",
+      "code": "657292ed6ab5"
+    }
+  },
+  "review": {
+    "notes": [
+      {
+        "date": "2026-12-05",
+        "note": "NEED-009 was reworded to the need pattern of spottor 0.1.0, keeping the response word for word, so what this item refines is unchanged."
+      }
+    ]
+  },
   "writes": [
     {
       "date": "2026-11-26",
       "act": "created",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "status",
-      "mode": "autonomous",
+      "mode": "before:autonomous+delegated",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
         }
       }
     },
     {
       "date": "2026-11-26",
       "act": "linked",
+      "mode": "before:autonomous+delegated",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "reviewed",
       "mode": "autonomous",
       "author": {
         "agent": {
           "name": "claude",
           "model": "claude-opus-5-5",
-          "acting_for": "nikessel",
-          "delegation": "delegated"
+          "acting_for": "nikessel"
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "act": "context",
+      "mode": "autonomous",
+      "author": {
+        "agent": {
+          "name": "claude",
+          "model": "claude-opus-5-5",
+          "acting_for": "nikessel"
         }
       }
     }
@@ -50,11 +88,11 @@
   "parents": [
     {
       "parent": "NEED-009",
-      "revision": "e076f15170f4"
+      "revision": "714c1580c9fb"
     }
   ],
   "risk": "medium",
-  "lock_in": "costly",
+  "lock_in": "major",
   "enforcers": [
     {
       "test": {
@@ -64,16 +102,12 @@
   ],
   "anchors": {
     "implementation": [
-      {
-        "selector": "src/typestate.rs::generate",
-        "hash": "62c89398ae92483bd725272c0a3b8abbbe5988cf"
-      }
+      "src/typestate.rs::generate"
     ],
     "enforcer": [
       {
         "class": "test",
-        "selector": "tests/ui/fail/unlisted_state.rs",
-        "hash": "7e8f2e589e8182f984bbd16e675fe2b23a9790b5"
+        "selector": "tests/ui/fail/unlisted_state.rs"
       }
     ]
   },
@@ -90,6 +124,5 @@
       "struct": "6f3679c3792c",
       "trait": "30c1bff53907"
     }
-  },
-  "code_mode": "autonomous"
+  }
 }
